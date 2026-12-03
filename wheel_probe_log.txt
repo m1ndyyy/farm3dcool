@@ -1,0 +1,1164 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 34280)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 35584)
+VBCSCompiler prewarm took 8.23 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
+OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-01T09:07:27Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 35628)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-01T09:07:27.9542163Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 35628, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\kawwi\farm3dclod
+-executeMethod
+Farm3D.Editor.WheelProbe.Probe
+-logFile
+C:\kawwi\farm3dclod\wheel_probe_log.txt
+Successfully changed project path to: C:\kawwi\farm3dclod
+C:/kawwi/farm3dclod
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [13384]  Target information:
+
+Player connection [13384]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 4118058307 [EditorId] 4118058307 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13384]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 4118058307 [EditorId] 4118058307 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [13384] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [13384] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              2855d99d5d694d1e8f772dbf6fe8d7e8
+  Correlation Id:          1ff3ab88dcddc3cfe46253ac9807e134
+  External correlation Id: 9204725579534902567
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.15s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-01T09:07:28.1616634Z"
+[Licensing::Module] Connected to LicensingClient (PId: 35628, launch time: 0.04, total connection time: 0.25s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.29s
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+[Package Manager] Connected to IPC stream "Upm-34516" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/kawwi/farm3dclodUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/kawwi/farm3dclod/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Vendor:          NVIDIA
+    VRAM:            11994 MB
+    App VRAM Budget: 11226 MB
+    Driver:          32.0.16.2101
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56516
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001257 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.511 seconds
+Domain Reload Profiling: 887ms
+	BeginReloadAssembly (84ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (44ms)
+	LoadAllAssembliesAndSetupDomain (232ms)
+		LoadAssemblies (80ms)
+		TypeCache.Refresh (157ms)
+			TypeCache.ScanAssembly (147ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (511ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (91ms)
+			ProcessInitializeOnLoadAttributes (103ms)
+			ProcessInitializeOnLoadMethodAttributes (179ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 43 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ide.rider@3.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+  Built-in packages:
+    com.unity.ugui@2.6.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ugui@e13c0366db78)
+    com.unity.modules.accessibility@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.test-framework@1.8.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.ext.nunit@2.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/kawwi/farm3dclod
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s433ms
+[255/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[283/287    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[284/287    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 307 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[285/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[286/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (0.41 seconds), 5 items updated, 287 evaluated
+Total cache size 11939296
+Total cache size after purge 11939296, took 00:00:00.0180779
+AssetDatabase: script compilation time: 0.750494s
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.340 seconds
+Domain Reload Profiling: 731ms
+	BeginReloadAssembly (173ms)
+		DisableScriptedObjects (15ms)
+		CreateAndSetChildDomain (48ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (29ms)
+	LoadAllAssembliesAndSetupDomain (170ms)
+		LoadAssemblies (142ms)
+		TypeCache.Refresh (15ms)
+			TypeCache.ScanAssembly (10ms)
+		AnalyzeDomain (8ms)
+			BuildScriptInfoCaches (6ms)
+	FinalizeReload (341ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (73ms)
+			ProcessInitializeOnLoadAttributes (62ms)
+			ProcessInitializeOnLoadMethodAttributes (44ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (18ms)
+Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=89a1d829c962bbe47b0ec131d00b2551): Total: 1.699 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=466 ms
+		Asset DB Callback time: managed=45 ms, native=12 ms
+		Scripting: domain reloads=1, domain reload time=411 ms, compile time=753 ms, other=10 ms
+		Project Asset Count: scripts=292, non-scripts=159
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 10.951ms
+	ApplyChangesToAssetFolders: 0.342ms
+	Scan: 23.160ms
+	Collect global state as custom dependencies: 5.420ms
+	OnSourceAssetsModified: 0.460ms
+	CategorizeScriptCompilationAssets: 4.357ms
+	ProcessAssetsWithTransientArtifactChanges: 7.136ms
+	CategorizeAssets: 2.067ms
+	CompileScripts: 752.640ms
+	ImportOutOfDateAssets: 347.778ms (341.529ms without children)
+		UnloadImportedAssets: 0.892ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.055ms
+		ImportSchedulerStart: 5.299ms
+	PostProcessAllAssets: 45.583ms
+		VCAutoAddAssetPostprocess 0.557ms
+		MonoPostProcessAllAssets: 44.726ms
+			AssetPostprocessor.OnPostprocessAllAssets 14.368ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.486ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.355ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.740ms
+			SyncVS.PostprocessSyncProject 2.463ms
+			AssetChangedListener.OnPostprocessAllAssets 1.313ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.009ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.620ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.544ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.406ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.377ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.206ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.188ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.178ms
+			AssetEvents.OnPostprocessAllAssets 0.168ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.151ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.110ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.108ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.099ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.094ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.086ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.070ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.050ms
+	PostAssetChangesProfiler: 2.042ms
+	UnloadStreamsBegin: 0.959ms
+	Untracked: 493.121ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 1.371ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Farm3D Low-Poly
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: [ (91) to any virtual key
+GetVirtualKey: Could not map char: ] (93) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 955 unused Assets / (1.9 MB). Loaded Objects now: 1674.
+Memory consumption went from 236.1 MB to 234.2 MB.
+Total: 3.957200 ms (FindLiveObjects: 0.128000 ms CreateObjectMapping: 0.020100 ms MarkObjects: 3.265200 ms  DeleteObjects: 0.451200 ms)
+
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: [ (91) to any virtual key
+GetVirtualKey: Could not map char: ] (93) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+FARM3D_WHEEL_PROBE_BEGIN
+MODEL Assets/Resources/Models/Vehicles/Tractor.fbx
+  PART Engine hood 013 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Engine hood 013 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.40, -1.13, 0.66) max=(0.40, -0.07, 1.31) center=(0.00, -0.60, 0.98) size=(0.80, 1.05, 0.65)
+      COMP 0 verts=4 center=(0.00, -0.60, 0.66) size=(0.80, 1.05, 0.00)
+      COMP 1 verts=4 center=(0.00, -0.60, 1.31) size=(0.80, 1.05, 0.00)
+      COMP 2 verts=4 center=(-0.40, -0.60, 0.98) size=(0.00, 1.05, 0.65)
+      COMP 3 verts=4 center=(0.40, -0.60, 0.98) size=(0.00, 1.05, 0.65)
+      COMP 4 verts=4 center=(0.00, -1.13, 0.98) size=(0.80, 0.00, 0.65)
+      COMP 5 verts=4 center=(0.00, -0.08, 0.98) size=(0.80, 0.00, 0.65)
+    MAT 0 Kit leaf_light
+  PART Exhaust 018 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Exhaust 018 verts=42 subMeshes=1
+    SUB 0 tris=24 min=(0.19, -0.67, 1.30) max=(0.27, -0.58, 1.94) center=(0.23, -0.62, 1.62) size=(0.09, 0.09, 0.64)
+      COMP 0 verts=7 center=(0.23, -0.62, 1.30) size=(0.09, 0.09, 0.00)
+      COMP 1 verts=7 center=(0.23, -0.62, 1.94) size=(0.09, 0.09, 0.00)
+      COMP 2 verts=4 center=(0.21, -0.66, 1.62) size=(0.04, 0.02, 0.64)
+      COMP 3 verts=4 center=(0.19, -0.63, 1.62) size=(0.01, 0.04, 0.64)
+      COMP 4 verts=4 center=(0.20, -0.59, 1.62) size=(0.02, 0.03, 0.64)
+      COMP 5 verts=4 center=(0.23, -0.58, 1.62) size=(0.04, 0.00, 0.64)
+      COMP 6 verts=4 center=(0.26, -0.59, 1.62) size=(0.02, 0.03, 0.64)
+      COMP 7 verts=4 center=(0.27, -0.63, 1.62) size=(0.01, 0.04, 0.64)
+      COMP 8 verts=4 center=(0.25, -0.66, 1.62) size=(0.04, 0.02, 0.64)
+    MAT 0 Kit dark
+  PART Fender support 025 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Fender support 025 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.54, 0.62, 0.69) max=(-0.36, 0.68, 1.23) center=(-0.45, 0.65, 0.96) size=(0.19, 0.05, 0.53)
+      COMP 0 verts=4 center=(-0.38, 0.65, 0.70) size=(0.05, 0.05, 0.01)
+      COMP 1 verts=4 center=(-0.52, 0.65, 1.22) size=(0.05, 0.05, 0.01)
+      COMP 2 verts=4 center=(-0.43, 0.65, 0.97) size=(0.14, 0.05, 0.52)
+      COMP 3 verts=4 center=(-0.45, 0.63, 0.96) size=(0.19, 0.00, 0.53)
+      COMP 4 verts=4 center=(-0.47, 0.65, 0.95) size=(0.14, 0.05, 0.52)
+      COMP 5 verts=4 center=(-0.45, 0.68, 0.96) size=(0.19, 0.00, 0.53)
+    MAT 0 Kit metal
+  PART Fender support 027 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Fender support 027 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(0.36, 0.63, 0.69) max=(0.54, 0.68, 1.23) center=(0.45, 0.65, 0.96) size=(0.19, 0.05, 0.53)
+      COMP 0 verts=4 center=(0.38, 0.65, 0.70) size=(0.05, 0.05, 0.01)
+      COMP 1 verts=4 center=(0.52, 0.65, 1.22) size=(0.05, 0.05, 0.01)
+      COMP 2 verts=4 center=(0.47, 0.65, 0.95) size=(0.14, 0.05, 0.52)
+      COMP 3 verts=4 center=(0.45, 0.63, 0.96) size=(0.19, 0.00, 0.53)
+      COMP 4 verts=4 center=(0.43, 0.65, 0.97) size=(0.14, 0.05, 0.52)
+      COMP 5 verts=4 center=(0.45, 0.68, 0.96) size=(0.19, 0.00, 0.53)
+    MAT 0 Kit metal
+  PART Front axle bolster 011 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Front axle bolster 011 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.28, -0.86, 0.32) max=(0.28, -0.58, 0.57) center=(0.00, -0.72, 0.45) size=(0.55, 0.28, 0.25)
+      COMP 0 verts=4 center=(0.00, -0.72, 0.32) size=(0.55, 0.28, 0.00)
+      COMP 1 verts=4 center=(0.00, -0.72, 0.57) size=(0.55, 0.28, 0.00)
+      COMP 2 verts=4 center=(-0.28, -0.72, 0.45) size=(0.00, 0.28, 0.25)
+      COMP 3 verts=4 center=(0.28, -0.72, 0.45) size=(0.00, 0.28, 0.25)
+      COMP 4 verts=4 center=(0.00, -0.86, 0.45) size=(0.55, 0.00, 0.25)
+      COMP 5 verts=4 center=(0.00, -0.58, 0.45) size=(0.55, 0.00, 0.25)
+    MAT 0 Kit metal
+  PART Grille 014 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Grille 014 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.31, -1.16, 0.75) max=(0.32, -1.12, 1.19) center=(0.00, -1.14, 0.97) size=(0.63, 0.04, 0.44)
+      COMP 0 verts=4 center=(0.00, -1.14, 0.75) size=(0.63, 0.04, 0.00)
+      COMP 1 verts=4 center=(0.00, -1.14, 1.19) size=(0.63, 0.04, 0.00)
+      COMP 2 verts=4 center=(-0.31, -1.14, 0.97) size=(0.00, 0.04, 0.44)
+      COMP 3 verts=4 center=(0.32, -1.14, 0.97) size=(0.00, 0.04, 0.44)
+      COMP 4 verts=4 center=(0.00, -1.16, 0.97) size=(0.63, 0.00, 0.44)
+      COMP 5 verts=4 center=(0.00, -1.12, 0.97) size=(0.63, 0.00, 0.44)
+    MAT 0 Kit dark
+  PART Operator seat 016 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Operator seat 016 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.24, 0.32, 0.94) max=(0.24, 0.76, 1.05) center=(0.00, 0.54, 0.99) size=(0.47, 0.44, 0.11)
+      COMP 0 verts=4 center=(0.00, 0.54, 0.94) size=(0.47, 0.44, 0.00)
+      COMP 1 verts=4 center=(0.00, 0.54, 1.05) size=(0.47, 0.44, 0.00)
+      COMP 2 verts=4 center=(-0.24, 0.54, 0.99) size=(0.00, 0.44, 0.11)
+      COMP 3 verts=4 center=(0.24, 0.54, 0.99) size=(0.00, 0.44, 0.11)
+      COMP 4 verts=4 center=(0.00, 0.32, 0.99) size=(0.47, 0.00, 0.11)
+      COMP 5 verts=4 center=(0.00, 0.76, 0.99) size=(0.47, 0.00, 0.11)
+    MAT 0 Kit dark
+  PART Rear fender 024 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Rear fender 024 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.81, 0.19, 1.20) max=(-0.41, 1.09, 1.29) center=(-0.61, 0.64, 1.24) size=(0.40, 0.90, 0.09)
+      COMP 0 verts=4 center=(-0.61, 0.64, 1.20) size=(0.40, 0.90, 0.00)
+      COMP 1 verts=4 center=(-0.61, 0.64, 1.29) size=(0.40, 0.90, 0.00)
+      COMP 2 verts=4 center=(-0.81, 0.64, 1.24) size=(0.00, 0.90, 0.09)
+      COMP 3 verts=4 center=(-0.41, 0.64, 1.24) size=(0.00, 0.90, 0.09)
+      COMP 4 verts=4 center=(-0.61, 0.19, 1.24) size=(0.40, 0.00, 0.09)
+      COMP 5 verts=4 center=(-0.61, 1.09, 1.24) size=(0.40, 0.00, 0.09)
+    MAT 0 Kit leaf
+  PART Rear fender 026 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Rear fender 026 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(0.41, 0.19, 1.20) max=(0.81, 1.09, 1.29) center=(0.61, 0.64, 1.24) size=(0.40, 0.90, 0.09)
+      COMP 0 verts=4 center=(0.61, 0.64, 1.20) size=(0.40, 0.90, 0.00)
+      COMP 1 verts=4 center=(0.61, 0.64, 1.29) size=(0.40, 0.90, 0.00)
+      COMP 2 verts=4 center=(0.41, 0.64, 1.24) size=(0.00, 0.90, 0.09)
+      COMP 3 verts=4 center=(0.81, 0.64, 1.24) size=(0.00, 0.90, 0.09)
+      COMP 4 verts=4 center=(0.61, 0.19, 1.24) size=(0.40, 0.00, 0.09)
+      COMP 5 verts=4 center=(0.61, 1.09, 1.24) size=(0.40, 0.00, 0.09)
+    MAT 0 Kit leaf
+  PART Seat back 017 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Seat back 017 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.24, 0.74, 0.96) max=(0.23, 0.83, 1.38) center=(0.00, 0.78, 1.17) size=(0.47, 0.09, 0.42)
+      COMP 0 verts=4 center=(0.00, 0.78, 0.96) size=(0.47, 0.09, 0.00)
+      COMP 1 verts=4 center=(0.00, 0.78, 1.38) size=(0.47, 0.09, 0.00)
+      COMP 2 verts=4 center=(-0.24, 0.78, 1.17) size=(0.00, 0.09, 0.42)
+      COMP 3 verts=4 center=(0.23, 0.78, 1.17) size=(0.00, 0.09, 0.42)
+      COMP 4 verts=4 center=(0.00, 0.74, 1.17) size=(0.47, 0.00, 0.42)
+      COMP 5 verts=4 center=(0.00, 0.83, 1.17) size=(0.47, 0.00, 0.42)
+    MAT 0 Kit dark
+  PART Seat pedestal 015 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Seat pedestal 015 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.11, 0.45, 0.72) max=(0.11, 0.63, 0.95) center=(0.00, 0.54, 0.84) size=(0.22, 0.18, 0.23)
+      COMP 0 verts=4 center=(0.00, 0.54, 0.72) size=(0.22, 0.18, 0.00)
+      COMP 1 verts=4 center=(0.00, 0.54, 0.95) size=(0.22, 0.18, 0.00)
+      COMP 2 verts=4 center=(-0.11, 0.54, 0.84) size=(0.00, 0.18, 0.23)
+      COMP 3 verts=4 center=(0.11, 0.54, 0.84) size=(0.00, 0.18, 0.23)
+      COMP 4 verts=4 center=(0.00, 0.45, 0.84) size=(0.22, 0.00, 0.23)
+      COMP 5 verts=4 center=(0.00, 0.63, 0.84) size=(0.22, 0.00, 0.23)
+    MAT 0 Kit metal
+  PART Steering column 020 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Steering column 020 verts=48 subMeshes=1
+    SUB 0 tris=28 min=(-0.03, -0.15, 1.20) max=(0.03, 0.06, 1.25) center=(0.00, -0.05, 1.22) size=(0.05, 0.21, 0.05)
+      COMP 0 verts=8 center=(0.00, -0.15, 1.22) size=(0.05, 0.00, 0.05)
+      COMP 1 verts=8 center=(0.00, 0.06, 1.22) size=(0.05, 0.00, 0.05)
+      COMP 2 verts=4 center=(-0.02, -0.05, 1.21) size=(0.01, 0.21, 0.02)
+      COMP 3 verts=4 center=(-0.01, -0.05, 1.20) size=(0.02, 0.21, 0.01)
+      COMP 4 verts=4 center=(0.01, -0.05, 1.20) size=(0.02, 0.21, 0.01)
+      COMP 5 verts=4 center=(0.02, -0.05, 1.21) size=(0.01, 0.21, 0.02)
+      COMP 6 verts=4 center=(0.02, -0.05, 1.23) size=(0.01, 0.21, 0.02)
+      COMP 7 verts=4 center=(0.01, -0.05, 1.24) size=(0.02, 0.21, 0.01)
+      COMP 8 verts=4 center=(-0.01, -0.05, 1.24) size=(0.02, 0.21, 0.01)
+      COMP 9 verts=4 center=(-0.02, -0.05, 1.23) size=(0.01, 0.21, 0.02)
+    MAT 0 Kit metal
+  PART Steering spoke 021 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Steering spoke 021 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(0.00, 0.05, 1.21) max=(0.17, 0.07, 1.23) center=(0.08, 0.06, 1.22) size=(0.17, 0.02, 0.02)
+      COMP 0 verts=4 center=(0.00, 0.06, 1.22) size=(0.00, 0.02, 0.02)
+      COMP 1 verts=4 center=(0.17, 0.06, 1.22) size=(0.00, 0.02, 0.02)
+      COMP 2 verts=4 center=(0.08, 0.06, 1.23) size=(0.17, 0.02, 0.00)
+      COMP 3 verts=4 center=(0.08, 0.07, 1.22) size=(0.17, 0.00, 0.02)
+      COMP 4 verts=4 center=(0.08, 0.06, 1.21) size=(0.17, 0.02, 0.00)
+      COMP 5 verts=4 center=(0.08, 0.05, 1.22) size=(0.17, 0.00, 0.02)
+    MAT 0 Kit metal
+  PART Steering spoke 022 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Steering spoke 022 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.09, 0.05, 1.22) max=(0.01, 0.07, 1.37) center=(-0.04, 0.06, 1.29) size=(0.10, 0.02, 0.15)
+      COMP 0 verts=4 center=(0.00, 0.06, 1.22) size=(0.02, 0.02, 0.01)
+      COMP 1 verts=4 center=(-0.08, 0.06, 1.36) size=(0.02, 0.02, 0.01)
+      COMP 2 verts=4 center=(-0.03, 0.06, 1.30) size=(0.08, 0.02, 0.14)
+      COMP 3 verts=4 center=(-0.04, 0.05, 1.29) size=(0.10, 0.00, 0.15)
+      COMP 4 verts=4 center=(-0.05, 0.06, 1.29) size=(0.08, 0.02, 0.14)
+      COMP 5 verts=4 center=(-0.04, 0.07, 1.29) size=(0.10, 0.00, 0.15)
+    MAT 0 Kit metal
+  PART Steering spoke 023 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Steering spoke 023 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.09, 0.05, 1.07) max=(0.01, 0.07, 1.22) center=(-0.04, 0.06, 1.15) size=(0.10, 0.02, 0.15)
+      COMP 0 verts=4 center=(0.00, 0.06, 1.22) size=(0.02, 0.02, 0.01)
+      COMP 1 verts=4 center=(-0.08, 0.06, 1.08) size=(0.02, 0.02, 0.01)
+      COMP 2 verts=4 center=(-0.05, 0.06, 1.15) size=(0.08, 0.02, 0.14)
+      COMP 3 verts=4 center=(-0.04, 0.05, 1.15) size=(0.10, 0.00, 0.15)
+      COMP 4 verts=4 center=(-0.03, 0.06, 1.14) size=(0.08, 0.02, 0.14)
+      COMP 5 verts=4 center=(-0.04, 0.07, 1.15) size=(0.10, 0.00, 0.15)
+    MAT 0 Kit metal
+  PART Steering wheel 019 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Steering wheel 019 verts=160 subMeshes=1
+    SUB 0 tris=80 min=(-0.19, 0.04, 1.02) max=(0.19, 0.08, 1.42) center=(0.00, 0.06, 1.22) size=(0.39, 0.05, 0.41)
+      COMP 0 verts=4 center=(0.06, 0.07, 1.39) size=(0.12, 0.02, 0.06)
+      COMP 1 verts=4 center=(0.05, 0.07, 1.37) size=(0.11, 0.02, 0.05)
+      COMP 2 verts=4 center=(0.05, 0.05, 1.37) size=(0.11, 0.02, 0.05)
+      COMP 3 verts=4 center=(0.06, 0.05, 1.39) size=(0.12, 0.02, 0.06)
+      COMP 4 verts=4 center=(0.15, 0.07, 1.33) size=(0.09, 0.02, 0.11)
+      COMP 5 verts=4 center=(0.13, 0.07, 1.32) size=(0.08, 0.02, 0.10)
+      COMP 6 verts=4 center=(0.13, 0.05, 1.32) size=(0.08, 0.02, 0.10)
+      COMP 7 verts=4 center=(0.15, 0.05, 1.33) size=(0.09, 0.02, 0.11)
+      COMP 8 verts=4 center=(0.18, 0.07, 1.22) size=(0.02, 0.02, 0.13)
+      COMP 9 verts=4 center=(0.16, 0.07, 1.22) size=(0.02, 0.02, 0.11)
+      COMP 10 verts=4 center=(0.16, 0.05, 1.22) size=(0.02, 0.02, 0.11)
+      COMP 11 verts=4 center=(0.18, 0.05, 1.22) size=(0.02, 0.02, 0.13)
+      COMP 12 verts=4 center=(0.15, 0.07, 1.11) size=(0.09, 0.02, 0.11)
+      COMP 13 verts=4 center=(0.13, 0.07, 1.12) size=(0.08, 0.02, 0.10)
+      COMP 14 verts=4 center=(0.13, 0.05, 1.12) size=(0.08, 0.02, 0.10)
+      COMP 15 verts=4 center=(0.15, 0.05, 1.11) size=(0.09, 0.02, 0.11)
+      COMP 16 verts=4 center=(0.06, 0.07, 1.05) size=(0.12, 0.02, 0.06)
+      COMP 17 verts=4 center=(0.05, 0.07, 1.07) size=(0.11, 0.02, 0.05)
+      COMP 18 verts=4 center=(0.05, 0.05, 1.07) size=(0.11, 0.02, 0.05)
+      COMP 19 verts=4 center=(0.06, 0.05, 1.05) size=(0.12, 0.02, 0.06)
+      COMP 20 verts=4 center=(-0.06, 0.07, 1.05) size=(0.12, 0.02, 0.06)
+      COMP 21 verts=4 center=(-0.05, 0.07, 1.07) size=(0.11, 0.02, 0.05)
+      COMP 22 verts=4 center=(-0.05, 0.05, 1.07) size=(0.11, 0.02, 0.05)
+      COMP 23 verts=4 center=(-0.06, 0.05, 1.05) size=(0.12, 0.02, 0.06)
+      COMP 24 verts=4 center=(-0.15, 0.07, 1.11) size=(0.09, 0.02, 0.11)
+      COMP 25 verts=4 center=(-0.13, 0.07, 1.12) size=(0.08, 0.02, 0.10)
+      COMP 26 verts=4 center=(-0.13, 0.05, 1.12) size=(0.08, 0.02, 0.10)
+      COMP 27 verts=4 center=(-0.15, 0.05, 1.11) size=(0.09, 0.02, 0.11)
+      COMP 28 verts=4 center=(-0.18, 0.07, 1.22) size=(0.02, 0.02, 0.13)
+      COMP 29 verts=4 center=(-0.16, 0.07, 1.22) size=(0.02, 0.02, 0.11)
+      COMP 30 verts=4 center=(-0.16, 0.05, 1.22) size=(0.02, 0.02, 0.11)
+      COMP 31 verts=4 center=(-0.18, 0.05, 1.22) size=(0.02, 0.02, 0.13)
+      COMP 32 verts=4 center=(-0.15, 0.07, 1.33) size=(0.09, 0.02, 0.11)
+      COMP 33 verts=4 center=(-0.13, 0.07, 1.32) size=(0.08, 0.02, 0.10)
+      COMP 34 verts=4 center=(-0.13, 0.05, 1.32) size=(0.08, 0.02, 0.10)
+      COMP 35 verts=4 center=(-0.15, 0.05, 1.33) size=(0.09, 0.02, 0.11)
+      COMP 36 verts=4 center=(-0.06, 0.07, 1.39) size=(0.12, 0.02, 0.06)
+      COMP 37 verts=4 center=(-0.05, 0.07, 1.37) size=(0.11, 0.02, 0.05)
+      COMP 38 verts=4 center=(-0.05, 0.05, 1.37) size=(0.11, 0.02, 0.05)
+      COMP 39 verts=4 center=(-0.06, 0.05, 1.39) size=(0.12, 0.02, 0.06)
+    MAT 0 Kit dark
+  PART Tractor axle 005 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor axle 005 verts=48 subMeshes=1
+    SUB 0 tris=28 min=(-0.72, -0.78, 0.29) max=(0.72, -0.67, 0.40) center=(0.00, -0.72, 0.34) size=(1.44, 0.11, 0.11)
+      COMP 0 verts=8 center=(-0.72, -0.72, 0.34) size=(0.00, 0.11, 0.11)
+      COMP 1 verts=8 center=(0.72, -0.72, 0.34) size=(0.00, 0.11, 0.11)
+      COMP 2 verts=4 center=(0.00, -0.67, 0.32) size=(1.44, 0.02, 0.04)
+      COMP 3 verts=4 center=(0.00, -0.70, 0.29) size=(1.44, 0.04, 0.02)
+      COMP 4 verts=4 center=(0.00, -0.74, 0.29) size=(1.44, 0.04, 0.02)
+      COMP 5 verts=4 center=(0.00, -0.77, 0.32) size=(1.44, 0.02, 0.04)
+      COMP 6 verts=4 center=(0.00, -0.77, 0.36) size=(1.44, 0.02, 0.04)
+      COMP 7 verts=4 center=(0.00, -0.74, 0.39) size=(1.44, 0.04, 0.02)
+      COMP 8 verts=4 center=(0.00, -0.70, 0.39) size=(1.44, 0.04, 0.02)
+      COMP 9 verts=4 center=(0.00, -0.67, 0.36) size=(1.44, 0.02, 0.04)
+    MAT 0 Kit metal
+  PART Tractor axle 010 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor axle 010 verts=48 subMeshes=1
+    SUB 0 tris=28 min=(-0.72, 0.60, 0.53) max=(0.72, 0.71, 0.64) center=(0.00, 0.65, 0.58) size=(1.44, 0.11, 0.11)
+      COMP 0 verts=8 center=(-0.72, 0.65, 0.58) size=(0.00, 0.11, 0.11)
+      COMP 1 verts=8 center=(0.72, 0.65, 0.58) size=(0.00, 0.11, 0.11)
+      COMP 2 verts=4 center=(0.00, 0.70, 0.56) size=(1.44, 0.02, 0.04)
+      COMP 3 verts=4 center=(0.00, 0.67, 0.53) size=(1.44, 0.04, 0.02)
+      COMP 4 verts=4 center=(0.00, 0.63, 0.53) size=(1.44, 0.04, 0.02)
+      COMP 5 verts=4 center=(0.00, 0.60, 0.56) size=(1.44, 0.02, 0.04)
+      COMP 6 verts=4 center=(0.00, 0.60, 0.60) size=(1.44, 0.02, 0.04)
+      COMP 7 verts=4 center=(0.00, 0.63, 0.63) size=(1.44, 0.04, 0.02)
+      COMP 8 verts=4 center=(0.00, 0.67, 0.63) size=(1.44, 0.04, 0.02)
+      COMP 9 verts=4 center=(0.00, 0.70, 0.60) size=(1.44, 0.02, 0.04)
+    MAT 0 Kit metal
+  PART Tractor chassis 012 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor chassis 012 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.43, -1.05, 0.50) max=(0.43, 1.05, 0.76) center=(0.00, 0.00, 0.63) size=(0.85, 2.10, 0.26)
+      COMP 0 verts=4 center=(0.00, 0.00, 0.50) size=(0.85, 2.10, 0.00)
+      COMP 1 verts=4 center=(0.00, 0.00, 0.76) size=(0.85, 2.10, 0.00)
+      COMP 2 verts=4 center=(-0.43, 0.00, 0.63) size=(0.00, 2.10, 0.26)
+      COMP 3 verts=4 center=(0.43, 0.00, 0.63) size=(0.00, 2.10, 0.26)
+      COMP 4 verts=4 center=(0.00, -1.05, 0.63) size=(0.85, 0.00, 0.26)
+      COMP 5 verts=4 center=(0.00, 1.05, 0.63) size=(0.85, 0.00, 0.26)
+    MAT 0 Kit leaf
+  PART Tractor hitch pin 029 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hitch pin 029 verts=48 subMeshes=1
+    SUB 0 tris=28 min=(-0.03, 1.28, 0.35) max=(0.02, 1.33, 0.56) center=(0.00, 1.30, 0.45) size=(0.05, 0.05, 0.22)
+      COMP 0 verts=8 center=(0.00, 1.30, 0.35) size=(0.05, 0.05, 0.00)
+      COMP 1 verts=8 center=(0.00, 1.30, 0.56) size=(0.05, 0.05, 0.00)
+      COMP 2 verts=4 center=(-0.01, 1.28, 0.45) size=(0.02, 0.01, 0.22)
+      COMP 3 verts=4 center=(-0.02, 1.29, 0.45) size=(0.01, 0.02, 0.22)
+      COMP 4 verts=4 center=(-0.02, 1.31, 0.45) size=(0.01, 0.02, 0.22)
+      COMP 5 verts=4 center=(-0.01, 1.32, 0.45) size=(0.02, 0.01, 0.22)
+      COMP 6 verts=4 center=(0.01, 1.32, 0.45) size=(0.02, 0.01, 0.22)
+      COMP 7 verts=4 center=(0.02, 1.31, 0.45) size=(0.01, 0.02, 0.22)
+      COMP 8 verts=4 center=(0.02, 1.29, 0.45) size=(0.01, 0.02, 0.22)
+      COMP 9 verts=4 center=(0.01, 1.28, 0.45) size=(0.02, 0.01, 0.22)
+    MAT 0 Kit metal
+  PART Tractor hitch support 028 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hitch support 028 verts=24 subMeshes=1
+    SUB 0 tris=12 min=(-0.06, 0.82, 0.31) max=(0.06, 1.31, 0.55) center=(0.00, 1.07, 0.43) size=(0.12, 0.50, 0.24)
+      COMP 0 verts=4 center=(0.00, 0.83, 0.51) size=(0.12, 0.03, 0.08)
+      COMP 1 verts=4 center=(0.00, 1.30, 0.35) size=(0.12, 0.03, 0.08)
+      COMP 2 verts=4 center=(0.00, 1.08, 0.47) size=(0.12, 0.47, 0.16)
+      COMP 3 verts=4 center=(-0.06, 1.07, 0.43) size=(0.00, 0.50, 0.24)
+      COMP 4 verts=4 center=(0.00, 1.05, 0.39) size=(0.12, 0.47, 0.16)
+      COMP 5 verts=4 center=(0.06, 1.07, 0.43) size=(0.00, 0.50, 0.24)
+    MAT 0 Kit metal
+  PART Tractor hub 002 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hub 002 verts=60 subMeshes=1
+    SUB 0 tris=36 min=(-0.83, -0.89, 0.18) max=(-0.80, -0.55, 0.50) center=(-0.81, -0.72, 0.34) size=(0.03, 0.33, 0.32)
+      COMP 0 verts=10 center=(-0.80, -0.72, 0.34) size=(0.00, 0.33, 0.32)
+      COMP 1 verts=10 center=(-0.83, -0.72, 0.34) size=(0.00, 0.33, 0.32)
+      COMP 2 verts=4 center=(-0.81, -0.87, 0.29) size=(0.03, 0.03, 0.10)
+      COMP 3 verts=4 center=(-0.81, -0.81, 0.21) size=(0.03, 0.08, 0.06)
+      COMP 4 verts=4 center=(-0.81, -0.72, 0.18) size=(0.03, 0.10, 0.00)
+      COMP 5 verts=4 center=(-0.81, -0.63, 0.21) size=(0.03, 0.08, 0.06)
+      COMP 6 verts=4 center=(-0.81, -0.57, 0.29) size=(0.03, 0.03, 0.10)
+      COMP 7 verts=4 center=(-0.81, -0.57, 0.39) size=(0.03, 0.03, 0.10)
+      COMP 8 verts=4 center=(-0.81, -0.63, 0.47) size=(0.03, 0.08, 0.06)
+      COMP 9 verts=4 center=(-0.81, -0.72, 0.50) size=(0.03, 0.10, 0.00)
+      COMP 10 verts=4 center=(-0.81, -0.81, 0.47) size=(0.03, 0.08, 0.06)
+      COMP 11 verts=4 center=(-0.81, -0.87, 0.39) size=(0.03, 0.03, 0.10)
+    MAT 0 Kit gold
+  PART Tractor hub 004 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hub 004 verts=60 subMeshes=1
+    SUB 0 tris=36 min=(0.80, -0.89, 0.18) max=(0.83, -0.55, 0.50) center=(0.81, -0.72, 0.34) size=(0.03, 0.33, 0.32)
+      COMP 0 verts=10 center=(0.80, -0.72, 0.34) size=(0.00, 0.33, 0.32)
+      COMP 1 verts=10 center=(0.83, -0.72, 0.34) size=(0.00, 0.33, 0.32)
+      COMP 2 verts=4 center=(0.81, -0.57, 0.29) size=(0.03, 0.03, 0.10)
+      COMP 3 verts=4 center=(0.81, -0.63, 0.21) size=(0.03, 0.08, 0.06)
+      COMP 4 verts=4 center=(0.81, -0.72, 0.18) size=(0.03, 0.10, 0.00)
+      COMP 5 verts=4 center=(0.81, -0.81, 0.21) size=(0.03, 0.08, 0.06)
+      COMP 6 verts=4 center=(0.81, -0.87, 0.29) size=(0.03, 0.03, 0.10)
+      COMP 7 verts=4 center=(0.81, -0.87, 0.39) size=(0.03, 0.03, 0.10)
+      COMP 8 verts=4 center=(0.81, -0.81, 0.47) size=(0.03, 0.08, 0.06)
+      COMP 9 verts=4 center=(0.81, -0.72, 0.50) size=(0.03, 0.10, 0.00)
+      COMP 10 verts=4 center=(0.81, -0.63, 0.47) size=(0.03, 0.08, 0.06)
+      COMP 11 verts=4 center=(0.81, -0.57, 0.39) size=(0.03, 0.03, 0.10)
+    MAT 0 Kit gold
+  PART Tractor hub 007 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hub 007 verts=60 subMeshes=1
+    SUB 0 tris=36 min=(-0.83, 0.37, 0.31) max=(-0.80, 0.93, 0.85) center=(-0.81, 0.65, 0.58) size=(0.04, 0.57, 0.54)
+      COMP 0 verts=10 center=(-0.80, 0.65, 0.58) size=(0.00, 0.57, 0.54)
+      COMP 1 verts=10 center=(-0.83, 0.65, 0.58) size=(0.00, 0.57, 0.54)
+      COMP 2 verts=4 center=(-0.81, 0.39, 0.50) size=(0.04, 0.05, 0.17)
+      COMP 3 verts=4 center=(-0.81, 0.49, 0.36) size=(0.03, 0.14, 0.10)
+      COMP 4 verts=4 center=(-0.81, 0.65, 0.31) size=(0.03, 0.18, 0.00)
+      COMP 5 verts=4 center=(-0.81, 0.81, 0.36) size=(0.03, 0.14, 0.10)
+      COMP 6 verts=4 center=(-0.81, 0.91, 0.50) size=(0.03, 0.05, 0.17)
+      COMP 7 verts=4 center=(-0.81, 0.91, 0.66) size=(0.03, 0.05, 0.17)
+      COMP 8 verts=4 center=(-0.81, 0.81, 0.80) size=(0.03, 0.14, 0.10)
+      COMP 9 verts=4 center=(-0.81, 0.65, 0.85) size=(0.03, 0.18, 0.00)
+      COMP 10 verts=4 center=(-0.81, 0.49, 0.80) size=(0.03, 0.14, 0.10)
+      COMP 11 verts=4 center=(-0.81, 0.39, 0.66) size=(0.04, 0.05, 0.17)
+    MAT 0 Kit gold
+  PART Tractor hub 009 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor hub 009 verts=60 subMeshes=1
+    SUB 0 tris=36 min=(0.80, 0.37, 0.31) max=(0.83, 0.93, 0.85) center=(0.81, 0.65, 0.58) size=(0.04, 0.57, 0.54)
+      COMP 0 verts=10 center=(0.80, 0.65, 0.58) size=(0.00, 0.57, 0.54)
+      COMP 1 verts=10 center=(0.83, 0.65, 0.58) size=(0.00, 0.57, 0.54)
+      COMP 2 verts=4 center=(0.81, 0.91, 0.50) size=(0.03, 0.05, 0.17)
+      COMP 3 verts=4 center=(0.81, 0.81, 0.36) size=(0.03, 0.14, 0.10)
+      COMP 4 verts=4 center=(0.81, 0.65, 0.31) size=(0.03, 0.18, 0.00)
+      COMP 5 verts=4 center=(0.81, 0.49, 0.36) size=(0.03, 0.14, 0.10)
+      COMP 6 verts=4 center=(0.81, 0.39, 0.50) size=(0.04, 0.05, 0.17)
+      COMP 7 verts=4 center=(0.81, 0.39, 0.66) size=(0.04, 0.05, 0.17)
+      COMP 8 verts=4 center=(0.81, 0.49, 0.80) size=(0.03, 0.14, 0.10)
+      COMP 9 verts=4 center=(0.81, 0.65, 0.85) size=(0.03, 0.18, 0.00)
+      COMP 10 verts=4 center=(0.81, 0.81, 0.80) size=(0.03, 0.14, 0.10)
+      COMP 11 verts=4 center=(0.81, 0.91, 0.66) size=(0.03, 0.05, 0.17)
+    MAT 0 Kit gold
+  PART Tractor tyre 001 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor tyre 001 verts=72 subMeshes=1
+    SUB 0 tris=44 min=(-0.80, -1.06, 0.00) max=(-0.56, -0.38, 0.68) center=(-0.68, -0.72, 0.34) size=(0.24, 0.68, 0.68)
+      COMP 0 verts=12 center=(-0.80, -0.72, 0.34) size=(0.00, 0.68, 0.68)
+      COMP 1 verts=12 center=(-0.56, -0.72, 0.34) size=(0.00, 0.68, 0.68)
+      COMP 2 verts=4 center=(-0.68, -0.40, 0.26) size=(0.24, 0.05, 0.17)
+      COMP 3 verts=4 center=(-0.68, -0.49, 0.11) size=(0.24, 0.12, 0.12)
+      COMP 4 verts=4 center=(-0.68, -0.64, 0.02) size=(0.24, 0.17, 0.05)
+      COMP 5 verts=4 center=(-0.68, -0.81, 0.02) size=(0.24, 0.17, 0.05)
+      COMP 6 verts=4 center=(-0.68, -0.95, 0.11) size=(0.24, 0.12, 0.12)
+      COMP 7 verts=4 center=(-0.68, -1.04, 0.26) size=(0.24, 0.05, 0.17)
+      COMP 8 verts=4 center=(-0.68, -1.04, 0.43) size=(0.24, 0.05, 0.17)
+      COMP 9 verts=4 center=(-0.68, -0.95, 0.57) size=(0.24, 0.12, 0.12)
+      COMP 10 verts=4 center=(-0.68, -0.81, 0.66) size=(0.24, 0.17, 0.05)
+      COMP 11 verts=4 center=(-0.68, -0.64, 0.66) size=(0.24, 0.17, 0.05)
+      COMP 12 verts=4 center=(-0.68, -0.49, 0.57) size=(0.24, 0.12, 0.12)
+      COMP 13 verts=4 center=(-0.68, -0.40, 0.43) size=(0.24, 0.05, 0.17)
+    MAT 0 Kit black
+  PART Tractor tyre 003 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor tyre 003 verts=72 subMeshes=1
+    SUB 0 tris=44 min=(0.56, -1.06, 0.00) max=(0.80, -0.38, 0.68) center=(0.68, -0.72, 0.34) size=(0.24, 0.68, 0.68)
+      COMP 0 verts=12 center=(0.56, -0.72, 0.34) size=(0.00, 0.68, 0.68)
+      COMP 1 verts=12 center=(0.80, -0.72, 0.34) size=(0.00, 0.68, 0.68)
+      COMP 2 verts=4 center=(0.68, -0.40, 0.26) size=(0.24, 0.05, 0.17)
+      COMP 3 verts=4 center=(0.68, -0.49, 0.11) size=(0.24, 0.12, 0.12)
+      COMP 4 verts=4 center=(0.68, -0.64, 0.02) size=(0.24, 0.17, 0.05)
+      COMP 5 verts=4 center=(0.68, -0.80, 0.02) size=(0.24, 0.17, 0.05)
+      COMP 6 verts=4 center=(0.68, -0.95, 0.11) size=(0.24, 0.12, 0.12)
+      COMP 7 verts=4 center=(0.68, -1.04, 0.26) size=(0.24, 0.05, 0.17)
+      COMP 8 verts=4 center=(0.68, -1.04, 0.43) size=(0.24, 0.05, 0.17)
+      COMP 9 verts=4 center=(0.68, -0.95, 0.57) size=(0.24, 0.12, 0.12)
+      COMP 10 verts=4 center=(0.68, -0.80, 0.66) size=(0.24, 0.17, 0.05)
+      COMP 11 verts=4 center=(0.68, -0.64, 0.66) size=(0.24, 0.17, 0.05)
+      COMP 12 verts=4 center=(0.68, -0.49, 0.57) size=(0.24, 0.12, 0.12)
+      COMP 13 verts=4 center=(0.68, -0.40, 0.43) size=(0.24, 0.05, 0.17)
+    MAT 0 Kit black
+  PART Tractor tyre 006 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor tyre 006 verts=72 subMeshes=1
+    SUB 0 tris=44 min=(-0.80, 0.07, 0.00) max=(-0.56, 1.23, 1.16) center=(-0.68, 0.65, 0.58) size=(0.24, 1.16, 1.16)
+      COMP 0 verts=12 center=(-0.80, 0.65, 0.58) size=(0.00, 1.16, 1.16)
+      COMP 1 verts=12 center=(-0.56, 0.65, 0.58) size=(0.00, 1.16, 1.16)
+      COMP 2 verts=4 center=(-0.68, 1.19, 0.44) size=(0.24, 0.08, 0.29)
+      COMP 3 verts=4 center=(-0.68, 1.05, 0.18) size=(0.24, 0.21, 0.21)
+      COMP 4 verts=4 center=(-0.68, 0.80, 0.04) size=(0.24, 0.29, 0.08)
+      COMP 5 verts=4 center=(-0.68, 0.50, 0.04) size=(0.24, 0.29, 0.08)
+      COMP 6 verts=4 center=(-0.68, 0.25, 0.18) size=(0.24, 0.21, 0.21)
+      COMP 7 verts=4 center=(-0.68, 0.11, 0.44) size=(0.24, 0.08, 0.29)
+      COMP 8 verts=4 center=(-0.68, 0.11, 0.73) size=(0.24, 0.08, 0.29)
+      COMP 9 verts=4 center=(-0.68, 0.25, 0.98) size=(0.24, 0.21, 0.21)
+      COMP 10 verts=4 center=(-0.68, 0.50, 1.12) size=(0.24, 0.29, 0.08)
+      COMP 11 verts=4 center=(-0.68, 0.80, 1.12) size=(0.24, 0.29, 0.08)
+      COMP 12 verts=4 center=(-0.68, 1.05, 0.98) size=(0.24, 0.21, 0.21)
+      COMP 13 verts=4 center=(-0.68, 1.19, 0.73) size=(0.24, 0.08, 0.29)
+    MAT 0 Kit black
+  PART Tractor tyre 008 pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Tractor tyre 008 verts=72 subMeshes=1
+    SUB 0 tris=44 min=(0.56, 0.07, 0.00) max=(0.80, 1.23, 1.16) center=(0.68, 0.65, 0.58) size=(0.24, 1.16, 1.16)
+      COMP 0 verts=12 center=(0.56, 0.65, 0.58) size=(0.00, 1.16, 1.16)
+      COMP 1 verts=12 center=(0.80, 0.65, 0.58) size=(0.00, 1.16, 1.16)
+      COMP 2 verts=4 center=(0.68, 1.19, 0.44) size=(0.24, 0.08, 0.29)
+      COMP 3 verts=4 center=(0.68, 1.05, 0.18) size=(0.24, 0.21, 0.21)
+      COMP 4 verts=4 center=(0.68, 0.80, 0.04) size=(0.24, 0.29, 0.08)
+      COMP 5 verts=4 center=(0.68, 0.51, 0.04) size=(0.24, 0.29, 0.08)
+      COMP 6 verts=4 center=(0.68, 0.25, 0.18) size=(0.24, 0.21, 0.21)
+      COMP 7 verts=4 center=(0.68, 0.11, 0.44) size=(0.24, 0.08, 0.29)
+      COMP 8 verts=4 center=(0.68, 0.11, 0.73) size=(0.24, 0.08, 0.29)
+      COMP 9 verts=4 center=(0.68, 0.25, 0.98) size=(0.24, 0.21, 0.21)
+      COMP 10 verts=4 center=(0.68, 0.51, 1.12) size=(0.24, 0.29, 0.08)
+      COMP 11 verts=4 center=(0.68, 0.80, 1.12) size=(0.24, 0.29, 0.08)
+      COMP 12 verts=4 center=(0.68, 1.05, 0.98) size=(0.24, 0.21, 0.21)
+      COMP 13 verts=4 center=(0.68, 1.19, 0.73) size=(0.24, 0.08, 0.29)
+    MAT 0 Kit black
+MODEL Assets/Resources/Models/Vehicles/Combine.fbx
+  PART Combine(Clone) pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=CombineBody verts=744 subMeshes=6
+    SUB 0 tris=52 min=(-2.61, -2.40, 0.55) max=(1.30, 3.40, 2.59) center=(-0.66, 0.50, 1.57) size=(3.91, 5.80, 2.04)
+      COMP 0 verts=4 center=(1.30, 0.50, 0.78) size=(0.00, 5.80, 0.45)
+      COMP 1 verts=4 center=(0.00, 3.40, 0.78) size=(2.60, 0.00, 0.45)
+      COMP 2 verts=4 center=(-1.30, 0.50, 0.78) size=(0.00, 5.80, 0.45)
+      COMP 3 verts=4 center=(0.00, -2.40, 0.78) size=(2.60, 0.00, 0.45)
+      COMP 4 verts=4 center=(0.00, 0.50, 0.55) size=(2.60, 5.80, 0.00)
+      COMP 5 verts=4 center=(0.00, 0.50, 1.01) size=(2.60, 5.80, 0.00)
+      COMP 6 verts=4 center=(1.05, 2.75, 1.35) size=(0.00, 1.00, 0.85)
+      COMP 7 verts=4 center=(0.00, 3.25, 1.35) size=(2.10, 0.00, 0.85)
+      COMP 8 verts=4 center=(-1.05, 2.75, 1.35) size=(0.00, 1.00, 0.85)
+      COMP 9 verts=4 center=(0.00, 2.25, 1.35) size=(2.10, 0.00, 0.85)
+      COMP 10 verts=4 center=(0.00, 2.75, 0.93) size=(2.10, 1.00, 0.00)
+      COMP 11 verts=4 center=(0.00, 2.75, 1.78) size=(2.10, 1.00, 0.00)
+      COMP 12 verts=4 center=(-2.51, 1.54, 2.45) size=(0.11, 0.05, 0.28)
+      COMP 13 verts=4 center=(-2.59, 1.46, 2.45) size=(0.05, 0.11, 0.28)
+      COMP 14 verts=4 center=(-2.59, 1.34, 2.45) size=(0.05, 0.11, 0.28)
+      COMP 15 verts=4 center=(-2.51, 1.26, 2.45) size=(0.11, 0.05, 0.28)
+      COMP 16 verts=4 center=(-2.39, 1.26, 2.45) size=(0.11, 0.05, 0.28)
+      COMP 17 verts=4 center=(-2.31, 1.34, 2.45) size=(0.05, 0.11, 0.28)
+      COMP 18 verts=8 center=(-2.45, 1.40, 2.59) size=(0.32, 0.32, 0.00)
+      COMP 19 verts=4 center=(-2.31, 1.46, 2.45) size=(0.05, 0.11, 0.28)
+      COMP 20 verts=4 center=(-2.39, 1.54, 2.45) size=(0.11, 0.05, 0.28)
+      COMP 21 verts=8 center=(-2.45, 1.40, 2.31) size=(0.32, 0.32, 0.00)
+    SUB 1 tris=36 min=(-1.40, -2.13, 1.00) max=(1.40, 2.85, 3.03) center=(0.00, 0.36, 2.01) size=(2.80, 4.98, 2.04)
+      COMP 0 verts=4 center=(1.40, 0.40, 1.52) size=(0.00, 4.90, 1.05)
+      COMP 1 verts=4 center=(0.00, 2.85, 1.52) size=(2.80, 0.00, 1.05)
+      COMP 2 verts=4 center=(-1.40, 0.40, 1.52) size=(0.00, 4.90, 1.05)
+      COMP 3 verts=4 center=(0.00, -2.05, 1.52) size=(2.80, 0.00, 1.05)
+      COMP 4 verts=4 center=(0.00, 0.40, 1.00) size=(2.80, 4.90, 0.00)
+      COMP 5 verts=4 center=(0.00, 0.40, 2.05) size=(2.80, 4.90, 0.00)
+      COMP 6 verts=4 center=(1.15, 1.55, 2.18) size=(0.00, 1.90, 0.55)
+      COMP 7 verts=4 center=(0.00, 2.50, 2.18) size=(2.30, 0.00, 0.55)
+      COMP 8 verts=4 center=(-1.15, 1.55, 2.18) size=(0.00, 1.90, 0.55)
+      COMP 9 verts=4 center=(0.00, 0.60, 2.18) size=(2.30, 0.00, 0.55)
+      COMP 10 verts=4 center=(0.00, 1.55, 1.91) size=(2.30, 1.90, 0.00)
+      COMP 11 verts=4 center=(0.00, 1.55, 2.46) size=(2.30, 1.90, 0.00)
+      COMP 12 verts=4 center=(0.95, -1.35, 2.28) size=(0.00, 1.55, 1.50)
+      COMP 13 verts=4 center=(0.00, -0.58, 2.28) size=(1.90, 0.00, 1.50)
+      COMP 14 verts=4 center=(-0.95, -1.35, 2.28) size=(0.00, 1.55, 1.50)
+      COMP 15 verts=4 center=(0.00, -2.13, 2.28) size=(1.90, 0.00, 1.50)
+      COMP 16 verts=4 center=(0.00, -1.35, 1.53) size=(1.90, 1.55, 0.00)
+      COMP 17 verts=4 center=(0.00, -1.35, 3.03) size=(1.90, 1.55, 0.00)
+    SUB 2 tris=36 min=(-0.99, -2.17, 1.84) max=(0.99, -0.75, 2.89) center=(0.00, -1.46, 2.36) size=(1.97, 1.42, 1.05)
+      COMP 0 verts=4 center=(0.78, -2.14, 2.36) size=(0.00, 0.06, 1.05)
+      COMP 1 verts=4 center=(0.00, -2.11, 2.36) size=(1.55, 0.00, 1.05)
+      COMP 2 verts=4 center=(-0.78, -2.14, 2.36) size=(0.00, 0.06, 1.05)
+      COMP 3 verts=4 center=(0.00, -2.17, 2.36) size=(1.55, 0.00, 1.05)
+      COMP 4 verts=4 center=(0.00, -2.14, 1.84) size=(1.55, 0.06, 0.00)
+      COMP 5 verts=4 center=(0.00, -2.14, 2.89) size=(1.55, 0.06, 0.00)
+      COMP 6 verts=4 center=(0.99, -1.35, 2.36) size=(0.00, 1.20, 1.00)
+      COMP 7 verts=4 center=(0.96, -0.75, 2.36) size=(0.05, 0.00, 1.00)
+      COMP 8 verts=4 center=(0.94, -1.35, 2.36) size=(0.00, 1.20, 1.00)
+      COMP 9 verts=4 center=(0.96, -1.95, 2.36) size=(0.05, 0.00, 1.00)
+      COMP 10 verts=4 center=(0.96, -1.35, 1.86) size=(0.05, 1.20, 0.00)
+      COMP 11 verts=4 center=(0.96, -1.35, 2.86) size=(0.05, 1.20, 0.00)
+      COMP 12 verts=4 center=(-0.94, -1.35, 2.36) size=(0.00, 1.20, 1.00)
+      COMP 13 verts=4 center=(-0.96, -0.75, 2.36) size=(0.05, 0.00, 1.00)
+      COMP 14 verts=4 center=(-0.99, -1.35, 2.36) size=(0.00, 1.20, 1.00)
+      COMP 15 verts=4 center=(-0.96, -1.95, 2.36) size=(0.05, 0.00, 1.00)
+      COMP 16 verts=4 center=(-0.96, -1.35, 1.86) size=(0.05, 1.20, 0.00)
+      COMP 17 verts=4 center=(-0.96, -1.35, 2.86) size=(0.05, 1.20, 0.00)
+    SUB 3 tris=96 min=(-2.45, -2.23, 0.54) max=(1.79, 1.54, 3.17) center=(-0.33, -0.34, 1.85) size=(4.24, 3.77, 2.63)
+      COMP 0 verts=4 center=(1.05, -1.35, 3.10) size=(0.00, 1.75, 0.14)
+      COMP 1 verts=4 center=(0.00, -0.48, 3.10) size=(2.10, 0.00, 0.14)
+      COMP 2 verts=4 center=(-1.05, -1.35, 3.10) size=(0.00, 1.75, 0.14)
+      COMP 3 verts=4 center=(0.00, -2.23, 3.10) size=(2.10, 0.00, 0.14)
+      COMP 4 verts=4 center=(0.00, -1.35, 3.03) size=(2.10, 1.75, 0.00)
+      COMP 5 verts=4 center=(0.00, -1.35, 3.17) size=(2.10, 1.75, 0.00)
+      COMP 6 verts=4 center=(-0.25, 1.40, 2.45) size=(0.00, 0.28, 0.28)
+      COMP 7 verts=4 center=(-1.35, 1.54, 2.45) size=(2.20, 0.00, 0.28)
+      COMP 8 verts=4 center=(-2.45, 1.40, 2.45) size=(0.00, 0.28, 0.28)
+      COMP 9 verts=4 center=(-1.35, 1.26, 2.45) size=(2.20, 0.00, 0.28)
+      COMP 10 verts=4 center=(-1.35, 1.40, 2.31) size=(2.20, 0.28, 0.00)
+      COMP 11 verts=4 center=(-1.35, 1.40, 2.59) size=(2.20, 0.28, 0.00)
+      COMP 12 verts=4 center=(1.50, -0.66, 0.79) size=(0.58, 0.07, 0.22)
+      COMP 13 verts=4 center=(1.50, -0.79, 0.61) size=(0.58, 0.19, 0.14)
+      COMP 14 verts=4 center=(1.50, -1.00, 0.54) size=(0.58, 0.23, 0.00)
+      COMP 15 verts=4 center=(1.50, -1.21, 0.61) size=(0.58, 0.19, 0.14)
+      COMP 16 verts=4 center=(1.50, -1.34, 0.79) size=(0.58, 0.07, 0.22)
+      COMP 17 verts=4 center=(1.50, -1.34, 1.01) size=(0.58, 0.07, 0.22)
+      COMP 18 verts=4 center=(1.50, -1.21, 1.19) size=(0.58, 0.19, 0.14)
+      COMP 19 verts=4 center=(1.50, -1.00, 1.26) size=(0.58, 0.23, 0.00)
+      COMP 20 verts=10 center=(1.21, -1.00, 0.90) size=(0.00, 0.76, 0.72)
+      COMP 21 verts=4 center=(1.50, -0.79, 1.19) size=(0.58, 0.19, 0.14)
+      COMP 22 verts=4 center=(1.50, -0.66, 1.01) size=(0.58, 0.07, 0.22)
+      COMP 23 verts=10 center=(1.79, -1.00, 0.90) size=(0.00, 0.76, 0.72)
+      COMP 24 verts=4 center=(-1.50, -0.66, 0.79) size=(0.58, 0.07, 0.22)
+      COMP 25 verts=4 center=(-1.50, -0.79, 0.61) size=(0.58, 0.19, 0.14)
+      COMP 26 verts=4 center=(-1.50, -1.00, 0.54) size=(0.58, 0.23, 0.00)
+      COMP 27 verts=4 center=(-1.50, -1.21, 0.61) size=(0.58, 0.19, 0.14)
+      COMP 28 verts=4 center=(-1.50, -1.34, 0.79) size=(0.58, 0.07, 0.22)
+      COMP 29 verts=4 center=(-1.50, -1.34, 1.01) size=(0.58, 0.07, 0.22)
+      COMP 30 verts=4 center=(-1.50, -1.21, 1.19) size=(0.58, 0.19, 0.14)
+      COMP 31 verts=4 center=(-1.50, -1.00, 1.26) size=(0.58, 0.23, 0.00)
+      COMP 32 verts=10 center=(-1.79, -1.00, 0.90) size=(0.00, 0.76, 0.72)
+      COMP 33 verts=4 center=(-1.50, -0.79, 1.19) size=(0.58, 0.19, 0.14)
+      COMP 34 verts=4 center=(-1.50, -0.66, 1.01) size=(0.58, 0.07, 0.22)
+      COMP 35 verts=10 center=(-1.21, -1.00, 0.90) size=(0.00, 0.76, 0.72)
+    SUB 4 tris=36 min=(-1.50, -1.23, 0.54) max=(1.50, 2.41, 2.05) center=(0.00, 0.59, 1.30) size=(3.00, 3.64, 1.51)
+      COMP 0 verts=4 center=(1.50, -1.10, 0.82) size=(0.00, 0.25, 0.28)
+      COMP 1 verts=4 center=(0.00, -0.98, 0.82) size=(3.00, 0.00, 0.28)
+      COMP 2 verts=4 center=(-1.50, -1.10, 0.82) size=(0.00, 0.25, 0.28)
+      COMP 3 verts=4 center=(0.00, -1.23, 0.82) size=(3.00, 0.00, 0.28)
+      COMP 4 verts=4 center=(0.00, -1.10, 0.68) size=(3.00, 0.25, 0.00)
+      COMP 5 verts=4 center=(0.00, -1.10, 0.96) size=(3.00, 0.25, 0.00)
+      COMP 6 verts=4 center=(1.30, 2.30, 0.65) size=(0.00, 0.22, 0.22)
+      COMP 7 verts=4 center=(0.00, 2.41, 0.65) size=(2.60, 0.00, 0.22)
+      COMP 8 verts=4 center=(-1.30, 2.30, 0.65) size=(0.00, 0.22, 0.22)
+      COMP 9 verts=4 center=(0.00, 2.19, 0.65) size=(2.60, 0.00, 0.22)
+      COMP 10 verts=4 center=(0.00, 2.30, 0.54) size=(2.60, 0.22, 0.00)
+      COMP 11 verts=4 center=(0.00, 2.30, 0.76) size=(2.60, 0.22, 0.00)
+      COMP 12 verts=4 center=(-0.87, -0.45, 1.45) size=(0.00, 0.08, 1.20)
+      COMP 13 verts=4 center=(-1.05, -0.41, 1.45) size=(0.35, 0.00, 1.20)
+      COMP 14 verts=4 center=(-1.23, -0.45, 1.45) size=(0.00, 0.08, 1.20)
+      COMP 15 verts=4 center=(-1.05, -0.49, 1.45) size=(0.35, 0.00, 1.20)
+      COMP 16 verts=4 center=(-1.05, -0.45, 0.85) size=(0.35, 0.08, 0.00)
+      COMP 17 verts=4 center=(-1.05, -0.45, 2.05) size=(0.35, 0.08, 0.00)
+    SUB 5 tris=160 min=(-1.78, -1.90, 0.00) max=(1.78, 3.05, 1.80) center=(0.00, 0.57, 0.90) size=(3.55, 4.95, 1.80)
+      COMP 0 verts=4 center=(1.50, -0.16, 0.68) size=(0.55, 0.12, 0.45)
+      COMP 1 verts=4 center=(1.50, -0.39, 0.29) size=(0.55, 0.33, 0.33)
+      COMP 2 verts=4 center=(1.50, -0.78, 0.06) size=(0.55, 0.45, 0.12)
+      COMP 3 verts=4 center=(1.50, -1.23, 0.06) size=(0.55, 0.45, 0.12)
+      COMP 4 verts=4 center=(1.50, -1.61, 0.29) size=(0.55, 0.33, 0.33)
+      COMP 5 verts=4 center=(1.50, -1.84, 0.68) size=(0.55, 0.12, 0.45)
+      COMP 6 verts=4 center=(1.50, -1.84, 1.13) size=(0.55, 0.12, 0.45)
+      COMP 7 verts=4 center=(1.50, -1.61, 1.51) size=(0.55, 0.33, 0.33)
+      COMP 8 verts=4 center=(1.50, -1.23, 1.74) size=(0.55, 0.45, 0.12)
+      COMP 9 verts=4 center=(1.50, -0.78, 1.74) size=(0.55, 0.45, 0.12)
+      COMP 10 verts=12 center=(1.23, -1.00, 0.90) size=(0.00, 1.80, 1.80)
+      COMP 11 verts=4 center=(1.50, -0.39, 1.51) size=(0.55, 0.33, 0.33)
+      COMP 12 verts=4 center=(1.50, -0.16, 1.13) size=(0.55, 0.12, 0.45)
+      COMP 13 verts=12 center=(1.78, -1.00, 0.90) size=(0.00, 1.80, 1.80)
+      COMP 14 verts=4 center=(-1.50, -0.16, 0.68) size=(0.55, 0.12, 0.45)
+      COMP 15 verts=4 center=(-1.50, -0.39, 0.29) size=(0.55, 0.33, 0.33)
+      COMP 16 verts=4 center=(-1.50, -0.78, 0.06) size=(0.55, 0.45, 0.12)
+      COMP 17 verts=4 center=(-1.50, -1.23, 0.06) size=(0.55, 0.45, 0.12)
+      COMP 18 verts=4 center=(-1.50, -1.61, 0.29) size=(0.55, 0.33, 0.33)
+      COMP 19 verts=4 center=(-1.50, -1.84, 0.68) size=(0.55, 0.12, 0.45)
+      COMP 20 verts=4 center=(-1.50, -1.84, 1.13) size=(0.55, 0.12, 0.45)
+      COMP 21 verts=4 center=(-1.50, -1.61, 1.51) size=(0.55, 0.33, 0.33)
+      COMP 22 verts=4 center=(-1.50, -1.23, 1.74) size=(0.55, 0.45, 0.12)
+      COMP 23 verts=4 center=(-1.50, -0.78, 1.74) size=(0.55, 0.45, 0.12)
+      COMP 24 verts=12 center=(-1.78, -1.00, 0.90) size=(0.00, 1.80, 1.80)
+      COMP 25 verts=4 center=(-1.50, -0.39, 1.51) size=(0.55, 0.33, 0.33)
+      COMP 26 verts=4 center=(-1.50, -0.16, 1.13) size=(0.55, 0.12, 0.45)
+      COMP 27 verts=12 center=(-1.23, -1.00, 0.90) size=(0.00, 1.80, 1.80)
+      COMP 28 verts=4 center=(1.20, 3.00, 0.39) size=(0.40, 0.11, 0.32)
+      COMP 29 verts=4 center=(1.20, 2.81, 0.13) size=(0.40, 0.28, 0.20)
+      COMP 30 verts=4 center=(1.20, 2.50, 0.03) size=(0.40, 0.34, 0.00)
+      COMP 31 verts=4 center=(1.20, 2.19, 0.13) size=(0.40, 0.28, 0.20)
+      COMP 32 verts=4 center=(1.20, 2.00, 0.39) size=(0.40, 0.11, 0.32)
+      COMP 33 verts=4 center=(1.20, 2.00, 0.71) size=(0.40, 0.11, 0.32)
+      COMP 34 verts=4 center=(1.20, 2.19, 0.97) size=(0.40, 0.28, 0.20)
+      COMP 35 verts=4 center=(1.20, 2.50, 1.07) size=(0.40, 0.34, 0.00)
+      COMP 36 verts=10 center=(1.00, 2.50, 0.55) size=(0.00, 1.10, 1.05)
+      COMP 37 verts=4 center=(1.20, 2.81, 0.97) size=(0.40, 0.28, 0.20)
+      COMP 38 verts=4 center=(1.20, 3.00, 0.71) size=(0.40, 0.11, 0.32)
+      COMP 39 verts=10 center=(1.40, 2.50, 0.55) size=(0.00, 1.10, 1.05)
+      COMP 40 verts=4 center=(-1.20, 3.00, 0.39) size=(0.40, 0.11, 0.32)
+      COMP 41 verts=4 center=(-1.20, 2.81, 0.13) size=(0.40, 0.28, 0.20)
+      COMP 42 verts=4 center=(-1.20, 2.50, 0.03) size=(0.40, 0.34, 0.00)
+      COMP 43 verts=4 center=(-1.20, 2.19, 0.13) size=(0.40, 0.28, 0.20)
+      COMP 44 verts=4 center=(-1.20, 2.00, 0.39) size=(0.40, 0.11, 0.32)
+      COMP 45 verts=4 center=(-1.20, 2.00, 0.71) size=(0.40, 0.11, 0.32)
+      COMP 46 verts=4 center=(-1.20, 2.19, 0.97) size=(0.40, 0.28, 0.20)
+      COMP 47 verts=4 center=(-1.20, 2.50, 1.07) size=(0.40, 0.34, 0.00)
+      COMP 48 verts=10 center=(-1.40, 2.50, 0.55) size=(0.00, 1.10, 1.05)
+      COMP 49 verts=4 center=(-1.20, 2.81, 0.97) size=(0.40, 0.28, 0.20)
+      COMP 50 verts=4 center=(-1.20, 3.00, 0.71) size=(0.40, 0.11, 0.32)
+      COMP 51 verts=10 center=(-1.00, 2.50, 0.55) size=(0.00, 1.10, 1.05)
+    MAT 0 Dark Metal
+    MAT 1 Paint Green
+    MAT 2 Glass
+    MAT 3 Paint Yellow
+    MAT 4 Metal
+    MAT 5 Tire
+MODEL Assets/Resources/Models/Vehicles/Trailer.fbx
+  PART Trailer(Clone) pos=(0.00, 0.00, 0.00) localScale=(1.00, 1.00, 1.00) mesh=Trailer verts=768 subMeshes=5
+    SUB 0 tris=24 min=(-1.10, -0.03, 0.41) max=(1.10, 5.40, 0.76) center=(0.00, 2.69, 0.59) size=(2.20, 5.43, 0.35)
+      COMP 0 verts=4 center=(0.12, 0.45, 0.48) size=(0.00, 0.95, 0.14)
+      COMP 1 verts=4 center=(0.00, 0.93, 0.48) size=(0.24, 0.00, 0.14)
+      COMP 2 verts=4 center=(-0.12, 0.45, 0.48) size=(0.00, 0.95, 0.14)
+      COMP 3 verts=4 center=(0.00, -0.03, 0.48) size=(0.24, 0.00, 0.14)
+      COMP 4 verts=4 center=(0.00, 0.45, 0.41) size=(0.24, 0.95, 0.00)
+      COMP 5 verts=4 center=(0.00, 0.45, 0.55) size=(0.24, 0.95, 0.00)
+      COMP 6 verts=4 center=(1.10, 3.00, 0.65) size=(0.00, 4.80, 0.22)
+      COMP 7 verts=4 center=(0.00, 5.40, 0.65) size=(2.20, 0.00, 0.22)
+      COMP 8 verts=4 center=(-1.10, 3.00, 0.65) size=(0.00, 4.80, 0.22)
+      COMP 9 verts=4 center=(0.00, 0.60, 0.65) size=(2.20, 0.00, 0.22)
+      COMP 10 verts=4 center=(0.00, 3.00, 0.54) size=(2.20, 4.80, 0.00)
+      COMP 11 verts=4 center=(0.00, 3.00, 0.76) size=(2.20, 4.80, 0.00)
+    SUB 1 tris=24 min=(-1.20, 0.75, 0.03) max=(1.20, 5.25, 0.96) center=(0.00, 3.00, 0.49) size=(2.40, 4.50, 0.94)
+      COMP 0 verts=4 center=(1.20, 3.00, 0.86) size=(0.00, 4.50, 0.20)
+      COMP 1 verts=4 center=(0.00, 5.25, 0.86) size=(2.40, 0.00, 0.20)
+      COMP 2 verts=4 center=(-1.20, 3.00, 0.86) size=(0.00, 4.50, 0.20)
+      COMP 3 verts=4 center=(0.00, 0.75, 0.86) size=(2.40, 0.00, 0.20)
+      COMP 4 verts=4 center=(0.00, 3.00, 0.76) size=(2.40, 4.50, 0.00)
+      COMP 5 verts=4 center=(0.00, 3.00, 0.96) size=(2.40, 4.50, 0.00)
+      COMP 6 verts=4 center=(0.06, 1.00, 0.30) size=(0.00, 0.12, 0.55)
+      COMP 7 verts=4 center=(0.00, 1.06, 0.30) size=(0.12, 0.00, 0.55)
+      COMP 8 verts=4 center=(-0.06, 1.00, 0.30) size=(0.00, 0.12, 0.55)
+      COMP 9 verts=4 center=(0.00, 0.94, 0.30) size=(0.12, 0.00, 0.55)
+      COMP 10 verts=4 center=(0.00, 1.00, 0.03) size=(0.12, 0.12, 0.00)
+      COMP 11 verts=4 center=(0.00, 1.00, 0.58) size=(0.12, 0.12, 0.00)
+    SUB 2 tris=48 min=(-1.23, 0.72, 0.92) max=(1.23, 5.28, 1.92) center=(0.00, 3.00, 1.42) size=(2.46, 4.56, 1.00)
+      COMP 0 verts=4 center=(1.23, 3.00, 1.42) size=(0.00, 4.50, 1.00)
+      COMP 1 verts=4 center=(1.17, 5.25, 1.42) size=(0.12, 0.00, 1.00)
+      COMP 2 verts=4 center=(1.11, 3.00, 1.42) size=(0.00, 4.50, 1.00)
+      COMP 3 verts=4 center=(1.17, 0.75, 1.42) size=(0.12, 0.00, 1.00)
+      COMP 4 verts=4 center=(1.17, 3.00, 0.92) size=(0.12, 4.50, 0.00)
+      COMP 5 verts=4 center=(1.17, 3.00, 1.92) size=(0.12, 4.50, 0.00)
+      COMP 6 verts=4 center=(-1.11, 3.00, 1.42) size=(0.00, 4.50, 1.00)
+      COMP 7 verts=4 center=(-1.17, 5.25, 1.42) size=(0.12, 0.00, 1.00)
+      COMP 8 verts=4 center=(-1.23, 3.00, 1.42) size=(0.00, 4.50, 1.00)
+      COMP 9 verts=4 center=(-1.17, 0.75, 1.42) size=(0.12, 0.00, 1.00)
+      COMP 10 verts=4 center=(-1.17, 3.00, 0.92) size=(0.12, 4.50, 0.00)
+      COMP 11 verts=4 center=(-1.17, 3.00, 1.92) size=(0.12, 4.50, 0.00)
+      COMP 12 verts=4 center=(1.20, 0.78, 1.42) size=(0.00, 0.12, 1.00)
+      COMP 13 verts=4 center=(0.00, 0.84, 1.42) size=(2.40, 0.00, 1.00)
+      COMP 14 verts=4 center=(-1.20, 0.78, 1.42) size=(0.00, 0.12, 1.00)
+      COMP 15 verts=4 center=(0.00, 0.72, 1.42) size=(2.40, 0.00, 1.00)
+      COMP 16 verts=4 center=(0.00, 0.78, 0.92) size=(2.40, 0.12, 0.00)
+      COMP 17 verts=4 center=(0.00, 0.78, 1.92) size=(2.40, 0.12, 0.00)
+      COMP 18 verts=4 center=(1.20, 5.22, 1.42) size=(0.00, 0.12, 1.00)
+      COMP 19 verts=4 center=(0.00, 5.28, 1.42) size=(2.40, 0.00, 1.00)
+      COMP 20 verts=4 center=(-1.20, 5.22, 1.42) size=(0.00, 0.12, 1.00)
+      COMP 21 verts=4 center=(0.00, 5.16, 1.42) size=(2.40, 0.00, 1.00)
+      COMP 22 verts=4 center=(0.00, 5.22, 0.92) size=(2.40, 0.12, 0.00)
+      COMP 23 verts=4 center=(0.00, 5.22, 1.92) size=(2.40, 0.12, 0.00)
+    SUB 3 tris=160 min=(-1.29, 0.69, 0.26) max=(1.29, 5.31, 1.99) center=(0.00, 3.00, 1.13) size=(2.58, 4.62, 1.73)
+      COMP 0 verts=4 center=(1.26, 3.00, 1.94) size=(0.00, 4.50, 0.10)
+      COMP 1 verts=4 center=(1.17, 5.25, 1.94) size=(0.18, 0.00, 0.10)
+      COMP 2 verts=4 center=(1.08, 3.00, 1.94) size=(0.00, 4.50, 0.10)
+      COMP 3 verts=4 center=(1.17, 0.75, 1.94) size=(0.18, 0.00, 0.10)
+      COMP 4 verts=4 center=(1.17, 3.00, 1.89) size=(0.18, 4.50, 0.00)
+      COMP 5 verts=4 center=(1.17, 3.00, 1.99) size=(0.18, 4.50, 0.00)
+      COMP 6 verts=4 center=(-1.08, 3.00, 1.94) size=(0.00, 4.50, 0.10)
+      COMP 7 verts=4 center=(-1.17, 5.25, 1.94) size=(0.18, 0.00, 0.10)
+      COMP 8 verts=4 center=(-1.26, 3.00, 1.94) size=(0.00, 4.50, 0.10)
+      COMP 9 verts=4 center=(-1.17, 0.75, 1.94) size=(0.18, 0.00, 0.10)
+      COMP 10 verts=4 center=(-1.17, 3.00, 1.89) size=(0.18, 4.50, 0.00)
+      COMP 11 verts=4 center=(-1.17, 3.00, 1.99) size=(0.18, 4.50, 0.00)
+      COMP 12 verts=4 center=(1.20, 0.78, 1.94) size=(0.00, 0.18, 0.10)
+      COMP 13 verts=4 center=(0.00, 0.87, 1.94) size=(2.40, 0.00, 0.10)
+      COMP 14 verts=4 center=(-1.20, 0.78, 1.94) size=(0.00, 0.18, 0.10)
+      COMP 15 verts=4 center=(0.00, 0.69, 1.94) size=(2.40, 0.00, 0.10)
+      COMP 16 verts=4 center=(0.00, 0.78, 1.89) size=(2.40, 0.18, 0.00)
+      COMP 17 verts=4 center=(0.00, 0.78, 1.99) size=(2.40, 0.18, 0.00)
+      COMP 18 verts=4 center=(1.20, 5.22, 1.94) size=(0.00, 0.18, 0.10)
+      COMP 19 verts=4 center=(0.00, 5.31, 1.94) size=(2.40, 0.00, 0.10)
+      COMP 20 verts=4 center=(-1.20, 5.22, 1.94) size=(0.00, 0.18, 0.10)
+      COMP 21 verts=4 center=(0.00, 5.13, 1.94) size=(2.40, 0.00, 0.10)
+      COMP 22 verts=4 center=(0.00, 5.22, 1.89) size=(2.40, 0.18, 0.00)
+      COMP 23 verts=4 center=(0.00, 5.22, 1.99) size=(2.40, 0.18, 0.00)
+      COMP 24 verts=4 center=(1.13, 1.87, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 25 verts=4 center=(1.13, 1.77, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 26 verts=4 center=(1.13, 1.63, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 27 verts=4 center=(1.13, 1.53, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 28 verts=4 center=(1.13, 1.53, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 29 verts=4 center=(1.13, 1.63, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 30 verts=8 center=(0.97, 1.70, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 31 verts=4 center=(1.13, 1.77, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 32 verts=4 center=(1.13, 1.87, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 33 verts=8 center=(1.29, 1.70, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 34 verts=4 center=(-1.13, 1.87, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 35 verts=4 center=(-1.13, 1.77, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 36 verts=4 center=(-1.13, 1.63, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 37 verts=4 center=(-1.13, 1.53, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 38 verts=4 center=(-1.13, 1.53, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 39 verts=4 center=(-1.13, 1.63, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 40 verts=8 center=(-1.29, 1.70, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 41 verts=4 center=(-1.13, 1.77, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 42 verts=4 center=(-1.13, 1.87, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 43 verts=8 center=(-0.97, 1.70, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 44 verts=4 center=(1.13, 4.37, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 45 verts=4 center=(1.13, 4.27, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 46 verts=4 center=(1.13, 4.13, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 47 verts=4 center=(1.13, 4.03, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 48 verts=4 center=(1.13, 4.03, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 49 verts=4 center=(1.13, 4.13, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 50 verts=8 center=(0.97, 4.20, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 51 verts=4 center=(1.13, 4.27, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 52 verts=4 center=(1.13, 4.37, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 53 verts=8 center=(1.29, 4.20, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 54 verts=4 center=(-1.13, 4.37, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 55 verts=4 center=(-1.13, 4.27, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 56 verts=4 center=(-1.13, 4.13, 0.29) size=(0.32, 0.14, 0.06)
+      COMP 57 verts=4 center=(-1.13, 4.03, 0.39) size=(0.32, 0.06, 0.14)
+      COMP 58 verts=4 center=(-1.13, 4.03, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 59 verts=4 center=(-1.13, 4.13, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 60 verts=8 center=(-1.29, 4.20, 0.46) size=(0.00, 0.40, 0.40)
+      COMP 61 verts=4 center=(-1.13, 4.27, 0.63) size=(0.32, 0.14, 0.06)
+      COMP 62 verts=4 center=(-1.13, 4.37, 0.53) size=(0.32, 0.06, 0.14)
+      COMP 63 verts=8 center=(-0.97, 4.20, 0.46) size=(0.00, 0.40, 0.40)
+    SUB 4 tris=176 min=(-1.28, 1.24, 0.00) max=(1.28, 4.66, 0.92) center=(0.00, 2.95, 0.46) size=(2.56, 3.42, 0.92)
+      COMP 0 verts=4 center=(1.13, 2.13, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 1 verts=4 center=(1.13, 2.01, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 2 verts=4 center=(1.13, 1.82, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 3 verts=4 center=(1.13, 1.59, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 4 verts=4 center=(1.13, 1.39, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 5 verts=4 center=(1.13, 1.27, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 6 verts=4 center=(1.13, 1.27, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 7 verts=4 center=(1.13, 1.39, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 8 verts=4 center=(1.13, 1.59, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 9 verts=4 center=(1.13, 1.82, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 10 verts=12 center=(0.98, 1.70, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 11 verts=4 center=(1.13, 2.01, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 12 verts=4 center=(1.13, 2.13, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 13 verts=12 center=(1.28, 1.70, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 14 verts=4 center=(-1.13, 2.13, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 15 verts=4 center=(-1.13, 2.01, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 16 verts=4 center=(-1.13, 1.82, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 17 verts=4 center=(-1.13, 1.59, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 18 verts=4 center=(-1.13, 1.39, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 19 verts=4 center=(-1.13, 1.27, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 20 verts=4 center=(-1.13, 1.27, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 21 verts=4 center=(-1.13, 1.39, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 22 verts=4 center=(-1.13, 1.59, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 23 verts=4 center=(-1.13, 1.82, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 24 verts=12 center=(-1.28, 1.70, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 25 verts=4 center=(-1.13, 2.01, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 26 verts=4 center=(-1.13, 2.13, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 27 verts=12 center=(-0.98, 1.70, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 28 verts=4 center=(1.13, 4.63, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 29 verts=4 center=(1.13, 4.51, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 30 verts=4 center=(1.13, 4.32, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 31 verts=4 center=(1.13, 4.09, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 32 verts=4 center=(1.13, 3.89, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 33 verts=4 center=(1.13, 3.77, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 34 verts=4 center=(1.13, 3.77, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 35 verts=4 center=(1.13, 3.89, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 36 verts=4 center=(1.13, 4.09, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 37 verts=4 center=(1.13, 4.32, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 38 verts=12 center=(0.98, 4.20, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 39 verts=4 center=(1.13, 4.51, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 40 verts=4 center=(1.13, 4.63, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 41 verts=12 center=(1.28, 4.20, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 42 verts=4 center=(-1.13, 4.63, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 43 verts=4 center=(-1.13, 4.51, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 44 verts=4 center=(-1.13, 4.32, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 45 verts=4 center=(-1.13, 4.09, 0.03) size=(0.30, 0.23, 0.06)
+      COMP 46 verts=4 center=(-1.13, 3.89, 0.15) size=(0.30, 0.17, 0.17)
+      COMP 47 verts=4 center=(-1.13, 3.77, 0.35) size=(0.30, 0.06, 0.23)
+      COMP 48 verts=4 center=(-1.13, 3.77, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 49 verts=4 center=(-1.13, 3.89, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 50 verts=4 center=(-1.13, 4.09, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 51 verts=4 center=(-1.13, 4.32, 0.89) size=(0.30, 0.23, 0.06)
+      COMP 52 verts=12 center=(-1.28, 4.20, 0.46) size=(0.00, 0.92, 0.92)
+      COMP 53 verts=4 center=(-1.13, 4.51, 0.77) size=(0.30, 0.17, 0.17)
+      COMP 54 verts=4 center=(-1.13, 4.63, 0.58) size=(0.30, 0.06, 0.23)
+      COMP 55 verts=12 center=(-0.98, 4.20, 0.46) size=(0.00, 0.92, 0.92)
+    MAT 0 Dark Metal
+    MAT 1 Metal
+    MAT 2 Paint Red
+    MAT 3 Paint Yellow
+    MAT 4 Tire
+FARM3D_WHEEL_PROBE_END
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.WheelProbe:Probe () (at Assets/Scripts/Editor/WheelProbe.cs:172)
+
+(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 172)
+
+Batchmode quit successfully invoked - shutting down!
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
+Shut down UDS service system complete
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

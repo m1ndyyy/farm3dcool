@@ -1,0 +1,59 @@
+{
+  "Crops": [
+    {
+      "Id": "wheat",
+      "DisplayName": "Пшеница",
+      "YieldLPerHa": 8900,
+      "SeedLPerHa": 308,
+      "PricePer1000L": 1011,
+      "GrowthHours": 72,
+      "StageColors": ["#46651f", "#5f7d2a", "#8f9a2f", "#c9b23e", "#e3c44f"],
+      "SowMonths": [9, 10],
+      "HarvestMonths": [7, 8]
+    },
+    {
+      "Id": "barley",
+      "DisplayName": "Ячмень",
+      "YieldLPerHa": 9600,
+      "SeedLPerHa": 265,
+      "PricePer1000L": 938,
+      "GrowthHours": 60,
+      "StageColors": ["#4d6b24", "#6b842c", "#9aa336", "#d0b94a", "#e8cf63"],
+      "SowMonths": [9, 10],
+      "HarvestMonths": [6, 7]
+    },
+    {
+      "Id": "canola",
+      "DisplayName": "Рапс",
+      "YieldLPerHa": 5800,
+      "SeedLPerHa": 49,
+      "PricePer1000L": 1808,
+      "GrowthHours": 84,
+      "StageColors": ["#3f6320", "#527a26", "#7d922e", "#c9c13a", "#f0d83c"],
+      "SowMonths": [8, 9],
+      "HarvestMonths": [7, 8]
+    },
+    {
+      "Id": "corn",
+      "DisplayName": "Кукуруза",
+      "YieldLPerHa": 9200,
+      "SeedLPerHa": 53,
+      "PricePer1000L": 1139,
+      "GrowthHours": 96,
+      "StageColors": ["#3c5f22", "#4f7a27", "#67932e", "#9aa83a", "#d8c24e"],
+      "SowMonths": [4, 5],
+      "HarvestMonths": [8, 9, 10, 11]
+    },
+    {
+      "Id": "grass",
+      "DisplayName": "Трава",
+      "YieldLPerHa": 43700,
+      "SeedLPerHa": 120,
+      "PricePer1000L": 135,
+      "GrowthHours": 48,
+      "StageColors": ["#2f5a22", "#3f7027", "#4f862c", "#5f9a32", "#71ad3a"],
+      "SowMonths": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "HarvestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ]
+}

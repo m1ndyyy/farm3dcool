@@ -1,0 +1,20 @@
+{
+  "StartingMoney": 25000,
+  "StorageCapacityL": 50000,
+  "MarketMultiplier": 0.9,
+  "MarketDailyDrift": 0.03,
+  "SeedCostMultiplier": 1.0,
+  "FertilizerCostPerCell": 0.75,
+  "SecondsPerHour": 10,
+  "DaysPerMonth": 30,
+  "StartYear": 1,
+  "StartMonth": 3,
+  "StartDay": 1,
+  "StartHour": 6,
+  "BrushRadiusCells": 1,
+  "HarvestBrushRadiusCells": 2,
+  "CellSizeMeters": 4,
+  "SellPointX": 0,
+  "SellPointZ": -85,
+  "SellPointRadius": 6
+}

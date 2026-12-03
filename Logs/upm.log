@@ -1,0 +1,12 @@
+[2026-12-03T08:49:00.791Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.10f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 8416 --ipc-path Unity-Upm-8416 -l 2 --log-file C:\\kawwi\\farm3dclod/Logs/upm.log
+[2026-12-03T08:49:00.792Z][INFO] Detected environment variables:
+  NO_PROXY=127.0.0.1,localhost,::1
+[2026-12-03T08:49:00.823Z][INFO] IPC server started (IPC path=Unity-Upm-8416).
+[2026-12-03T08:49:00.823Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-8416.
+[2026-12-03T08:49:02.042Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T08:49:02.126Z][INFO] project:list-packages --> 200 (84 ms)
+[2026-12-03T08:49:03.513Z][INFO] project:list-packages <-- Request received
+params: {}
+[2026-12-03T08:49:03.555Z][INFO] project:list-packages --> 200 (42 ms)
+[2026-12-03T08:49:06.928Z][INFO] Shutting down UnityPackageManager.exe: parent process [8416] is no longer running.

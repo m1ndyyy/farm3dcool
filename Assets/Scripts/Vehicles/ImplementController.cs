@@ -1,0 +1,253 @@
+﻿using System.Collections.Generic;
+using System.Text;
+using Farm3D.Core;
+using Farm3D.Economy;
+using Farm3D.Fields;
+using Farm3D.UI;
+using UnityEngine;
+
+namespace Farm3D.Vehicles
+{
+    /// <summary>
+    /// One tractor implement (plow, seeder or fertilizer spreader). The model
+    /// stays attached to the tractor hitch and processes field cells in a
+    /// rectangle defined by its working width while lowered.
+    /// </summary>
+    public sealed class ImplementController : MonoBehaviour, IVehicleWorker
+    {
+        private GameConfig _config;
+        private CropDatabase _crops;
+        private Wallet _wallet;
+        private HUD _hud;
+        private FieldManager _fields;
+        private Transform _vehiclesRoot;
+        private VehicleController _tractor;
+        private System.Func<CropDefinition> _cropProvider;
+        private readonly HashSet<int> _touched = new HashSet<int>();
+        private readonly List<int> _changed = new List<int>(32);
+        private FieldGrid _grid;
+        private float _lastToastTime;
+
+        public string DisplayName { get; private set; } = "Орудие";
+        public FieldOperation Operation { get; private set; }
+        public float WorkingWidth { get; private set; } = 3f;
+        public float WorkOffset { get; private set; } = 1.3f;
+        public bool Lowered { get; private set; }
+        public bool IsWorking { get; private set; }
+        public bool IsAttached => _tractor != null;
+        public VehicleController Tractor => _tractor;
+        public int AppliedTotal { get; private set; }
+        public string WorkLabel => DisplayName + " " + Format.Decimal(WorkingWidth, 1) + " м";
+
+        public void Initialize(
+            Transform vehiclesRoot,
+            string displayName,
+            FieldOperation operation,
+            float workingWidth,
+            float workOffset,
+            GameConfig config,
+            CropDatabase crops,
+            Wallet wallet,
+            HUD hud,
+            FieldManager fields,
+            System.Func<CropDefinition> cropProvider)
+        {
+            _vehiclesRoot = vehiclesRoot;
+            DisplayName = displayName;
+            Operation = operation;
+            WorkingWidth = Mathf.Max(0.5f, workingWidth);
+            WorkOffset = Mathf.Max(0f, workOffset);
+            _config = config;
+            _crops = crops;
+            _wallet = wallet;
+            _hud = hud;
+            _fields = fields;
+            _cropProvider = cropProvider;
+        }
+
+        public void AttachTo(VehicleController tractor)
+        {
+            if (tractor == null)
+            {
+                return;
+            }
+
+            _tractor = tractor;
+            transform.SetParent(tractor.transform, false);
+            transform.localPosition = new Vector3(0f, 0.02f, -1.35f);
+            transform.localRotation = Quaternion.identity;
+            SetLowered(false);
+        }
+
+        public void Detach()
+        {
+            if (_tractor == null)
+            {
+                return;
+            }
+
+            SetLowered(false);
+            _tractor = null;
+            if (_vehiclesRoot != null)
+            {
+                transform.SetParent(_vehiclesRoot, true);
+            }
+            else
+            {
+                transform.SetParent(null, true);
+            }
+        }
+
+        public void SetLowered(bool lowered)
+        {
+            if (Lowered == lowered)
+            {
+                return;
+            }
+
+            Lowered = lowered;
+            IsWorking = false;
+            _touched.Clear();
+            _grid = null;
+
+            if (lowered && _hud != null)
+            {
+                _hud.ShowToast(DisplayName + " опущено. Начните движение.");
+            }
+        }
+
+        public void Tick(float deltaTime, float speedMps)
+        {
+            IsWorking = false;
+
+            if (!Lowered || _tractor == null || _fields == null || _config == null)
+            {
+                return;
+            }
+
+            if (Mathf.Abs(speedMps) < 0.35f)
+            {
+                return;
+            }
+
+            Vector3 forward = _tractor.transform.forward;
+            Vector3 center = transform.position - forward * WorkOffset;
+            FieldGrid grid = _fields.GetAt(center);
+            if (grid == null)
+            {
+                _grid = null;
+                _touched.Clear();
+                return;
+            }
+
+            if (_grid != grid)
+            {
+                _grid = grid;
+                _touched.Clear();
+            }
+
+            CropDefinition crop = Operation == FieldOperation.Sow && _cropProvider != null
+                ? _cropProvider()
+                : null;
+
+            if (Operation == FieldOperation.Sow && crop == null)
+            {
+                ToastThrottled("Нет культуры для сеялки.");
+                return;
+            }
+
+            float workLength = Mathf.Clamp(Mathf.Abs(speedMps) * Mathf.Max(0.01f, deltaTime) + 1.6f, 1.6f, 4f);
+            float costPerCell = GetCostPerCell(crop);
+            int estimatedCells = Mathf.CeilToInt(
+                (WorkingWidth / grid.CellSize + 1f) * (workLength / grid.CellSize + 1f));
+
+            if (costPerCell > 0f && _wallet != null
+                && !_wallet.CanAfford(Mathf.CeilToInt(costPerCell * estimatedCells)))
+            {
+                SetLowered(false);
+                ToastThrottled("Недостаточно денег на семена или удобрение.");
+                return;
+            }
+
+            _changed.Clear();
+            int applied = grid.ApplyFootprint(
+                Operation,
+                center,
+                forward,
+                WorkingWidth,
+                workLength,
+                crop != null ? crop.Id : null,
+                out _,
+                _touched,
+                _changed);
+
+            if (applied <= 0)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _changed.Count; i++)
+            {
+                _touched.Add(_changed[i]);
+            }
+
+            int cost = Mathf.CeilToInt(applied * costPerCell);
+            if (cost > 0)
+            {
+                _wallet?.Spend(cost);
+            }
+
+            AppliedTotal += applied;
+            IsWorking = true;
+        }
+
+        private float GetCostPerCell(CropDefinition crop)
+        {
+            switch (Operation)
+            {
+                case FieldOperation.Sow:
+                    return crop != null
+                        ? crop.SeedPerCell(_config.CellSizeMeters)
+                          * crop.PricePerLiter
+                          * _config.SeedCostMultiplier
+                        : 0f;
+
+                case FieldOperation.Fertilize:
+                    return _config.FertilizerCostPerCell;
+
+                default:
+                    return 0f;
+            }
+        }
+
+        public string Describe()
+        {
+            var builder = new StringBuilder();
+            builder.Append(WorkLabel);
+            builder.Append(" · ");
+            builder.Append(Lowered ? "опущено" : "поднято");
+
+            if (Operation == FieldOperation.Sow && _cropProvider != null)
+            {
+                CropDefinition crop = _cropProvider();
+                builder.Append(" · ");
+                builder.Append(crop != null ? crop.DisplayName : "нет культуры");
+            }
+
+            builder.Append(" · клеток: ");
+            builder.Append(AppliedTotal);
+            return builder.ToString();
+        }
+
+        private void ToastThrottled(string message)
+        {
+            if (Time.unscaledTime - _lastToastTime < 1.5f)
+            {
+                return;
+            }
+
+            _lastToastTime = Time.unscaledTime;
+            _hud?.ShowToast(message);
+        }
+    }
+}
