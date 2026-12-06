@@ -1,6 +1,6 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 39712)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 3996)
-VBCSCompiler prewarm took 20.35 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 54724)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 53880)
+VBCSCompiler prewarm took 13.04 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
 Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
@@ -8,20 +8,20 @@ OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 3260
 BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-02T04:04:25Z
-[Licensing::Module] Successfully launched the LicensingClient (PId: 940)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-02T04:04:25.6880591Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 940, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+Date: 2026-12-05T12:27:24Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 54508)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-05T12:27:24.9526553Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 54508, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              ba8a62ff47c74970a043d44b50050a9b
-  Correlation Id:          2b76be959fbc68b2b41fe5aa6372e424
-  External correlation Id: 6359311202633215307
+  Session Id:              2ce4ef9874924dc785b9b1aea669fa71
+  Correlation Id:          b43eb71380bfdad3a738380a1b3726c0
+  External correlation Id: 2914520320754408190
   Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.06s, validation: 0.05s, handshake: 0.06s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-02T04:04:25.7978577Z"
-[Licensing::Module] Connected to LicensingClient (PId: 940, launch time: 0.04, total connection time: 0.17s)
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.06s, validation: 0.19s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-05T12:27:25.1942697Z"
+[Licensing::Module] Connected to LicensingClient (PId: 54508, launch time: 0.04, total connection time: 0.30s)
 [Licensing::Module] Error: Access token is unavailable; failed to update
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -31,7 +31,7 @@ Date: 2026-12-02T04:04:25Z
   Expiration: Unlimited
 [Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
 [Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.22s
+[Licensing::Module] Licensing Background thread has ended after 0.35s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
@@ -76,18 +76,18 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [28604]  Target information:
+Player connection [20512]  Target information:
 
-Player connection [28604]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 2579690548 [EditorId] 2579690548 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [20512]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1064565477 [EditorId] 1064565477 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [28604]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 2579690548 [EditorId] 2579690548 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [20512]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1064565477 [EditorId] 1064565477 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [28604] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [28604] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [20512] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [20512] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Package Manager] Connected to IPC stream "Upm-26312" after 0.2 seconds.
+[Package Manager] Connected to IPC stream "Upm-40640" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
@@ -123,7 +123,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56312
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56640
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -131,30 +131,30 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.002596 seconds.
+Registered in 0.001466 seconds.
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.616 seconds
-Domain Reload Profiling: 1122ms
-	BeginReloadAssembly (124ms)
-		CreateAndSetChildDomain (25ms)
-	RebuildCommonClasses (5ms)
-	RebuildNativeTypeToScriptingClass (16ms)
-	initialDomainReloadingComplete (59ms)
-	LoadAllAssembliesAndSetupDomain (302ms)
-		LoadAssemblies (97ms)
-		TypeCache.Refresh (220ms)
-			TypeCache.ScanAssembly (204ms)
+- Finished resetting the current domain, in  0.550 seconds
+Domain Reload Profiling: 949ms
+	BeginReloadAssembly (96ms)
+		CreateAndSetChildDomain (5ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (48ms)
+	LoadAllAssembliesAndSetupDomain (239ms)
+		LoadAssemblies (89ms)
+		TypeCache.Refresh (163ms)
+			TypeCache.ScanAssembly (153ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (616ms)
+	FinalizeReload (551ms)
 		SetupLoadedEditorAssemblies (0ms)
 			InitializePlatformSupportModulesInManaged (3ms)
-			BeforeProcessingInitializeOnLoad (91ms)
-			ProcessInitializeOnLoadAttributes (71ms)
-			ProcessInitializeOnLoadMethodAttributes (301ms)
+			BeforeProcessingInitializeOnLoad (95ms)
+			ProcessInitializeOnLoadAttributes (105ms)
+			ProcessInitializeOnLoadMethodAttributes (202ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
 [Package Manager] Restoring resolved packages state from cache
@@ -209,78 +209,88 @@ Application.AssetDatabase Initial Refresh Start
 [Package Manager] Done registering packages in 0.01 seconds
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 0 Duration: 0s146ms
+ExitCode: 4 Duration: 0s133ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[256/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.11 seconds), 1 items updated, 255 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/kawwi/farm3dclod
+ExitCode: 0 Duration: 0s294ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/kawwi/farm3dclod
+ExitCode: 0 Duration: 0s135ms
+Finished compiling graph: 290 nodes, 2864 flattened edges (2642 ToBuild, 24 ToUse), maximum node priority 167
 [256/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
 *** Tundra build success (0.12 seconds), 1 items updated, 287 evaluated
-AssetDatabase: script compilation time: 0.491093s
+Total cache size 15418576
+AssetDatabase: script compilation time: 0.901999s
+Total cache size after purge 15418576, took 00:00:00.0243522
 Begin MonoManager ReloadAssembly
-Total cache size 11939296
-Total cache size after purge 11939296, took 00:00:00.0456971
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.346 seconds
-Domain Reload Profiling: 761ms
-	BeginReloadAssembly (190ms)
-		DisableScriptedObjects (19ms)
-		CreateAndSetChildDomain (62ms)
-	RebuildCommonClasses (6ms)
+- Finished resetting the current domain, in  0.417 seconds
+Domain Reload Profiling: 833ms
+	BeginReloadAssembly (188ms)
+		DisableScriptedObjects (16ms)
+		CreateAndSetChildDomain (59ms)
+	RebuildCommonClasses (7ms)
 	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (28ms)
+	initialDomainReloadingComplete (31ms)
 	LoadAllAssembliesAndSetupDomain (178ms)
-		LoadAssemblies (152ms)
+		LoadAssemblies (153ms)
 		TypeCache.Refresh (15ms)
 			TypeCache.ScanAssembly (10ms)
 		AnalyzeDomain (8ms)
 			BuildScriptInfoCaches (6ms)
-	FinalizeReload (347ms)
+	FinalizeReload (418ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (76ms)
-			ProcessInitializeOnLoadAttributes (72ms)
-			ProcessInitializeOnLoadMethodAttributes (36ms)
-			AfterProcessingInitializeOnLoad (6ms)
-		AwakeInstancesAfterBackupRestoration (17ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (70ms)
+			ProcessInitializeOnLoadMethodAttributes (40ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=387dbcce01d1029449b88caa27f965b4): Total: 1.438 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=792adda1896d58242b347a5fa76a3306): Total: 1.903 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=473 ms
-		Asset DB Callback time: managed=15 ms, native=11 ms
-		Scripting: domain reloads=1, domain reload time=434 ms, compile time=494 ms, other=10 ms
+		Asset DB Process Time: managed=0 ms, native=520 ms
+		Asset DB Callback time: managed=18 ms, native=11 ms
+		Scripting: domain reloads=1, domain reload time=437 ms, compile time=904 ms, other=10 ms
 		Project Asset Count: scripts=292, non-scripts=159
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 12.116ms
-	ApplyChangesToAssetFolders: 0.351ms
-	Scan: 29.357ms
-	Collect global state as custom dependencies: 7.166ms
-	CategorizeScriptCompilationAssets: 4.921ms
-	ProcessAssetsWithTransientArtifactChanges: 7.698ms
-	CategorizeAssets: 2.349ms
-	CompileScripts: 493.505ms
-	ImportOutOfDateAssets: 352.191ms (347.928ms without children)
-		UnloadImportedAssets: 0.911ms
+	InvokePackagesCallback: 12.353ms
+	ApplyChangesToAssetFolders: 0.443ms
+	Scan: 22.125ms
+	Collect global state as custom dependencies: 5.409ms
+	CategorizeScriptCompilationAssets: 4.371ms
+	ProcessAssetsWithTransientArtifactChanges: 7.431ms
+	CategorizeAssets: 2.082ms
+	CompileScripts: 904.478ms
+	ImportOutOfDateAssets: 422.818ms (418.552ms without children)
+		UnloadImportedAssets: 0.883ms
 		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.054ms
-		ImportSchedulerStart: 3.294ms
-	PostProcessAllAssets: 15.338ms
-		MonoPostProcessAllAssets: 15.305ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.752ms
-			SyncVS.PostprocessSyncProject 2.456ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.601ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.534ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.192ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.152ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.111ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.055ms
-	UnloadStreamsBegin: 1.047ms
-	Untracked: 509.344ms
+		ImportSchedulerStart: 3.326ms
+	PostProcessAllAssets: 18.716ms
+		MonoPostProcessAllAssets: 18.681ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.273ms
+			SyncVS.PostprocessSyncProject 2.534ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.762ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.539ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.193ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.147ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.128ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.054ms
+	UnloadStreamsBegin: 1.065ms
+	Untracked: 498.866ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.903ms
+Scanning for USB devices : 1.655ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
@@ -326,16 +336,35 @@ GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
 Opening scene 'Assets/Scenes/Main.unity'
-Unloading 20 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:ApplySeasonColors () (at Assets/Scripts/Core/EnvironmentSystem.cs:224)
+Farm3D.Core.EnvironmentSystem:ApplyLighting () (at Assets/Scripts/Core/EnvironmentSystem.cs:189)
+Farm3D.Core.EnvironmentSystem:Tick (single) (at Assets/Scripts/Core/EnvironmentSystem.cs:82)
+Farm3D.Core.EnvironmentSystem:RefreshNow () (at Assets/Scripts/Core/EnvironmentSystem.cs:71)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:60)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:47)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:107)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:205)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.EditorApplication:Internal_RestoreLastOpenedScenes ()
+
+[Assets/Scripts/Core/Game.cs line 107]
+
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            1.003 ms
-	Integration:            10.861 ms
+	Deserialize:            0.661 ms
+	Integration:            196.544 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.010 ms
-	Total Operation Time:   11.875 ms
-Unloading 956 unused Assets / (2.2 MB). Loaded Objects now: 1673.
-Memory consumption went from 252.3 MB to 250.1 MB.
-Total: 6.198000 ms (FindLiveObjects: 0.346600 ms CreateObjectMapping: 0.034900 ms MarkObjects: 4.899500 ms  DeleteObjects: 0.765500 ms)
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   197.218 ms
+Unloading 951 unused Assets / (0.9 MB). Loaded Objects now: 8011.
+Memory consumption went from 269.0 MB to 268.1 MB.
+Total: 4.740800 ms (FindLiveObjects: 0.393200 ms CreateObjectMapping: 0.056400 ms MarkObjects: 3.881300 ms  DeleteObjects: 0.264000 ms)
 
 [LAYOUT] About to load UserSettings\Layouts\default-6000.dwlt, keepMainWindow=False
 [LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
@@ -345,23 +374,23 @@ Total: 6.198000 ms (FindLiveObjects: 0.346600 ms CreateObjectMapping: 0.034900 m
 This project uses Input Manager, which is marked for deprecation. To manage input in your project, use the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System package</a> instead.
 <RI> Initializing input.
 <RI> Input initialized.
-[Project] Loading completed in 4.666 seconds
-	Project init time: 				3.841 seconds
+[Project] Loading completed in 5.188 seconds
+	Project init time: 				4.065 seconds
 		Template init time: 		0.000 seconds
-		Package Manager init time: 		0.161 seconds
-		Asset Database init time: 		0.175 seconds
-		Global illumination init time: 	0.008 seconds
-		Assemblies load time: 			1.154 seconds
+		Package Manager init time: 		0.234 seconds
+		Asset Database init time: 		0.132 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			0.978 seconds
 		Unity extensions init time: 	0.003 seconds
-		Asset Database refresh time: 	1.438 seconds
-	Scene opening time: 			0.681 seconds
-##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796184270221,"processId":26312,"projectLoad":4.6663363,"projectInit":3.8405637,"templateInit":0.0,"packageManagerInit":0.1612805,"assetDatabaseInit":0.1745364,"globalIlluminationInit":0.0079998,"assembliesLoad":1.1536266,"unityExtensionsInit":0.0029591,"assetDatabaseRefresh":1.4384847,"sceneOpening":0.6807882}
-##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796184270221,"processId":26312,"editorVersion":"6000.6.10f1 (40e81493c67d)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+		Asset Database refresh time: 	1.903 seconds
+	Scene opening time: 			0.867 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796473650016,"processId":40640,"projectLoad":5.1876868,"projectInit":4.0649382,"templateInit":0.0,"packageManagerInit":0.2337154,"assetDatabaseInit":0.1324148,"globalIlluminationInit":0.0023952,"assembliesLoad":0.978343,"unityExtensionsInit":0.0031425,"assetDatabaseRefresh":1.9033853,"sceneOpening":0.8665731}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796473650016,"processId":40640,"editorVersion":"6000.6.10f1 (40e81493c67d)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+Asset Pipeline Refresh (id=30fdace53859bfb45a448413f525a2d8): Total: 0.016 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
 Worker ready: AssetImportWorkerHW0 0
-Asset Pipeline Refresh (id=035504cf03714654aa90f29a1c7b7aeb): Total: 0.018 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
 Start Indexing on Editor startup
 [Indexing] Starting Initial Indexing for Assets
-Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.018s, timestamps: [5.311 - 5.330]
+Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.010s, timestamps: [5.756 - 5.766]
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Client] Successfully resolved entitlement details
 Reloading assemblies for play mode.
@@ -370,94 +399,121 @@ Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:ApplySeasonColors () (at Assets/Scripts/Core/EnvironmentSystem.cs:224)
+Farm3D.Core.EnvironmentSystem:ApplyLighting () (at Assets/Scripts/Core/EnvironmentSystem.cs:189)
+Farm3D.Core.EnvironmentSystem:Tick (single) (at Assets/Scripts/Core/EnvironmentSystem.cs:82)
+Farm3D.Core.EnvironmentSystem:RefreshNow () (at Assets/Scripts/Core/EnvironmentSystem.cs:71)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:60)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:47)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:107)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:205)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Core/Game.cs line 107]
+
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.860 seconds
-Domain Reload Profiling: 1358ms
-	BeginReloadAssembly (355ms)
-		DisableScriptedObjects (50ms)
-		CreateAndSetChildDomain (195ms)
+- Finished resetting the current domain, in  1.011 seconds
+Domain Reload Profiling: 1524ms
+	BeginReloadAssembly (372ms)
+		DisableScriptedObjects (53ms)
+		CreateAndSetChildDomain (210ms)
 	RebuildCommonClasses (7ms)
-	RebuildNativeTypeToScriptingClass (12ms)
+	RebuildNativeTypeToScriptingClass (11ms)
 	initialDomainReloadingComplete (30ms)
-	LoadAllAssembliesAndSetupDomain (94ms)
-		LoadAssemblies (74ms)
+	LoadAllAssembliesAndSetupDomain (92ms)
+		LoadAssemblies (75ms)
 		TypeCache.Refresh (3ms)
 		AnalyzeDomain (2ms)
-	FinalizeReload (861ms)
+	FinalizeReload (1012ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (77ms)
-			ProcessInitializeOnLoadAttributes (58ms)
-			ProcessInitializeOnLoadMethodAttributes (74ms)
-			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (418ms)
+			BeforeProcessingInitializeOnLoad (75ms)
+			ProcessInitializeOnLoadAttributes (55ms)
+			ProcessInitializeOnLoadMethodAttributes (67ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (575ms)
 No restricted APIs configured; Validation skipped.
 Checking 2 assemblies for restricted APIs found 0 usage(s) in 2 ms
 
-Asset Pipeline Refresh (id=f9da0d7eef3e3924ca0bd50120815671): Total: 1.562 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+Asset Pipeline Refresh (id=0e9b7e83fe909854394ace5155a2f8de): Total: 1.731 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=898 ms
-		Asset DB Callback time: managed=115 ms, native=29 ms
-		Scripting: domain reloads=1, domain reload time=517 ms, compile time=2 ms, other=0 ms
+		Asset DB Process Time: managed=0 ms, native=1053 ms
+		Asset DB Callback time: managed=115 ms, native=26 ms
+		Scripting: domain reloads=1, domain reload time=534 ms, compile time=2 ms, other=0 ms
 		Project Asset Count: scripts=292, non-scripts=159
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 0.977ms
-	ApplyChangesToAssetFolders: 0.116ms
-	Collect global state as custom dependencies: 0.578ms
-	ProcessAssetsWithTransientArtifactChanges: 14.607ms
-	CategorizeAssets: 1.528ms
-	CompileScripts: 1.573ms
-	ImportOutOfDateAssets: 862.264ms (861.060ms without children)
-		UnloadImportedAssets: 0.959ms
-		ImportSchedulerStart: 0.194ms
-	PostProcessAllAssets: 142.209ms
-		PostProcessCallbackCreateDeferredMaterials 1.386ms
-		AssemblyValidation.PostprocessAllAssets 1.099ms
-		ShaderAssetModifiedCallback 0.660ms
-		RaytracingShaderImportPostprocess 0.577ms
-		ComputeShaderImportPostprocess 0.491ms
-		SpeedTreeImporter.PostprocessAllAssets 0.428ms
-		LocalizationDatabase.AssetDatabasePostprocessCallback 0.243ms
-		BlockShaderImporter.PostprocessAllAssets 0.222ms
-		MonoPostProcessAllAssets: 113.795ms
-			SyncVS.PostprocessSyncProject 87.791ms
-			AssetPostprocessor.OnPostprocessAllAssets 4.511ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.706ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.674ms
-			AssetChangedListener.OnPostprocessAllAssets 2.219ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 1.751ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.912ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.832ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.321ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.200ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.197ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.190ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.177ms
-			AssetEvents.OnPostprocessAllAssets 0.171ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.153ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.122ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.113ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.103ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.095ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.093ms
+	InvokePackagesCallback: 1.450ms
+	ApplyChangesToAssetFolders: 0.144ms
+	Collect global state as custom dependencies: 0.670ms
+	ProcessAssetsWithTransientArtifactChanges: 16.619ms
+	CategorizeAssets: 1.514ms
+	CompileScripts: 1.731ms
+	ImportOutOfDateAssets: 1013.557ms (1012.163ms without children)
+		CollectScriptTypesHashes: 0.321ms
+		ReloadNativeAssets: 0.162ms
+		UnloadImportedAssets: 0.977ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.053ms
+		ImportSchedulerStart: 0.199ms
+	PostProcessAllAssets: 138.466ms
+		PostProcessCallbackCreateDeferredMaterials 1.442ms
+		PostprocessAssetsUpdateCachedIcon 1.124ms
+		AssemblyValidation.PostprocessAllAssets 1.087ms
+		ShaderAssetModifiedCallback 0.675ms
+		RaytracingShaderImportPostprocess 0.588ms
+		ComputeShaderImportPostprocess 0.503ms
+		SpeedTreeImporter.PostprocessAllAssets 0.490ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.244ms
+		BlockShaderImporter.PostprocessAllAssets 0.227ms
+		MonoPostProcessAllAssets: 113.894ms
+			SyncVS.PostprocessSyncProject 87.872ms
+			AssetPostprocessor.OnPostprocessAllAssets 4.562ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.681ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.670ms
+			AssetChangedListener.OnPostprocessAllAssets 2.252ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.814ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.881ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.826ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.331ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.196ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.194ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.184ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.180ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.158ms
+			AssetEvents.OnPostprocessAllAssets 0.131ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.116ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.115ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.107ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.100ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.087ms
 			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.082ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.056ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.050ms
-	PostAssetChangesProfiler: 2.056ms
-	UnloadStreamsBegin: 0.862ms
-	Untracked: 532.322ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.055ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.052ms
+	PostAssetChangesProfiler: 2.663ms
+	UnloadStreamsBegin: 1.454ms
+	GenerateScriptTypeHashes: 0.468ms
+	GenerateScriptTypeSerializationHashes: 0.955ms
+	Untracked: 549.714ms
 
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.452 ms
-	Integration:            182.195 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.013 ms
-	Total Operation Time:   182.662 ms
+	Deserialize:            11.318 ms
+	Integration:            89.216 ms
+	Integration of assets:  0.061 ms
+	Thread Wait Time:       -0.016 ms
+	Total Operation Time:   100.579 ms
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 [Licensing::Client] Successfully resolved entitlement details
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 GetVirtualKey: Could not map char: n (110) to any virtual key
 GetVirtualKey: Could not map char: o (111) to any virtual key
 GetVirtualKey: Could not map char: s (115) to any virtual key
@@ -499,7 +555,8 @@ GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
 TrimDiskCacheJob: Current cache size 0mb
-MonoPathRemapper: Attempts to remap: 6152; Successful remaps: 2044
+MonoPathRemapper: Attempts to remap: 7132; Successful remaps: 2604
+Curl error 42: Callback aborted
 Serialized file version minimum: 23, current 23
 [LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
 [LAYOUT] About to save layout C:/Users/mary/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
@@ -516,8 +573,8 @@ UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 (Filename: ./Library/PackageCache/com.unity.ugui@e13c0366db78/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
 
 Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
-Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: 'ee91bef8ee33923621392a34673e09c1') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=c7e5d2b354591b730fc0a58d51298c6e StaticDependenciesID=4274242d432cfc443a803dfd560c16c5 
-Asset Pipeline Refresh (id=371e3c99d1cfce249b9967ab2e33aea3): Total: 0.015 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '3057e57f1e72895bebeb43a61629ad46') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=a2cbffb50279081588db51d5a7981254 StaticDependenciesID=a3440ac3cdb7c2778cf30ab90b0818c7 
+Asset Pipeline Refresh (id=6e01c92b02aa0aa4c88f0c92811dfad7): Total: 0.017 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -535,4 +592,4 @@ VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
 [Package Manager] Server process was shutdown
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796184398623,"processId":26312,"allocatedMemory":11620000,"memoryLabels":[{"Default":185282},{"Permanent":15516},{"NewDelete":72997},{"Thread":4207904},{"Manager":38496},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":853645},{"Material":132},{"GfxDevice":62824},{"GfxThread":6912},{"Animation":1200},{"Audio":608},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":116744},{"Input":42840},{"JobScheduler":264},{"TextLib":42838},{"Mono":48},{"ScriptingNativeRuntime":1259880},{"BaseObject":49200},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":7389},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":448176},{"StaticString":3808},{"Utility":2676634},{"Curl":48},{"PoolAlloc":2168},{"AI":80},{"TypeTree":17165},{"ScriptManager":19032},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8048},{"CloudService":7728},{"WebRequest":15511},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":218},{"EditorUtility":208543},{"VersionControl":8},{"Undo":931},{"AssetDatabase":685358},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":32546},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":258},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":12900},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796473742835,"processId":40640,"allocatedMemory":12223426,"memoryLabels":[{"Default":193204},{"Permanent":15516},{"NewDelete":73125},{"Thread":4209024},{"Manager":38496},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":853645},{"Material":132},{"GfxDevice":62824},{"GfxThread":15360},{"Animation":1696},{"Audio":32},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":116744},{"Input":42840},{"JobScheduler":264},{"TextLib":42838},{"Mono":48},{"ScriptingNativeRuntime":1259880},{"BaseObject":51632},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":7389},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":981076},{"StaticString":3808},{"Utility":2676634},{"Curl":48},{"PoolAlloc":2168},{"AI":80},{"TypeTree":17165},{"ScriptManager":19032},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":7552},{"CloudService":7728},{"WebRequest":752},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":173},{"EditorUtility":274303},{"VersionControl":8},{"Undo":931},{"AssetDatabase":685454},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":32546},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":258},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":12900},{"AssetReference":32},{"IPCStream":32}]}

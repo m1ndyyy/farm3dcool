@@ -13,6 +13,8 @@ namespace Farm3D.Core
     /// </summary>
     public static class Game
     {
+        public const string EditorPreviewRootName = "GameRoot (Editor Preview)";
+
         public static GameContext Context { get; private set; }
         public static bool Ready { get; private set; }
 
@@ -25,6 +27,26 @@ namespace Farm3D.Core
             Application.targetFrameRate = -1;
             QualitySettings.vSyncCount = 0;
             QualitySettings.shadowDistance = 120f;
+
+            // Vehicles are moved by transforms, so solver contact with loose
+            // props would shove them unrealistically. PushUtility handles the
+            // impact explicitly; layer separation keeps the arcade mass model.
+            Physics.IgnoreLayerCollision(
+                VehicleController.VehicleLayer,
+                MassBody.PushableLayer,
+                true);
+
+            // Trailers and implements live on a separate attachment layer.
+            // Unlike the vehicle chassis, they still collide with loose props,
+            // so a hitched trailer keeps sweeping crates and bales aside.
+            Physics.IgnoreLayerCollision(
+                VehicleController.AttachmentLayer,
+                MassBody.PushableLayer,
+                false);
+            Physics.IgnoreLayerCollision(
+                VehicleController.VehicleLayer,
+                VehicleController.AttachmentLayer,
+                false);
         }
 
         public static void Create()
@@ -94,11 +116,20 @@ namespace Farm3D.Core
             context.Vehicles = VehicleManager.Create(context);
             context.Shop = ShopSystem.Create(context);
             context.ShopPoint = ShopPoint.Create(context, new Vector3(10f, 0f, -88f));
+            context.Environment = EnvironmentSystem.Create(
+                context.Root,
+                context.World,
+                context.Clock,
+                context.Camera.Camera);
             context.SaveManager = SaveManager.Create(context.Root, context);
 
             Context = context;
             Ready = true;
             context.UI.Hud.RefreshNow();
+            if (Application.isPlaying)
+            {
+                context.UI.Menu?.Show();
+            }
         }
 
         /// <summary>
@@ -119,6 +150,7 @@ namespace Farm3D.Core
             context.Fields?.Restore(data.Fields);
             context.Cargo?.Restore(data.PlayerCargo);
             context.Vehicles?.Restore(data.Vehicles);
+            context.Environment?.RefreshNow();
 
             if (context.Player != null)
             {
@@ -152,6 +184,69 @@ namespace Farm3D.Core
             if (root != null)
             {
                 RuntimeUtility.Destroy(root.gameObject);
+            }
+        }
+
+        /// <summary>
+        /// Builds the same world in edit mode so the Main scene is populated as
+        /// soon as it is opened, without waiting for Play. The preview is
+        /// marked DontSave and is torn down before the live session starts.
+        /// </summary>
+        public static void BuildEditorPreview(bool force = false)
+        {
+            if (Application.isPlaying || (Application.isBatchMode && !force))
+            {
+                return;
+            }
+
+            if (Context != null
+                && Context.Root != null
+                && Context.Root.name == EditorPreviewRootName)
+            {
+                return;
+            }
+
+            if (Context != null)
+            {
+                // A live or stale session from a no-domain-reload play mode
+                // must not block rebuilding the editor preview.
+                Shutdown();
+            }
+
+            DestroyEditorPreview();
+            Create();
+
+            if (Context != null && Context.Root != null)
+            {
+                Context.Root.name = EditorPreviewRootName;
+                Context.Root.gameObject.hideFlags = HideFlags.DontSave;
+            }
+        }
+
+        public static void DestroyEditorPreview()
+        {
+            if (Context != null
+                && Context.Root != null
+                && Context.Root.name == EditorPreviewRootName)
+            {
+                GameContext context = Context;
+                Transform root = context.Root;
+                Context = null;
+                Ready = false;
+                context.Dispose();
+
+                if (root != null)
+                {
+                    Object.DestroyImmediate(root.gameObject);
+                }
+
+                return;
+            }
+
+            GameObject existing = GameObject.Find(EditorPreviewRootName);
+            if (existing != null)
+            {
+                Object.DestroyImmediate(existing);
             }
         }
     }

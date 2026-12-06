@@ -26,6 +26,7 @@ namespace Farm3D.Core
         public SaveManager SaveManager;
         public FieldInteraction Interaction;
         public VehicleManager Vehicles;
+        public EnvironmentSystem Environment;
         public Transform Root;
         public Transform World;
         public PlayerController Player;
@@ -43,6 +44,7 @@ namespace Farm3D.Core
             SaveManager = null;
             Interaction = null;
             Vehicles = null;
+            Environment = null;
             Fields = null;
             Market = null;
             Cargo = null;

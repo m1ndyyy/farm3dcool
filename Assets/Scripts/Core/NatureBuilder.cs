@@ -83,6 +83,7 @@ namespace Farm3D.Core
                 collider.radius = 0.38f * scale;
                 collider.height = 2.4f * scale;
                 collider.center = new Vector3(0f, 1.2f * scale, 0f);
+                MassBody.Attach(tree, 900f * scale, false, false);
 
                 Occupied.Add(position);
             }
@@ -120,6 +121,7 @@ namespace Farm3D.Core
                 var collider = rock.AddComponent<BoxCollider>();
                 collider.size = new Vector3(2.6f, 1.0f, 2.1f) * scale;
                 collider.center = new Vector3(0f, 0.5f * scale, 0f);
+                MassBody.Attach(rock, 520f * scale, false, false);
 
                 Occupied.Add(position);
             }

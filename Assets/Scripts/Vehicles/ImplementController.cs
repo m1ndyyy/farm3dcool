@@ -27,6 +27,8 @@ namespace Farm3D.Vehicles
         private readonly List<int> _changed = new List<int>(32);
         private FieldGrid _grid;
         private float _lastToastTime;
+        private readonly Vector3 _hitchLocal = new Vector3(0f, 0.02f, -1.35f);
+        private float _yawVelocity;
 
         public string DisplayName { get; private set; } = "Орудие";
         public FieldOperation Operation { get; private set; }
@@ -73,9 +75,14 @@ namespace Farm3D.Vehicles
             }
 
             _tractor = tractor;
-            transform.SetParent(tractor.transform, false);
-            transform.localPosition = new Vector3(0f, 0.02f, -1.35f);
-            transform.localRotation = Quaternion.identity;
+            _yawVelocity = 0f;
+            if (_vehiclesRoot != null)
+            {
+                transform.SetParent(_vehiclesRoot, true);
+            }
+
+            transform.position = HitchPoint;
+            transform.rotation = Quaternion.Euler(0f, tractor.transform.eulerAngles.y, 0f);
             SetLowered(false);
         }
 
@@ -88,6 +95,7 @@ namespace Farm3D.Vehicles
 
             SetLowered(false);
             _tractor = null;
+            _yawVelocity = 0f;
             if (_vehiclesRoot != null)
             {
                 transform.SetParent(_vehiclesRoot, true);
@@ -96,6 +104,45 @@ namespace Farm3D.Vehicles
             {
                 transform.SetParent(null, true);
             }
+        }
+
+        public Vector3 HitchPoint => _tractor != null
+            ? _tractor.transform.TransformPoint(_hitchLocal)
+            : transform.position;
+
+        /// <summary>
+        /// Implements are rigidly mounted, so the yaw spring is much stiffer
+        /// than the trailer's but still avoids a hard parent snap.
+        /// </summary>
+        public void FollowTick(float deltaTime)
+        {
+            if (_tractor == null)
+            {
+                return;
+            }
+
+            float dt = Mathf.Clamp(deltaTime, 0f, 0.1f);
+            transform.position = HitchPoint;
+
+            if (dt <= 0f)
+            {
+                return;
+            }
+
+            float currentYaw = transform.eulerAngles.y;
+            float targetYaw = _tractor.transform.eulerAngles.y;
+            float error = Mathf.DeltaAngle(currentYaw, targetYaw);
+
+            _yawVelocity += error * 140f * dt;
+            _yawVelocity *= Mathf.Exp(-18f * dt);
+            _yawVelocity = Mathf.Clamp(_yawVelocity, -360f, 360f);
+
+            transform.rotation = Quaternion.Euler(0f, currentYaw + _yawVelocity * dt, 0f);
+        }
+
+        private void LateUpdate()
+        {
+            FollowTick(Time.deltaTime);
         }
 
         public void SetLowered(bool lowered)

@@ -26,6 +26,7 @@ namespace Farm3D.Vehicles
     public sealed class VehicleController : MonoBehaviour
     {
         public const int VehicleLayer = 9;
+        public const int AttachmentLayer = 11;
 
         private float _maxForward = 11f;
         private float _maxReverse = 4.5f;
@@ -36,6 +37,8 @@ namespace Farm3D.Vehicles
         private float _yaw;
         private float _lastBlockedToast;
         private bool _working;
+        private Vector3 _bodyCenter = new Vector3(0f, 1f, 0f);
+        private Vector3 _bodyHalfExtents = new Vector3(1.1f, 0.8f, 1.8f);
         private static readonly RaycastHit[] HitBuffer = new RaycastHit[32];
 
         public string DisplayName { get; private set; } = "Техника";
@@ -49,8 +52,16 @@ namespace Farm3D.Vehicles
         public bool IsDriverActive { get; private set; }
         public IVehicleWorker Worker { get; set; }
 
+        /// <summary>Mass marker used by pushes and collision momentum transfer.</summary>
+        public float MassKg => MassBody.GetMass(this, 4000f);
+        public bool LastMoveSlid { get; private set; }
+        public float LastPushMassKg { get; private set; }
+        public float LastShovedMassKg { get; private set; }
+
         public event Action<string> OnBlocked;
         public event Action OnFuelEmpty;
+        public event Action<float> OnPushed;
+        public event Action<float> OnShoved;
 
         public void Initialize(
             string displayName,
@@ -144,15 +155,13 @@ namespace Farm3D.Vehicles
                 Vector3 forward = rotation * Vector3.forward;
                 Vector3 direction = _speed < 0f ? -forward : forward;
 
-                if (IsBlocked(direction, step))
+                if (!MoveStep(direction, step))
                 {
                     _speed = 0f;
                 }
-                else
-                {
-                    transform.position += forward * _speed * dt;
-                }
             }
+
+            transform.position = WorldBounds.Clamp(transform.position);
 
             if (hasFuel)
             {
@@ -185,26 +194,106 @@ namespace Farm3D.Vehicles
             }
         }
 
-        private bool IsBlocked(Vector3 direction, float step)
+        private bool MoveStep(Vector3 direction, float step)
         {
+            LastMoveSlid = false;
+            LastPushMassKg = 0f;
+            LastShovedMassKg = 0f;
+
+            if (!TryFindBlockingHit(direction, step, out RaycastHit hit))
+            {
+                transform.position += direction * step;
+                return true;
+            }
+
+            // Loose props are pushed with a momentum-based impulse instead of
+            // stopping the tractor dead. The heavier the prop, the more speed
+            // the vehicle loses, which gives the collision visible inertia.
+            if (PushUtility.TryPush(
+                    hit,
+                    direction,
+                    Mathf.Abs(_speed),
+                    MassKg,
+                    out float speedLoss))
+            {
+                LastPushMassKg = hit.collider.attachedRigidbody != null
+                    ? hit.collider.attachedRigidbody.mass
+                    : 0f;
+                // The impact costs momentum and the vehicle only creeps into
+                // the prop for a moment, so it cannot visually pass through the
+                // crate while the crate is still accelerating away.
+                _speed *= Mathf.Clamp01(1f - speedLoss - 0.35f);
+                OnPushed?.Invoke(LastPushMassKg);
+                transform.position += direction * (step * 0.3f);
+                return true;
+            }
+
+            // Parked machines are kinematic transform-driven objects, so the
+            // solver cannot move them. MachineShove applies a controlled nudge
+            // and reports the target mass for HUD feedback and tests.
+            MachineShove machine = hit.collider.GetComponentInParent<MachineShove>();
+            if (machine != null
+                && machine.Apply(
+                    direction,
+                    Mathf.Abs(_speed),
+                    MassKg,
+                    out float shoveLoss))
+            {
+                LastShovedMassKg = machine.MassKg;
+                _speed *= Mathf.Clamp01(1f - shoveLoss - 0.18f);
+                OnShoved?.Invoke(LastShovedMassKg);
+                transform.position += direction * (step * 0.22f);
+                return true;
+            }
+
+            // Static obstacles: project the movement along the contact plane
+            // so the vehicle slides along fences and buildings instead of
+            // sticking to them.
+            Vector3 slide = Vector3.ProjectOnPlane(direction, hit.normal);
+            slide.y = 0f;
+            if (slide.sqrMagnitude > 0.0004f)
+            {
+                slide.Normalize();
+                float slideStep = step * 0.55f;
+                if (!TryFindBlockingHit(slide, slideStep, out _))
+                {
+                    transform.position += slide * slideStep;
+                    _speed *= 0.9f;
+                    LastMoveSlid = true;
+                    return true;
+                }
+            }
+
+            if (Time.unscaledTime - _lastBlockedToast > 2f)
+            {
+                _lastBlockedToast = Time.unscaledTime;
+                OnBlocked?.Invoke("Путь перекрыт.");
+            }
+
+            return false;
+        }
+
+        private bool TryFindBlockingHit(
+            Vector3 direction,
+            float distance,
+            out RaycastHit blockingHit)
+        {
+            blockingHit = default;
             Vector3 origin = transform.position + Vector3.up * 0.9f;
             Vector3 halfExtents = new Vector3(0.72f, 0.55f, 1.05f);
             Quaternion orientation = Quaternion.Euler(0f, _yaw, 0f);
 
-            // A single cast covers world geometry, other vehicles, free trailers
-            // and free implements. Colliders belonging to this vehicle (including
-            // a hitched trailer/implement) are ignored, so attachments never
-            // block their own tractor.
             int count = Physics.BoxCastNonAlloc(
                 origin,
                 halfExtents,
                 direction,
                 HitBuffer,
                 orientation,
-                step + 0.2f,
+                distance + 0.2f,
                 ~0,
                 QueryTriggerInteraction.Ignore);
 
+            float closest = float.MaxValue;
             for (int i = 0; i < count; i++)
             {
                 Collider hit = HitBuffer[i].collider;
@@ -219,16 +308,31 @@ namespace Farm3D.Vehicles
                     continue;
                 }
 
-                if (Time.unscaledTime - _lastBlockedToast > 2f)
+                if (IsOwnAttachment(hit))
                 {
-                    _lastBlockedToast = Time.unscaledTime;
-                    OnBlocked?.Invoke("Путь перекрыт.");
+                    continue;
                 }
 
+                if (HitBuffer[i].distance < closest)
+                {
+                    closest = HitBuffer[i].distance;
+                    blockingHit = HitBuffer[i];
+                }
+            }
+
+            return blockingHit.collider != null;
+        }
+
+        private bool IsOwnAttachment(Collider collider)
+        {
+            TrailerController trailer = collider.GetComponentInParent<TrailerController>();
+            if (trailer != null && trailer.Tractor == this)
+            {
                 return true;
             }
 
-            return false;
+            ImplementController implement = collider.GetComponentInParent<ImplementController>();
+            return implement != null && implement.Tractor == this;
         }
 
         public void Teleport(Vector3 position, float yaw)
@@ -237,6 +341,7 @@ namespace Farm3D.Vehicles
             _speed = 0f;
             transform.position = new Vector3(position.x, 0.05f, position.z);
             transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
+            GetComponent<MachineShove>()?.Stop();
         }
 
         public void Refuel()

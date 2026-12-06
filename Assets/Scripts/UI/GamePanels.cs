@@ -25,14 +25,14 @@ namespace Farm3D.UI
     /// <summary>
     /// Stage 5 full-screen panels: machinery shop, grain market, calendar,
     /// help, farm map and three save slots. Built entirely from code with the
-    /// same warm paper theme as the HUD.
+    /// shared dark graphite theme.
     /// </summary>
     public sealed class GamePanels : MonoBehaviour
     {
         private static readonly Color OverlayColor = UITheme.Overlay;
         private static readonly Color WindowColor = UITheme.Paper;
         private static readonly Color RowColor = UITheme.PaperAlt;
-        private static readonly Color RowAltColor = UITheme.Cream;
+        private static readonly Color RowAltColor = UITheme.PaperDeep;
         private static readonly Color AccentColor = UITheme.Orange;
         private static readonly Color TextColor = UITheme.Ink;
         private static readonly Color MutedColor = UITheme.InkSoft;
@@ -97,6 +97,9 @@ namespace Farm3D.UI
         private readonly List<TextMeshProUGUI> _monthCells = new List<TextMeshProUGUI>();
         private readonly List<Image> _monthPanels = new List<Image>();
         private TextMeshProUGUI _calendarCrops;
+        private TextMeshProUGUI _calendarStatus;
+        private TextMeshProUGUI _environmentStatus;
+        private string _calendarNote = "Время идёт плавно: 1 игровой час = 2 реальные минуты.";
         private RectTransform _helpPage;
         private TextMeshProUGUI _helpText;
         private RectTransform _mapPage;
@@ -109,6 +112,10 @@ namespace Farm3D.UI
 
         public bool IsOpen => _overlay != null && _overlay.activeSelf;
         public GamePanel Current => _current;
+        public string EnvironmentStatusText =>
+            _environmentStatus != null ? _environmentStatus.text : string.Empty;
+        public bool EnvironmentControlsReady =>
+            _environmentStatus != null && _monthCells.Count == 12;
 
         public static GamePanels Create(Transform parent)
         {
@@ -245,7 +252,7 @@ namespace Farm3D.UI
             _footer = CreateText(
                 _window,
                 "Footer",
-                "B — магазин   J — рынок   K — календарь   M — карта   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
+                "B — магазин   J — рынок   K — время/погода   M — карта   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
                 13f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -262,7 +269,7 @@ namespace Farm3D.UI
                 case GamePanel.Market:
                     return "Рынок";
                 case GamePanel.Calendar:
-                    return "Календарь";
+                    return "Время";
                 case GamePanel.Map:
                     return "Карта";
                 case GamePanel.Saves:
@@ -283,7 +290,7 @@ namespace Farm3D.UI
                 case GamePanel.Market:
                     return "РЫНОК ЗЕРНА";
                 case GamePanel.Calendar:
-                    return "КАЛЕНДАРЬ";
+                    return "ВРЕМЯ, ПОГОДА И СЕЗОН";
                 case GamePanel.Map:
                     return "КАРТА ФЕРМЫ";
                 case GamePanel.Saves:
@@ -741,11 +748,11 @@ namespace Farm3D.UI
                 _calendarPage,
                 "Header",
                 string.Empty,
-                22f,
+                21f,
                 AccentColor,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(0f, 0f),
-                new Vector2(1320f, 36f));
+                new Vector2(1320f, 30f));
 
             for (int i = 0; i < 12; i++)
             {
@@ -756,8 +763,8 @@ namespace Farm3D.UI
                     new Vector2(0f, 1f),
                     new Vector2(0f, 1f),
                     new Vector2(0f, 1f),
-                    new Vector2((i % 4) * 330f, -56f - (i / 4) * 108f),
-                    new Vector2(310f, 96f),
+                    new Vector2((i % 4) * 330f, -34f - (i / 4) * 68f),
+                    new Vector2(310f, 60f),
                     RowColor);
 
                 _monthPanels.Add(cell.GetComponent<Image>());
@@ -765,21 +772,276 @@ namespace Farm3D.UI
                     cell,
                     "Text",
                     string.Empty,
-                    15f,
+                    13f,
                     TextColor,
                     TextAlignmentOptions.Center));
             }
+
+            CreateText(
+                _calendarPage,
+                "Environment Label",
+                "Управление средой",
+                15f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -242f),
+                new Vector2(300f, 20f));
+
+            CreateText(
+                _calendarPage,
+                "Time Label",
+                "Время",
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -268f),
+                new Vector2(70f, 30f));
+            BuildEnvironmentButton("Time Morning", "Утро 06", 78f, -268f, () => SetTimeOfDay(6f));
+            BuildEnvironmentButton("Time Noon", "День 12", 228f, -268f, () => SetTimeOfDay(12f));
+            BuildEnvironmentButton("Time Evening", "Вечер 18", 378f, -268f, () => SetTimeOfDay(18f));
+            BuildEnvironmentButton("Time Night", "Ночь 00", 528f, -268f, () => SetTimeOfDay(0f));
+
+            CreateText(
+                _calendarPage,
+                "Weather Label",
+                "Погода",
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -302f),
+                new Vector2(70f, 30f));
+            BuildEnvironmentButton("Weather Clear", "Ясно", 78f, -302f, () => SetWeather(FarmWeather.Clear));
+            BuildEnvironmentButton("Weather Cloudy", "Облачно", 218f, -302f, () => SetWeather(FarmWeather.Cloudy));
+            BuildEnvironmentButton("Weather Rain", "Дождь", 358f, -302f, () => SetWeather(FarmWeather.Rain));
+            BuildEnvironmentButton("Weather Fog", "Туман", 498f, -302f, () => SetWeather(FarmWeather.Fog));
+            BuildEnvironmentButton("Weather Snow", "Снег", 638f, -302f, () => SetWeather(FarmWeather.Snow));
+            BuildEnvironmentButton("Weather Auto", "Авто", 778f, -302f, UseAutomaticWeather);
+
+            CreateText(
+                _calendarPage,
+                "Season Label",
+                "Сезон",
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -336f),
+                new Vector2(70f, 30f));
+            BuildEnvironmentButton("Season Spring", "Весна", 78f, -336f, () => SetSeason(3));
+            BuildEnvironmentButton("Season Summer", "Лето", 228f, -336f, () => SetSeason(6));
+            BuildEnvironmentButton("Season Autumn", "Осень", 378f, -336f, () => SetSeason(9));
+            BuildEnvironmentButton("Season Winter", "Зима", 528f, -336f, () => SetSeason(12));
+
+            _environmentStatus = CreateText(
+                _calendarPage,
+                "Environment Status",
+                string.Empty,
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(690f, -336f),
+                new Vector2(630f, 30f),
+                true);
+
+            CreateButton(
+                _calendarPage,
+                "Plus Hour",
+                "+1 час (T)",
+                new Vector2(0f, -372f),
+                new Vector2(220f, 34f),
+                () => AdvanceTime(1));
+
+            CreateButton(
+                _calendarPage,
+                "Plus Day",
+                "+1 день (Y)",
+                new Vector2(240f, -372f),
+                new Vector2(220f, 34f),
+                () => AdvanceTime(24));
+
+            CreateButton(
+                _calendarPage,
+                "Skip Maturity",
+                "До созревания (N)",
+                new Vector2(480f, -372f),
+                new Vector2(290f, 34f),
+                () => SkipToMaturity());
+
+            _calendarStatus = CreateText(
+                _calendarPage,
+                "Status",
+                _calendarNote,
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(790f, -376f),
+                new Vector2(530f, 30f),
+                true);
 
             _calendarCrops = CreateText(
                 _calendarPage,
                 "Crops",
                 string.Empty,
-                16f,
+                15f,
                 TextColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -400f),
-                new Vector2(1320f, 240f),
+                new Vector2(0f, -410f),
+                new Vector2(1320f, 235f),
                 true);
+        }
+
+        private void BuildEnvironmentButton(
+            string name,
+            string label,
+            float x,
+            float y,
+            Action onClick)
+        {
+            CreateButton(
+                _calendarPage,
+                name,
+                label,
+                new Vector2(x, y),
+                new Vector2(132f, 30f),
+                onClick);
+        }
+
+        /// <summary>Sets the time of day from the environment panel.</summary>
+        public void SetTimeOfDay(float hour)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Clock == null)
+            {
+                return;
+            }
+
+            context.Clock.SetHour(hour);
+            context.Environment?.RefreshNow();
+            context.Fields?.RefreshVisuals();
+            _calendarNote = "Время: " + context.Clock.ClockText
+                            + " · " + context.Clock.TimeOfDayName + ".";
+            context.UI?.Hud?.RefreshNow();
+            RefreshCalendar();
+        }
+
+        /// <summary>Applies manual weather until automatic mode is selected.</summary>
+        public void SetWeather(FarmWeather weather)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Environment == null)
+            {
+                return;
+            }
+
+            context.Environment.SetWeather(weather);
+            _calendarNote = "Погода: " + context.Environment.WeatherName + " (вручную).";
+            context.UI?.Hud?.RefreshNow();
+            RefreshCalendar();
+        }
+
+        public void UseAutomaticWeather()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Environment == null)
+            {
+                return;
+            }
+
+            context.Environment.UseAutomaticWeather();
+            _calendarNote = "Погода снова по сезону и календарю.";
+            context.UI?.Hud?.RefreshNow();
+            RefreshCalendar();
+        }
+
+        /// <summary>Switches the season by jumping to a representative month.</summary>
+        public void SetSeason(int month)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Clock == null)
+            {
+                return;
+            }
+
+            context.Clock.SetMonth(month);
+            context.Environment?.RefreshNow();
+            context.Fields?.RefreshVisuals();
+            _calendarNote = "Сезон: " + context.Clock.SeasonName
+                            + " · " + GameClock.MonthTitleFor(context.Clock.Month) + ".";
+            context.UI?.Hud?.RefreshNow();
+            RefreshCalendar();
+        }
+
+        /// <summary>Advances the clock by a fixed number of hours from a button.</summary>
+        public void AdvanceTime(int hours)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Clock == null)
+            {
+                return;
+            }
+
+            context.Clock.AdvanceHours(Mathf.Max(1, hours));
+            _calendarNote = hours >= 24 ? "Время: +1 день" : "Время: +1 час";
+            context.Fields?.RefreshVisuals();
+            context.UI?.Hud?.RefreshNow();
+            RefreshCalendar();
+        }
+
+        /// <summary>
+        /// Fast-forwards the clock until the earliest sown crop matures. Winter
+        /// (growth factor 0) is skipped a day at a time, so the wait is bounded
+        /// by one year and never freezes the game.
+        /// </summary>
+        public int SkipToMaturity()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Clock == null || context.Fields == null)
+            {
+                return 0;
+            }
+
+            int total = 0;
+            int guard = 0;
+            int limit = 24 * 400;
+
+            while (guard < limit)
+            {
+                int remaining = context.Fields.HoursToNextMaturity();
+                if (remaining <= 0)
+                {
+                    break;
+                }
+
+                float factor = context.Clock.GrowthFactor;
+                int step = factor <= 0.001f
+                    ? 24
+                    : Mathf.Clamp(Mathf.CeilToInt(remaining / factor), 1, 24);
+
+                context.Clock.AdvanceHours(step);
+                total += step;
+                guard += step;
+            }
+
+            if (total > 0)
+            {
+                _calendarNote = "Пропущено " + total + " ч. до созревания.";
+            }
+            else
+            {
+                _calendarNote = context.Fields.HoursToNextMaturity() <= 0
+                    ? "Нет незрелых посевов."
+                    : "Рост остановлен: зима или погода.";
+            }
+
+            context.Fields.RefreshVisuals();
+            context.UI?.Hud?.RefreshNow();
+            context.UI?.Hud?.ShowToast(_calendarNote);
+
+            if (IsOpen && _current == GamePanel.Calendar)
+            {
+                RefreshCalendar();
+            }
+
+            return total;
         }
 
         private void RefreshCalendar()
@@ -835,8 +1097,23 @@ namespace Farm3D.UI
             builder.AppendLine();
             builder.Append("Один игровой час = ");
             builder.Append(Format.Decimal(clock.SecondsPerHour, 1));
-            builder.Append(" реальных секунд. T — +1 час, Y — +1 день.");
+            builder.Append(" реальных секунд. T — +1 час, Y — +1 день, N — до созревания.");
             _calendarCrops.text = builder.ToString();
+
+            if (_environmentStatus != null)
+            {
+                EnvironmentSystem environment = context.Environment;
+                _environmentStatus.text = environment != null
+                    ? "Погода: " + environment.WeatherName
+                      + (environment.WeatherOverrideActive ? " (вручную)" : " (авто)")
+                      + " · Сезон: " + clock.SeasonName
+                    : "Погода: — · Сезон: " + clock.SeasonName;
+            }
+
+            if (_calendarStatus != null)
+            {
+                _calendarStatus.text = _calendarNote;
+            }
         }
 
         private static string FormatMonths(int[] months)
@@ -893,24 +1170,24 @@ namespace Farm3D.UI
         private static string HelpContents()
         {
             var builder = new StringBuilder();
-            builder.AppendLine("<b><color=#9A5A1E>ПЕШКОМ</color></b>");
+            builder.AppendLine("<b><color=#E0A050>ПЕШКОМ</color></b>");
             builder.AppendLine("W A S D — ходьба, Shift — бег, Q/E — поворот камеры, C — вернуть камеру.");
             builder.AppendLine("F — сесть в технику / выйти / продать урожай / открыть магазин.");
             builder.AppendLine("H — заправить и отремонтировать технику рядом. 1–4 — ручные инструменты, ЛКМ — работа.");
-            builder.AppendLine("T — +1 час, Y — +1 день. Колесо — зум, средняя кнопка — панорама.");
+            builder.AppendLine("T — +1 час, Y — +1 день, N — до созревания. Колесо — зум, средняя кнопка — панорама.");
             builder.AppendLine();
-            builder.AppendLine("<b><color=#9A5A1E>ТЕХНИКА</color></b>");
+            builder.AppendLine("<b><color=#E0A050>ТЕХНИКА</color></b>");
             builder.AppendLine("W/S — газ и назад, A/D — руль, Space — опустить/поднять орудие или жатку.");
             builder.AppendLine("G — сцепить или отцепить ближайшее орудие/прицеп (сзади только одно).");
             builder.AppendLine("V — культура сеялки. Прицепы и орудия стоят на дворе — подъезжайте и жмите G.");
             builder.AppendLine("U — выгрузить бункер комбайна в прицеп, P — продать урожай из прицепа.");
             builder.AppendLine();
-            builder.AppendLine("<b><color=#9A5A1E>ЭКОНОМИКА И ИНТЕРФЕЙС</color></b>");
+            builder.AppendLine("<b><color=#E0A050>ЭКОНОМИКА И ИНТЕРФЕЙС</color></b>");
             builder.AppendLine("B — магазин техники, J — рынок, K — календарь, M — карта.");
             builder.AppendLine("F1 — помощь, F3 — сохранения, F5 — быстрое сохранение, F9 — быстрая загрузка.");
             builder.AppendLine("Esc — закрыть панель или открыть сохранения.");
             builder.AppendLine();
-            builder.AppendLine("<b><color=#9A5A1E>СОВЕТЫ</color></b>");
+            builder.AppendLine("<b><color=#E0A050>СОВЕТЫ</color></b>");
             builder.AppendLine("Стартовый набор техники уже выдан. Магазин добавляет вторые тракторы, комбайны,");
             builder.AppendLine("прицепы и орудия — это удобно для больших полей и параллельной работы.");
             builder.AppendLine("Цены на зерно меняются каждый игровой день. Продавайте на пике и следите за прогнозом.");
@@ -936,9 +1213,9 @@ namespace Farm3D.UI
                 _mapPage,
                 "Legend",
                 "СХЕМА\n\n"
-                + "<color=#9A5A1E>■</color> поля A–D\n"
+                + "<color=#E0A050>■</color> поля A–D\n"
                 + "<color=#705E3E>■</color> двор и постройки\n"
-                + "<color=#2F2B20>●</color> игрок\n"
+                + "<color=#F5F5F0>●</color> игрок\n"
                 + "<color=#B2493A>●</color> трактор\n"
                 + "<color=#3D6E9E>●</color> комбайн\n"
                 + "<color=#478443>●</color> прицеп\n"
@@ -1294,6 +1571,11 @@ namespace Farm3D.UI
                 return;
             }
 
+            if (context.UI != null && context.UI.Menu != null && context.UI.Menu.IsOpen)
+            {
+                return;
+            }
+
             if (IsOpen)
             {
                 if (Input.GetKeyDown(KeyCode.Escape))
@@ -1356,6 +1638,10 @@ namespace Farm3D.UI
             else if (Input.GetKeyDown(KeyCode.F9))
             {
                 context.SaveManager?.QuickLoad();
+            }
+            else if (Input.GetKeyDown(KeyCode.N))
+            {
+                SkipToMaturity();
             }
         }
 

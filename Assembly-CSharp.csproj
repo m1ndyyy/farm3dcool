@@ -75,14 +75,20 @@
     <Compile Include="Assets\Scripts\Core\NatureBuilder.cs" />
     <Compile Include="Assets\Scripts\Economy\ShopPoint.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldManager.cs" />
+    <Compile Include="Assets\Scripts\Core\MassBody.cs" />
+    <Compile Include="Assets\Scripts\Vehicles\MachineShove.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerFactory.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldCell.cs" />
     <Compile Include="Assets\Scripts\Core\GameClockRunner.cs" />
     <Compile Include="Assets\Scripts\Core\ModelLibrary.cs" />
     <Compile Include="Assets\Scripts\Economy\SellPoint.cs" />
+    <Compile Include="Assets\Scripts\Core\EnvironmentSystem.cs" />
     <Compile Include="Assets\Scripts\Core\Palette.cs" />
     <Compile Include="Assets\Scripts\Economy\Wallet.cs" />
+    <Compile Include="Assets\Scripts\Core\PhysicsMaterials.cs" />
+    <Compile Include="Assets\Scripts\Core\PreviewWorld.cs" />
     <Compile Include="Assets\Scripts\Core\Game.cs" />
+    <Compile Include="Assets\Scripts\UI\MainMenu.cs" />
     <Compile Include="Assets\Scripts\Economy\ShopSystem.cs" />
     <Compile Include="Assets\Scripts\Core\Format.cs" />
     <Compile Include="Assets\Scripts\Core\WorldLabel.cs" />
@@ -101,6 +107,7 @@
     <Compile Include="Assets\Scripts\Vehicles\VehicleController.cs" />
     <Compile Include="Assets\Scripts\Vehicles\TrailerController.cs" />
     <Compile Include="Assets\Scripts\Fields\CropVisualizer.cs" />
+    <Compile Include="Assets\Scripts\Core\PushUtility.cs" />
     <Compile Include="Assets\Scripts\Core\SaveManager.cs" />
     <Compile Include="Assets\Scripts\Core\GameContext.cs" />
     <Compile Include="Assets\Scripts\Vehicles\CombineHarvester.cs" />
@@ -111,6 +118,7 @@
     <Compile Include="Assets\Scripts\Economy\CargoHold.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldGrid.cs" />
     <Compile Include="Assets\Scripts\Core\SaveData.cs" />
+    <Compile Include="Assets\Scripts\Core\WorldBounds.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldTool.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldInteraction.cs" />
   </ItemGroup>

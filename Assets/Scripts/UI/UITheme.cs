@@ -5,27 +5,28 @@ using UnityEngine.UI;
 namespace Farm3D.UI
 {
     /// <summary>
-    /// Shared look of the farm UI: warm paper cards, rounded corners, a soft
-    /// drop shadow and a dark-green dashboard. Sprites are generated in code so
-    /// the Main scene stays empty and the project needs no extra art assets.
+    /// Shared look of the farm UI: dark graphite cards, rounded corners, a soft
+    /// drop shadow and amber accents. Sprites are generated in code so the
+    /// project needs no extra art assets; the editor preview builds the same UI
+    /// in the Main scene.
     /// </summary>
     public static class UITheme
     {
-        public static readonly Color Paper = new Color32(245, 235, 214, 246);
-        public static readonly Color PaperAlt = new Color32(236, 222, 194, 246);
-        public static readonly Color PaperDeep = new Color32(224, 207, 174, 246);
-        public static readonly Color Ink = new Color32(47, 43, 32, 255);
-        public static readonly Color InkSoft = new Color32(112, 101, 78, 255);
-        public static readonly Color GreenDark = new Color32(39, 56, 42, 242);
-        public static readonly Color Green = new Color32(72, 105, 62, 255);
-        public static readonly Color GreenLight = new Color32(111, 143, 86, 255);
-        public static readonly Color Orange = new Color32(201, 121, 47, 255);
-        public static readonly Color OrangeLight = new Color32(226, 157, 72, 255);
-        public static readonly Color Cream = new Color32(248, 240, 222, 255);
-        public static readonly Color CreamSoft = new Color32(218, 211, 188, 255);
-        public static readonly Color Good = new Color32(71, 132, 67, 255);
-        public static readonly Color Bad = new Color32(178, 73, 58, 255);
-        public static readonly Color Overlay = new Color32(23, 30, 23, 196);
+        public static readonly Color Paper = new Color32(25, 31, 27, 248);
+        public static readonly Color PaperAlt = new Color32(31, 39, 34, 248);
+        public static readonly Color PaperDeep = new Color32(42, 52, 45, 255);
+        public static readonly Color Ink = new Color32(232, 237, 230, 255);
+        public static readonly Color InkSoft = new Color32(158, 176, 161, 255);
+        public static readonly Color GreenDark = new Color32(15, 21, 18, 248);
+        public static readonly Color Green = new Color32(64, 118, 76, 255);
+        public static readonly Color GreenLight = new Color32(111, 175, 118, 255);
+        public static readonly Color Orange = new Color32(208, 138, 62, 255);
+        public static readonly Color OrangeLight = new Color32(240, 176, 90, 255);
+        public static readonly Color Cream = new Color32(242, 244, 239, 255);
+        public static readonly Color CreamSoft = new Color32(185, 198, 186, 255);
+        public static readonly Color Good = new Color32(88, 164, 92, 255);
+        public static readonly Color Bad = new Color32(201, 88, 75, 255);
+        public static readonly Color Overlay = new Color32(4, 7, 5, 218);
         public static readonly Color Transparent = new Color(0f, 0f, 0f, 0f);
 
         private static Sprite _rounded;
@@ -67,7 +68,7 @@ namespace Farm3D.UI
                 shadowEffect = image.gameObject.AddComponent<Shadow>();
             }
 
-            shadowEffect.effectColor = new Color(0.08f, 0.10f, 0.06f, 0.24f);
+            shadowEffect.effectColor = new Color(0f, 0f, 0f, 0.55f);
             shadowEffect.effectDistance = new Vector2(0f, -3f);
             shadowEffect.useGraphicAlpha = true;
         }

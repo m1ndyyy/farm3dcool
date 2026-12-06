@@ -90,6 +90,7 @@ namespace Farm3D.Editor
             CapturePanel(panels, GamePanel.Market, camera, renderTexture, "Screenshots/stage5_market.png");
             CapturePanel(panels, GamePanel.Saves, camera, renderTexture, "Screenshots/stage5_saves.png");
             CapturePanel(panels, GamePanel.Map, camera, renderTexture, "Screenshots/stage5_map.png");
+            CapturePanel(panels, GamePanel.Calendar, camera, renderTexture, "Screenshots/stage5_time.png");
             panels.Close();
 
             CaptureHud(context, camera, renderTexture, "Screenshots/stage5_hud.png");

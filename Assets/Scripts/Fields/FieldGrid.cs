@@ -460,6 +460,41 @@ namespace Farm3D.Fields
             return count;
         }
 
+        /// <summary>
+        /// Effective growth hours until the earliest sown cell matures. Returns 0
+        /// when there is nothing to wait for.
+        /// </summary>
+        public int HoursToMaturity()
+        {
+            int best = int.MaxValue;
+
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                FieldCell cell = _cells[i];
+                if (cell.Soil != SoilState.Sown
+                    || string.IsNullOrEmpty(cell.CropId)
+                    || cell.GrowthStage >= GrowthStages - 1)
+                {
+                    continue;
+                }
+
+                CropDefinition crop = _crops.Get(cell.CropId);
+                if (crop == null)
+                {
+                    continue;
+                }
+
+                float remaining = crop.GrowthHours - cell.GrowthHours;
+                int hours = Mathf.Max(1, Mathf.CeilToInt(remaining));
+                if (hours < best)
+                {
+                    best = hours;
+                }
+            }
+
+            return best == int.MaxValue ? 0 : best;
+        }
+
         public float GetYield(FieldCell cell, CropDefinition crop)
         {
             float baseLiters = crop.YieldPerCell(CellSize);

@@ -1,18 +1,37 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 18712)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 2740)
-VBCSCompiler prewarm took 8.44 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 21876)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 22316)
+VBCSCompiler prewarm took 14.02 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
-[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-02T04:34:26Z
-[Licensing::Module] Successfully launched the LicensingClient (PId: 36572)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-02T04:34:26.652355Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 36572, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+Date: 2026-12-06T15:22:14Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 10064)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-06T15:22:14.9136077Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 10064, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              9781299a1b7440e999861300b6aa7674
+  Correlation Id:          7efa02e091355dddd628909c05a08df5
+  External correlation Id: 4640997282151174747
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.15s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-06T15:22:15.118255Z"
+[Licensing::Module] Connected to LicensingClient (PId: 10064, launch time: 0.04, total connection time: 0.24s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.29s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
@@ -21,7 +40,7 @@ C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
 -projectPath
 C:\kawwi\farm3dclod
 -executeMethod
-Farm3D.Editor.WheelProbe.Run
+Farm3D.Editor.WheelProbe.Capture
 -logFile
 C:\kawwi\farm3dclod\probe_log.txt
 Successfully changed project path to: C:\kawwi\farm3dclod
@@ -64,45 +83,18 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [33412]  Target information:
+Player connection [19752]  Target information:
 
-Player connection [33412]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1754985724 [EditorId] 1754985724 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19752]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1500547440 [EditorId] 1500547440 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [33412]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1754985724 [EditorId] 1754985724 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [19752]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1500547440 [EditorId] 1500547440 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [33412] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [33412] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [19752] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [19752] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              82def231956b468387aa24cba2222dae
-  Correlation Id:          356349d5e74ecaa71450138eb3a0be68
-  External correlation Id: 7756474941318541396
-  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.24s, handshake: 0.05s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-02T04:34:26.9441941Z"
-[Licensing::Module] Connected to LicensingClient (PId: 36572, launch time: 0.04, total connection time: 0.33s)
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 10170896072857-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.37s
-Initialising UDS system complete:
-  - System type: Client
-  - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
-  - Shared memory size: 1073741824
-  - Command buffer id: 1052576
-  - Command buffer size: 8192
-  - Hashmap size: 4194304
-  - Service connected: false
-[Package Manager] Connected to IPC stream "Upm-7176" after 0.2 seconds.
+[Package Manager] Connected to IPC stream "Upm-54160" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
@@ -131,7 +123,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56176
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56160
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -139,30 +131,30 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001272 seconds.
+Registered in 0.001570 seconds.
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.514 seconds
-Domain Reload Profiling: 927ms
-	BeginReloadAssembly (108ms)
-		CreateAndSetChildDomain (27ms)
-	RebuildCommonClasses (3ms)
-	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (52ms)
-	LoadAllAssembliesAndSetupDomain (238ms)
-		LoadAssemblies (80ms)
-		TypeCache.Refresh (162ms)
-			TypeCache.ScanAssembly (152ms)
+- Finished resetting the current domain, in  0.606 seconds
+Domain Reload Profiling: 1130ms
+	BeginReloadAssembly (140ms)
+		CreateAndSetChildDomain (26ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (51ms)
+	LoadAllAssembliesAndSetupDomain (316ms)
+		LoadAssemblies (112ms)
+		TypeCache.Refresh (233ms)
+			TypeCache.ScanAssembly (217ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (514ms)
+	FinalizeReload (607ms)
 		SetupLoadedEditorAssemblies (0ms)
 			InitializePlatformSupportModulesInManaged (3ms)
-			BeforeProcessingInitializeOnLoad (90ms)
-			ProcessInitializeOnLoadAttributes (94ms)
-			ProcessInitializeOnLoadMethodAttributes (185ms)
+			BeforeProcessingInitializeOnLoad (103ms)
+			ProcessInitializeOnLoadAttributes (124ms)
+			ProcessInitializeOnLoadMethodAttributes (221ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
 [Package Manager] Restoring resolved packages state from cache
@@ -219,10 +211,30 @@ Application.AssetDatabase Initial Refresh Start
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 0s482ms
-[255/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+ExitCode: 4 Duration: 0s731ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[254/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[255/287    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+*** Tundra requires additional run (0.70 seconds), 2 items updated, 253 evaluated
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: C:/kawwi/farm3dclod
+ExitCode: 0 Duration: 0s315ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: C:/kawwi/farm3dclod
+ExitCode: 0 Duration: 0s926ms
+Finished compiling graph: 290 nodes, 2864 flattened edges (2642 ToBuild, 24 ToUse), maximum node priority 167
+[220/287    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp
+[254/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[279/287    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
+[280/287    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with 148 defines and 294 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[281/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[282/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
 [283/287    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
-Assets\Scripts\Editor\MainSceneBuilder.cs(373,40): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
 [284/287    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 307 references
 
@@ -231,95 +243,101 @@ processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 1 processor(s) skipped this assembly
 [285/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
 [286/287    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
-*** Tundra build success (0.46 seconds), 5 items updated, 287 evaluated
-Total cache size 11939296
-Total cache size after purge 11939296, took 00:00:00.0187463
-Assets\Scripts\Editor\MainSceneBuilder.cs(373,40): warning CS0252: Possible unintended reference comparison; to get a value comparison, cast the left hand side to type 'Object'
-AssetDatabase: script compilation time: 0.787109s
+*** Tundra build success (0.91 seconds), 10 items updated, 287 evaluated
+AssetDatabase: script compilation time: 2.357541s
+Total cache size 15418576
+Total cache size after purge 15418576, took 00:00:00.0363372
 Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.339 seconds
-Domain Reload Profiling: 717ms
-	BeginReloadAssembly (165ms)
-		DisableScriptedObjects (15ms)
-		CreateAndSetChildDomain (44ms)
-	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (166ms)
-		LoadAssemblies (139ms)
-		TypeCache.Refresh (14ms)
-			TypeCache.ScanAssembly (10ms)
-		AnalyzeDomain (8ms)
-			BuildScriptInfoCaches (7ms)
-	FinalizeReload (340ms)
+- Finished resetting the current domain, in  0.471 seconds
+Domain Reload Profiling: 1009ms
+	BeginReloadAssembly (259ms)
+		DisableScriptedObjects (17ms)
+		CreateAndSetChildDomain (63ms)
+	RebuildCommonClasses (8ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (33ms)
+	LoadAllAssembliesAndSetupDomain (225ms)
+		LoadAssemblies (231ms)
+		TypeCache.Refresh (15ms)
+			TypeCache.ScanAssembly (11ms)
+		AnalyzeDomain (14ms)
+			BuildScriptInfoCaches (10ms)
+	FinalizeReload (473ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (75ms)
-			ProcessInitializeOnLoadAttributes (61ms)
-			ProcessInitializeOnLoadMethodAttributes (41ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (87ms)
+			ProcessInitializeOnLoadAttributes (75ms)
+			ProcessInitializeOnLoadMethodAttributes (42ms)
 			AfterProcessingInitializeOnLoad (5ms)
-		AwakeInstancesAfterBackupRestoration (22ms)
+		AwakeInstancesAfterBackupRestoration (33ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: 9ccdb39d7943bb64898a160f3f22aa5d - Path: Assets/Resources/Data/economy.json' with importer (TextScriptImporter)
+Imported 'GUID: 9ccdb39d7943bb64898a160f3f22aa5d' -> (Import Result ID: '57ed28d6780b45159ff107a48b6fd05a') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=161f7832a5f7521669262bc315e06d7f DependenciesID=afe9bd1083cb45b3438cf7371552f7d3 StaticDependenciesID=69dc5807ff891c50c27c4486a70e4480 
 
-Asset Pipeline Refresh (id=6fe97ebc8066e8e4493eb6c00d19ea7b): Total: 1.707 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=a7a3d78a967ff6e46996e10ae1b74ed4): Total: 3.781 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
-		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=449 ms
-		Asset DB Callback time: managed=47 ms, native=13 ms
-		Scripting: domain reloads=1, domain reload time=397 ms, compile time=789 ms, other=9 ms
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=1 ms, native=647 ms
+		Asset DB Callback time: managed=164 ms, native=9 ms
+		Scripting: domain reloads=1, domain reload time=585 ms, compile time=2361 ms, other=11 ms
 		Project Asset Count: scripts=292, non-scripts=159
-		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Asset File Changes: new=1, changed=9, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 11.042ms
-	ApplyChangesToAssetFolders: 0.340ms
-	Scan: 19.870ms
-	Collect global state as custom dependencies: 5.295ms
-	OnSourceAssetsModified: 0.459ms
-	CategorizeScriptCompilationAssets: 4.266ms
-	ProcessAssetsWithTransientArtifactChanges: 7.831ms
-	CategorizeAssets: 1.999ms
-	CompileScripts: 789.221ms
-	ImportOutOfDateAssets: 344.666ms (340.675ms without children)
-		UnloadImportedAssets: 0.907ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.056ms
-		ImportSchedulerStart: 3.026ms
-	PostProcessAllAssets: 47.982ms
-		VCAutoAddAssetPostprocess 0.595ms
-		MonoPostProcessAllAssets: 47.088ms
-			AssetPostprocessor.OnPostprocessAllAssets 15.235ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.698ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.717ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.892ms
-			SyncVS.PostprocessSyncProject 2.536ms
-			AssetChangedListener.OnPostprocessAllAssets 1.442ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.054ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.641ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.582ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 0.431ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.388ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.213ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.199ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.191ms
-			AssetEvents.OnPostprocessAllAssets 0.167ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.157ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.118ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.116ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.104ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.098ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.090ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.077ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.053ms
-	PostAssetChangesProfiler: 2.233ms
-	UnloadStreamsBegin: 0.951ms
-	Untracked: 468.162ms
+	InvokePackagesCallback: 8.426ms
+	ApplyChangesToAssetFolders: 0.491ms
+	Scan: 43.177ms
+	Collect global state as custom dependencies: 8.934ms
+	OnSourceAssetsModified: 0.717ms
+	CategorizeScriptCompilationAssets: 8.003ms
+	ProcessAssetsWithTransientArtifactChanges: 9.289ms
+	CategorizeAssets: 2.464ms
+	CompileScripts: 2361.380ms
+	ImportOutOfDateAssets: 493.836ms (473.567ms without children)
+		ImportManagerImport: 11.201ms (1.159ms without children)
+		UnloadImportedAssets: 1.513ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.068ms
+		ImportSchedulerStart: 7.478ms
+	PostProcessAllAssets: 164.996ms
+		VCAutoAddAssetPostprocess 0.840ms
+		VersionControlSettings.HiddenFilePostprocess 0.096ms
+		PostProcessCallbackCreateDeferredMaterials 0.077ms
+		MonoPostProcessAllAssets: 162.992ms
+			SyncVS.PostprocessSyncProject 103.031ms
+			AssetPostprocessor.OnPostprocessAllAssets 16.293ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 10.201ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 8.865ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.980ms
+			AssetChangedListener.OnPostprocessAllAssets 1.532ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.029ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.964ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.957ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.737ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.601ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.394ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.274ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.262ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.246ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.227ms
+			AssetEvents.OnPostprocessAllAssets 0.195ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.172ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.162ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.159ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.136ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.087ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.080ms
+	PostAssetChangesProfiler: 1.577ms
+	UnloadStreamsBegin: 1.073ms
+	PersistCurrentRevisions: 0.230ms
+	Untracked: 671.346ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.248ms
+Scanning for USB devices : 2.168ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
@@ -364,10 +382,10 @@ GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
-Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 957 unused Assets / (1.9 MB). Loaded Objects now: 1676.
-Memory consumption went from 235.4 MB to 233.5 MB.
-Total: 4.026700 ms (FindLiveObjects: 0.130800 ms CreateObjectMapping: 0.020700 ms MarkObjects: 3.345200 ms  DeleteObjects: 0.438200 ms)
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 948 unused Assets / (0.8 MB). Loaded Objects now: 1706.
+Memory consumption went from 239.0 MB to 238.2 MB.
+Total: 4.251800 ms (FindLiveObjects: 0.139400 ms CreateObjectMapping: 0.022400 ms MarkObjects: 3.719400 ms  DeleteObjects: 0.277500 ms)
 
 GetVirtualKey: Could not map char: n (110) to any virtual key
 GetVirtualKey: Could not map char: o (111) to any virtual key
@@ -410,104 +428,155 @@ GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
 Opening scene 'Assets/Scenes/Main.unity'
-Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            0.543 ms
-	Integration:            4.125 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.009 ms
-	Total Operation Time:   4.677 ms
-Unloading 1 unused Assets / (Unknown). Loaded Objects now: 1681.
-Memory consumption went from 233.3 MB to 233.3 MB.
-Total: 3.422600 ms (FindLiveObjects: 0.111700 ms CreateObjectMapping: 0.013900 ms MarkObjects: 3.191900 ms  DeleteObjects: 0.009400 ms)
+	Deserialize:            0.672 ms
+	Integration:            5.502 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   6.187 ms
+Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 1710.
+Memory consumption went from 237.2 MB to 237.2 MB.
+Total: 3.831700 ms (FindLiveObjects: 0.142000 ms CreateObjectMapping: 0.018500 ms MarkObjects: 3.547900 ms  DeleteObjects: 0.018600 ms)
 
-FARM3D_PROBE
-Tractor visual=Tractor Visual localRot=(0.00, 0.00, 0.00) worldRot=(0.00, 0.00, 0.00)
-Tractor wheels=4
-Combine visual=Combine Visual localRot=(270.02, 0.00, 0.00) worldRot=(270.02, 0.00, 0.00)
-Combine wheels=4
-Trailer visual=Trailer Visual localRot=(270.02, 0.00, 0.00)
-Trailer wheels=4
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:ApplySeasonColors () (at Assets/Scripts/Core/EnvironmentSystem.cs:246)
+Farm3D.Core.EnvironmentSystem:ApplyLighting () (at Assets/Scripts/Core/EnvironmentSystem.cs:211)
+Farm3D.Core.EnvironmentSystem:Tick (single) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.EnvironmentSystem:RefreshNow () (at Assets/Scripts/Core/EnvironmentSystem.cs:74)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:63)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:50)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:107)
+Farm3D.Editor.WheelProbe:Capture () (at Assets/Scripts/Editor/WheelProbe.cs:17)
+
+[Assets/Scripts/Core/Game.cs line 107]
+
+FARM3D_PROBE trailer attached=True tractorSpeed=1,40 trailerWheels=4 trailerSpin=52,3 tractorSpin=47,2
+FARM3D_PROBE trailer visual=Trailer Visual localEuler=(270.02, 0.00, 0.00)
+FARM3D_PROBE trailer wheel0 vehicleLocal=(-1.13, 0.46, -1.70) localEuler=(52.31, 0.00, 0.00) spin=(52.31, 0.00, 0.00)
+FARM3D_PROBE trailer wheel1 vehicleLocal=(1.13, 0.46, -1.70) localEuler=(52.31, 0.00, 0.00) spin=(52.31, 0.00, 0.00)
+FARM3D_PROBE trailer wheel2 vehicleLocal=(-1.13, 0.46, -4.20) localEuler=(52.31, 0.00, 0.00) spin=(52.31, 0.00, 0.00)
+FARM3D_PROBE trailer wheel3 vehicleLocal=(1.13, 0.46, -4.20) localEuler=(52.31, 0.00, 0.00) spin=(52.31, 0.00, 0.00)
+FARM3D_PROBE trailer mesh=Trailer (Wheels Split) submeshes=5 bounds=Center: (0.00, 2.69, 1.00), Extents: (1.29, 2.71, 1.00)
+FARM3D_PROBE trailer   sub=0 mat=Dark Metal tris=24
+FARM3D_PROBE trailer   sub=1 mat=Metal tris=24
+FARM3D_PROBE trailer   sub=2 mat=Paint Red tris=48
+FARM3D_PROBE trailer   sub=3 mat=Paint Yellow tris=160
+FARM3D_PROBE trailer   sub=4 mat=Tire tris=0
+FARM3D_PROBE trailer mesh=Trailer (Wheels Split) Wheel 0 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.15, 0.46, 0.46)
+FARM3D_PROBE trailer   sub=0 mat=Tire tris=44
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Trailer (Wheels Split) Wheel 1 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.15, 0.46, 0.46)
+FARM3D_PROBE trailer   sub=0 mat=Tire tris=44
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Trailer (Wheels Split) Wheel 2 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.15, 0.46, 0.46)
+FARM3D_PROBE trailer   sub=0 mat=Tire tris=44
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Trailer (Wheels Split) Wheel 3 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.15, 0.46, 0.46)
+FARM3D_PROBE trailer   sub=0 mat=Tire tris=44
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE trailer   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE trailer marker topBefore=(0.87, 0.93, -72.84) topAfter=(0.87, 0.89, -72.66) topDelta=(0.00, -0.04, 0.18) forwardDot=0,176 spin=52,3->78,5
+FARM3D_PROBE combine speed=1,10 steer=1,00 wheelCount=4 front=2 rear=2 spinFront=14,0 spinRear=22,9 steerFront=0,0 steerRear=26,0
+FARM3D_PROBE combine visual=Combine Visual localEuler=(270.02, 0.00, 0.00)
+FARM3D_PROBE combine wheel0 vehicleLocal=(-1.50, 0.90, 1.00) localEuler=(14.01, 0.00, 0.00) spin=(14.01, 0.00, 0.00)
+FARM3D_PROBE combine wheel1 vehicleLocal=(1.50, 0.90, 1.00) localEuler=(14.01, 0.00, 0.00) spin=(14.01, 0.00, 0.00)
+FARM3D_PROBE combine wheel2 vehicleLocal=(-1.20, 0.55, -2.50) localEuler=(20.49, 10.50, 27.90) spin=(20.49, 10.50, 27.90)
+FARM3D_PROBE combine wheel3 vehicleLocal=(1.20, 0.55, -2.50) localEuler=(20.49, 10.50, 27.90) spin=(20.49, 10.50, 27.90)
+FARM3D_PROBE combine mesh=CombineBody (Wheels Split) submeshes=6 bounds=Center: (-0.41, 0.50, 1.59), Extents: (2.20, 2.90, 1.59)
+FARM3D_PROBE combine   sub=0 mat=Dark Metal tris=52
+FARM3D_PROBE combine   sub=1 mat=Paint Green tris=36
+FARM3D_PROBE combine   sub=2 mat=Glass tris=36
+FARM3D_PROBE combine   sub=3 mat=Paint Yellow tris=96
+FARM3D_PROBE combine   sub=4 mat=Metal tris=36
+FARM3D_PROBE combine   sub=5 mat=Tire tris=0
+FARM3D_PROBE combine mesh=CombineBody (Wheels Split) Wheel 0 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.28, 0.90, 0.90)
+FARM3D_PROBE combine   sub=0 mat=Tire tris=44
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=CombineBody (Wheels Split) Wheel 1 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.28, 0.90, 0.90)
+FARM3D_PROBE combine   sub=0 mat=Tire tris=44
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=CombineBody (Wheels Split) Wheel 2 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.20, 0.55, 0.52)
+FARM3D_PROBE combine   sub=0 mat=Tire tris=36
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=CombineBody (Wheels Split) Wheel 3 submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.20, 0.55, 0.52)
+FARM3D_PROBE combine   sub=0 mat=Tire tris=36
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=Cube submeshes=1 bounds=Center: (0.00, 0.00, 0.00), Extents: (0.50, 0.50, 0.50)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine mesh=CombineHeader submeshes=4 bounds=Center: (0.00, -3.03, 0.93), Extents: (3.08, 0.98, 0.63)
+FARM3D_PROBE combine   sub=0 mat=Paint Yellow tris=12
+FARM3D_PROBE combine   sub=1 mat=Paint Green tris=24
+FARM3D_PROBE combine   sub=2 mat=Metal tris=36
+FARM3D_PROBE combine   sub=3 mat=Dark Metal tris=24
+FARM3D_PROBE combine marker topBefore=(-9.41, 1.35, -68.72) topAfter=(-9.41, 1.35, -68.68) topDelta=(0.00, 0.00, 0.05) forwardDot=0,049 spin=14,0->21,0
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:34)
+Farm3D.Editor.WheelProbe:Capture () (at Assets/Scripts/Editor/WheelProbe.cs:84)
 
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 34)
+(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 84)
 
-FARM3D_PROBE Screenshots/wheel_probe_tractor.png
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:CaptureView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/WheelProbe.cs:181)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:49)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 181)
-
-FARM3D_PROBE tractorSpin=358,435 steer=18,2 speed=33,10937
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:54)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 54)
-
-FARM3D_PROBE Screenshots/wheel_probe_hitch.png
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:CaptureView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/WheelProbe.cs:181)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:62)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 181)
-
-FARM3D_PROBE Screenshots/wheel_probe_combine.png
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:CaptureView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/WheelProbe.cs:181)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:83)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 181)
-
-FARM3D_PROBE combineWheels=4 steer=20,8 speed=18,35625
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:88)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 88)
-
-FARM3D_PROBE_OK
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.WheelProbe:Run () (at Assets/Scripts/Editor/WheelProbe.cs:95)
-
-(Filename: Assets/Scripts/Editor/WheelProbe.cs Line: 95)
-
-Worker ready: AssetImportWorkerHW0 0
 Batchmode quit successfully invoked - shutting down!
 Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -521,9 +590,19 @@ UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 
 (Filename: ./Library/PackageCache/com.unity.ugui@e13c0366db78/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
 
+Curl error 42: Callback aborted
 Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
-Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '7d91fcd6a3fd5f1691040129fb064423') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=0c953b050db949545d70807412718079 StaticDependenciesID=fdbe4107e71c2e556556d22cfa98c2d4 
-Asset Pipeline Refresh (id=55a119650034352449e72db6a3d7ff11): Total: 0.020 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '3057e57f1e72895bebeb43a61629ad46') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=a2cbffb50279081588db51d5a7981254 StaticDependenciesID=a3440ac3cdb7c2778cf30ab90b0818c7 
+Asset Pipeline Refresh (id=a9b0b54a167e6e8448c5264008655407): Total: 0.018 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:234)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
+
+[Assets/Scripts/Core/Game.cs line 234]
+
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -531,10 +610,8 @@ Input Polling Thread exited.
 Input System module state changed to: Shutdown.
 [Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
 [Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
-Lingering sessions upon destruction of worker manager
 Unity Data Store service was successfully shut down
 UDS shutting down local client system
-Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed

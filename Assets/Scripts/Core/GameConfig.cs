@@ -16,7 +16,7 @@ namespace Farm3D.Core
         public float MarketDailyDrift = 0.03f;
         public float SeedCostMultiplier = 1f;
         public float FertilizerCostPerCell = 0.75f;
-        public float SecondsPerHour = 10f;
+        public float SecondsPerHour = 120f;
         public int DaysPerMonth = 30;
         public int StartYear = 1;
         public int StartMonth = 3;

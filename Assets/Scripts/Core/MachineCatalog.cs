@@ -26,6 +26,7 @@ namespace Farm3D.Core
         public float FuelCapacityL;
         public float FuelL;
         public float CapacityL;
+        public float MassKg;
         public int Operation;
         public float WorkingWidth;
         public float WorkOffset;
@@ -36,6 +37,16 @@ namespace Farm3D.Core
         public bool IsTrailer => string.Equals(Category, "Trailer", StringComparison.OrdinalIgnoreCase);
         public bool IsImplement => string.Equals(Category, "Implement", StringComparison.OrdinalIgnoreCase);
         public bool IsVehicle => IsTractor || IsCombine;
+
+        public float EffectiveMassKg => MassKg > 0f
+            ? MassKg
+            : IsCombine
+                ? 12000f
+                : IsTractor
+                    ? 4500f
+                    : IsTrailer
+                        ? 3200f
+                        : 700f;
 
         public FieldOperation ImplementOperation =>
             (FieldOperation)Mathf.Clamp(Operation, 0, 3);
@@ -146,6 +157,11 @@ namespace Farm3D.Core
                 definition.FuelCapacityL = Mathf.Max(0f, definition.FuelCapacityL);
                 definition.FuelL = Mathf.Clamp(definition.FuelL, 0f, definition.FuelCapacityL);
                 definition.CapacityL = Mathf.Max(0f, definition.CapacityL);
+                if (definition.MassKg <= 0f)
+                {
+                    definition.MassKg = definition.EffectiveMassKg;
+                }
+
                 definition.WorkingWidth = Mathf.Max(0.5f, definition.WorkingWidth);
                 definition.WorkOffset = Mathf.Max(0f, definition.WorkOffset);
             }

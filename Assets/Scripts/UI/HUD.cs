@@ -10,8 +10,8 @@ using UnityEngine.UI;
 namespace Farm3D.UI
 {
     /// <summary>
-    /// Warm paper HUD: farm status, context action, on-foot tool card and a
-    /// dark-green vehicle dashboard with a live speedometer, fuel and wear.
+    /// Dark dashboard HUD: farm status, context action, on-foot tool card and
+    /// a graphite vehicle dashboard with a live speedometer, fuel and wear.
     /// All values are read from the live game systems.
     /// </summary>
     public sealed class HUD : MonoBehaviour
@@ -20,8 +20,6 @@ namespace Farm3D.UI
         private TextMeshProUGUI _date;
         private TextMeshProUGUI _weather;
         private TextMeshProUGUI _cargo;
-        private TextMeshProUGUI _coords;
-        private TextMeshProUGUI _fps;
         private TextMeshProUGUI _stage;
         private TextMeshProUGUI _tool;
         private TextMeshProUGUI _context;
@@ -39,7 +37,6 @@ namespace Farm3D.UI
         private TextMeshProUGUI _fuelText;
         private TextMeshProUGUI _wearText;
         private TextMeshProUGUI _vehicleDetails;
-        private RectTransform _speedNeedle;
         private Image _speedBar;
         private Image _fuelBar;
         private Image _wearBar;
@@ -88,7 +85,7 @@ namespace Farm3D.UI
                 new Vector2(0f, 1f),
                 new Vector2(0f, 1f),
                 new Vector2(24f, -24f),
-                new Vector2(430f, 226f),
+                new Vector2(430f, 214f),
                 UITheme.Paper);
 
             CreatePanel(
@@ -161,7 +158,7 @@ namespace Farm3D.UI
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -152f),
                 new Vector2(-36f, 1f),
-                new Color(0.47f, 0.41f, 0.31f, 0.18f),
+                new Color(1f, 1f, 1f, 0.09f),
                 false,
                 false);
 
@@ -175,26 +172,6 @@ namespace Farm3D.UI
                 new Vector2(18f, -160f),
                 new Vector2(394f, 40f),
                 true);
-
-            _coords = CreateText(
-                card,
-                "Coords",
-                "X 0.0   Z 0.0",
-                10.5f,
-                UITheme.InkSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(18f, -202f),
-                new Vector2(200f, 16f));
-
-            _fps = CreateText(
-                card,
-                "FPS",
-                "60 FPS",
-                10.5f,
-                UITheme.InkSoft,
-                TextAlignmentOptions.TopRight,
-                new Vector2(230f, -202f),
-                new Vector2(182f, 16f));
         }
 
         private void BuildStageBadge()
@@ -239,7 +216,7 @@ namespace Farm3D.UI
                 new Vector2(1f, 1f),
                 new Vector2(-24f, -70f),
                 new Vector2(306f, 30f),
-                new Color(0.98f, 0.94f, 0.85f, 0.82f));
+                new Color(0.08f, 0.12f, 0.09f, 0.88f));
 
             CreateStretchText(
                 help,
@@ -338,7 +315,7 @@ namespace Farm3D.UI
                 new Vector2(0.5f, 1f),
                 new Vector2(0f, -94f),
                 new Vector2(-36f, 1f),
-                new Color(0.47f, 0.41f, 0.31f, 0.16f),
+                new Color(1f, 1f, 1f, 0.08f),
                 false,
                 false);
 
@@ -421,10 +398,8 @@ namespace Farm3D.UI
                 "Speed Bar",
                 new Vector2(18f, -168f),
                 new Vector2(394f, 7f),
-                new Color(0.98f, 0.94f, 0.85f, 0.20f),
+                new Color(0.98f, 0.94f, 0.85f, 0.14f),
                 UITheme.Orange);
-
-            BuildSpeedDial();
 
             CreateText(
                 _driveCard,
@@ -441,7 +416,7 @@ namespace Farm3D.UI
                 "Fuel Bar",
                 new Vector2(92f, -188f),
                 new Vector2(320f, 6f),
-                new Color(0.98f, 0.94f, 0.85f, 0.16f),
+                new Color(0.98f, 0.94f, 0.85f, 0.10f),
                 UITheme.GreenLight);
 
             _fuelText = CreateText(
@@ -469,7 +444,7 @@ namespace Farm3D.UI
                 "Wear Bar",
                 new Vector2(92f, -208f),
                 new Vector2(320f, 6f),
-                new Color(0.98f, 0.94f, 0.85f, 0.16f),
+                new Color(0.98f, 0.94f, 0.85f, 0.10f),
                 UITheme.GreenLight);
 
             _wearText = CreateText(
@@ -496,85 +471,6 @@ namespace Farm3D.UI
             _driveCard.gameObject.SetActive(false);
         }
 
-        private void BuildSpeedDial()
-        {
-            RectTransform dial = CreatePanel(
-                _driveCard,
-                "Speed Dial",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(306f, -34f),
-                new Vector2(112f, 112f),
-                new Color(0.98f, 0.94f, 0.85f, 0.06f),
-                true,
-                false);
-            Image dialImage = dial.GetComponent<Image>();
-            if (dialImage != null)
-            {
-                dialImage.sprite = UITheme.SoftDot;
-                dialImage.type = Image.Type.Simple;
-            }
-
-            for (int i = 0; i <= 10; i++)
-            {
-                float t = i / 10f;
-                float angle = Mathf.Lerp(-120f, 120f, t);
-                float radians = angle * Mathf.Deg2Rad;
-                bool major = i % 5 == 0;
-                Image tick = UITheme.CreateImage(
-                    dial,
-                    "Tick " + i,
-                    new Vector2(0.5f, 0.5f),
-                    new Vector2(0.5f, 0.5f),
-                    new Vector2(0.5f, 0f),
-                    new Vector2(Mathf.Sin(radians), Mathf.Cos(radians)) * 47f,
-                    new Vector2(major ? 2.5f : 1.5f, major ? 9f : 5f),
-                    major ? UITheme.OrangeLight : new Color(0.98f, 0.94f, 0.85f, 0.5f),
-                    true,
-                    false);
-                tick.raycastTarget = false;
-                tick.rectTransform.localEulerAngles = new Vector3(0f, 0f, -angle);
-            }
-
-            var needleGo = new GameObject("Needle Pivot", typeof(RectTransform));
-            var needlePivot = needleGo.GetComponent<RectTransform>();
-            needlePivot.SetParent(dial, false);
-            needlePivot.anchorMin = new Vector2(0.5f, 0.5f);
-            needlePivot.anchorMax = new Vector2(0.5f, 0.5f);
-            needlePivot.pivot = new Vector2(0.5f, 0.5f);
-            needlePivot.anchoredPosition = Vector2.zero;
-            needlePivot.sizeDelta = Vector2.zero;
-            _speedNeedle = needlePivot;
-
-            Image needle = UITheme.CreateImage(
-                needlePivot,
-                "Needle",
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.08f),
-                Vector2.zero,
-                new Vector2(3f, 39f),
-                UITheme.OrangeLight,
-                true,
-                false);
-            needle.raycastTarget = false;
-
-            Image cap = UITheme.CreateImage(
-                dial,
-                "Cap",
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                Vector2.zero,
-                new Vector2(9f, 9f),
-                UITheme.Orange,
-                true,
-                false);
-            cap.raycastTarget = false;
-            _speedNeedle.localEulerAngles = new Vector3(0f, 0f, 120f);
-        }
-
         private void BuildHint()
         {
             RectTransform hintPanel = CreatePanel(
@@ -590,9 +486,8 @@ namespace Farm3D.UI
             _hint = CreateStretchText(
                 hintPanel,
                 "Hint Text",
-                "WASD — ходьба/движение   Shift — бег   F — действие   G — сцепить/отцепить   V — культура   Space — орудие\n"
-                + "B — магазин   J — рынок   K — календарь   M — карта   F1 — помощь   F3 — сохранения   F5/F9 — сейв/лоад",
-                11.5f,
+                "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\nEsc — меню · F1 — помощь · F3 — сохранения",
+                13f,
                 UITheme.CreamSoft,
                 TextAlignmentOptions.Center,
                 16f,
@@ -681,7 +576,16 @@ namespace Farm3D.UI
 
             _money.text = Format.Money(context.Wallet.Money);
             _date.text = context.Clock.DateText;
-            _weather.text = context.Clock.SeasonName + " · Ясно · +14 °C";
+            _weather.text = context.Clock.SeasonName
+                            + " · "
+                            + (context.Environment != null
+                                ? context.Environment.WeatherName
+                                : "Ясно")
+                            + " · "
+                            + (context.Environment != null
+                                ? context.Environment.TemperatureC
+                                : 14)
+                            + " °C";
 
             if (context.Cargo != null)
             {
@@ -705,18 +609,6 @@ namespace Farm3D.UI
                               + "\n"
                               + details;
             }
-
-            Vector3 position = context.Player != null
-                ? context.Player.transform.position
-                : Vector3.zero;
-            if (context.Vehicles != null && context.Vehicles.ActiveVehicle != null)
-            {
-                position = context.Vehicles.ActiveVehicle.transform.position;
-            }
-
-            _coords.text = $"X {position.x:0.0}   Z {position.z:0.0}";
-            float dt = Mathf.Max(Time.unscaledDeltaTime, 0.0001f);
-            _fps.text = $"{Mathf.RoundToInt(1f / dt)} FPS";
         }
 
         private void RefreshTool()
@@ -733,6 +625,8 @@ namespace Farm3D.UI
             {
                 VehicleController vehicle = context.Vehicles.ActiveVehicle;
                 _tool.text = vehicle != null ? vehicle.DisplayName : "Техника";
+                _hint.text = "W/S — газ и тормоз · A/D — руль · G — прицеп · F — выйти\n"
+                             + "Space — работа · V — культура · P — продать · Esc — пауза";
                 RefreshDashboard(context, vehicle);
                 return;
             }
@@ -740,6 +634,8 @@ namespace Farm3D.UI
             _tool.text = context != null && context.Interaction != null
                 ? context.Interaction.ToolShortText
                 : "—";
+            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\n"
+                         + "Esc — меню · F1 — помощь · F3 — сохранения";
         }
 
         private void RefreshDashboard(GameContext context, VehicleController vehicle)
@@ -751,14 +647,6 @@ namespace Farm3D.UI
 
             _vehicleName.text = vehicle.DisplayName;
             _speedValue.text = Mathf.RoundToInt(vehicle.SpeedKmh).ToString();
-            if (_speedNeedle != null)
-            {
-                float speed01 = Mathf.Clamp01(vehicle.SpeedKmh / 40f);
-                _speedNeedle.localEulerAngles = new Vector3(
-                    0f,
-                    0f,
-                    Mathf.Lerp(120f, -120f, speed01));
-            }
             _gear.text = vehicle.SpeedMps < -0.1f
                 ? "R"
                 : vehicle.SpeedKmh < 0.5f

@@ -17,6 +17,7 @@ namespace Farm3D.Core
             BuildGround(world);
             BuildRoads(world);
             BuildYard(world);
+            BuildBoundary(world);
             FarmsteadBuilder.Build(world);
             NatureBuilder.Build(world);
             BuildSun(world);
@@ -35,6 +36,39 @@ namespace Farm3D.Core
 
             var renderer = ground.GetComponent<Renderer>();
             renderer.sharedMaterial = CreateGroundMaterial();
+
+            var collider = ground.GetComponent<Collider>();
+            if (collider != null)
+            {
+                collider.sharedMaterial = PhysicsMaterials.Ground;
+            }
+        }
+
+        private static void BuildBoundary(Transform world)
+        {
+            var root = new GameObject("Boundary Walls").transform;
+            root.SetParent(world, false);
+
+            const float height = 10f;
+            const float thickness = 2f;
+            float half = WorldBounds.WallHalfExtent;
+            float span = half * 2f + thickness;
+
+            CreateWall(root, "North Wall", new Vector3(0f, height * 0.5f, half), new Vector3(span, height, thickness));
+            CreateWall(root, "South Wall", new Vector3(0f, height * 0.5f, -half), new Vector3(span, height, thickness));
+            CreateWall(root, "East Wall", new Vector3(half, height * 0.5f, 0f), new Vector3(thickness, height, span));
+            CreateWall(root, "West Wall", new Vector3(-half, height * 0.5f, 0f), new Vector3(thickness, height, span));
+        }
+
+        private static void CreateWall(Transform parent, string name, Vector3 position, Vector3 size)
+        {
+            var wall = new GameObject(name);
+            wall.transform.SetParent(parent, false);
+            wall.transform.localPosition = position;
+
+            var box = wall.AddComponent<BoxCollider>();
+            box.size = size;
+            box.sharedMaterial = PhysicsMaterials.Ground;
         }
 
         private static void BuildRoads(Transform world)

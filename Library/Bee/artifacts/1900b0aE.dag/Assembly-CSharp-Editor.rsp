@@ -465,6 +465,7 @@
 "Assets/Scripts/Editor/FontAssetBuilder.cs"
 "Assets/Scripts/Editor/MainSceneBuilder.cs"
 "Assets/Scripts/Editor/ModelImportPostprocessor.cs"
+"Assets/Scripts/Editor/PreviewWorldEditor.cs"
 "Assets/Scripts/Editor/Stage3Probe.cs"
 "Assets/Scripts/Editor/Stage4Probe.cs"
 "Assets/Scripts/Editor/Stage4Snapshot.cs"

@@ -11,7 +11,7 @@
 
 ### 1.1. Обязательные требования
 
-- Одна сцена `Main`, в ней только пустой объект `Bootstrap`; весь мир, камера, свет, UI и игрок создаются кодом.
+- Одна сцена `Main` с `Bootstrap` и `PreviewWorld`; весь мир, камера, свет, UI и игрок создаются кодом. `PreviewWorld` показывает мир в редакторе до Play.
 - Папки: `Scripts/Core`, `Scripts/Player`, `Scripts/Fields`, `Scripts/Vehicles`, `Scripts/Economy`, `Scripts/Animals`, `Scripts/UI`, `Scripts/Editor`.
 - Данные культур, орудий и цен — data-driven (JSON).
 - 1 единица = 1 метр; происхождение модели — низ по центру; перед — +Z.
@@ -120,12 +120,11 @@ Game.StartSession()
 `Scripts/Editor/MainSceneBuilder.cs`:
 
 - пункт меню `Tools/Farm3D/Rebuild Main Scene`;
-- создаёт пустую сцену;
-- добавляет `Bootstrap`;
+- создаёт сцену с `Bootstrap` и `PreviewWorld`;
 - сохраняет `Assets/Scenes/Main.unity`;
 - добавляет сцену в Build Settings.
 
-Сцена остаётся пустой; помощник нужен только для воспроизводимости.
+`PreviewWorld` (`[ExecuteAlways]`) при открытии сцены вызывает `Game.BuildEditorPreview`: строит обычный мир, помечает корень `DontSave` и не даёт сцене считаться изменённой. При Play `Bootstrap.Awake` уничтожает предпросмотр и создаёт живую сессию. Помощник нужен для воспроизводимости; вручную объекты в сцену не добавлять.
 
 ---
 
@@ -547,12 +546,15 @@ foreach cell in Sown:
 `VehicleController` (реализовано на Stage 4):
 
 - кинематическое движение без `Rigidbody` и `WheelCollider`;
-- `BoxCollider` по корпусу, слой техники 9;
+- `BoxCollider` по корпусу, слой техники 9; прицепы и орудия — слой 11;
 - `Tick(dt, throttle, steer)` детерминирован: его вызывают и `Update`, и batchmode-смоук;
 - двигатель: скорость плавно ведётся к целевой, ограничение максимальной скорости;
 - руление: поворот вокруг Y со скоростью, зависящей от скорости; задний ход — инверсия;
 - торможение при отпускании газа и при смене направления;
-- препятствия: `Physics.BoxCast` вперёд, маска без слоя техники; при блокировке скорость сбрасывается;
+- препятствия: `Physics.BoxCast` по всем слоям; игнорируются только коллайдеры внутри самой машины и собственные прицеп/орудие;
+- предметы слоя 10 не сталкиваются с корпусом слоя 9 через PhysX: `PushUtility` толкает их импульсом, машина теряет скорость;
+- прицепы/орудия слоя 11 с предметами слоя 10 сталкиваются обычным PhysX, поэтому сцепленный прицеп продолжает сметать ящики;
+- припаркованная техника/прицепы/орудия двигаются `MachineShove` с передачей массы; управляемые и сцепленные машины остаются твёрдыми;
 - топливо, износ, снижение мощности до −45 %, `Refuel`/`Repair`/`GetServiceCost`.
 
 Почему не `WheelCollider`: сложная настройка, нестабильность на низкополигональных колёсах, долгая итерация. Кинематическая модель даёт предсказуемое управление, стабильна на плоском ground и пригодна для batchmode-проверок.
@@ -585,9 +587,10 @@ foreach cell in Sown:
 
 `TrailerController`:
 
-- жёсткая сцепка к трактору через `SetParent`, локальная точка `z ≈ −1.35`;
+- шарнирная сцепка к трактору без `SetParent`: позиция прицепа приклеена к точке сцепки, рыскание следует пружиной с демпфированием;
 - одна задняя точка: прицеп и орудие не крепятся одновременно;
 - `CargoHold` на 12 000 л;
+- `MeasuredSpeedMps` считается по смещению прицепа за кадр и крутит колёса на сцепке;
 - `SellPoint` забирает груз прицепа, только если прицеп рядом с точкой;
 - визуальная загрузка пока не сделана.
 
@@ -616,6 +619,18 @@ foreach cell in Sown:
 - камера переключает target на технику/игрока;
 - игрок скрывается вместе с `CharacterController`;
 - `FieldInteraction` отключается на время вождения.
+
+### 9.7. Колёса
+
+`VehicleWheelVisual`:
+
+- у трактора шины и ступицы группируются в пивоты по именам;
+- у комбайна и прицепа шинный сабмеш делится на 4 пространственных колеса; к каждому добавляются контрастные спицы, чтобы вращение было видно;
+- оси вращения и руля берутся из локальных осей корня машины, а не из повёрнутого FBX-визуала;
+- трактор: все колёса крутятся, передние рулят;
+- комбайн: все 4 крутятся, задняя пара рулит с `SteerSign = -1`;
+- прицеп: все 4 крутятся от `TrailerController.MeasuredSpeedMps`, поэтому работают и на сцепке;
+- направление качения проверяется смоуком по маркеру на верху шины: верх колеса должен двигаться к носу машины.
 
 ---
 
@@ -690,43 +705,52 @@ public sealed class GameClock
     public int Year;
     public int Month;      // 1..12
     public int Day;        // 1..daysPerMonth
-    public float Hour;     // 0..24
+    public float Hour;     // 0..24, дробный
     public int DaysPerMonth;
-    public float SecondsPerHour;
-    public int TimeScale;
+    public float SecondsPerHour; // 120
+    public float TimeScale;
 
     public event Action OnHour;
     public event Action OnDay;
     public event Action OnMonth;
-    public event Action OnSeason;
     public event Action OnYear;
+
+    public void Tick(float deltaTime);
+    public void AdvanceHours(int hours);
+    public void AdvanceContinuous(float hours);
+    public void SetHour(float hour);
+    public void SetMonth(int month);
+    public ClockSaveData Capture();
+    public void Restore(ClockSaveData data);
 }
 ```
 
-- `Update` накапливает `Time.deltaTime * TimeScale`.
-- При переходе через час — `OnHour`, затем проверка дня/месяца/сезона/года.
-- `SkipToMorning` и `SkipDay` прокручивают часы по одному, чтобы не пропускать события.
+- `GameClockRunner.Update` вызывает `Tick(Time.deltaTime)`.
+- `Tick` переводит реальные секунды в дробные игровые часы: `dt * TimeScale / SecondsPerHour`.
+- `Hour` дробный: `EnvironmentSystem` и HUD обновляются каждый кадр, без рывков на границе часа.
+- `AdvanceContinuous` при пересечении целого часа вызывает `OnHour` ровно один раз, затем проверяет день/месяц/год. Это сохраняет рост культур и автосейв по часам/дням.
+- `SetHour`/`SetMonth` меняют время и сезон без событий; используются кнопками панели «Время».
+- Один игровой час = 120 реальных секунд; кнопки `+1 час`/`+1 день` прокручивают время мгновенно.
 
 ### 12.2. Сезоны
 
-`SeasonSystem`:
+Сезон вычисляется из месяца в `GameClock`:
 
-- месяц → сезон;
-- `GrowthFactor` (1.2 / 1.4 / 0.7 / 0.0);
-- `PriceMultiplier` (0.9–1.05 по культурам);
-- `IsSowWindow(cropId, month)`;
-- `IsHarvestWindow(cropId, month)`.
+- `SeasonName` — «Зима/Весна/Лето/Осень»;
+- `GrowthFactor` — 1.2 / 1.4 / 0.7 / 0.0 с множителем погоды;
+- окна сева/уборки хранятся в `crops.json` и пока информационные;
+- кнопки панели «Время» вызывают `SetMonth` и `FieldManager.RefreshVisuals`.
 
 ### 12.3. Погода
 
-`WeatherSystem`:
+`EnvironmentSystem`:
 
-- состояние на день;
-- прогноз на 3 дня;
-- `GrowthMultiplier`;
-- `HarvestPenalty`;
-- события `OnWeatherChanged`;
-- визуал: частицы, туман, свет, звук.
+- погода детерминирована от года/месяца/дня/часа, без отдельного сохранения;
+- `CurrentWeather`: ясно, облачно, дождь, туман, снег;
+- `SetWeather(weather)` включает ручной режим до `UseAutomaticWeather()`;
+- `GrowthMultiplier` пишется в `GameClock.WeatherGrowthMultiplier`;
+- визуал: солнце/амбиент/туман по времени суток, сезонные цвета земли и листвы, частицы дождя и снега;
+- панель «Время» показывает текущий режим: «(вручную)» или «(авто)».
 
 ---
 
@@ -761,11 +785,11 @@ TMP_FontAsset font = TMP_FontAsset.CreateFontAsset(osFont);
 
 | Экран | Содержимое |
 |---|---|
-| HUD | деньги, дата, время, погода, скорость, топливо, износ, культура/орудие, поле |
+| HUD | деньги, дата, время, погода, скорость, топливо, износ, культура/орудие, поле; компактные карточки без координат, FPS и стрелочного спидометра |
 | ContextPrompt | «F — сесть», «F — открыть магазин», «F — продать» |
 | ShopUI | вкладки: семена, удобрения, техника, орудия |
 | SellUI | список культур, литры, цена, итог |
-| CalendarUI | 12 месяцев, окна посева/уборки, прогноз |
+| CalendarUI/«Время» | 12 месяцев, окна посева/уборки, время, погода и сезон |
 | HelpUI | управление, шпаргалка |
 | SaveUI | 3 слота, Save/Load/New/Restart |
 | MapUI | схема полей, техника, магазины, игрок |
@@ -977,7 +1001,7 @@ CameraRig (pivot at focus)
 
 - Создать Unity-проект в `C:\kawwi\farm3dclod`.
 - Настроить Built-in, Linear, Old Input.
-- Папки, `Main` сцена с `Bootstrap`.
+- Папки, `Main` сцена с `Bootstrap` и `PreviewWorld`.
 - `Bootstrap` создаёт свет, землю-плейсхолдер, капсулу игрока, камеру, HUD-заглушку.
 - TMP + кириллица.
 - Batchmode-компиляция без ошибок.

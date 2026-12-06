@@ -16,7 +16,8 @@ namespace Farm3D.Editor
 {
     /// <summary>
     /// Rebuilds the single Main scene and configures the project.
-    /// The scene contains only a Bootstrap object; everything else is code.
+    /// The scene contains Bootstrap and the edit-time PreviewWorld helper;
+    /// the live world itself is built from code.
     /// </summary>
     public static class MainSceneBuilder
     {
@@ -31,6 +32,14 @@ namespace Farm3D.Editor
             FarmerControllerBuilder.Ensure();
             Rebuild();
             Debug.Log("Farm3D: Main scene rebuilt from the menu.");
+        }
+
+        [MenuItem("Tools/Farm3D/Rebuild Editor Preview")]
+        public static void RebuildEditorPreview()
+        {
+            Game.DestroyEditorPreview();
+            Game.BuildEditorPreview();
+            Debug.Log("Farm3D: editor scene preview rebuilt.");
         }
 
         public static void BuildForBatch()
@@ -83,7 +92,9 @@ namespace Farm3D.Editor
                              && context.SaveManager != null
                              && context.Interaction != null
                              && context.Vehicles != null
-                             && context.UI.Panels != null;
+                             && context.Environment != null
+                             && context.UI.Panels != null
+                             && context.UI.Menu != null;
 
             bool runtimeOk = Application.targetFrameRate == -1
                              && QualitySettings.vSyncCount == 0;
@@ -150,6 +161,79 @@ namespace Farm3D.Editor
                                && Physics.CheckSphere(new Vector3(-24f, 2.2f, -78f), 1.9f)
                                && Physics.CheckSphere(new Vector3(18f, 5f, -90f), 1.5f)
                                && Physics.CheckSphere(new Vector3(-20f, 0.65f, -58f), 0.5f);
+
+            EnvironmentSystem environment = context != null ? context.Environment : null;
+            bool environmentOk = environment != null
+                                 && environment.Sun != null
+                                 && !string.IsNullOrEmpty(environment.WeatherName)
+                                 && environment.Daylight01 >= 0f
+                                 && context.Clock != null
+                                 && Mathf.Abs(
+                                     context.Clock.WeatherGrowthMultiplier
+                                     - environment.WeatherGrowthMultiplier) < 0.001f;
+
+            bool clockOk = false;
+            if (context != null && context.Clock != null)
+            {
+                float hourBefore = context.Clock.Hour;
+                float scaleBefore = context.Clock.TimeScale;
+                context.Clock.TimeScale = 1f;
+                context.Clock.Tick(1f);
+                float hourAfter = context.Clock.Hour;
+                clockOk = context.Clock.SecondsPerHour >= 90f
+                          && hourAfter > hourBefore
+                          && hourAfter - hourBefore < 0.02f;
+                context.Clock.SetHour(hourBefore);
+                context.Clock.TimeScale = scaleBefore;
+                context.Environment?.RefreshNow();
+            }
+
+            Transform boundary = context != null && context.World != null
+                ? context.World.Find("Boundary Walls")
+                : null;
+            bool boundaryOk = boundary != null
+                              && boundary.childCount == 4
+                              && Physics.CheckSphere(
+                                  new Vector3(0f, 5f, WorldBounds.WallHalfExtent),
+                                  1f)
+                              && Physics.CheckSphere(
+                                  new Vector3(WorldBounds.WallHalfExtent, 5f, 0f),
+                                  1f)
+                              && WorldBounds.Contains(Vector3.zero)
+                              && !WorldBounds.Contains(new Vector3(200f, 0f, 0f));
+
+            int pushableProps = 0;
+            float lightestPropKg = float.MaxValue;
+            if (farmstead != null)
+            {
+                Rigidbody[] propBodies = farmstead.GetComponentsInChildren<Rigidbody>();
+                for (int i = 0; i < propBodies.Length; i++)
+                {
+                    if (propBodies[i] != null && !propBodies[i].isKinematic)
+                    {
+                        pushableProps++;
+                        lightestPropKg = Mathf.Min(lightestPropKg, propBodies[i].mass);
+                    }
+                }
+            }
+
+            MassBody playerMass = context != null && context.Player != null
+                ? context.Player.GetComponent<MassBody>()
+                : null;
+            VehicleController massTractor = context != null && context.Vehicles != null
+                ? context.Vehicles.Tractor
+                : null;
+            bool massOk = pushableProps >= 5
+                          && lightestPropKg >= 20f
+                          && playerMass != null
+                          && playerMass.MassKg >= 60f
+                          && massTractor != null
+                          && massTractor.MassKg >= 4000f
+                          && massTractor.GetComponent<MassBody>() != null;
+
+            bool themeOk = UITheme.Paper.r < 0.2f
+                           && UITheme.PaperAlt.r < 0.25f
+                           && UITheme.Ink.r > 0.8f;
 
             PlayerVisual visual = context != null && context.Player != null
                 ? context.Player.GetComponentInChildren<PlayerVisual>()
@@ -249,8 +333,13 @@ namespace Farm3D.Editor
             bool vehiclesOk = false;
             bool vehicleCycleOk = false;
             bool hitchOk = false;
+            bool exitOk = false;
             bool gHitchOk = false;
             bool wheelAnimOk = false;
+            bool pushOk = false;
+            bool machineShoveOk = false;
+            bool trailerWheelOk = false;
+            bool attachmentCollisionOk = false;
             bool serviceOk = false;
             bool trailerSaleOk = false;
             int vehiclePlowed = 0;
@@ -273,11 +362,21 @@ namespace Farm3D.Editor
                     ImplementController implement = vehicles.Implements[i];
                     if (implement == null
                         || implement.IsAttached
-                        || implement.GetComponent<BoxCollider>() == null)
+                        || implement.GetComponent<BoxCollider>() == null
+                        || implement.GetComponent<MachineShove>() == null
+                        || implement.gameObject.layer != VehicleController.AttachmentLayer)
                     {
                         implementsParked = false;
                     }
                 }
+
+                bool machinesHaveShove = tractor != null
+                                         && combine != null
+                                         && trailer != null
+                                         && tractor.GetComponent<MachineShove>() != null
+                                         && combine.GetComponent<MachineShove>() != null
+                                         && trailer.GetComponent<MachineShove>() != null
+                                         && trailer.gameObject.layer == VehicleController.AttachmentLayer;
 
                 vehiclesOk = tractor != null
                              && combine != null
@@ -288,6 +387,7 @@ namespace Farm3D.Editor
                              && !trailer.IsAttached
                              && trailer.GetComponent<BoxCollider>() != null
                              && implementsParked
+                             && machinesHaveShove
                              && HasFourWheels(tractor)
                              && HasFourWheels(combine)
                              && TrailerHasFourWheels(trailer)
@@ -304,15 +404,142 @@ namespace Farm3D.Editor
                     vehicles.Enter(tractor);
                     tractor.Tick(0.1f, 1f, 1f);
                     tractorWheels.Tick(0.1f);
+                    bool tractorRollsForward = WheelRollsForward(
+                        tractorWheels,
+                        tractor.transform,
+                        out _);
                     wheelAnimOk = tractorWheels.WheelSpinAngle > 0.1f
-                                  && tractorWheels.SteerAngleDegrees > 0.1f;
+                                  && tractorWheels.SteerAngleDegrees > 0.1f
+                                  && tractorRollsForward;
                     vehicles.ExitVehicle();
 
                     vehicles.Enter(combine);
                     combine.Tick(0.1f, 1f, 1f);
                     combineWheels.Tick(0.1f);
-                    wheelAnimOk = wheelAnimOk && combineWheels.WheelSpinAngle > 0.1f;
+                    bool combineRollsForward = WheelRollsForward(
+                        combineWheels,
+                        combine.transform,
+                        out _);
+                    wheelAnimOk = wheelAnimOk
+                                  && combineWheels.FrontWheelSpinAngle > 0.1f
+                                  && combineWheels.RearWheelSpinAngle > 0.1f
+                                  && combineWheels.FrontSteerAngleDegrees <= 0.001f
+                                  && combineWheels.RearSteerAngleDegrees < -0.1f
+                                  && combineWheels.SpinningWheelCount == 4
+                                  && combineRollsForward;
                     vehicles.ExitVehicle();
+                }
+
+                Transform looseProps = context.World != null
+                    ? context.World.Find("Farmstead/Loose Props")
+                    : null;
+                Transform pushCrate = looseProps != null && looseProps.childCount > 0
+                    ? looseProps.GetChild(0)
+                    : null;
+                if (pushCrate != null)
+                {
+                    Rigidbody crateBody = pushCrate.GetComponent<Rigidbody>();
+                    Vector3 crateHome = pushCrate.position;
+                    Quaternion crateHomeRotation = pushCrate.rotation;
+                    float maxPushMass = 0f;
+                    void TrackPush(float mass)
+                    {
+                        maxPushMass = Mathf.Max(maxPushMass, mass);
+                    }
+
+                    if (crateBody != null)
+                    {
+                        crateBody.linearVelocity = Vector3.zero;
+                        crateBody.angularVelocity = Vector3.zero;
+                        crateBody.interpolation = RigidbodyInterpolation.None;
+                    }
+
+                    pushCrate.position = new Vector3(0f, 0.46f, 5f);
+                    pushCrate.rotation = Quaternion.identity;
+                    Physics.SyncTransforms();
+                    Vector3 crateStart = pushCrate.position;
+
+                    SimulationMode previousMode = Physics.simulationMode;
+                    bool manualPhysics = !Application.isPlaying;
+                    if (manualPhysics)
+                    {
+                        Physics.simulationMode = SimulationMode.Script;
+                    }
+
+                    Vector3 handStart = crateStart;
+                    if (crateBody != null)
+                    {
+                        crateBody.position = crateStart;
+                        crateBody.rotation = Quaternion.identity;
+                        crateBody.linearVelocity = Vector3.zero;
+                        crateBody.angularVelocity = Vector3.zero;
+                        crateBody.WakeUp();
+                        Physics.SyncTransforms();
+                        for (int i = 0; i < 60; i++)
+                        {
+                            PushUtility.PushByPlayer(
+                                crateBody,
+                                Vector3.forward,
+                                crateBody.position,
+                                70f,
+                                3f);
+                            if (manualPhysics)
+                            {
+                                Physics.Simulate(1f / 60f);
+                            }
+                        }
+                    }
+
+                    float handMoved = crateBody != null
+                        ? Vector3.Distance(crateBody.position, handStart)
+                        : 0f;
+
+                    if (crateBody != null)
+                    {
+                        crateBody.position = crateStart;
+                        crateBody.rotation = Quaternion.identity;
+                        crateBody.linearVelocity = Vector3.zero;
+                        crateBody.angularVelocity = Vector3.zero;
+                        Physics.SyncTransforms();
+                    }
+
+                    tractor.OnPushed += TrackPush;
+                    vehicles.TeleportVehicle(tractor, new Vector3(0f, 0f, -6f), 0f);
+                    for (int i = 0; i < 100; i++)
+                    {
+                        tractor.Tick(0.05f, 1f, 0f);
+                        if (manualPhysics)
+                        {
+                            Physics.Simulate(0.05f);
+                        }
+                    }
+
+                    tractor.OnPushed -= TrackPush;
+                    if (manualPhysics)
+                    {
+                        Physics.simulationMode = previousMode;
+                    }
+
+                    Vector3 crateEnd = crateBody != null ? crateBody.position : pushCrate.position;
+                    float crateMoved = Vector3.Distance(crateEnd, crateStart);
+                    pushOk = crateMoved > 0.5f
+                             && maxPushMass > 20f
+                             && handMoved > 0.5f;
+                    Debug.Log("FARM3D_PUSH moved=" + crateMoved.ToString("0.00")
+                              + " hand=" + handMoved.ToString("0.00")
+                              + " mass=" + maxPushMass
+                              + " crate=" + crateEnd
+                              + " tractor=" + tractor.transform.position);
+
+                    if (crateBody != null)
+                    {
+                        crateBody.linearVelocity = Vector3.zero;
+                        crateBody.angularVelocity = Vector3.zero;
+                        crateBody.interpolation = RigidbodyInterpolation.Interpolate;
+                    }
+
+                    pushCrate.SetPositionAndRotation(crateHome, crateHomeRotation);
+                    Physics.SyncTransforms();
                 }
 
                 var start = new Vector3(
@@ -320,6 +547,7 @@ namespace Farm3D.Editor
                     0f,
                     vehicleField.Origin.z + 8f);
 
+                Vector3 boardingPoint = context.Player.transform.position;
                 vehicles.Enter(tractor);
                 bool enteredTractor = vehicles.IsDriving
                                       && context.Player != null
@@ -331,6 +559,7 @@ namespace Farm3D.Editor
                 for (int i = 0; i < 90; i++)
                 {
                     tractor.Tick(0.1f, 1f, 0f);
+                    vehicles.ActiveImplement?.FollowTick(0.1f);
                 }
 
                 vehicles.SetWorkLowered(false);
@@ -342,6 +571,7 @@ namespace Farm3D.Editor
                 for (int i = 0; i < 90; i++)
                 {
                     tractor.Tick(0.1f, 1f, 0f);
+                    vehicles.ActiveImplement?.FollowTick(0.1f);
                 }
 
                 vehicles.SetWorkLowered(false);
@@ -353,6 +583,16 @@ namespace Farm3D.Editor
                 bool exitedTractor = !vehicles.IsDriving
                                      && context.Player != null
                                      && context.Player.gameObject.activeSelf;
+
+                exitOk = exitedTractor
+                         && !vehicles.LastExitWasFallback
+                         && WorldBounds.Contains(vehicles.LastExitPlayerPosition)
+                         && Vector3.Distance(
+                             vehicles.LastExitVehiclePosition,
+                             vehicles.LastExitPlayerPosition) < 8f
+                         && Vector3.Distance(
+                             boardingPoint,
+                             vehicles.LastExitPlayerPosition) > 1f;
 
                 vehicles.TeleportVehicle(combine, start, 0f);
                 vehicles.Enter(combine);
@@ -376,19 +616,120 @@ namespace Farm3D.Editor
 
                 vehicles.PlaceTrailerNear(tractor.transform.position + new Vector3(0f, 0f, -2f));
                 vehicles.AttachTrailer();
+                vehicles.TeleportVehicle(tractor, new Vector3(60f, 0f, 50f), 0f);
+                trailer.FollowTick(0.016f);
+                VehicleWheelVisual trailerWheels = trailer.GetComponent<VehicleWheelVisual>();
+                float trailerSpinBefore = trailerWheels != null
+                    ? trailerWheels.FrontWheelSpinAngle
+                    : 0f;
+                for (int i = 0; i < 6; i++)
+                {
+                    tractor.Tick(0.1f, 1f, 0f);
+                    trailer.FollowTick(0.1f);
+                }
+
+                if (trailerWheels != null)
+                {
+                    trailerWheels.Tick(0.1f);
+                    bool trailerRollsForward = WheelRollsForward(
+                        trailerWheels,
+                        trailer.transform,
+                        out _);
+                    trailerWheelOk = trailer.IsAttached
+                                     && trailer.MeasuredSpeedMps > 0.5f
+                                     && trailerWheels.FrontWheelSpinAngle
+                                        > trailerSpinBefore + 1f
+                                     && trailerRollsForward;
+                }
+
+                attachmentCollisionOk =
+                    trailer.gameObject.layer == VehicleController.AttachmentLayer
+                    && pushableProps > 0
+                    && !Physics.GetIgnoreLayerCollision(
+                        VehicleController.AttachmentLayer,
+                        MassBody.PushableLayer)
+                    && Physics.GetIgnoreLayerCollision(
+                        VehicleController.VehicleLayer,
+                        MassBody.PushableLayer);
+
+                float trailerYawBefore = trailer.transform.eulerAngles.y;
+                vehicles.TeleportVehicle(tractor, tractor.transform.position, 30f);
+                trailer.FollowTick(0.016f);
                 hitchOk = trailer.IsAttached
-                          && trailer.transform.parent == tractor.transform
-                          && vehicles.ActiveTrailer == trailer;
+                          && trailer.Tractor == tractor
+                          && trailer.transform.parent != tractor.transform
+                          && vehicles.ActiveTrailer == trailer
+                          && Vector3.Distance(
+                              trailer.HitchPoint,
+                              trailer.transform.position) < 0.1f
+                          && Mathf.Abs(Mathf.DeltaAngle(
+                              trailerYawBefore,
+                              trailer.transform.eulerAngles.y)) < 10f;
                 vehicles.DetachTrailer();
+
+                // Parked machines are kinematic, so a normal solver contact
+                // can never move them. This checks the dedicated ram shove.
+                MachineShove trailerShove = trailer.GetComponent<MachineShove>();
+                if (trailerShove != null)
+                {
+                    float maxShovedMass = 0f;
+                    void TrackShove(float mass)
+                    {
+                        maxShovedMass = Mathf.Max(maxShovedMass, mass);
+                    }
+
+                    trailer.Teleport(new Vector3(60f, 0f, 56.5f), 0f);
+                    vehicles.TeleportVehicle(tractor, new Vector3(60f, 0f, 50f), 0f);
+                    Physics.SyncTransforms();
+                    Vector3 shoveStart = trailer.transform.position;
+                    tractor.OnShoved += TrackShove;
+                    for (int i = 0; i < 40; i++)
+                    {
+                        tractor.Tick(0.1f, 1f, 0f);
+                    }
+
+                    tractor.OnShoved -= TrackShove;
+                    trailerShove.Tick(0.5f);
+                    Physics.SyncTransforms();
+                    float shoveMoved = Vector3.Distance(
+                        trailer.transform.position,
+                        shoveStart);
+                    machineShoveOk = maxShovedMass > 1000f && shoveMoved > 0.05f;
+                    Debug.Log("FARM3D_SHOVE moved=" + shoveMoved.ToString("0.00")
+                              + " mass=" + maxShovedMass.ToString("0")
+                              + " tractor=" + tractor.transform.position
+                              + " trailer=" + trailer.transform.position);
+                }
 
                 ImplementController hitchImplement = vehicles.Implements.Count > 0
                     ? vehicles.Implements[0]
                     : null;
                 if (hitchImplement != null)
                 {
+                    // Park the trailer far away: the single rear slot picks the
+                    // nearest candidate, and the trailer was detached right
+                    // next to the tractor a moment ago.
+                    trailer.Teleport(new Vector3(120f, 0f, 120f), 0f);
+                    // Drop whatever is in the single rear slot first, so the
+                    // test exercises attaching the parked plow itself.
+                    vehicles.SelectImplement(-1);
+                    for (int i = 0; i < vehicles.Implements.Count; i++)
+                    {
+                        ImplementController other = vehicles.Implements[i];
+                        if (other != hitchImplement)
+                        {
+                            other.transform.position = new Vector3(
+                                110f + i * 8f,
+                                0.05f,
+                                110f);
+                        }
+                    }
+
+                    // Put the plow behind the tractor (local -Z is the hitch),
+                    // 4 m from the tractor origin.
                     vehicles.TeleportVehicle(
                         tractor,
-                        hitchImplement.transform.position + new Vector3(0f, 0f, -4f),
+                        hitchImplement.transform.position + new Vector3(0f, 0f, 4f),
                         0f);
                     bool attached = vehicles.ToggleRearAttachment(tractor)
                                     && hitchImplement.IsAttached
@@ -417,6 +758,7 @@ namespace Farm3D.Editor
                 vehicleCycleOk = vehiclesOk
                                  && enteredTractor
                                  && exitedTractor
+                                 && exitOk
                                  && enteredCombine
                                  && vehiclePlowed > 0
                                  && vehicleSown > 0
@@ -425,6 +767,10 @@ namespace Farm3D.Editor
                                  && hitchOk
                                  && gHitchOk
                                  && wheelAnimOk
+                                 && trailerWheelOk
+                                 && attachmentCollisionOk
+                                 && machineShoveOk
+                                 && pushOk
                                  && serviceOk
                                  && trailerSaleOk
                                  && !vehicles.IsDriving
@@ -439,7 +785,7 @@ namespace Farm3D.Editor
                         && context.UI.Hud.ToolText.Contains("Плуг")
                         && context.UI.Hud.CargoText.Contains("0 л")
                         && context.UI.Hud.DateText.Contains("марта")
-                        && context.UI.Hud.HintText.Contains("ходьба")
+                        && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
                         && context.UI.Hud.StageText.Contains("STAGE 5")
                         && context.UI.Hud.ToastText.Contains("Продано");
@@ -447,6 +793,9 @@ namespace Farm3D.Editor
 
             bool shopOk = false;
             bool panelsOk = false;
+            bool menuOk = false;
+            bool calendarOk = false;
+            bool environmentPanelOk = false;
             bool savesOk = false;
             bool autosaveOk = false;
             bool marketOk = false;
@@ -475,6 +824,7 @@ namespace Farm3D.Editor
                            && context.Market.GetForecastMultiplier("wheat") > 0f;
 
                 GamePanels panels = context.UI.Panels;
+                ClockSaveData environmentSnapshot = context.Clock.Capture();
                 panels.OpenShop();
                 bool shopOpen = panels.IsOpen
                                 && panels.Current == GamePanel.Shop
@@ -483,6 +833,32 @@ namespace Farm3D.Editor
                 bool marketOpen = panels.Current == GamePanel.Market;
                 panels.OpenCalendar();
                 bool calendarOpen = panels.Current == GamePanel.Calendar;
+
+                bool environmentReady = panels.EnvironmentControlsReady;
+                panels.SetTimeOfDay(12f);
+                bool timeChanged = Mathf.Abs(context.Clock.Hour - 12f) < 0.01f;
+                panels.SetWeather(FarmWeather.Rain);
+                bool weatherChanged = context.Environment != null
+                                      && context.Environment.CurrentWeather == FarmWeather.Rain
+                                      && context.Environment.WeatherOverrideActive;
+                panels.SetSeason(12);
+                bool seasonChanged = context.Clock.Month == 12
+                                     && context.Clock.SeasonName == "Зима";
+                string environmentStatus = panels.EnvironmentStatusText;
+                panels.UseAutomaticWeather();
+                bool weatherAuto = context.Environment != null
+                                   && !context.Environment.WeatherOverrideActive;
+                context.Clock.Restore(environmentSnapshot);
+                context.Environment?.RefreshNow();
+                panels.RefreshAll();
+                environmentPanelOk = environmentReady
+                                     && timeChanged
+                                     && weatherChanged
+                                     && seasonChanged
+                                     && weatherAuto
+                                     && environmentStatus.Contains("Погода")
+                                     && environmentStatus.Contains("Сезон");
+
                 panels.OpenHelp();
                 bool helpOpen = panels.Current == GamePanel.Help;
                 panels.OpenMap();
@@ -494,6 +870,34 @@ namespace Farm3D.Editor
 
                 panelsOk = shopOpen && marketOpen && calendarOpen && helpOpen
                            && mapOpen && savesPanelOpen && closed;
+
+                MainMenu menu = context.UI.Menu;
+                if (menu != null)
+                {
+                    menu.Show();
+                    bool menuShown = menu.IsOpen && UIManager.IsModalOpen;
+                    menu.Hide();
+                    menuOk = menuShown
+                             && !menu.IsOpen
+                             && !UIManager.IsModalOpen
+                             && context.UI.Hud.gameObject.activeSelf;
+                }
+
+                FieldGrid calendarField = vehicleField ?? field;
+                if (calendarField != null)
+                {
+                    int testX = calendarField.CellsX / 2;
+                    int testZ = calendarField.CellsZ / 2;
+                    calendarField.Apply(
+                        FieldOperation.Plow, testX, testZ, 1, null, out _);
+                    int testSown = calendarField.Apply(
+                        FieldOperation.Sow, testX, testZ, 1, "wheat", out _);
+                    int skippedHours = panels.SkipToMaturity();
+                    FieldCell testCell = calendarField.GetCell(testX, testZ);
+                    calendarOk = testSown > 0
+                                 && skippedHours > 0
+                                 && testCell.GrowthStage >= FieldGrid.GrowthStages - 1;
+                }
 
                 MachineDefinition plow = context.Shop.Catalog != null
                     ? context.Shop.Catalog.Get("plow")
@@ -582,7 +986,11 @@ namespace Farm3D.Editor
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
-                      && shopOk && panelsOk && savesOk && autosaveOk && marketOk;
+                      && environmentOk && boundaryOk && massOk && themeOk
+                      && clockOk
+                      && shopOk && panelsOk && menuOk && calendarOk
+                      && environmentPanelOk
+                      && savesOk && autosaveOk && marketOk;
 
             string hint = context != null && context.UI != null && context.UI.Hud != null
                 ? context.UI.Hud.HintText
@@ -595,13 +1003,14 @@ namespace Farm3D.Editor
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
+                  + $" env={environmentOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
-                  + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk}"
+                  + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
-                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} wheels={wheelAnimOk}"
+                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" service={serviceOk} trailerSale={trailerSaleOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
-                  + $" panels={panelsOk} saves={savesOk} autosave={autosaveOk} market={marketOk}"
+                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} saves={savesOk} autosave={autosaveOk} market={marketOk}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed}"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
                   + $" siloHits={DescribeHits(new Vector3(18f, 5f, -90f), 1.5f)}"
@@ -633,6 +1042,44 @@ namespace Farm3D.Editor
             if (!ok)
             {
                 throw new Exception("Farm3D smoke test failed.");
+            }
+        }
+
+        [MenuItem("Tools/Farm3D/Validate Editor Preview")]
+        public static void ValidateEditorPreview()
+        {
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            Scene scene = SceneManager.GetActiveScene();
+            Game.DestroyEditorPreview();
+            Game.BuildEditorPreview(true);
+
+            Transform root = Game.Context != null ? Game.Context.Root : null;
+            int renderers = root != null ? root.GetComponentsInChildren<Renderer>().Length : 0;
+            int colliders = root != null ? root.GetComponentsInChildren<Collider>().Length : 0;
+            bool ok = Game.Ready
+                      && root != null
+                      && root.name == Game.EditorPreviewRootName
+                      && Game.Context.World != null
+                      && Game.Context.Vehicles != null
+                      && Game.Context.Fields != null
+                      && Game.Context.Player != null
+                      && Game.Context.Camera != null
+                      && root.Find("World/Farmstead") != null
+                      && renderers > 100
+                      && colliders > 50;
+
+            Debug.Log("FARM3D_PREVIEW_OK=" + ok
+                      + " ready=" + Game.Ready
+                      + " root=" + (root != null ? root.name : "<null>")
+                      + " renderers=" + renderers
+                      + " colliders=" + colliders
+                      + " roots=" + scene.rootCount
+                      + " dirty=" + scene.isDirty);
+
+            Game.DestroyEditorPreview();
+            if (!ok)
+            {
+                throw new Exception("Farm3D editor preview validation failed.");
             }
         }
 
@@ -680,6 +1127,33 @@ namespace Farm3D.Editor
 
             VehicleWheelVisual wheels = vehicle.GetComponent<VehicleWheelVisual>();
             return wheels != null && wheels.WheelCount == 4;
+        }
+
+        /// <summary>
+        /// Samples the top of the first wheel for one tick. A forward-moving
+        /// machine must carry that point toward its nose; a negative dot means
+        /// the tyre is visibly rolling backwards.
+        /// </summary>
+        private static bool WheelRollsForward(
+            VehicleWheelVisual wheels,
+            Transform vehicleRoot,
+            out float forwardDot)
+        {
+            forwardDot = 0f;
+            Transform pivot = wheels != null ? wheels.GetWheelPivot(0) : null;
+            if (pivot == null || vehicleRoot == null)
+            {
+                return false;
+            }
+
+            var marker = new GameObject("Wheel Roll Marker");
+            marker.transform.SetParent(pivot, true);
+            marker.transform.position = pivot.position + vehicleRoot.up * 0.4f;
+            Vector3 before = marker.transform.position;
+            wheels.Tick(0.1f);
+            forwardDot = Vector3.Dot(marker.transform.position - before, vehicleRoot.forward);
+            UnityEngine.Object.DestroyImmediate(marker);
+            return forwardDot > 0.005f;
         }
 
         private static bool TrailerHasFourWheels(TrailerController trailer)
@@ -775,6 +1249,7 @@ namespace Farm3D.Editor
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var bootstrap = new GameObject("Bootstrap");
             bootstrap.AddComponent<Bootstrap>();
+            bootstrap.AddComponent<PreviewWorld>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

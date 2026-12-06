@@ -23,6 +23,7 @@ namespace Farm3D.Player
             controller.stepOffset = 0.3f;
 
             var player = playerGo.AddComponent<PlayerController>();
+            MassBody.Attach(playerGo, 70f, false, false);
 
             GameObject farmer = ModelLibrary.Attach("Models/Farmer", playerGo.transform);
             if (farmer != null)

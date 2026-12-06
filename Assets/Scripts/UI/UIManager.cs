@@ -12,8 +12,9 @@ namespace Farm3D.UI
     {
         public HUD Hud { get; private set; }
         public GamePanels Panels { get; private set; }
+        public MainMenu Menu { get; private set; }
 
-        /// <summary>True while a full-screen Stage 5 panel blocks gameplay input.</summary>
+        /// <summary>True while a full-screen panel or the main menu blocks gameplay input.</summary>
         public static bool IsModalOpen
         {
             get
@@ -21,8 +22,8 @@ namespace Farm3D.UI
                 GameContext context = Game.Context;
                 return context != null
                        && context.UI != null
-                       && context.UI.Panels != null
-                       && context.UI.Panels.IsOpen;
+                       && ((context.UI.Panels != null && context.UI.Panels.IsOpen)
+                           || (context.UI.Menu != null && context.UI.Menu.IsOpen));
             }
         }
 
@@ -61,6 +62,7 @@ namespace Farm3D.UI
 
             Hud = HUD.Create(transform);
             Panels = GamePanels.Create(transform);
+            Menu = MainMenu.Create(transform);
             SetLayerRecursive(gameObject, 5);
         }
 

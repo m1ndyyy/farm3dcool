@@ -49,6 +49,7 @@ namespace Farm3D.Vehicles
         private int _implementIndex;
         private VehicleController _active;
         private int _cropIndex;
+        private float _lastPushToastAt = -10f;
 
         public VehicleController Tractor => _tractor;
         public VehicleController Combine => _combine;
@@ -61,6 +62,9 @@ namespace Farm3D.Vehicles
         public bool IsDriving => _active != null;
         public int SelectedImplementIndex => _implementIndex;
         public int SelectedCropIndex => _cropIndex;
+        public Vector3 LastExitVehiclePosition { get; private set; }
+        public Vector3 LastExitPlayerPosition { get; private set; }
+        public bool LastExitWasFallback { get; private set; }
 
         public ImplementController ActiveImplement =>
             FindAttachedImplement(_active != null ? _active : _tractor);
@@ -186,6 +190,10 @@ namespace Farm3D.Vehicles
             GameObject root = CreateModelRoot(name, definition.ModelPath, position, yaw, out GameObject visual);
             var trailer = root.AddComponent<TrailerController>();
             trailer.Initialize(_vehiclesRoot, definition.CapacityL > 0f ? definition.CapacityL : 12000f);
+            MassBody.Attach(root, definition.EffectiveMassKg, false, false);
+            root.layer = VehicleController.AttachmentLayer;
+            var shove = root.AddComponent<MachineShove>();
+            shove.Configure();
             VehicleWheelVisual.AttachToTrailer(trailer, visual, definition.Id);
             _trailers.Add(trailer);
 
@@ -214,10 +222,33 @@ namespace Farm3D.Vehicles
                 definition.FuelCapacityL,
                 definition.FuelL);
 
+            MassBody.Attach(root, definition.EffectiveMassKg, false, false);
+            var shove = root.AddComponent<MachineShove>();
+            shove.Configure();
             VehicleWheelVisual.AttachToVehicle(vehicle, visual, definition.Id);
             vehicle.OnBlocked += message => _hud?.ShowToast(message);
             vehicle.OnFuelEmpty += () =>
                 _hud?.ShowToast("Топливо закончилось. Обслужите " + vehicle.DisplayName + " (H).");
+            vehicle.OnPushed += mass =>
+            {
+                if (Time.unscaledTime - _lastPushToastAt < 2f)
+                {
+                    return;
+                }
+
+                _lastPushToastAt = Time.unscaledTime;
+                _hud?.ShowToast("Толкнул предмет: " + Format.Number(Mathf.RoundToInt(mass)) + " кг.");
+            };
+            vehicle.OnShoved += mass =>
+            {
+                if (Time.unscaledTime - _lastPushToastAt < 2f)
+                {
+                    return;
+                }
+
+                _lastPushToastAt = Time.unscaledTime;
+                _hud?.ShowToast("Сдвинул технику: " + Format.Number(Mathf.RoundToInt(mass)) + " кг.");
+            };
             return vehicle;
         }
 
@@ -249,6 +280,7 @@ namespace Farm3D.Vehicles
                     Mathf.Max(0.6f, bounds.size.x * 0.8f),
                     Mathf.Max(0.6f, bounds.size.y * 0.78f),
                     Mathf.Max(0.6f, bounds.size.z * 0.9f));
+                box.sharedMaterial = PhysicsMaterials.Vehicle;
             }
 
             root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
@@ -314,8 +346,12 @@ namespace Farm3D.Vehicles
                 _fields,
                 () => SelectedCrop);
 
+            MassBody.Attach(root, definition.EffectiveMassKg, false, false);
             _implements.Add(implement);
             _implementIds.Add(id);
+            root.layer = VehicleController.AttachmentLayer;
+            var shove = root.AddComponent<MachineShove>();
+            shove.Configure();
             return implement;
         }
 
@@ -519,20 +555,70 @@ namespace Farm3D.Vehicles
             vehicle.Worker?.SetLowered(false);
             vehicle.SetDriverActive(false);
 
+            Vector3 vehiclePosition = vehicle.transform.position;
             Vector3 right = vehicle.transform.right;
-            Vector3 position = vehicle.transform.position + right * 2.8f + Vector3.up * 0.2f;
-            if (Physics.CheckSphere(position + Vector3.up * 0.8f, 0.45f, ~(1 << VehicleController.VehicleLayer)))
+            right.y = 0f;
+            right = right.sqrMagnitude > 0.0001f ? right.normalized : Vector3.right;
+            Vector3 forward = vehicle.transform.forward;
+            forward.y = 0f;
+            forward = forward.sqrMagnitude > 0.0001f ? forward.normalized : Vector3.forward;
+
+            Vector3[] offsets =
             {
-                position = vehicle.transform.position - right * 2.8f + Vector3.up * 0.2f;
+                right * 3.4f,
+                -right * 3.4f,
+                -forward * 5.4f + right * 1.8f,
+                -forward * 5.4f - right * 1.8f,
+                forward * 5.4f,
+                right * 5.2f,
+                -right * 5.2f
+            };
+
+            Vector3 chosen = vehiclePosition - forward * 5.4f + right * 1.8f;
+            bool fallback = true;
+            for (int i = 0; i < offsets.Length; i++)
+            {
+                Vector3 candidate = vehiclePosition + offsets[i];
+                candidate.y = 0.2f;
+                SampleGround(ref candidate);
+
+                if (!IsSpawnBlocked(candidate, vehicle))
+                {
+                    chosen = candidate;
+                    fallback = false;
+                    break;
+                }
             }
+
+            chosen = WorldBounds.Clamp(chosen);
+            LastExitVehiclePosition = vehiclePosition;
+            LastExitPlayerPosition = chosen;
+            LastExitWasFallback = fallback;
 
             _active = null;
 
-            _player.gameObject.SetActive(true);
-            _player.transform.position = position;
-            _player.transform.rotation = Quaternion.Euler(0f, vehicle.transform.eulerAngles.y, 0f);
+            CharacterController controller = _player != null
+                ? _player.GetComponent<CharacterController>()
+                : null;
+            if (controller != null)
+            {
+                controller.enabled = false;
+            }
 
-            _cameraRig?.SetTarget(_player.transform);
+            if (_player != null)
+            {
+                _player.gameObject.SetActive(true);
+                _player.transform.position = chosen;
+                _player.transform.rotation = Quaternion.Euler(0f, vehicle.transform.eulerAngles.y, 0f);
+                _player.ResetMotion();
+            }
+
+            if (controller != null)
+            {
+                controller.enabled = true;
+            }
+
+            _cameraRig?.SetTarget(_player != null ? _player.transform : vehicle.transform);
             if (_interaction != null)
             {
                 _interaction.enabled = true;
@@ -542,6 +628,55 @@ namespace Farm3D.Vehicles
             {
                 _hud?.ShowToast("Вы вышли из техники.");
             }
+        }
+
+        private static void SampleGround(ref Vector3 position)
+        {
+            if (Physics.Raycast(
+                    position + Vector3.up * 5f,
+                    Vector3.down,
+                    out RaycastHit hit,
+                    10f,
+                    ~(1 << VehicleController.VehicleLayer),
+                    QueryTriggerInteraction.Ignore))
+            {
+                position.y = Mathf.Max(0.15f, hit.point.y + 0.12f);
+            }
+        }
+
+        private bool IsSpawnBlocked(Vector3 position, VehicleController vehicle)
+        {
+            Collider[] hits = Physics.OverlapCapsule(
+                position + Vector3.up * 0.5f,
+                position + Vector3.up * 1.6f,
+                0.38f,
+                ~0,
+                QueryTriggerInteraction.Ignore);
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                Collider hit = hits[i];
+                if (hit == null)
+                {
+                    continue;
+                }
+
+                if (vehicle != null
+                    && (hit.transform == vehicle.transform || hit.transform.IsChildOf(vehicle.transform)))
+                {
+                    continue;
+                }
+
+                if (_player != null
+                    && (hit.transform == _player.transform || hit.transform.IsChildOf(_player.transform)))
+                {
+                    continue;
+                }
+
+                return true;
+            }
+
+            return false;
         }
 
         private void TryEnterNearest()

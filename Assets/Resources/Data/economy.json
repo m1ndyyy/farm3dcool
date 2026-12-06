@@ -5,7 +5,7 @@
   "MarketDailyDrift": 0.03,
   "SeedCostMultiplier": 1.0,
   "FertilizerCostPerCell": 0.75,
-  "SecondsPerHour": 10,
+  "SecondsPerHour": 120,
   "DaysPerMonth": 30,
   "StartYear": 1,
   "StartMonth": 3,

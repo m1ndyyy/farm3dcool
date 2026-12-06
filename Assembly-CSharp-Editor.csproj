@@ -66,6 +66,7 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\Editor\FontAssetBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\Stage3Probe.cs" />
+    <Compile Include="Assets\Scripts\Editor\PreviewWorldEditor.cs" />
     <Compile Include="Assets\Scripts\Editor\Stage4Probe.cs" />
     <Compile Include="Assets\Scripts\Editor\FarmerControllerBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\MainSceneBuilder.cs" />

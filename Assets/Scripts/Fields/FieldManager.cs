@@ -100,6 +100,26 @@ namespace Farm3D.Fields
         }
 
         /// <summary>
+        /// Effective growth hours until the earliest immature crop across all
+        /// fields. Returns 0 when there is nothing left to grow.
+        /// </summary>
+        public int HoursToNextMaturity()
+        {
+            int best = int.MaxValue;
+
+            for (int i = 0; i < _fields.Count; i++)
+            {
+                int hours = _fields[i].HoursToMaturity();
+                if (hours > 0 && hours < best)
+                {
+                    best = hours;
+                }
+            }
+
+            return best == int.MaxValue ? 0 : best;
+        }
+
+        /// <summary>
         /// Returns the field that contains a world position, or null.
         /// Used by tractor implements and the combine header.
         /// </summary>
