@@ -14,10 +14,17 @@ namespace Farm3D.Vehicles
         private readonly Vector3 _hitchLocal = new Vector3(0f, 0.02f, -1.35f);
         private float _yawVelocity;
         private float _measuredSpeedMps;
+        private BoxCollider _hull;
 
         public CargoHold Cargo { get; private set; }
         public bool IsAttached { get; private set; }
         public VehicleController Tractor { get; private set; }
+        public BoxCollider Hull => _hull;
+
+        private void Awake()
+        {
+            _hull = GetComponent<BoxCollider>();
+        }
 
         /// <summary>
         /// Signed speed measured from the trailer's own position change. The
@@ -43,6 +50,16 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            if (Tractor != null && Tractor != tractor)
+            {
+                Tractor.UnregisterSweepProbe(_hull);
+            }
+
+            if (_hull == null)
+            {
+                _hull = GetComponent<BoxCollider>();
+            }
+
             Tractor = tractor;
             IsAttached = true;
             _yawVelocity = 0f;
@@ -55,6 +72,8 @@ namespace Farm3D.Vehicles
 
             transform.position = HitchPoint;
             transform.rotation = Quaternion.Euler(0f, tractor.transform.eulerAngles.y, 0f);
+            tractor.RegisterSweepProbe(_hull);
+            Physics.SyncTransforms();
         }
 
         public void Detach()
@@ -64,6 +83,7 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            Tractor?.UnregisterSweepProbe(_hull);
             IsAttached = false;
             Tractor = null;
             _yawVelocity = 0f;
@@ -72,6 +92,14 @@ namespace Farm3D.Vehicles
             if (_vehiclesRoot != null)
             {
                 transform.SetParent(_vehiclesRoot, true);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (Tractor != null)
+            {
+                Tractor.UnregisterSweepProbe(_hull);
             }
         }
 

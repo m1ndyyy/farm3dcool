@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Агро-Обзор — котировки закупки</title>
+</head>
+<body>
+  <h1>Закупочные цены на зерно</h1>
+  <p>Демонстрационная страница для парсера Farm3D. Цены указаны за 1 000 л.</p>
+  <table id="market-table" data-source="agro-obzor-demo">
+    <thead>
+      <tr><th>Культура</th><th>Цена, руб. / 1 000 л</th><th>Комментарий</th></tr>
+    </thead>
+    <tbody>
+      <tr data-crop="wheat">
+        <td>Пшеница</td>
+        <td data-price="1085">1 085</td>
+        <td>Спрос стабильный</td>
+      </tr>
+      <tr data-crop="barley">
+        <td>Ячмень</td>
+        <td data-price="960">960,00</td>
+        <td>Небольшой рост</td>
+      </tr>
+      <tr data-crop="canola">
+        <td>Рапс</td>
+        <td data-price="1825">1 825 руб.</td>
+        <td>Экспортный лот</td>
+      </tr>
+      <tr data-crop="corn">
+        <td>Кукуруза</td>
+        <td data-price="1098">1 098</td>
+        <td>Ниже прошлой недели</td>
+      </tr>
+      <tr data-crop="grass">
+        <td>Трава</td>
+        <td data-price="138">138</td>
+        <td>Кормовой лот</td>
+      </tr>
+      <tr>
+        <td>Овёс</td>
+        <td data-price="870">870</td>
+        <td>Культура не поддерживается игрой</td>
+      </tr>
+      <tr>
+        <td>Рожь</td>
+        <td>—</td>
+        <td>Цена не опубликована</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -16,6 +16,8 @@ namespace Farm3D.Economy
         private readonly float _dailyDrift;
         private readonly Dictionary<string, float> _multipliers =
             new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, float> _externalMultipliers =
+            new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, List<float>> _history =
             new Dictionary<string, List<float>>(StringComparer.OrdinalIgnoreCase);
         private readonly System.Random _random = new System.Random(1207);
@@ -37,6 +39,7 @@ namespace Farm3D.Economy
                     if (crop != null && !string.IsNullOrEmpty(crop.Id))
                     {
                         _multipliers[crop.Id] = 1f;
+                        _externalMultipliers[crop.Id] = 1f;
                         _history[crop.Id] = new List<float> { 1f };
                     }
                 }
@@ -50,10 +53,70 @@ namespace Farm3D.Economy
 
         public float GetMultiplier(string cropId)
         {
+            return Mathf.Clamp(
+                GetLocalMultiplier(cropId) * GetExternalMultiplier(cropId),
+                0.70f,
+                1.40f);
+        }
+
+        /// <summary>Daily drift without the online-market component.</summary>
+        public float GetLocalMultiplier(string cropId)
+        {
             return !string.IsNullOrEmpty(cropId)
                    && _multipliers.TryGetValue(cropId, out float multiplier)
                 ? multiplier
                 : 1f;
+        }
+
+        /// <summary>External quote multiplier received from the bridge.</summary>
+        public float GetExternalMultiplier(string cropId)
+        {
+            return !string.IsNullOrEmpty(cropId)
+                   && _externalMultipliers.TryGetValue(cropId, out float multiplier)
+                ? multiplier
+                : 1f;
+        }
+
+        /// <summary>
+        /// Applies quotes from the FastAPI hub on top of the local daily drift.
+        /// A null or empty map resets every crop to neutral. Values are clamped
+        /// so a bad external page cannot break the in-game economy.
+        /// </summary>
+        public void SetExternalMultipliers(IReadOnlyDictionary<string, float> multipliers)
+        {
+            if (_crops == null || _crops.Crops == null)
+            {
+                return;
+            }
+
+            bool changed = false;
+            foreach (CropDefinition crop in _crops.Crops)
+            {
+                if (crop == null || string.IsNullOrEmpty(crop.Id))
+                {
+                    continue;
+                }
+
+                float value = 1f;
+                if (multipliers != null
+                    && multipliers.TryGetValue(crop.Id, out float supplied))
+                {
+                    value = Mathf.Clamp(supplied, 0.80f, 1.25f);
+                }
+
+                float previous = GetExternalMultiplier(crop.Id);
+                if (Mathf.Abs(previous - value) > 0.0001f)
+                {
+                    changed = true;
+                }
+
+                _externalMultipliers[crop.Id] = value;
+            }
+
+            if (changed)
+            {
+                OnPricesChanged?.Invoke();
+            }
         }
 
         public float GetPricePerLiter(string cropId)
@@ -127,7 +190,7 @@ namespace Farm3D.Economy
                 var entry = new MarketCropSaveData
                 {
                     Id = crop.Id,
-                    Multiplier = GetMultiplier(crop.Id)
+                    Multiplier = GetLocalMultiplier(crop.Id)
                 };
 
                 IReadOnlyList<float> history = GetHistory(crop.Id);
@@ -190,7 +253,7 @@ namespace Farm3D.Economy
                 }
 
                 float drift = ((float)_random.NextDouble() * 2f - 1f) * _dailyDrift;
-                float current = GetMultiplier(crop.Id);
+                float current = GetLocalMultiplier(crop.Id);
                 float next = Mathf.Clamp(current + drift, 0.80f, 1.25f);
                 _multipliers[crop.Id] = next;
 

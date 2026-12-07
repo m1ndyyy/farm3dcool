@@ -1,5 +1,6 @@
 ﻿using Farm3D.Economy;
 using Farm3D.Fields;
+using Farm3D.Integration;
 using Farm3D.Player;
 using Farm3D.UI;
 using Farm3D.Vehicles;
@@ -122,6 +123,7 @@ namespace Farm3D.Core
                 context.Clock,
                 context.Camera.Camera);
             context.SaveManager = SaveManager.Create(context.Root, context);
+            context.Online = OnlineMarketBridge.Create(context);
 
             Context = context;
             Ready = true;
@@ -164,6 +166,7 @@ namespace Farm3D.Core
             context.Interaction?.SetSelectedCropIndex(data.SelectedCropIndex);
             context.UI?.Hud?.RefreshNow();
             context.UI?.Panels?.RefreshAll();
+            context.Online?.RequestSync();
             return true;
         }
 

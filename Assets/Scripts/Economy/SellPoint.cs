@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Text;
 using Farm3D.Core;
 using Farm3D.Fields;
@@ -25,6 +26,13 @@ namespace Farm3D.Economy
         public bool PlayerInRange { get; private set; }
         public int LastSaleValue { get; private set; }
         public float LastSaleLiters { get; private set; }
+
+        /// <summary>
+        /// Raised once per crop lot after a successful sale. The online bridge
+        /// listens to this event; exceptions in subscribers never break the
+        /// economy transaction itself.
+        /// </summary>
+        public event Action<string, float, int> Sold;
 
         private readonly List<CargoHold> _externalCargo = new List<CargoHold>(2);
         private readonly List<Transform> _externalTransforms = new List<Transform>(2);
@@ -313,6 +321,15 @@ namespace Farm3D.Economy
 
                     total += value;
                     litersSold += pair.Value;
+
+                    try
+                    {
+                        Sold?.Invoke(pair.Key, pair.Value, value);
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogWarning("Farm3D: sale listener failed: " + exception.Message);
+                    }
 
                     if (summary.Length > 0)
                     {

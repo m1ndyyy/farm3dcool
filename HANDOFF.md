@@ -1,7 +1,7 @@
 # HANDOFF.md — передача проекта Farm3D Low-Poly
 
-Обновлено: 06.12.2026.  
-Состояние: **Stage 5 завершён; 11 исправлений проверены, закрыты 3 замечания третьей итерации и 7 пунктов финальной полировки: колёса комбайна, плавное время, коллизии сцепки, колёса прицепа, панель времени/погоды/сезона, таран техники и упрощённый HUD. Следующий этап — Stage 6 (магазин земли, кредиты, финансы).**  
+Обновлено: 07.12.2026.  
+Состояние: **Stage 5 завершён; 7 исправлений финальной полировки, реальные коллизии сцепленного прицепа и жатки комбайна, а также сквозной онлайн-механизм (Unity + FastAPI/SQLite + Tkinter) проверены. Следующий этап — Stage 6 (магазин земли, кредиты, финансы).**  
 Проект: `C:\kawwi\farm3dclod`, Unity `6000.6.10f1`, Built-in, Linear, Old Input.
 
 ---
@@ -129,6 +129,20 @@
 
 Ключевые флаги финального смоука: `env=True clock=True boundary=True mass=True theme=True menu=True calendar=True envPanel=True exit=True hitch=True gHitch=True wheels=True trailerWheels=True attachCollide=True shove=True vehicleCycle=True push=True`. Дополнительно: `FARM3D_PREVIEW_OK=True` (877 рендереров, 207 коллайдеров, `dirty=False`); `FARM3D_SHOVE moved=0.08 mass=3200`.
 
+### Правки 07.12.2026: коллизии и онлайн-мост
+
+| Область | Что изменено |
+|---|---|
+| Коллизия сцепленного прицепа | `VehicleController.RegisterSweepProbe`/`UnregisterSweepProbe`; `TrailerController.Hull` — реальный `BoxCollider`, регистрируется при сцепке и снимается при отцепке/уничтожении. Sweep останавливает связку у статических препятствий и толкает предметы через `PushUtility`. |
+| Коллизия жатки | `VehicleManager` создаёт нетриггерный `BoxCollider` по границам префаба на слое 11 и регистрирует его как проб комбайна. Жатка останавливается у стены и толкает ящики. |
+| Онлайн-мост в игре | `Scripts/Integration/OnlineMarketBridge.cs`, `Resources/Data/online.json`; `SellPoint.Sold`, `MarketSystem.SetExternalMultipliers/GetExternalMultiplier`, `GameContext.Online`, статус в панели «Рынок» (`J`). Очередь продаж на диске, retry, офлайн-режим, в batchmode сеть отключена. |
+| Веб-сервис | `Bridge/api.py` (FastAPI), `Bridge/database.py` (SQLite `sales`, `market_quotes`), Pydantic-валидация, структурированные ошибки, HTML-дашборд, `/docs`. |
+| Десктоп-аналитик | `Bridge/desktop.py` (Tkinter), `Bridge/market_parser.py` (BeautifulSoup), `Bridge/data/market_sample.html`, графики matplotlib, журнал и статусная строка; ошибки сети/HTML показываются пользователю, окно не падает. |
+| Тесты | `Bridge/tests/test_api.py`, `Bridge/tests/test_market_parser.py` — 18 passed; `Bridge/smoke_bridge.py` — HTTP-проверка; `desktop.py --self-test` — без окна. |
+| Тестовые деньги | В панели «Время» (`K`) кнопка «Выдать 100 000 руб.»: +100 000 за нажатие, статус баланса и тост; смоук `grant=True`. |
+
+Новые флаги смоука: `market=True online=True attachCollide=True grant=True`. Контактный лог: `FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True`. Проверки моста: `FARM3D_BRIDGE_OK quotes=5 sales=3 revenue=3710 adjustments=5 db=connected`, `FARM3D_DESKTOP_SELFTEST_OK quotes=5 crops=2 matplotlib=True`.
+
 ---
 
 ## 3. Последние проверки
@@ -156,18 +170,37 @@ $cli = "C:\Users\mary\AppData\Local\Packages\UnityTechnologies.UnityHub_2vrhnee4
 Результат: `FARM3D_SMOKE_OK`. Ключевые поля:
 
 ```
-shop=True owned=1->2 panels=True saves=True autosave=True market=True
-saveVehicles=3 savedMoney=17696 savedPlowed=0
+shop=True owned=1->2 panels=True saves=True autosave=True market=True online=True grant=True
+saveVehicles=3 savedMoney=17673 savedPlowed=0
 vPlowed=28 vSown=28 vHarvest=370 trailer=370 vSale=335
 hitch=True gHitch=True wheels=True service=True trailerSale=True
 env=True boundary=True mass=True theme=True menu=True calendar=True
-exit=True vehicleCycle=True push=True
+exit=True vehicleCycle=True push=True trailerWheels=True attachCollide=True
+shove=True envPanel=True
 plowed=150 sown=150 fert=300 harvested=150
-money=17696 earned=2818 liters=3097 target=-1 vSync=0
+money=17673 earned=2818 liters=3097 target=-1 vSync=0
+FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True
 FARM3D_PUSH moved=2.81 hand=0.70 mass=38
 ```
 
 Смоук также проверяет мутацию поля после записи слота и восстановление исходного количества вспаханных клеток при загрузке.
+
+### Онлайн-мост
+
+```bat
+cd C:\kawwi\farm3dclod\Bridge
+.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe desktop.py --self-test
+```
+
+Ожидается `18 passed` и `FARM3D_DESKTOP_SELFTEST_OK`. Полный HTTP-тест требует запущенного сервера:
+
+```bat
+Bridge\run_server.bat
+Bridge\.venv\Scripts\python.exe Bridge\smoke_bridge.py
+```
+
+Ожидается `FARM3D_BRIDGE_OK quotes=5 sales=3 revenue=3710 adjustments=5 db=connected` на чистой БД (при повторных прогонах цифры накапливаются). Сервер слушает `http://127.0.0.1:8765`, БД — `Bridge/data/farm3d.db`. Unity в batchmode сеть не трогает и очередь продаж не пишет.
 
 ### Предпросмотр сцены
 
@@ -178,7 +211,7 @@ FARM3D_PUSH moved=2.81 hand=0.70 mass=38
   -logFile "C:\kawwi\farm3dclod\preview_log.txt"
 ```
 
-Результат: `FARM3D_PREVIEW_OK=True ready=True renderers=877 colliders=207 dirty=False`.
+Результат: `FARM3D_PREVIEW_OK=True ready=True renderers=877 colliders=208 dirty=False`.
 
 ### Скриншоты
 
@@ -247,7 +280,9 @@ Get-ChildItem -Path $root -Recurse -Filter *.cs | ForEach-Object {
 6. Сцепить прицеп, проехать поворот: прицеп должен складываться, колёса — крутиться; проверить, что ящики у дороги всё ещё отлетают от прицепа.
 7. Проверить день/ночь без рывков, ручную погоду, смену сезона, таран припаркованного прицепа/орудия и границу карты.
 8. Проверить комбайн: все 4 колеса крутятся, задние поворачивают в сторону поворота машины; трактор — передние рулят, все колёса крутятся вперёд.
-9. Сделать скриншоты Play 1920×1080 при необходимости.
+9. Сцепить прицеп и проверить, что он останавливается у забора/стены и толкает ящики; жатка комбайна тоже должна упираться в препятствие.
+10. Запустить `Bridge\run_server.bat`, продать урожай, открыть `Bridge\run_desktop.bat`, нажать «Обновить» и «Спарсить и отправить»; через 20 секунд проверить статус в панели «Рынок».
+11. Сделать скриншоты Play 1920×1080 при необходимости.
 
 ### Задача C — технический долг
 
@@ -266,6 +301,7 @@ Get-ChildItem -Path $root -Recurse -Filter *.cs | ForEach-Object {
 - **Сцена**: `Bootstrap` + `PreviewWorld`; весь мир создаётся кодом. `PreviewWorld` строит редакторский предпросмотр при открытии сцены и не сохраняется в `Main.unity`; не добавлять объекты в сцену вручную.
 - **Предпросмотр**: `Game.BuildEditorPreview` работает только в редакторе вне Play и `-batchmode`; при Play `Bootstrap.Awake` вызывает `Game.DestroyEditorPreview` и создаёт живую сессию. После выхода из Play `PreviewWorldEditor` восстанавливает предпросмотр.
 - **Смоук**: проверяет `StageText.Contains("STAGE 5")`; на Stage 6 обновить бейдж и проверку.
+- **Онлайн-мост**: `Bridge/.venv` — локальное окружение, не коммитить; БД `Bridge/data/farm3d.db` создаётся сама. Сервер только `127.0.0.1`, без авторизации. В batchmode `OnlineMarketBridge` не подписывается на продажи и не ходит в сеть. При правке `crops.json` перезапустить сервер, чтобы он перечитал каталог.
 - **BOM**: все `.cs` — UTF-8 with BOM; после правок восстанавливать BOM.
 - **Кириллица**: шрифт `Farm3D Cyrillic SDF`; знак `₽` отсутствует — писать «руб.».
 - **Модели зданий**: `ModelLibrary.Spawn` сохраняет ось FBX и применяет yaw вокруг world Y; не заменять на `localRotation`.

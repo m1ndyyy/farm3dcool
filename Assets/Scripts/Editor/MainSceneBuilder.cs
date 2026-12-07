@@ -642,15 +642,177 @@ namespace Farm3D.Editor
                                      && trailerRollsForward;
                 }
 
+                bool trailerPushOk = false;
+                bool trailerBlockOk = false;
+                bool headerPushOk = false;
+                bool headerBlockOk = false;
+                float trailerContactMoved = 0f;
+                float headerContactMoved = 0f;
+                BoxCollider trailerHull = trailer.Hull;
+                Transform headerTransform = combine.transform.Find("Combine Header");
+                BoxCollider headerCollider = headerTransform != null
+                    ? headerTransform.GetComponent<BoxCollider>()
+                    : null;
+                Rigidbody contactBody = pushCrate != null
+                    ? pushCrate.GetComponent<Rigidbody>()
+                    : null;
+
+                if (pushCrate != null
+                    && contactBody != null
+                    && trailerHull != null
+                    && headerCollider != null)
+                {
+                    SimulationMode contactMode = Physics.simulationMode;
+                    bool manualContactPhysics = !Application.isPlaying;
+                    if (manualContactPhysics)
+                    {
+                        Physics.simulationMode = SimulationMode.Script;
+                    }
+
+                    Vector3 contactHome = pushCrate.position;
+                    Quaternion contactHomeRotation = pushCrate.rotation;
+                    contactBody.interpolation = RigidbodyInterpolation.None;
+
+                    // Reverse the hitched rig: the trailer hull must push a
+                    // crate behind it before the chassis can arrive.
+                    vehicles.TeleportVehicle(tractor, new Vector3(120f, 0f, 60f), 0f);
+                    trailer.FollowTick(0.02f);
+                    Physics.SyncTransforms();
+                    Bounds hullBounds = trailerHull.bounds;
+                    ResetProp(
+                        pushCrate,
+                        contactBody,
+                        new Vector3(hullBounds.center.x, 0.46f, hullBounds.min.z - 1.2f),
+                        Quaternion.identity);
+                    Vector3 trailerCrateStart = pushCrate.position;
+                    for (int i = 0; i < 40; i++)
+                    {
+                        tractor.Tick(0.1f, -1f, 0f);
+                        trailer.FollowTick(0.1f);
+                        if (manualContactPhysics)
+                        {
+                            Physics.Simulate(0.1f);
+                        }
+                    }
+
+                    trailerContactMoved = Vector3.Distance(
+                        pushCrate.position,
+                        trailerCrateStart);
+                    trailerPushOk = trailerContactMoved > 0.3f;
+
+                    // The same hull must stop at a static wall.
+                    ResetProp(pushCrate, contactBody, contactHome, contactHomeRotation);
+                    vehicles.TeleportVehicle(tractor, new Vector3(120f, 0f, 60f), 0f);
+                    trailer.FollowTick(0.02f);
+                    Physics.SyncTransforms();
+                    hullBounds = trailerHull.bounds;
+                    GameObject trailerWall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    trailerWall.name = "Smoke Trailer Wall";
+                    trailerWall.layer = 0;
+                    trailerWall.transform.position = new Vector3(
+                        hullBounds.center.x,
+                        1.2f,
+                        hullBounds.min.z - 2f);
+                    trailerWall.transform.localScale = new Vector3(7f, 2.4f, 0.6f);
+                    Physics.SyncTransforms();
+                    Collider trailerWallCollider = trailerWall.GetComponent<Collider>();
+                    for (int i = 0; i < 35; i++)
+                    {
+                        tractor.Tick(0.1f, -1f, 0f);
+                        trailer.FollowTick(0.1f);
+                    }
+
+                    trailerBlockOk = Mathf.Abs(tractor.SpeedMps) < 0.2f
+                                     && trailerWallCollider != null
+                                     && !trailerHull.bounds.Intersects(trailerWallCollider.bounds);
+                    UnityEngine.Object.DestroyImmediate(trailerWall);
+
+                    // Drive the combine into a crate placed in front of the
+                    // header. The chassis is still metres away, so only the
+                    // header collider can contact the crate.
+                    vehicles.TeleportVehicle(combine, new Vector3(120f, 0f, 40f), 0f);
+                    CombineHarvester contactHarvester = combine.GetComponent<CombineHarvester>();
+                    contactHarvester?.SetLowered(true);
+                    Physics.SyncTransforms();
+                    Bounds headerBounds = headerCollider.bounds;
+                    ResetProp(
+                        pushCrate,
+                        contactBody,
+                        new Vector3(headerBounds.center.x, 0.46f, headerBounds.max.z + 1.2f),
+                        Quaternion.identity);
+                    Vector3 headerCrateStart = pushCrate.position;
+                    for (int i = 0; i < 35; i++)
+                    {
+                        combine.Tick(0.1f, 1f, 0f);
+                        if (manualContactPhysics)
+                        {
+                            Physics.Simulate(0.1f);
+                        }
+                    }
+
+                    headerContactMoved = Vector3.Distance(
+                        pushCrate.position,
+                        headerCrateStart);
+                    headerPushOk = headerContactMoved > 0.3f;
+
+                    // The header must stop at a static wall as well.
+                    ResetProp(pushCrate, contactBody, contactHome, contactHomeRotation);
+                    vehicles.TeleportVehicle(combine, new Vector3(120f, 0f, 40f), 0f);
+                    Physics.SyncTransforms();
+                    headerBounds = headerCollider.bounds;
+                    GameObject headerWall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    headerWall.name = "Smoke Header Wall";
+                    headerWall.layer = 0;
+                    headerWall.transform.position = new Vector3(
+                        headerBounds.center.x,
+                        1.2f,
+                        headerBounds.max.z + 2f);
+                    headerWall.transform.localScale = new Vector3(7f, 2.4f, 0.6f);
+                    Physics.SyncTransforms();
+                    Collider headerWallCollider = headerWall.GetComponent<Collider>();
+                    for (int i = 0; i < 35; i++)
+                    {
+                        combine.Tick(0.1f, 1f, 0f);
+                    }
+
+                    headerBlockOk = Mathf.Abs(combine.SpeedMps) < 0.2f
+                                    && headerWallCollider != null
+                                    && !headerCollider.bounds.Intersects(headerWallCollider.bounds);
+                    UnityEngine.Object.DestroyImmediate(headerWall);
+
+                    contactHarvester?.SetLowered(false);
+                    ResetProp(pushCrate, contactBody, contactHome, contactHomeRotation);
+                    contactBody.interpolation = RigidbodyInterpolation.Interpolate;
+                    if (manualContactPhysics)
+                    {
+                        Physics.simulationMode = contactMode;
+                    }
+
+                    Debug.Log("FARM3D_CONTACT trailerPush=" + trailerContactMoved.ToString("0.00")
+                              + " trailerBlock=" + trailerBlockOk
+                              + " headerPush=" + headerContactMoved.ToString("0.00")
+                              + " headerBlock=" + headerBlockOk
+                              + " hull=" + trailerHull.bounds.size
+                              + " header=" + headerCollider.bounds.size);
+                }
+
                 attachmentCollisionOk =
                     trailer.gameObject.layer == VehicleController.AttachmentLayer
+                    && headerTransform != null
+                    && headerCollider != null
+                    && !headerCollider.isTrigger
+                    && headerCollider.gameObject.layer == VehicleController.AttachmentLayer
                     && pushableProps > 0
                     && !Physics.GetIgnoreLayerCollision(
                         VehicleController.AttachmentLayer,
                         MassBody.PushableLayer)
                     && Physics.GetIgnoreLayerCollision(
                         VehicleController.VehicleLayer,
-                        MassBody.PushableLayer);
+                        MassBody.PushableLayer)
+                    && trailerPushOk
+                    && trailerBlockOk
+                    && headerPushOk
+                    && headerBlockOk;
 
                 float trailerYawBefore = trailer.transform.eulerAngles.y;
                 vehicles.TeleportVehicle(tractor, tractor.transform.position, 30f);
@@ -796,9 +958,11 @@ namespace Farm3D.Editor
             bool menuOk = false;
             bool calendarOk = false;
             bool environmentPanelOk = false;
+            bool moneyGrantOk = false;
             bool savesOk = false;
             bool autosaveOk = false;
             bool marketOk = false;
+            bool onlineOk = false;
             int shopOwnedBefore = 0;
             int shopOwnedAfter = 0;
             int savedMoney = 0;
@@ -822,6 +986,23 @@ namespace Farm3D.Editor
                 marketOk = context.Market.GetHistory("wheat").Count > 0
                            && context.Market.GetPricePer1000L("wheat") > 0f
                            && context.Market.GetForecastMultiplier("wheat") > 0f;
+
+                if (context.Online != null)
+                {
+                    float localWheat = context.Market.GetLocalMultiplier("wheat");
+                    context.Market.SetExternalMultipliers(
+                        new Dictionary<string, float> { { "wheat", 1.1f } });
+                    bool applied = Mathf.Abs(
+                                       context.Market.GetExternalMultiplier("wheat") - 1.1f) < 0.001f
+                                   && Mathf.Abs(
+                                       context.Market.GetMultiplier("wheat")
+                                       - Mathf.Clamp(localWheat * 1.1f, 0.70f, 1.40f)) < 0.001f
+                                   && context.Online.StatusText.Length > 0;
+                    context.Market.SetExternalMultipliers(null);
+                    bool reset = Mathf.Abs(
+                        context.Market.GetExternalMultiplier("wheat") - 1f) < 0.001f;
+                    onlineOk = applied && reset;
+                }
 
                 GamePanels panels = context.UI.Panels;
                 ClockSaveData environmentSnapshot = context.Clock.Capture();
@@ -858,6 +1039,12 @@ namespace Farm3D.Editor
                                      && weatherAuto
                                      && environmentStatus.Contains("Погода")
                                      && environmentStatus.Contains("Сезон");
+
+                int moneyBeforeGrant = context.Wallet.Money;
+                panels.GrantMoney();
+                moneyGrantOk = context.Wallet.Money == moneyBeforeGrant + 100000;
+                context.Wallet.Restore(moneyBeforeGrant);
+                panels.RefreshAll();
 
                 panels.OpenHelp();
                 bool helpOpen = panels.Current == GamePanel.Help;
@@ -989,8 +1176,8 @@ namespace Farm3D.Editor
                       && environmentOk && boundaryOk && massOk && themeOk
                       && clockOk
                       && shopOk && panelsOk && menuOk && calendarOk
-                      && environmentPanelOk
-                      && savesOk && autosaveOk && marketOk;
+                      && environmentPanelOk && moneyGrantOk
+                      && savesOk && autosaveOk && marketOk && onlineOk;
 
             string hint = context != null && context.UI != null && context.UI.Hud != null
                 ? context.UI.Hud.HintText
@@ -1010,7 +1197,7 @@ namespace Farm3D.Editor
                   + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" service={serviceOk} trailerSale={trailerSaleOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
-                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} saves={savesOk} autosave={autosaveOk} market={marketOk}"
+                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed}"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
                   + $" siloHits={DescribeHits(new Vector3(18f, 5f, -90f), 1.5f)}"
@@ -1165,6 +1352,34 @@ namespace Farm3D.Editor
 
             VehicleWheelVisual wheels = trailer.GetComponent<VehicleWheelVisual>();
             return wheels != null && wheels.WheelCount == 4;
+        }
+
+        /// <summary>
+        /// Puts a dynamic prop back at an exact pose with no residual motion.
+        /// Used by the contact smoke tests so each collision starts cleanly.
+        /// </summary>
+        private static void ResetProp(
+            Transform prop,
+            Rigidbody body,
+            Vector3 position,
+            Quaternion rotation)
+        {
+            if (prop == null)
+            {
+                return;
+            }
+
+            if (body != null)
+            {
+                body.position = position;
+                body.rotation = rotation;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+                body.WakeUp();
+            }
+
+            prop.SetPositionAndRotation(position, rotation);
+            Physics.SyncTransforms();
         }
 
         private static bool AnimatorLoops(Animator animator)

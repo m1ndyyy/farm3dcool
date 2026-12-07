@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Farm3D.Core;
 using UnityEngine;
 
@@ -40,6 +41,7 @@ namespace Farm3D.Vehicles
         private Vector3 _bodyCenter = new Vector3(0f, 1f, 0f);
         private Vector3 _bodyHalfExtents = new Vector3(1.1f, 0.8f, 1.8f);
         private static readonly RaycastHit[] HitBuffer = new RaycastHit[32];
+        private readonly List<BoxCollider> _sweepProbes = new List<BoxCollider>(3);
 
         public string DisplayName { get; private set; } = "Техника";
         public float FuelCapacityL { get; private set; } = 200f;
@@ -81,6 +83,28 @@ namespace Farm3D.Vehicles
             FuelCapacityL = Mathf.Max(1f, fuelCapacityL);
             FuelL = Mathf.Clamp(fuelL, 0f, FuelCapacityL);
             gameObject.layer = layer;
+        }
+
+        /// <summary>
+        /// Registers an extra collider that must clear the road before the
+        /// chassis moves: the combine header or a hitched trailer. The arcade
+        /// model moves them by transform, so their own solver contacts cannot
+        /// stop the tractor; a sweep from the real collider can.
+        /// </summary>
+        public void RegisterSweepProbe(BoxCollider probe)
+        {
+            if (probe != null && !_sweepProbes.Contains(probe))
+            {
+                _sweepProbes.Add(probe);
+            }
+        }
+
+        public void UnregisterSweepProbe(BoxCollider probe)
+        {
+            if (probe != null)
+            {
+                _sweepProbes.Remove(probe);
+            }
         }
 
         public void SetDriverActive(bool active)
@@ -317,6 +341,58 @@ namespace Farm3D.Vehicles
                 {
                     closest = HitBuffer[i].distance;
                     blockingHit = HitBuffer[i];
+                }
+            }
+
+            // Attachments sit outside the chassis box: the header hangs in
+            // front of the combine and a hitched trailer follows behind the
+            // tractor. Sweep their real box colliders along the same step so
+            // the rig stops before the attachment clips through the obstacle.
+            for (int probeIndex = 0; probeIndex < _sweepProbes.Count; probeIndex++)
+            {
+                BoxCollider probe = _sweepProbes[probeIndex];
+                if (probe == null || !probe.enabled || !probe.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                Vector3 lossyScale = probe.transform.lossyScale;
+                Vector3 probeHalfExtents = new Vector3(
+                    Mathf.Abs(probe.size.x * lossyScale.x),
+                    Mathf.Abs(probe.size.y * lossyScale.y),
+                    Mathf.Abs(probe.size.z * lossyScale.z)) * 0.5f;
+                int probeCount = Physics.BoxCastNonAlloc(
+                    probe.transform.TransformPoint(probe.center),
+                    probeHalfExtents,
+                    direction,
+                    HitBuffer,
+                    probe.transform.rotation,
+                    distance + 0.2f,
+                    ~0,
+                    QueryTriggerInteraction.Ignore);
+
+                for (int i = 0; i < probeCount; i++)
+                {
+                    Collider hit = HitBuffer[i].collider;
+                    if (hit == null)
+                    {
+                        continue;
+                    }
+
+                    Transform hitTransform = hit.transform;
+                    if (hitTransform == transform
+                        || hitTransform == probe.transform
+                        || hitTransform.IsChildOf(transform)
+                        || IsOwnAttachment(hit))
+                    {
+                        continue;
+                    }
+
+                    if (HitBuffer[i].distance < closest)
+                    {
+                        closest = HitBuffer[i].distance;
+                        blockingHit = HitBuffer[i];
+                    }
                 }
             }
 

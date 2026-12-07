@@ -491,6 +491,7 @@
 "Assets/Scripts/Fields/FieldManager.cs"
 "Assets/Scripts/Fields/FieldTool.cs"
 "Assets/Scripts/Fields/FieldView.cs"
+"Assets/Scripts/Integration/OnlineMarketBridge.cs"
 "Assets/Scripts/Player/PlayerController.cs"
 "Assets/Scripts/Player/PlayerFactory.cs"
 "Assets/Scripts/Player/PlayerVisual.cs"

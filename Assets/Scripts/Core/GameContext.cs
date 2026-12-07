@@ -1,6 +1,7 @@
 ﻿using System;
 using Farm3D.Economy;
 using Farm3D.Fields;
+using Farm3D.Integration;
 using Farm3D.Player;
 using Farm3D.UI;
 using Farm3D.Vehicles;
@@ -27,6 +28,7 @@ namespace Farm3D.Core
         public FieldInteraction Interaction;
         public VehicleManager Vehicles;
         public EnvironmentSystem Environment;
+        public OnlineMarketBridge Online;
         public Transform Root;
         public Transform World;
         public PlayerController Player;
@@ -45,6 +47,7 @@ namespace Farm3D.Core
             Interaction = null;
             Vehicles = null;
             Environment = null;
+            Online = null;
             Fields = null;
             Market = null;
             Cargo = null;

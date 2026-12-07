@@ -43,6 +43,7 @@ namespace Farm3D.UI
         private const float WindowHeight = 820f;
         private const float ContentWidth = 1352f;
         private const float ContentHeight = 650f;
+        private const int TestMoneyGrant = 100000;
 
         private sealed class ShopRow
         {
@@ -99,6 +100,7 @@ namespace Farm3D.UI
         private TextMeshProUGUI _calendarCrops;
         private TextMeshProUGUI _calendarStatus;
         private TextMeshProUGUI _environmentStatus;
+        private Button _grantMoneyButton;
         private string _calendarNote = "Время идёт плавно: 1 игровой час = 2 реальные минуты.";
         private RectTransform _helpPage;
         private TextMeshProUGUI _helpText;
@@ -115,7 +117,7 @@ namespace Farm3D.UI
         public string EnvironmentStatusText =>
             _environmentStatus != null ? _environmentStatus.text : string.Empty;
         public bool EnvironmentControlsReady =>
-            _environmentStatus != null && _monthCells.Count == 12;
+            _environmentStatus != null && _monthCells.Count == 12 && _grantMoneyButton != null;
 
         public static GamePanels Create(Transform parent)
         {
@@ -733,10 +735,14 @@ namespace Farm3D.UI
 
             if (_marketSummary != null && context.SellPoint != null)
             {
+                string online = context.Online != null
+                    ? " · Онлайн: " + context.Online.StatusText
+                    : string.Empty;
                 _marketSummary.text = "Точка продажи: ×"
                                       + Format.Decimal(context.SellPoint.PriceMultiplier, 2)
                                       + " · груз игрока: "
-                                      + Format.Liters(context.Cargo != null ? context.Cargo.TotalLiters : 0f);
+                                      + Format.Liters(context.Cargo != null ? context.Cargo.TotalLiters : 0f)
+                                      + online;
             }
         }
 
@@ -866,6 +872,24 @@ namespace Farm3D.UI
                 new Vector2(290f, 34f),
                 () => SkipToMaturity());
 
+            _grantMoneyButton = CreateButton(
+                _calendarPage,
+                "Grant Money",
+                "Выдать " + Format.Number(TestMoneyGrant) + " руб.",
+                new Vector2(0f, -410f),
+                new Vector2(300f, 34f),
+                GrantMoney);
+
+            CreateText(
+                _calendarPage,
+                "Money Hint",
+                "Тест экономики: +" + Format.Number(TestMoneyGrant) + " руб. за нажатие.",
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(320f, -414f),
+                new Vector2(620f, 30f));
+
             _calendarStatus = CreateText(
                 _calendarPage,
                 "Status",
@@ -884,8 +908,8 @@ namespace Farm3D.UI
                 15f,
                 TextColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -410f),
-                new Vector2(1320f, 235f),
+                new Vector2(0f, -448f),
+                new Vector2(1320f, 200f),
                 true);
         }
 
@@ -968,6 +992,33 @@ namespace Farm3D.UI
                             + " · " + GameClock.MonthTitleFor(context.Clock.Month) + ".";
             context.UI?.Hud?.RefreshNow();
             RefreshCalendar();
+        }
+
+        /// <summary>Adds test money from the environment panel button.</summary>
+        public void GrantMoney()
+        {
+            GrantMoney(TestMoneyGrant);
+        }
+
+        /// <summary>Adds a positive test amount and reports the new balance.</summary>
+        public void GrantMoney(int amount)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Wallet == null || amount <= 0)
+            {
+                return;
+            }
+
+            context.Wallet.Add(amount);
+            _calendarNote = "Баланс +" + Format.Money(amount)
+                            + " · всего " + Format.Money(context.Wallet.Money) + ".";
+            context.UI?.Hud?.RefreshNow();
+            context.UI?.Hud?.ShowToast("+" + Format.Money(amount));
+
+            if (IsOpen && _current == GamePanel.Calendar)
+            {
+                RefreshCalendar();
+            }
         }
 
         /// <summary>Advances the clock by a fixed number of hours from a button.</summary>
@@ -1184,6 +1235,7 @@ namespace Farm3D.UI
             builder.AppendLine();
             builder.AppendLine("<b><color=#E0A050>ЭКОНОМИКА И ИНТЕРФЕЙС</color></b>");
             builder.AppendLine("B — магазин техники, J — рынок, K — календарь, M — карта.");
+            builder.AppendLine("В календаре также меняются время, погода и сезон; кнопка «Выдать 100 000 руб.» добавляет тестовые деньги.");
             builder.AppendLine("F1 — помощь, F3 — сохранения, F5 — быстрое сохранение, F9 — быстрая загрузка.");
             builder.AppendLine("Esc — закрыть панель или открыть сохранения.");
             builder.AppendLine();

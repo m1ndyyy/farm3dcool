@@ -173,6 +173,8 @@ C:\kawwi\farm3dclod\
 │   │   │   ├── SupplyShop.cs
 │   │   │   ├── VehicleShop.cs
 │   │   │   └── Workshop.cs
+│   │   ├── Integration\
+│   │   │   └── OnlineMarketBridge.cs
 │   │   ├── Animals\
 │   │   │   ├── AnimalManager.cs
 │   │   │   ├── AnimalBuilding.cs
@@ -199,6 +201,8 @@ C:\kawwi\farm3dclod\
 │   │   │   ├── crops.json
 │   │   │   ├── implements.json
 │   │   │   ├── economy.json
+│   │   │   ├── machines.json
+│   │   │   ├── online.json
 │   │   │   └── world.json
 │   │   ├── Models\
 │   │   │   ├── Crops\
@@ -217,6 +221,7 @@ C:\kawwi\farm3dclod\
 │   └── Settings\
 ├── _downloads\          (вне Assets; сюда качаются архивы)
 ├── Docs\                (по желанию; основные .md лежат в корне)
+├── Bridge\              (FastAPI + SQLite + Tkinter; отдельный процесс)
 ├── PROGRESS.md
 ├── 2D_ANALYSIS.md
 ├── MECHANICS.md
@@ -243,6 +248,7 @@ Bootstrap
     │   ├── SaveSystem
     │   ├── FieldManager
     │   ├── VehicleManager
+    │   ├── OnlineMarketBridge
     │   ├── AnimalManager        (Stage 7)
     │   └── ContractSystem       (Stage 8)
     ├── World
@@ -267,6 +273,7 @@ Bootstrap
 - `FieldManager` — реестр полей; `FieldGrid` — чистая логика; `FieldView` — рендер.
 - `VehicleManager` — реестр техники; `ImplementController` вызывает `FieldGrid.Apply`.
 - `MarketSystem` — цены; `SellPoint` и `ShopSystem` используют его.
+- `OnlineMarketBridge` — подписан на `SellPoint.Sold`, отправляет продажи в FastAPI и применяет внешние множители к `MarketSystem`; при недоступности сервера работает офлайн.
 - `SaveSystem` — собирает снимки систем через интерфейс `ISaveable`.
 - `UIManager` — единственное место, где создаётся Canvas; остальные UI-классы получают ссылки.
 
@@ -286,6 +293,7 @@ public sealed class GameContext
     public CameraRig Camera;
     public UIManager UI;
     public SaveSystem Save;
+    public OnlineMarketBridge Online;
 }
 ```
 
@@ -692,6 +700,22 @@ Stage 8. `LoanSystem`:
 - покупка полей;
 - цена $60 000/га (по источнику, требует проверки);
 - поле становится доступным для работы.
+
+### 11.5. Онлайн-рынок (интеграция)
+
+Три компонента образуют один механизм:
+
+```
+Unity ── POST /api/sales ──► FastAPI + SQLite ── GET /api/analytics/summary ──► Tkinter
+  ▲                               ▲                                              │
+  └── GET /api/market/adjustments ┘◄──── POST /api/market/quotes ◄── BeautifulSoup
+```
+
+- `SellPoint.Sold` → `OnlineMarketBridge`: очередь в `persistentDataPath/farm3d_online_queue.json`, отправка пачкой, retry, лимит 200 записей.
+- `MarketSystem.SetExternalMultipliers`: внешний множитель = котировка / базовая цена, clamp `0.80…1.25`; итог = локальный дрейф × внешний, clamp `0.70…1.40`.
+- `Resources/Data/online.json`: `BaseUrl`, `Enabled`, `SyncSeconds`, `TimeoutSeconds`.
+- `Bridge/`: FastAPI, SQLite (`sales`, `market_quotes`), Tkinter-аналитик, BeautifulSoup-парсер, matplotlib, pytest и HTTP-смоук. Подробности — `Bridge/README.md`.
+- Все сетевые/файловые ошибки обрабатываются локально; в batchmode сеть и очередь отключены, чтобы смоук не оставлял следов.
 
 ---
 

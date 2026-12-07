@@ -386,6 +386,30 @@ namespace Farm3D.Vehicles
                 visual.transform.localPosition = Vector3.zero;
             }
 
+            // The header is 6 m wide and hangs in front of the chassis, so it
+            // needs its own real collider. VehicleController sweeps this box
+            // before each drive step, which stops the combine before the
+            // header clips through fences, trees or a crate.
+            var headerCollider = headerRoot.AddComponent<BoxCollider>();
+            Bounds headerBounds = ModelLibrary.CalculateBounds(headerRoot);
+            if (headerBounds.size.sqrMagnitude > 0.01f)
+            {
+                headerCollider.center = headerRoot.transform.InverseTransformPoint(headerBounds.center);
+                headerCollider.size = new Vector3(
+                    Mathf.Max(0.6f, headerBounds.size.x * 0.92f),
+                    Mathf.Max(0.6f, headerBounds.size.y * 0.9f),
+                    Mathf.Max(0.6f, headerBounds.size.z * 0.94f));
+            }
+            else
+            {
+                headerCollider.center = new Vector3(0f, 0.65f, 1f);
+                headerCollider.size = new Vector3(6f, 1.2f, 2f);
+            }
+
+            headerCollider.sharedMaterial = PhysicsMaterials.Vehicle;
+            headerRoot.layer = VehicleController.AttachmentLayer;
+            combine.RegisterSweepProbe(headerCollider);
+
             var harvester = combine.gameObject.AddComponent<CombineHarvester>();
             harvester.Initialize(
                 combine,
