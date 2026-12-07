@@ -223,7 +223,9 @@ namespace Farm3D.Editor
             VehicleController massTractor = context != null && context.Vehicles != null
                 ? context.Vehicles.Tractor
                 : null;
-            bool massOk = pushableProps >= 5
+            // The yard scatters only hay bales now (three of them), so the
+            // pushable budget is counted against those.
+            bool massOk = pushableProps >= 3
                           && lightestPropKg >= 20f
                           && playerMass != null
                           && playerMass.MassKg >= 60f
@@ -335,13 +337,19 @@ namespace Farm3D.Editor
             bool hitchOk = false;
             bool exitOk = false;
             bool gHitchOk = false;
+            bool hitchFarOk = false;
+            bool hitchDockOk = false;
             bool wheelAnimOk = false;
             bool pushOk = false;
             bool machineShoveOk = false;
             bool trailerWheelOk = false;
             bool attachmentCollisionOk = false;
+            bool implementCollisionOk = false;
             bool serviceOk = false;
             bool trailerSaleOk = false;
+            bool grainFilledOk = false;
+            bool grainClearedOk = false;
+            bool moneyGainOk = false;
             int vehiclePlowed = 0;
             int vehicleSown = 0;
             int vehicleSale = 0;
@@ -431,8 +439,10 @@ namespace Farm3D.Editor
                 }
 
                 Transform looseProps = context.World != null
-                    ? context.World.Find("Farmstead/Loose Props")
+                    ? context.World.Find("Farmstead/Hay Bales")
                     : null;
+                // The yard only scatters hay bales now, so the first bale is
+                // the pushable prop these contact checks run against.
                 Transform pushCrate = looseProps != null && looseProps.childCount > 0
                     ? looseProps.GetChild(0)
                     : null;
@@ -611,6 +621,11 @@ namespace Farm3D.Editor
                 vehicles.PlaceTrailerNear(combine.transform.position);
                 vehicles.UnloadCombine();
                 trailerLiters = trailer.Cargo.TotalLiters;
+
+                // The grain block must appear inside the bed as soon as the
+                // combine transfers liters into the trailer.
+                TrailerGrainVisual grainVisual = trailer.GetComponent<TrailerGrainVisual>();
+                grainFilledOk = grainVisual != null && grainVisual.IsVisible;
 
                 vehicles.ExitVehicle();
 
@@ -889,19 +904,95 @@ namespace Farm3D.Editor
 
                     // Put the plow behind the tractor (local -Z is the hitch),
                     // 4 m from the tractor origin.
+                    // First the same plow at 9 m: the drawbar must stay out of
+                    // reach there, so G refuses and nothing gets coupled.
+                    vehicles.TeleportVehicle(
+                        tractor,
+                        hitchImplement.transform.position + new Vector3(0f, 0f, 9f),
+                        0f);
+                    Physics.SyncTransforms();
+                    hitchFarOk = !vehicles.ToggleRearAttachment(tractor)
+                                 && !hitchImplement.IsAttached;
+
                     vehicles.TeleportVehicle(
                         tractor,
                         hitchImplement.transform.position + new Vector3(0f, 0f, 4f),
                         0f);
+                    Physics.SyncTransforms();
                     bool attached = vehicles.ToggleRearAttachment(tractor)
                                     && hitchImplement.IsAttached
                                     && hitchImplement.Tractor == tractor
                                     && ReferenceEquals(tractor.Worker, hitchImplement)
                                     && vehicles.ActiveImplement == hitchImplement;
+
+                    // The coupling must slide on smoothly instead of teleporting:
+                    // right after G the implement is still short of the drawbar,
+                    // a few frames later it sits exactly on it.
+                    hitchDockOk = attached
+                                  && Vector3.Distance(
+                                      hitchImplement.HitchPoint,
+                                      hitchImplement.transform.position) > 0.5f;
+                    for (int i = 0; i < 8 && hitchDockOk; i++)
+                    {
+                        hitchImplement.FollowTick(0.05f);
+                    }
+
+                    hitchDockOk = hitchDockOk
+                                  && Vector3.Distance(
+                                      hitchImplement.HitchPoint,
+                                      hitchImplement.transform.position) < 0.05f;
+
                     bool released = vehicles.ToggleRearAttachment(tractor)
                                     && !hitchImplement.IsAttached
                                     && tractor.Worker == null;
-                    gHitchOk = attached && released;
+                    gHitchOk = attached && released && hitchFarOk && hitchDockOk;
+
+                    // The attached implement must block like a hitched
+                    // trailer: its real hull stops the tractor before the wall.
+                    bool implementContactOk = false;
+                    BoxCollider implementHull = hitchImplement.Hull;
+                    if (implementHull != null)
+                    {
+                        SimulationMode contactMode = Physics.simulationMode;
+                        bool manualContactPhysics = !Application.isPlaying;
+                        if (manualContactPhysics)
+                        {
+                            Physics.simulationMode = SimulationMode.Script;
+                        }
+
+                        vehicles.TeleportVehicle(tractor, new Vector3(120f, 0f, 60f), 0f);
+                        hitchImplement.FollowTick(0.02f);
+                        Physics.SyncTransforms();
+                        Bounds implementBounds = implementHull.bounds;
+                        GameObject implementWall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                        implementWall.name = "Smoke Implement Wall";
+                        implementWall.layer = 0;
+                        implementWall.transform.position = new Vector3(
+                            implementBounds.center.x,
+                            1.2f,
+                            implementBounds.min.z - 2f);
+                        implementWall.transform.localScale = new Vector3(7f, 2.4f, 0.6f);
+                        Physics.SyncTransforms();
+                        Collider implementWallCollider = implementWall.GetComponent<Collider>();
+                        int contactFrames = 0;
+                        while (Mathf.Abs(tractor.SpeedMps) > 0.2f && contactFrames++ < 100)
+                        {
+                            tractor.Tick(0.1f, -1f, 0f);
+                            hitchImplement.FollowTick(0.1f);
+                        }
+
+                        implementContactOk = Mathf.Abs(tractor.SpeedMps) < 0.2f
+                                            && implementWallCollider != null
+                                            && !implementHull.bounds.Intersects(implementWallCollider.bounds);
+                        UnityEngine.Object.DestroyImmediate(implementWall);
+
+                        if (manualContactPhysics)
+                        {
+                            Physics.simulationMode = contactMode;
+                        }
+                    }
+
+                    implementCollisionOk = implementContactOk;
                 }
 
                 int moneyBeforeService = context.Wallet.Money;
@@ -916,6 +1007,15 @@ namespace Farm3D.Editor
                 trailerSaleOk = vehicleSale > 0
                                 && trailer.Cargo.TotalLiters <= 0.01f
                                 && context.Wallet.Money == moneyBeforeSale + vehicleSale;
+
+                // After the sale the bed must be visibly empty again and the
+                // "+N руб." flash has to be showing next to the wallet line.
+                grainClearedOk = grainFilledOk
+                                 && trailer.GetComponent<TrailerGrainVisual>() != null
+                                 && !trailer.GetComponent<TrailerGrainVisual>().IsVisible;
+                moneyGainOk = context.UI != null
+                              && context.UI.Hud != null
+                              && context.UI.Hud.GainText.StartsWith("+");
 
                 vehicleCycleOk = vehiclesOk
                                  && enteredTractor
@@ -935,6 +1035,8 @@ namespace Farm3D.Editor
                                  && pushOk
                                  && serviceOk
                                  && trailerSaleOk
+                                 && grainFilledOk
+                                 && grainClearedOk
                                  && !vehicles.IsDriving
                                  && context.Player.gameObject.activeSelf;
             }
@@ -950,7 +1052,9 @@ namespace Farm3D.Editor
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
                         && context.UI.Hud.StageText.Contains("STAGE 5")
-                        && context.UI.Hud.ToastText.Contains("Продано");
+                        && context.UI.Hud.ToastText.Contains("Продано")
+                        && moneyGainOk
+                        && context.UI.Hud.ClockText.Length > 0;
             }
 
             bool shopOk = false;
@@ -963,6 +1067,7 @@ namespace Farm3D.Editor
             bool autosaveOk = false;
             bool marketOk = false;
             bool onlineOk = false;
+            bool ratingOk = false;
             int shopOwnedBefore = 0;
             int shopOwnedAfter = 0;
             int savedMoney = 0;
@@ -1052,11 +1157,20 @@ namespace Farm3D.Editor
                 bool mapOpen = panels.Current == GamePanel.Map;
                 panels.OpenSaves();
                 bool savesPanelOpen = panels.Current == GamePanel.Saves;
+                panels.OpenRating();
+                bool ratingOpen = panels.Current == GamePanel.Rating;
+                bool ratingRowsOk = context.Rating != null
+                                    && context.Rating.Bots != null
+                                    && context.Rating.Bots.Count > 0
+                                    && context.Rating.GetPlayerRank() >= 1;
                 panels.Close();
                 bool closed = !panels.IsOpen && !UIManager.IsModalOpen;
 
                 panelsOk = shopOpen && marketOpen && calendarOpen && helpOpen
-                           && mapOpen && savesPanelOpen && closed;
+                           && mapOpen && savesPanelOpen && ratingOpen && closed
+                           && ratingRowsOk;
+
+                ratingOk = ratingOpen && ratingRowsOk;
 
                 MainMenu menu = context.UI.Menu;
                 if (menu != null)
@@ -1177,7 +1291,9 @@ namespace Farm3D.Editor
                       && clockOk
                       && shopOk && panelsOk && menuOk && calendarOk
                       && environmentPanelOk && moneyGrantOk
-                      && savesOk && autosaveOk && marketOk && onlineOk;
+                      && savesOk && autosaveOk && marketOk && onlineOk
+                      && implementCollisionOk
+                      && ratingOk;
 
             string hint = context != null && context.UI != null && context.UI.Hud != null
                 ? context.UI.Hud.HintText
@@ -1194,8 +1310,8 @@ namespace Farm3D.Editor
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
-                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} shove={machineShoveOk} push={pushOk}"
-                  + $" service={serviceOk} trailerSale={trailerSaleOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
+                  + $" service={serviceOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
                   + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed}"

@@ -129,7 +129,7 @@ namespace Farm3D.Vehicles
 
             if (lost)
             {
-                ToastThrottled("Бункер полон. Часть урожая потеряна.");
+                ToastThrottled("Бункер полон: U рядом с прицепом выгрузит его. Часть урожая потеряна.");
             }
         }
 
@@ -143,7 +143,13 @@ namespace Farm3D.Vehicles
             float moved = Tank.TransferTo(trailer.Cargo);
             if (moved > 0f)
             {
-                _hud?.ShowToast("Выгружено в прицеп: " + Format.Liters(moved));
+                _hud?.ShowToast(
+                    "Выгружено в прицеп: "
+                    + Format.Liters(moved)
+                    + " · в прицепе "
+                    + Format.Liters(trailer.Cargo.TotalLiters)
+                    + " / "
+                    + Format.Liters(trailer.Cargo.CapacityL));
             }
             else
             {

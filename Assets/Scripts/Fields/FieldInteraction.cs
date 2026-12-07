@@ -12,11 +12,17 @@ namespace Farm3D.Fields
     /// <summary>
     /// Mouse-driven Stage 2 field work. The player selects a tool with 1-4,
     /// paints a square brush over a field and pays for seeds and fertilizer.
+    /// Hand tools only reach the ground the farmer is actually standing on,
+    /// so the brush has to sit within arm's length of the player.
     /// </summary>
     public sealed class FieldInteraction : MonoBehaviour
     {
         private static readonly Color ValidColor = new Color(0.30f, 0.95f, 0.40f, 0.28f);
         private static readonly Color InvalidColor = new Color(0.95f, 0.30f, 0.20f, 0.28f);
+
+        // Hand reach: with a 2 m grid this is barely more than the cell the
+        // farmer stands next to, so manual work really means "right here".
+        private const float ReachMeters = 2.2f;
 
         private GameConfig _config;
         private GameClock _clock;
@@ -25,6 +31,8 @@ namespace Farm3D.Fields
         private CargoHold _cargo;
         private Camera _camera;
         private HUD _hud;
+        private Transform _player;
+        private bool _outOfReach;
 
         private GameObject _preview;
         private Material _previewMaterial;
@@ -80,8 +88,8 @@ namespace Farm3D.Fields
                 builder.Append(FieldToolInfo.Name(_tool));
                 builder.AppendLine("</color>");
                 builder.Append("Кисть: ");
-                builder.Append(width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 4f));
-                builder.AppendLine(" × " + width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 4f) + " м");
+                builder.Append(width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 2f));
+                builder.AppendLine(" × " + width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 2f) + " м");
                 builder.AppendLine();
                 builder.Append("Культура: <b>");
                 builder.Append(crop != null ? crop.DisplayName : "—");
@@ -111,7 +119,7 @@ namespace Farm3D.Fields
             {
                 CropDefinition crop = SelectedCrop;
                 int width = CurrentRadius * 2 + 1;
-                int brush = width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 4f);
+                int brush = width * Mathf.RoundToInt(_config != null ? _config.CellSizeMeters : 2f);
                 return FieldToolInfo.Name(_tool)
                        + "\n"
                        + brush
@@ -130,13 +138,14 @@ namespace Farm3D.Fields
             Wallet wallet,
             CargoHold cargo,
             Camera camera,
-            HUD hud)
+            HUD hud,
+            Transform player)
         {
             var go = new GameObject("Field Interaction");
             go.transform.SetParent(parent, false);
 
             var interaction = go.AddComponent<FieldInteraction>();
-            interaction.Initialize(config, clock, crops, wallet, cargo, camera, hud);
+            interaction.Initialize(config, clock, crops, wallet, cargo, camera, hud, player);
             return interaction;
         }
 
@@ -147,7 +156,8 @@ namespace Farm3D.Fields
             Wallet wallet,
             CargoHold cargo,
             Camera camera,
-            HUD hud)
+            HUD hud,
+            Transform player)
         {
             _config = config;
             _clock = clock;
@@ -156,6 +166,7 @@ namespace Farm3D.Fields
             _cargo = cargo;
             _camera = camera;
             _hud = hud;
+            _player = player;
 
             CreatePreview();
         }
@@ -222,6 +233,7 @@ namespace Farm3D.Fields
             _hoverGrid = hasCell ? grid : null;
             _hoverX = cellX;
             _hoverZ = cellZ;
+            _outOfReach = hasCell && !InReach(grid, cellX, cellZ);
             UpdateHoverText();
             UpdatePreview();
 
@@ -230,15 +242,38 @@ namespace Farm3D.Fields
                 BeginStroke();
             }
 
-            if (hasCell && !overUI && Input.GetMouseButton(0))
+            if (hasCell && !overUI && !_outOfReach && Input.GetMouseButton(0))
             {
                 ApplyBrush(grid, cellX, cellZ);
+            }
+
+            if (hasCell && !overUI && _outOfReach && Input.GetMouseButtonDown(0))
+            {
+                ToastThrottled("Слишком далеко: подойдите вплотную к месту работы.");
             }
 
             if (Input.GetMouseButtonUp(0))
             {
                 FinishStroke();
             }
+        }
+
+        /// <summary>
+        /// Hand tools only work within arm's length of the farmer, so the
+        /// brush has to be essentially under his feet. Without a player the
+        /// check stays open, which keeps scripted editor checks working.
+        /// </summary>
+        private bool InReach(FieldGrid grid, int cellX, int cellZ)
+        {
+            if (_player == null || grid == null)
+            {
+                return true;
+            }
+
+            Vector3 target = grid.CellCenter(cellX, cellZ);
+            Vector3 delta = target - _player.position;
+            delta.y = 0f;
+            return delta.magnitude <= ReachMeters;
         }
 
         private void HandleHotkeys()
@@ -350,7 +385,9 @@ namespace Farm3D.Fields
 
             HoverText = _hoverGrid.DisplayName
                         + " · клетка " + (_hoverX + 1) + "," + (_hoverZ + 1)
-                        + "\n" + _hoverGrid.GetCellStateText(_hoverX, _hoverZ);
+                        + "\n" + _hoverGrid.GetCellStateText(_hoverX, _hoverZ)
+                        + (_outOfReach ? "\n<color=#E8806A>Слишком далеко — подойдите вплотную</color>"
+                                       : string.Empty);
         }
 
         private void UpdatePreview()
@@ -371,12 +408,13 @@ namespace Farm3D.Fields
                 0.01f,
                 width * _hoverGrid.CellSize);
 
-            bool valid = _hoverGrid.HasValidInBrush(
-                FieldToolInfo.ToOperation(_tool),
-                _hoverX,
-                _hoverZ,
-                radius,
-                _strokeTouched);
+            bool valid = !_outOfReach
+                         && _hoverGrid.HasValidInBrush(
+                             FieldToolInfo.ToOperation(_tool),
+                             _hoverX,
+                             _hoverZ,
+                             radius,
+                             _strokeTouched);
 
             _previewMaterial.color = valid ? ValidColor : InvalidColor;
             _preview.SetActive(true);

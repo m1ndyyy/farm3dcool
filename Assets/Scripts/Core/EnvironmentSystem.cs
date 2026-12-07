@@ -29,6 +29,12 @@ namespace Farm3D.Core
         private float _snowAmount;
         private bool _hasWeatherOverride;
         private FarmWeather _weatherOverride;
+        private float _daylight;
+        private float _daylightVelocity;
+        private float _sunElevation;
+        private float _sunElevationVelocity;
+        private float _sunIntensity;
+        private float _sunIntensityVelocity;
 
         public FarmWeather CurrentWeather { get; private set; } = FarmWeather.Clear;
         public string WeatherName { get; private set; } = "Ясно";
@@ -135,11 +141,20 @@ namespace Farm3D.Core
         private void ApplyLighting()
         {
             float hour = _clock.Hour;
-            Daylight01 = Mathf.Clamp01(Mathf.Sin((hour - 6f) / 15f * Mathf.PI));
+            // The sun arc is damped towards the target so even a jump of the
+            // hour (night -> day from a panel button) slides smoothly instead
+            // of snapping, exactly like the sun slowly moving across the sky.
+            float targetDaylight = Mathf.Clamp01(Mathf.Sin((hour - 6f) / 15f * Mathf.PI));
+            _daylight = Mathf.SmoothDamp(_daylight, targetDaylight, ref _daylightVelocity, 2f);
+            Daylight01 = Mathf.Clamp01(_daylight);
+            float daylight = Daylight01;
 
             if (_sun != null)
             {
-                float daylight = Daylight01;
+                float targetElevation = Mathf.Lerp(-12f, 192f, Mathf.InverseLerp(6f, 21f, hour));
+                _sunElevation = Mathf.SmoothDamp(_sunElevation, targetElevation, ref _sunElevationVelocity, 2f);
+                float elevation = _sunElevation;
+
                 float weatherLight = CurrentWeather switch
                 {
                     FarmWeather.Clear => 1f,
@@ -149,12 +164,15 @@ namespace Farm3D.Core
                     FarmWeather.Snow => 0.68f,
                     _ => 1f
                 };
+                float targetIntensity = Mathf.Lerp(0.025f, 1.25f, daylight) * weatherLight;
+                _sunIntensity = Mathf.SmoothDamp(_sunIntensity, targetIntensity, ref _sunIntensityVelocity, 2f);
+                float intensity = _sunIntensity;
 
                 _sun.transform.rotation = Quaternion.Euler(
-                    Mathf.Lerp(-12f, 192f, Mathf.InverseLerp(6f, 21f, hour)),
+                    elevation,
                     -35f,
                     0f);
-                _sun.intensity = Mathf.Lerp(0.025f, 1.25f, daylight) * weatherLight;
+                _sun.intensity = intensity;
                 _sun.color = Color.Lerp(
                     new Color(1f, 0.62f, 0.34f),
                     new Color(1f, 0.96f, 0.86f),

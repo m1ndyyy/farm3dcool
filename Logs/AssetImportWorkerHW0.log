@@ -3,7 +3,7 @@ OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 3260
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-07T02:23:55Z
+Date: 2026-12-07T05:52:03Z
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
@@ -17,9 +17,9 @@ C:/kawwi/farm3dclod
 -logFile
 Logs/AssetImportWorkerHW0.log
 -srvPort
-61026
+51474
 -parentPid
-56836
+24572
 -analyticsCloudUserId
 anonymous
 -analyticsLocalProjectId
@@ -79,14 +79,14 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [48268]  Target information:
+Player connection [43844]  Target information:
 
-Player connection [48268]  * "[IP] 26.187.174.214 [Port] 0 [Flags] 2 [Guid] 3503297056 [EditorId] 3503297056 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [43844]  * "[IP] 26.187.174.214 [Port] 0 [Flags] 2 [Guid] 3424137269 [EditorId] 3424137269 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [48268]  * "[IP] 192.168.0.11 [Port] 0 [Flags] 2 [Guid] 3503297056 [EditorId] 3503297056 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [43844]  * "[IP] 192.168.0.11 [Port] 0 [Flags] 2 [Guid] 3424137269 [EditorId] 3424137269 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [48268] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [48268] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [43844] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [43844] Host joined alternative multi-casting on [225.0.0.222:34997]...
 JobSystem: Creating JobQueue using job-worker-count value 13
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -117,13 +117,13 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56184
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56748
 CodeReloadManager initialized
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001179 seconds.
+Registered in 0.001245 seconds.
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 Package Manager log level set to [2]
@@ -132,35 +132,36 @@ Package Manager log level set to [2]
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.361 seconds
-Domain Reload Profiling: 785ms
+- Finished resetting the current domain, in  0.358 seconds
+Domain Reload Profiling: 795ms
 	BeginReloadAssembly (82ms)
 	RebuildCommonClasses (3ms)
 	RebuildNativeTypeToScriptingClass (12ms)
 	initialDomainReloadingComplete (43ms)
-	LoadAllAssembliesAndSetupDomain (283ms)
+	LoadAllAssembliesAndSetupDomain (296ms)
 		LoadAssemblies (80ms)
-		TypeCache.Refresh (165ms)
-			TypeCache.ScanAssembly (150ms)
-		AnalyzeDomain (1ms)
-	FinalizeReload (362ms)
+		TypeCache.Refresh (222ms)
+			TypeCache.ScanAssembly (207ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (358ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (77ms)
-			ProcessInitializeOnLoadAttributes (76ms)
-			ProcessInitializeOnLoadMethodAttributes (130ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (83ms)
+			ProcessInitializeOnLoadMethodAttributes (143ms)
 Initializing Unity extensions:
 [Licensing::Module] Connecting to the Unity Licensing Client...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-07T02:23:56.821273Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 18720, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-07T05:52:04.8382952Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 59524, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              c23b0f41759942bab8de06b06e87ba18
-  Correlation Id:          8b2251b2eab154fa34018d4b25aefd56
-  External correlation Id: 3052781836490818
+  Session Id:              a48ad3775019486394a066f75700d133
+  Correlation Id:          42165f54b17bbf910075cfb1637dd9bd
+  External correlation Id: 7050498510209579730
   Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.00s, validation: 0.00s, handshake: 0.03s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-07T02:23:56.8550444Z"
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-07T05:52:04.8795889Z"
 [Licensing::Module] The re-connection attempt was successful.
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -179,23 +180,23 @@ Native extension for WebGL target not found
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.280 seconds
-Domain Reload Profiling: 648ms
-	BeginReloadAssembly (136ms)
-		DisableScriptedObjects (5ms)
+- Finished resetting the current domain, in  0.329 seconds
+Domain Reload Profiling: 709ms
+	BeginReloadAssembly (143ms)
+		DisableScriptedObjects (6ms)
 		CreateAndSetChildDomain (20ms)
 	RebuildCommonClasses (6ms)
 	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (186ms)
-		LoadAssemblies (157ms)
+	initialDomainReloadingComplete (29ms)
+	LoadAllAssembliesAndSetupDomain (189ms)
+		LoadAssemblies (146ms)
 		TypeCache.Refresh (17ms)
 			TypeCache.ScanAssembly (11ms)
 		AnalyzeDomain (8ms)
 			BuildScriptInfoCaches (6ms)
-	FinalizeReload (281ms)
+	FinalizeReload (330ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (77ms)
+			BeforeProcessingInitializeOnLoad (75ms)
 			ProcessInitializeOnLoadAttributes (51ms)
 			ProcessInitializeOnLoadMethodAttributes (26ms)
 			AfterProcessingInitializeOnLoad (5ms)
@@ -203,17 +204,17 @@ Domain Reload Profiling: 648ms
 AcceleratorClientConnectionCallback - disconnected - :0
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 936 unused Assets / (377.6 KB). Loaded Objects now: 1653.
-Memory consumption went from 193.9 MB to 193.5 MB.
-Total: 3.062700 ms (FindLiveObjects: 0.124100 ms CreateObjectMapping: 0.022500 ms MarkObjects: 2.672500 ms  DeleteObjects: 0.152800 ms)
+Unloading 938 unused Assets / (387.2 KB). Loaded Objects now: 1655.
+Memory consumption went from 194.9 MB to 194.5 MB.
+Total: 3.086100 ms (FindLiveObjects: 0.150300 ms CreateObjectMapping: 0.020200 ms MarkObjects: 2.671000 ms  DeleteObjects: 0.153800 ms)
 
 ========================================================================
 Received Prepare
 AcceleratorClientConnectionCallback - disconnected - :0
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 1653.
-Memory consumption went from 192.9 MB to 192.9 MB.
-Total: 2.736700 ms (FindLiveObjects: 0.101200 ms CreateObjectMapping: 0.012400 ms MarkObjects: 2.531200 ms  DeleteObjects: 0.002600 ms)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 1655.
+Memory consumption went from 193.9 MB to 193.9 MB.
+Total: 2.675000 ms (FindLiveObjects: 0.099200 ms CreateObjectMapping: 0.011300 ms MarkObjects: 2.473000 ms  DeleteObjects: 0.002300 ms)
 
 Prepare: number of updated asset objects reloaded= 0
 ========================================================================
@@ -227,38 +228,38 @@ Native extension for WebGL target not found
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.273 seconds
-Domain Reload Profiling: 608ms
-	BeginReloadAssembly (147ms)
+- Finished resetting the current domain, in  0.307 seconds
+Domain Reload Profiling: 644ms
+	BeginReloadAssembly (146ms)
 		DisableScriptedObjects (5ms)
-		CreateAndSetChildDomain (27ms)
+		CreateAndSetChildDomain (26ms)
 	RebuildCommonClasses (6ms)
 	RebuildNativeTypeToScriptingClass (12ms)
 	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (142ms)
-		LoadAssemblies (133ms)
+	LoadAllAssembliesAndSetupDomain (145ms)
+		LoadAssemblies (135ms)
 		TypeCache.Refresh (3ms)
 		AnalyzeDomain (2ms)
-	FinalizeReload (274ms)
+	FinalizeReload (308ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (74ms)
-			ProcessInitializeOnLoadAttributes (50ms)
-			ProcessInitializeOnLoadMethodAttributes (25ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (51ms)
+			ProcessInitializeOnLoadMethodAttributes (26ms)
 			AfterProcessingInitializeOnLoad (4ms)
 		AwakeInstancesAfterBackupRestoration (5ms)
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 934 unused Assets / (344.3 KB). Loaded Objects now: 1653.
-Memory consumption went from 193.7 MB to 193.4 MB.
-Total: 2.831600 ms (FindLiveObjects: 0.117400 ms CreateObjectMapping: 0.019200 ms MarkObjects: 2.497400 ms  DeleteObjects: 0.107700 ms)
+Unloading 936 unused Assets / (332.8 KB). Loaded Objects now: 1655.
+Memory consumption went from 194.7 MB to 194.4 MB.
+Total: 2.831200 ms (FindLiveObjects: 0.123700 ms CreateObjectMapping: 0.020500 ms MarkObjects: 2.488800 ms  DeleteObjects: 0.109000 ms)
 
 Prepare: number of updated asset objects reloaded= 0
 ========================================================================
 Received Prepare
 AcceleratorClientConnectionCallback - disconnected - :0
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 1653.
-Memory consumption went from 193.7 MB to 193.7 MB.
-Total: 2.772700 ms (FindLiveObjects: 0.103100 ms CreateObjectMapping: 0.012700 ms MarkObjects: 2.565000 ms  DeleteObjects: 0.002800 ms)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 1655.
+Memory consumption went from 194.8 MB to 194.8 MB.
+Total: 2.720300 ms (FindLiveObjects: 0.102800 ms CreateObjectMapping: 0.013200 ms MarkObjects: 2.512400 ms  DeleteObjects: 0.002600 ms)
 
 Prepare: number of updated asset objects reloaded= 0
 Editor requested this worker to shutdown with reason: Editor is closing down

@@ -211,15 +211,6 @@ namespace Farm3D.Economy
                 silo.name = "Silo";
             }
 
-            var grain = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            grain.name = "Grain Pile";
-            grain.transform.SetParent(transform, false);
-            grain.transform.localPosition = new Vector3(-4f, 0.12f, -3f);
-            grain.transform.localScale = new Vector3(5f, 0.25f, 5f);
-            grain.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
-            grain.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(grain.GetComponent<Collider>());
-
             var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
             post.name = "Sign Post";
             post.transform.SetParent(transform, false);
@@ -354,6 +345,11 @@ namespace Farm3D.Economy
             LastSaleValue = total;
             LastSaleLiters = litersSold;
 
+            if (total > 0)
+            {
+                ShowGainOnHud(total);
+            }
+
             string message = $"Продано: {summary} · +{Format.Money(total)}";
             ShowToast(message);
             Debug.Log("Farm3D: " + message);
@@ -378,6 +374,15 @@ namespace Farm3D.Economy
                 return "Точка продажи · груз пуст\nСначала уберите урожай";
             }
 
+            return $"F — продать урожай\n{Format.Liters(liters)} · ~{Format.Money(EstimatedValueInRange())}";
+        }
+
+        /// <summary>
+        /// Money the player would get right now for everything the sell point
+        /// can reach (player cargo plus trailers parked close enough).
+        /// </summary>
+        public int EstimatedValueInRange()
+        {
             int value = 0;
             AddEstimatedValue(_cargo, ref value);
 
@@ -390,7 +395,7 @@ namespace Farm3D.Economy
                 }
             }
 
-            return $"F — продать урожай\n{Format.Liters(liters)} · ~{Format.Money(value)}";
+            return value;
         }
 
         private void AddEstimatedValue(CargoHold hold, ref int value)
@@ -440,6 +445,14 @@ namespace Farm3D.Economy
             if (Game.Context != null && Game.Context.UI != null && Game.Context.UI.Hud != null)
             {
                 Game.Context.UI.Hud.ShowToast(message);
+            }
+        }
+
+        private static void ShowGainOnHud(int total)
+        {
+            if (Game.Context?.UI?.Hud != null)
+            {
+                Game.Context.UI.Hud.ShowMoneyGain(total);
             }
         }
     }

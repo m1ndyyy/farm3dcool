@@ -15,16 +15,18 @@ namespace Farm3D.Core
         public float MarketMultiplier = 0.9f;
         public float MarketDailyDrift = 0.03f;
         public float SeedCostMultiplier = 1f;
-        public float FertilizerCostPerCell = 0.75f;
+        public float FertilizerCostPerCell = 0.19f;
         public float SecondsPerHour = 120f;
         public int DaysPerMonth = 30;
         public int StartYear = 1;
         public int StartMonth = 3;
         public int StartDay = 1;
-        public float StartHour = 6f;
-        public int BrushRadiusCells = 1;
-        public int HarvestBrushRadiusCells = 2;
-        public float CellSizeMeters = 4f;
+        public float StartHour = 10f;
+        // Hand tools work on a single 2 m cell under the cursor, so manual
+        // plowing only touches the ground the player actually points at.
+        public int BrushRadiusCells = 0;
+        public int HarvestBrushRadiusCells = 1;
+        public float CellSizeMeters = 2f;
         public float SellPointX = 0f;
         public float SellPointZ = -85f;
         public float SellPointRadius = 6f;

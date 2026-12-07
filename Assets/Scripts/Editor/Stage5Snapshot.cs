@@ -6,6 +6,7 @@ using Farm3D.Vehicles;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace Farm3D.Editor
@@ -109,6 +110,26 @@ namespace Farm3D.Editor
                 context.Vehicles.ExitVehicle();
             }
 
+            // Grain-in-the-trailer view: half-full bed proves the cargo hold
+            // drives the pile height, so the fill state is checked visually.
+            TrailerController trailer = context.Vehicles != null ? context.Vehicles.Trailer : null;
+            if (trailer != null && trailer.Cargo != null)
+            {
+                trailer.Cargo.Add("wheat", trailer.Cargo.CapacityL * 0.5f);
+                Vector3 focus = trailer.transform.position + new Vector3(0f, 0.9f, -1.2f);
+                Capture3DView(
+                    "Screenshots/stage5_grain.png",
+                    focus + new Vector3(6.5f, 7f, 6.5f),
+                    focus,
+                    4.2f);
+
+                // HUD proof shot of the sale feedback: the "+N руб." flash
+                // next to the wallet amount plus the sale toast.
+                context.UI.Hud.ShowMoneyGain(12400);
+                context.UI.Hud.ShowToast("Продано: Пшеница 6 000 л · +12 400 руб.");
+                CaptureHud(context, camera, renderTexture, "Screenshots/stage5_sale.png");
+            }
+
             canvas.renderMode = previousMode;
             canvas.worldCamera = previousCamera;
             canvas.planeDistance = previousPlaneDistance;
@@ -189,6 +210,69 @@ namespace Farm3D.Editor
 
             RenderTexture.active = previous;
             UnityEngine.Object.DestroyImmediate(texture);
+        }
+
+        /// <summary>
+        /// Plain 3D scene view (no UI layers) rendered with its own camera,
+        /// used for the grain-in-trailer proof shot. The world clock is often
+        /// at night in the saved scene, so a flat bright ambient plus fog off
+        /// is applied for the frame and restored right after.
+        /// </summary>
+        private static void Capture3DView(
+            string path,
+            Vector3 position,
+            Vector3 focus,
+            float orthographicSize)
+        {
+            bool fog = RenderSettings.fog;
+            AmbientMode ambientMode = RenderSettings.ambientMode;
+            Color ambientSky = RenderSettings.ambientSkyColor;
+            Color ambientEquator = RenderSettings.ambientEquatorColor;
+            Color ambientGround = RenderSettings.ambientGroundColor;
+
+            var cameraGo = new GameObject("Stage 5 Grain Camera");
+            var camera = cameraGo.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = orthographicSize;
+            camera.nearClipPlane = 0.1f;
+            camera.farClipPlane = 500f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.62f, 0.76f, 0.88f);
+            camera.allowHDR = false;
+            camera.allowMSAA = true;
+            cameraGo.transform.position = position;
+            cameraGo.transform.LookAt(focus);
+
+            var lightGo = new GameObject("Stage 5 Snapshot Sun");
+            Light light = lightGo.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.25f;
+            lightGo.transform.rotation = Quaternion.Euler(48f, 32f, 0f);
+
+            RenderSettings.fog = false;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.78f, 0.80f, 0.78f);
+            RenderSettings.ambientEquatorColor = new Color(0.62f, 0.64f, 0.62f);
+            RenderSettings.ambientGroundColor = new Color(0.42f, 0.44f, 0.42f);
+
+            var renderTexture = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32)
+            {
+                antiAliasing = 4
+            };
+
+            camera.targetTexture = renderTexture;
+            Capture(camera, renderTexture, path);
+            camera.targetTexture = null;
+
+            RenderSettings.fog = fog;
+            RenderSettings.ambientMode = ambientMode;
+            RenderSettings.ambientSkyColor = ambientSky;
+            RenderSettings.ambientEquatorColor = ambientEquator;
+            RenderSettings.ambientGroundColor = ambientGround;
+
+            UnityEngine.Object.DestroyImmediate(renderTexture);
+            UnityEngine.Object.DestroyImmediate(lightGo);
+            UnityEngine.Object.DestroyImmediate(cameraGo);
         }
     }
 }

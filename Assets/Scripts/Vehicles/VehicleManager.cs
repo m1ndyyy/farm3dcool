@@ -21,7 +21,10 @@ namespace Farm3D.Vehicles
         private const float DieselPricePerLiter = 35f;
         private const int RepairCostPerPercent = 20;
         private const float EnterRadius = 6f;
-        private const float HitchRadius = 12f;
+
+        // Hitching needs a real reverse approach: the trailer hull is ~4.9 m
+        // long, so 5 m between the origins already means bumper to bumper.
+        private const float HitchRadius = 5f;
         private const float TrailerUnloadRadius = 18f;
 
         private GameContext _context;
@@ -195,7 +198,13 @@ namespace Farm3D.Vehicles
             var shove = root.AddComponent<MachineShove>();
             shove.Configure();
             VehicleWheelVisual.AttachToTrailer(trailer, visual, definition.Id);
+            trailer.Grain = TrailerGrainVisual.Attach(trailer, visual);
             _trailers.Add(trailer);
+
+            // Parked trailers keep the hitch turned to the left side: the
+            // earlier +90 degree turn pointed it the wrong way, so the parked
+            // yaw is now -90 degrees (the requested 180 degree flip).
+            trailer.RotateYaw(-90f);
 
             if (_sellPoint != null)
             {
@@ -359,12 +368,17 @@ namespace Farm3D.Vehicles
         {
             int column = Mathf.Max(0, index) % 3;
             int row = Mathf.Max(0, index) / 3;
-            return new Vector3(-13f - column * 5f, 0f, -61f - row * 5f);
+            // Parked implements are kept well away from the fence so they do
+            // not stand jammed against it and stay reachable for the hitch.
+            return new Vector3(-13f - column * 5f, 0f, -90f - row * 5f);
         }
 
         private static Vector3 TrailerParkingPosition(int index)
         {
-            return new Vector3(9f + Mathf.Max(0, index) * 7f, 0f, -60f);
+            // Parked trailers stay on the original yard spot: the old z=-85
+            // put them straight inside the shop building at (10, -88), while
+            // z=-60 left them brushing the north fence line at z=-58.
+            return new Vector3(9f + Mathf.Max(0, index) * 7f, 0f, -64f);
         }
 
         private void CreateHarvester(VehicleController combine, float tankCapacityL)
@@ -451,7 +465,8 @@ namespace Farm3D.Vehicles
 
             if (_active == null)
             {
-                if (Input.GetKeyDown(KeyCode.H))
+                // H now toggles the HUD overlay (see HUD), so servicing moved to X.
+                if (Input.GetKeyDown(KeyCode.X))
                 {
                     TryServiceNearest();
                 }
@@ -863,6 +878,54 @@ namespace Farm3D.Vehicles
             return delta.magnitude;
         }
 
+        /// <summary>
+        /// Distance to the closest free machine that could be hitched, or -1
+        /// when nothing free is left. Used by the prompts so the player sees
+        /// how much closer the reverse approach still has to be.
+        /// </summary>
+        private float NearestHitchDistance(VehicleController tractor)
+        {
+            if (tractor == null)
+            {
+                return -1f;
+            }
+
+            Vector3 origin = tractor.transform.position;
+            float best = -1f;
+
+            for (int i = 0; i < _trailers.Count; i++)
+            {
+                TrailerController trailer = _trailers[i];
+                if (trailer == null || trailer.IsAttached)
+                {
+                    continue;
+                }
+
+                float distance = trailer.DistanceTo(origin);
+                if (best < 0f || distance < best)
+                {
+                    best = distance;
+                }
+            }
+
+            for (int i = 0; i < _implements.Count; i++)
+            {
+                ImplementController implement = _implements[i];
+                if (implement == null || implement.IsAttached)
+                {
+                    continue;
+                }
+
+                float distance = FlatDistance(implement.transform.position, origin);
+                if (best < 0f || distance < best)
+                {
+                    best = distance;
+                }
+            }
+
+            return best;
+        }
+
         public bool Service(VehicleController vehicle)
         {
             if (vehicle == null)
@@ -982,7 +1045,12 @@ namespace Farm3D.Vehicles
 
             if (trailer == null && implement == null)
             {
-                _hud?.ShowToast("Рядом нет свободного прицепа или орудия.");
+                float nearest = NearestHitchDistance(tractor);
+                _hud?.ShowToast(nearest < 0f
+                    ? "Свободных прицепов и орудий нет."
+                    : "До сцепки "
+                      + Mathf.RoundToInt(nearest)
+                      + " м — подъедьте задом вплотную.");
                 return false;
             }
 
@@ -1347,9 +1415,25 @@ namespace Farm3D.Vehicles
 
                         case "trailer":
                             EnsureTrailer(trailerCount);
-                            _trailers[trailerCount].Teleport(
-                                new Vector3(entry.X, 0f, entry.Z),
-                                entry.Yaw);
+                            if (entry.AttachedTractor >= 0
+                                && entry.AttachedTractor < _tractors.Count)
+                            {
+                                _trailers[trailerCount].Teleport(
+                                    new Vector3(entry.X, 0f, entry.Z),
+                                    entry.Yaw);
+                            }
+                            else
+                            {
+                                // Parked trailers always return to the safe yard
+                                // parking spot, never to a stale saved pose that can
+                                // end up jammed against the fence. The hitch is kept
+                                // turned to the left side (rotated -90 degrees).
+                                _trailers[trailerCount].Teleport(
+                                    TrailerParkingPosition(trailerCount),
+                                    0f);
+                                _trailers[trailerCount].RotateYaw(-90f);
+                            }
+
                             _trailers[trailerCount].Cargo.Restore(entry.Cargo);
                             trailerCount++;
                             break;
@@ -1552,7 +1636,9 @@ namespace Farm3D.Vehicles
                         ? CreateImplementAt(
                             ids[i],
                             definition,
-                            new Vector3(state.X, 0f, state.Z),
+                            state.AttachedTractor >= 0
+                                ? new Vector3(state.X, 0f, state.Z)
+                                : ImplementParkingPosition(_implements.Count),
                             state.Yaw)
                         : CreateImplement(ids[i], definition);
 
@@ -1613,7 +1699,7 @@ namespace Farm3D.Vehicles
                     return null;
                 }
 
-                return "F — сесть в " + nearest.DisplayName + "\nH — заправить и отремонтировать";
+                return "F — сесть в " + nearest.DisplayName + "\nX — заправить и отремонтировать";
             }
         }
 
@@ -1682,7 +1768,23 @@ namespace Farm3D.Vehicles
                         ? Format.Liters(nearbyTrailer.Cargo.TotalLiters)
                         : "пуст");
                     builder.Append(" / ");
-                    builder.AppendLine(Format.Liters(nearbyTrailer.Cargo.CapacityL));
+                    builder.Append(Format.Liters(nearbyTrailer.Cargo.CapacityL));
+
+                    // In the combine the trailer line doubles as the unload
+                    // hint: liters alone did not say that U goes to it.
+                    CombineHarvester activeHarvester = _combines.Contains(_active)
+                        ? GetHarvester(_active)
+                        : null;
+                    if (activeHarvester != null
+                        && activeHarvester.Tank.TotalLiters > 0f
+                        && nearbyTrailer.Cargo.FreeLiters > 0.5f)
+                    {
+                        builder.Append(" · свободно ");
+                        builder.Append(Format.Liters(nearbyTrailer.Cargo.FreeLiters));
+                        builder.Append(" — U выгрузит бункер в него");
+                    }
+
+                    builder.AppendLine();
                 }
 
                 builder.AppendLine();
@@ -1699,7 +1801,9 @@ namespace Farm3D.Vehicles
                 }
                 else
                 {
-                    builder.AppendLine("   U — выгрузка");
+                    builder.AppendLine(_combines.Contains(_active)
+                        ? "   U — выгрузить бункер в прицеп"
+                        : "   U — выгрузка");
                     builder.Append("F — выйти");
                 }
 
@@ -1720,8 +1824,11 @@ namespace Farm3D.Vehicles
                     && _trailers.Count > 0
                     && _sellPoint.HasExternalCargoInRange())
                 {
-                    return "P — продать урожай из прицепа\n"
-                           + Format.Liters(_sellPoint.ExternalLitersInRange());
+                    return "P — продать урожай (~"
+                           + Format.Money(_sellPoint.EstimatedValueInRange())
+                           + ")\n"
+                           + Format.Liters(_sellPoint.ExternalLitersInRange())
+                           + " у точки продажи";
                 }
 
                 if (_active.Worker != null)
@@ -1730,13 +1837,28 @@ namespace Farm3D.Vehicles
                            + (_active.Worker.Lowered ? "поднять" : "опустить")
                            + (_tractors.Contains(_active)
                                ? "   G — сцепить\n"
-                               : "   U — выгрузка\n")
+                               : "   U — выгрузить в прицеп\n")
                            + _active.Worker.WorkLabel;
                 }
 
-                return _tractors.Contains(_active)
-                    ? "G — сцепить орудие или прицеп\nF — выйти"
-                    : "F — выйти из техники";
+                if (!_tractors.Contains(_active))
+                {
+                    return "F — выйти из техники";
+                }
+
+                float hitchDistance = NearestHitchDistance(_active);
+                if (hitchDistance < 0f)
+                {
+                    return "G — сцепить орудие или прицеп\nF — выйти";
+                }
+
+                return hitchDistance <= HitchRadius
+                    ? "G — сцепить ("
+                      + Mathf.RoundToInt(hitchDistance)
+                      + " м)\nF — выйти"
+                    : "До сцепки "
+                      + Mathf.RoundToInt(hitchDistance)
+                      + " м\nСдайте назад вплотную — тогда G сцепит";
             }
         }
     }

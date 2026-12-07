@@ -40,13 +40,15 @@ namespace Farm3D.Fields
         private void Build(Transform parent)
         {
             // Planned field sizes: A 120x80, B 100x70, C 80x60, D 60x40.
-            // A 4 m grid rounds B's 70 m depth up to 72 m (18 cells).
+            // The grid is 2 m, so the cell counts are doubled compared to the
+            // old 4 m grid and the ground footprints stay exactly the same.
+            // A 2 m grid rounds B's 70 m depth up to 72 m (36 cells).
             var definitions = new[]
             {
-                new FieldDefinition("A", "Поле A", -65f, 80f, 30, 20),
-                new FieldDefinition("B", "Поле B", 55f, 85f, 25, 18),
-                new FieldDefinition("C", "Поле C", -70f, -20f, 20, 15),
-                new FieldDefinition("D", "Поле D", 40f, -20f, 15, 10)
+                new FieldDefinition("A", "Поле A", -65f, 80f, 60, 40),
+                new FieldDefinition("B", "Поле B", 55f, 85f, 50, 36),
+                new FieldDefinition("C", "Поле C", -70f, -20f, 40, 30),
+                new FieldDefinition("D", "Поле D", 40f, -20f, 30, 20)
             };
 
             var fieldsRoot = new GameObject("Fields").transform;

@@ -11,10 +11,18 @@ namespace Farm3D.Vehicles
     /// <summary>
     /// One tractor implement (plow, seeder or fertilizer spreader). The model
     /// stays attached to the tractor hitch and processes field cells in a
-    /// rectangle defined by its working width while lowered.
+    /// rectangle defined by its working width while lowered. Hitching slides
+    /// the implement onto the drawbar over a short eased interval instead of
+    /// teleporting it behind the tractor.
     /// </summary>
     public sealed class ImplementController : MonoBehaviour, IVehicleWorker
     {
+        // Docking window: only a genuine hitch approach is animated, a far
+        // jump (teleport, scripted test) is still placed instantly.
+        private const float DockReachM = 6f;
+        private const float DockDuration = 0.35f;
+        private const float DockSnapM = 0.03f;
+
         private GameConfig _config;
         private CropDatabase _crops;
         private Wallet _wallet;
@@ -29,6 +37,11 @@ namespace Farm3D.Vehicles
         private float _lastToastTime;
         private readonly Vector3 _hitchLocal = new Vector3(0f, 0.02f, -1.35f);
         private float _yawVelocity;
+        private Vector3 _dockStart;
+        private float _dockStartYaw;
+        private float _dockTime;
+        private bool _docking;
+        private BoxCollider _hull;
 
         public string DisplayName { get; private set; } = "Орудие";
         public FieldOperation Operation { get; private set; }
@@ -38,8 +51,14 @@ namespace Farm3D.Vehicles
         public bool IsWorking { get; private set; }
         public bool IsAttached => _tractor != null;
         public VehicleController Tractor => _tractor;
+        public BoxCollider Hull => _hull;
         public int AppliedTotal { get; private set; }
         public string WorkLabel => DisplayName + " " + Format.Decimal(WorkingWidth, 1) + " м";
+
+        private void Awake()
+        {
+            _hull = GetComponent<BoxCollider>();
+        }
 
         public void Initialize(
             Transform vehiclesRoot,
@@ -74,6 +93,16 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            if (_tractor != null && _tractor != tractor)
+            {
+                _tractor.UnregisterSweepProbe(_hull);
+            }
+
+            if (_hull == null)
+            {
+                _hull = GetComponent<BoxCollider>();
+            }
+
             _tractor = tractor;
             _yawVelocity = 0f;
             if (_vehiclesRoot != null)
@@ -81,9 +110,24 @@ namespace Farm3D.Vehicles
                 transform.SetParent(_vehiclesRoot, true);
             }
 
-            transform.position = HitchPoint;
-            transform.rotation = Quaternion.Euler(0f, tractor.transform.eulerAngles.y, 0f);
-            SetLowered(false);
+            Vector3 gap = HitchPoint - transform.position;
+            gap.y = 0f;
+            _docking = gap.magnitude > DockSnapM && gap.magnitude <= DockReachM;
+
+            if (_docking)
+            {
+                _dockStart = transform.position;
+                _dockStartYaw = transform.eulerAngles.y;
+                _dockTime = 0f;
+            }
+            else
+            {
+                transform.position = HitchPoint;
+                transform.rotation = Quaternion.Euler(0f, tractor.transform.eulerAngles.y, 0f);
+            }
+
+            _tractor.RegisterSweepProbe(_hull);
+            Physics.SyncTransforms();
         }
 
         public void Detach()
@@ -93,9 +137,12 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            _tractor.UnregisterSweepProbe(_hull);
             SetLowered(false);
             _tractor = null;
             _yawVelocity = 0f;
+            _docking = false;
+            _dockTime = 0f;
             if (_vehiclesRoot != null)
             {
                 transform.SetParent(_vehiclesRoot, true);
@@ -103,6 +150,14 @@ namespace Farm3D.Vehicles
             else
             {
                 transform.SetParent(null, true);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_tractor != null)
+            {
+                _tractor.UnregisterSweepProbe(_hull);
             }
         }
 
@@ -122,15 +177,39 @@ namespace Farm3D.Vehicles
             }
 
             float dt = Mathf.Clamp(deltaTime, 0f, 0.1f);
-            transform.position = HitchPoint;
+            Vector3 hitch = HitchPoint;
+            float currentYaw = transform.eulerAngles.y;
+            float targetYaw = _tractor.transform.eulerAngles.y;
+
+            if (_docking)
+            {
+                _dockTime += dt;
+                float t = Mathf.Clamp01(_dockTime / DockDuration);
+                float eased = t * t * (3f - 2f * t);
+                transform.position = Vector3.Lerp(_dockStart, hitch, eased);
+                transform.rotation = Quaternion.Euler(
+                    0f,
+                    Mathf.LerpAngle(_dockStartYaw, targetYaw, eased),
+                    0f);
+
+                if (t >= 1f)
+                {
+                    _docking = false;
+                    _yawVelocity = 0f;
+                    transform.position = hitch;
+                    transform.rotation = Quaternion.Euler(0f, targetYaw, 0f);
+                }
+
+                return;
+            }
+
+            transform.position = hitch;
 
             if (dt <= 0f)
             {
                 return;
             }
 
-            float currentYaw = transform.eulerAngles.y;
-            float targetYaw = _tractor.transform.eulerAngles.y;
             float error = Mathf.DeltaAngle(currentYaw, targetYaw);
 
             _yawVelocity += error * 140f * dt;

@@ -172,8 +172,14 @@ namespace Farm3D.Fields
                     float jitterX = (Hash(x, z, 1) - 0.5f) * cellSize * 0.5f;
                     float jitterZ = (Hash(x, z, 2) - 0.5f) * cellSize * 0.5f;
                     float yaw = Hash(x, z, 3) * 360f;
+
+                    // One clump per sown cell, so a smaller grid must also draw
+                    // smaller clumps: otherwise the crop would overlap itself
+                    // and the field would turn into one solid wall of green.
+                    float cellScale = Mathf.Clamp(cellSize / 4f, 0.5f, 1.25f);
                     float scale = StageScale[Mathf.Clamp(cell.GrowthStage, 0, 5)]
-                                  * (0.85f + Hash(x, z, 4) * 0.3f);
+                                  * (0.85f + Hash(x, z, 4) * 0.3f)
+                                  * cellScale;
 
                     if (crop.Id == "corn")
                     {

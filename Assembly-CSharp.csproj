@@ -79,11 +79,13 @@
     <Compile Include="Assets\Scripts\Vehicles\MachineShove.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerFactory.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldCell.cs" />
+    <Compile Include="Assets\Scripts\Vehicles\TrailerGrainVisual.cs" />
     <Compile Include="Assets\Scripts\Core\GameClockRunner.cs" />
     <Compile Include="Assets\Scripts\Core\ModelLibrary.cs" />
     <Compile Include="Assets\Scripts\Economy\SellPoint.cs" />
     <Compile Include="Assets\Scripts\Core\EnvironmentSystem.cs" />
     <Compile Include="Assets\Scripts\Core\Palette.cs" />
+    <Compile Include="Assets\Scripts\Economy\FarmRating.cs" />
     <Compile Include="Assets\Scripts\Economy\Wallet.cs" />
     <Compile Include="Assets\Scripts\Core\PhysicsMaterials.cs" />
     <Compile Include="Assets\Scripts\Core\PreviewWorld.cs" />

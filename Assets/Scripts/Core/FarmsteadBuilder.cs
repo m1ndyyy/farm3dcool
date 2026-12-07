@@ -17,7 +17,6 @@ namespace Farm3D.Core
             BuildFence(root);
             BuildGateSign(root);
             BuildHay(root);
-            BuildLooseProps(root);
 
             return root;
         }
@@ -196,52 +195,6 @@ namespace Farm3D.Core
             box.sharedMaterial = PhysicsMaterials.Prop;
 
             MassBody.Attach(bale, 28f, true, true);
-        }
-
-        private static void BuildLooseProps(Transform root)
-        {
-            var props = new GameObject("Loose Props").transform;
-            props.SetParent(root, false);
-
-            CreateCrate(props, new Vector3(12.4f, 0.45f, -73.6f), 18f);
-            CreateCrate(props, new Vector3(13.6f, 0.45f, -74.2f), -24f);
-            CreateCrate(props, new Vector3(12.9f, 0.45f, -75.1f), 8f);
-            CreateBarrel(props, new Vector3(10.4f, 0.55f, -75.4f));
-            CreateBarrel(props, new Vector3(9.5f, 0.55f, -74.5f));
-        }
-
-        private static void CreateCrate(Transform parent, Vector3 position, float yaw)
-        {
-            var crate = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            crate.name = "Crate";
-            crate.transform.SetParent(parent, false);
-            crate.transform.position = position;
-            crate.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-            crate.transform.localScale = new Vector3(0.9f, 0.9f, 0.9f);
-            crate.GetComponent<Renderer>().sharedMaterial = Palette.Wood;
-
-            BoxCollider box = crate.GetComponent<BoxCollider>();
-            box.sharedMaterial = PhysicsMaterials.Prop;
-            MassBody.Attach(crate, 38f, true, true);
-        }
-
-        private static void CreateBarrel(Transform parent, Vector3 position)
-        {
-            var barrel = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            barrel.name = "Barrel";
-            barrel.transform.SetParent(parent, false);
-            barrel.transform.position = position;
-            barrel.transform.localScale = new Vector3(0.72f, 0.55f, 0.72f);
-            barrel.GetComponent<Renderer>().sharedMaterial = Palette.SiloRoof;
-            RuntimeUtility.Destroy(barrel.GetComponent<Collider>());
-
-            CapsuleCollider capsule = barrel.AddComponent<CapsuleCollider>();
-            capsule.radius = 0.36f;
-            capsule.height = 1.1f;
-            capsule.center = Vector3.zero;
-            capsule.sharedMaterial = PhysicsMaterials.Prop;
-
-            MassBody.Attach(barrel, 24f, true, true);
         }
 
         private static void CreateCube(

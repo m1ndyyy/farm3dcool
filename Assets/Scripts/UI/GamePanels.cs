@@ -19,7 +19,8 @@ namespace Farm3D.UI
         Calendar = 3,
         Help = 4,
         Map = 5,
-        Saves = 6
+        Saves = 6,
+        Rating = 7
     }
 
     /// <summary>
@@ -111,6 +112,10 @@ namespace Farm3D.UI
         private RectTransform _savesPage;
         private TextMeshProUGUI _savesPath;
         private readonly List<SaveRow> _saveRows = new List<SaveRow>();
+        private RectTransform _ratingPage;
+        private TextMeshProUGUI _ratingStatus;
+        private TextMeshProUGUI _ratingFooter;
+        private readonly List<TextMeshProUGUI> _ratingRows = new List<TextMeshProUGUI>();
 
         public bool IsOpen => _overlay != null && _overlay.activeSelf;
         public GamePanel Current => _current;
@@ -153,6 +158,7 @@ namespace Farm3D.UI
             BuildHelpPage();
             BuildMapPage();
             BuildSavesPage();
+            BuildRatingPage();
             UpdateTabs();
 
             _overlay.SetActive(false);
@@ -225,7 +231,8 @@ namespace Farm3D.UI
                 GamePanel.Calendar,
                 GamePanel.Map,
                 GamePanel.Saves,
-                GamePanel.Help
+                GamePanel.Help,
+                GamePanel.Rating
             };
 
             for (int i = 0; i < tabs.Length; i++)
@@ -235,8 +242,8 @@ namespace Farm3D.UI
                     _window,
                     "Tab " + panel,
                     TabLabel(panel),
-                    new Vector2(24f + i * 218f, -56f),
-                    new Vector2(210f, 38f),
+                    new Vector2(24f + i * 192f, -56f),
+                    new Vector2(170f, 38f),
                     () => Show(panel));
                 _tabs[panel] = button;
             }
@@ -254,7 +261,7 @@ namespace Farm3D.UI
             _footer = CreateText(
                 _window,
                 "Footer",
-                "B — магазин   J — рынок   K — время/погода   M — карта   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
+                "B — магазин   J — рынок   K — время/погода   M — карта   L — рейтинг   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
                 13f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -278,6 +285,8 @@ namespace Farm3D.UI
                     return "Сохранения";
                 case GamePanel.Help:
                     return "Помощь";
+                case GamePanel.Rating:
+                    return "Рейтинг";
                 default:
                     return "—";
             }
@@ -299,6 +308,8 @@ namespace Farm3D.UI
                     return "СОХРАНЕНИЯ";
                 case GamePanel.Help:
                     return "ПОМОЩЬ";
+                case GamePanel.Rating:
+                    return "РЕЙТИНГ ФЕРМ";
                 default:
                     return "FARM3D";
             }
@@ -1224,19 +1235,24 @@ namespace Farm3D.UI
             builder.AppendLine("<b><color=#E0A050>ПЕШКОМ</color></b>");
             builder.AppendLine("W A S D — ходьба, Shift — бег, Q/E — поворот камеры, C — вернуть камеру.");
             builder.AppendLine("F — сесть в технику / выйти / продать урожай / открыть магазин.");
-            builder.AppendLine("H — заправить и отремонтировать технику рядом. 1–4 — ручные инструменты, ЛКМ — работа.");
+            builder.AppendLine("X — заправить и отремонтировать технику рядом. 1–4 — ручные инструменты, ЛКМ — работа.");
+            builder.AppendLine("Ручные инструменты берут только клетку под курсором и только вплотную к фермеру.");
             builder.AppendLine("T — +1 час, Y — +1 день, N — до созревания. Колесо — зум, средняя кнопка — панорама.");
             builder.AppendLine();
             builder.AppendLine("<b><color=#E0A050>ТЕХНИКА</color></b>");
             builder.AppendLine("W/S — газ и назад, A/D — руль, Space — опустить/поднять орудие или жатку.");
-            builder.AppendLine("G — сцепить или отцепить ближайшее орудие/прицеп (сзади только одно).");
-            builder.AppendLine("V — культура сеялки. Прицепы и орудия стоят на дворе — подъезжайте и жмите G.");
-            builder.AppendLine("U — выгрузить бункер комбайна в прицеп, P — продать урожай из прицепа.");
+            builder.AppendLine("G — сцепить или отцепить орудие/прицеп (сзади только одно). Сцепить можно только");
+            builder.AppendLine("подъехав задом вплотную: подсказка показывает, сколько метров осталось до замка.");
+            builder.AppendLine("V — культура сеялки. Прицепы и орудия стоят на дворе — подъезжайте задом и жмите G.");
+            builder.AppendLine("U — выгрузить бункер комбайна в прицеп (подъедьте к прицепу), P — продать урожай из прицепа.");
+            builder.AppendLine("Схема: намолотил бункер → U в прицеп → прицеп к зелёной точке → P или F; у баланса всплечёт «+N руб.».");
             builder.AppendLine();
             builder.AppendLine("<b><color=#E0A050>ЭКОНОМИКА И ИНТЕРФЕЙС</color></b>");
-            builder.AppendLine("B — магазин техники, J — рынок, K — календарь, M — карта.");
+            builder.AppendLine("B — магазин техники, J — рынок, K — календарь, M — карта, L — рейтинг.");
             builder.AppendLine("В календаре также меняются время, погода и сезон; кнопка «Выдать 100 000 руб.» добавляет тестовые деньги.");
+            builder.AppendLine("Рейтинг ферм показывает ботов, которые зарабатывают деньги, и баланс игрока; первое место по балансу — лучшее хозяйство.");
             builder.AppendLine("F1 — помощь, F3 — сохранения, F5 — быстрое сохранение, F9 — быстрая загрузка.");
+            builder.AppendLine("H — скрыть или вернуть интерфейс: верхняя панель и спидометр остаются на экране.");
             builder.AppendLine("Esc — закрыть панель или открыть сохранения.");
             builder.AppendLine();
             builder.AppendLine("<b><color=#E0A050>СОВЕТЫ</color></b>");
@@ -1549,6 +1565,73 @@ namespace Farm3D.UI
             }
         }
 
+        private void BuildRatingPage()
+        {
+            _ratingPage = CreatePage("Rating Page", GamePanel.Rating);
+
+            CreateText(
+                _ratingPage,
+                "Title",
+                "РЕЙТИНГ ФЕРМ",
+                24f,
+                AccentColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(24f, -14f),
+                new Vector2(1320f, 30f));
+
+            _ratingStatus = CreateText(
+                _ratingPage,
+                "Status",
+                string.Empty,
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(24f, -48f),
+                new Vector2(1320f, 22f),
+                true);
+
+            CreateText(
+                _ratingPage,
+                "Note",
+                "Боты зарабатывают деньги за сезон. Чтобы занять 1 место по балансу — станьте лучшими.",
+                13f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(24f, -76f),
+                new Vector2(1320f, 24f),
+                true);
+
+            GameContext context = Game.Context;
+            int botCount = context != null && context.Rating != null
+                              ? context.Rating.Bots.Count
+                              : 5;
+            int rowCount = botCount + 1;
+            for (int i = 0; i < rowCount; i++)
+            {
+                _ratingRows.Add(CreateText(
+                    _ratingPage,
+                    "Rank Row " + i,
+                    string.Empty,
+                    16f,
+                    TextColor,
+                    TextAlignmentOptions.TopLeft,
+                    new Vector2(24f, -112f - i * 44f),
+                    new Vector2(1320f, 34f),
+                    true));
+            }
+
+            _ratingFooter = CreateText(
+                _ratingPage,
+                "Footer",
+                string.Empty,
+                12f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(24f, -112f - rowCount * 44f - 16f),
+                new Vector2(1320f, 20f),
+                true);
+        }
+
         private void SaveSlot(int slot)
         {
             GameContext context = Game.Context;
@@ -1593,6 +1676,44 @@ namespace Farm3D.UI
 
             SaveSystem.Delete(slot);
             RefreshSaves();
+        }
+
+        private void RefreshRating()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Rating == null || _ratingPage == null)
+            {
+                return;
+            }
+
+            List<FarmRatingEntry> standings = context.Rating.GetStandings();
+            for (int i = 0; i < _ratingRows.Count; i++)
+            {
+                if (i >= standings.Count)
+                {
+                    _ratingRows[i].text = string.Empty;
+                    continue;
+                }
+
+                FarmRatingEntry entry = standings[i];
+                _ratingRows[i].text = entry.Rank.ToString("00")
+                                     + ".  "
+                                     + entry.Name
+                                     + "  ·  "
+                                     + Format.Money(entry.Balance);
+                _ratingRows[i].color = entry.IsPlayer ? AccentColor : TextColor;
+            }
+
+            int playerRank = context.Rating.GetPlayerRank();
+            string leaderName = standings.Count > 0 ? standings[0].Name : "—";
+            int leaderBalance = standings.Count > 0 ? standings[0].Balance : 0;
+
+            _ratingStatus.text = "Место " + playerRank + " из " + standings.Count
+                                 + " · баланс: " + Format.Money(context.Rating.GetPlayerBalance());
+            _ratingFooter.text = context.Rating.IsPlayerFirst
+                                     ? "Вы в лидерах!"
+                                     : "Ближайший соперник: " + leaderName + " · "
+                                       + Format.Money(leaderBalance) + " руб. — заработайте, чтобы занять 1 место.";
         }
 
         private void RefreshSaves()
@@ -1683,6 +1804,10 @@ namespace Farm3D.UI
             {
                 Show(GamePanel.Saves);
             }
+            else if (Input.GetKeyDown(KeyCode.L))
+            {
+                Show(GamePanel.Rating);
+            }
             else if (Input.GetKeyDown(KeyCode.F5))
             {
                 context.SaveManager?.QuickSave();
@@ -1725,6 +1850,11 @@ namespace Farm3D.UI
         public void OpenSaves()
         {
             Show(GamePanel.Saves);
+        }
+
+        public void OpenRating()
+        {
+            Show(GamePanel.Rating);
         }
 
         public void Show(GamePanel panel)
@@ -1854,6 +1984,10 @@ namespace Farm3D.UI
 
                 case GamePanel.Saves:
                     RefreshSaves();
+                    break;
+
+                case GamePanel.Rating:
+                    RefreshRating();
                     break;
             }
         }

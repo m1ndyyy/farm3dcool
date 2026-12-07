@@ -1,7 +1,7 @@
 # HANDOFF.md — передача проекта Farm3D Low-Poly
 
 Обновлено: 07.12.2026.  
-Состояние: **Stage 5 завершён; 7 исправлений финальной полировки, реальные коллизии сцепленного прицепа и жатки комбайна, а также сквозной онлайн-механизм (Unity + FastAPI/SQLite + Tkinter) проверены. Следующий этап — Stage 6 (магазин земли, кредиты, финансы).**  
+Состояние: **Stage 5 завершён; 7 исправлений финальной полировки, реальные коллизии сцепленного прицепа и жатки комбайна, живые часы и плавное время, рейтинг ферм с ботами, а также сквозной онлайн-механизм (Unity + FastAPI/SQLite + Tkinter) проверены. Следующий этап — Stage 6 (магазин земли, кредиты, финансы).**  
 Проект: `C:\kawwi\farm3dclod`, Unity `6000.6.10f1`, Built-in, Linear, Old Input.
 
 ---
@@ -135,13 +135,37 @@
 |---|---|
 | Коллизия сцепленного прицепа | `VehicleController.RegisterSweepProbe`/`UnregisterSweepProbe`; `TrailerController.Hull` — реальный `BoxCollider`, регистрируется при сцепке и снимается при отцепке/уничтожении. Sweep останавливает связку у статических препятствий и толкает предметы через `PushUtility`. |
 | Коллизия жатки | `VehicleManager` создаёт нетриггерный `BoxCollider` по границам префаба на слое 11 и регистрирует его как проб комбайна. Жатка останавливается у стены и толкает ящики. |
+| Коллизия прикреплённого орудия | `ImplementController.Hull` — реальный `BoxCollider`, регистрируется при сцепке и снимается при отцепке/уничтожении; теперь плуг, сеялка и разбрасыватель блокируют трактор так же, как прицеп. Смоук: `implementCollide=True`. |
+| Живые часы и плавное время | `HUD` — виджет часов `ЧЧ:ММ · момент суток` (`RefreshClock`), `EnvironmentSystem` — демпфирование солнца/освещения (2 с), плавное изменение времени. |
 | Онлайн-мост в игре | `Scripts/Integration/OnlineMarketBridge.cs`, `Resources/Data/online.json`; `SellPoint.Sold`, `MarketSystem.SetExternalMultipliers/GetExternalMultiplier`, `GameContext.Online`, статус в панели «Рынок» (`J`). Очередь продаж на диске, retry, офлайн-режим, в batchmode сеть отключена. |
 | Веб-сервис | `Bridge/api.py` (FastAPI), `Bridge/database.py` (SQLite `sales`, `market_quotes`), Pydantic-валидация, структурированные ошибки, HTML-дашборд, `/docs`. |
 | Десктоп-аналитик | `Bridge/desktop.py` (Tkinter), `Bridge/market_parser.py` (BeautifulSoup), `Bridge/data/market_sample.html`, графики matplotlib, журнал и статусная строка; ошибки сети/HTML показываются пользователю, окно не падает. |
 | Тесты | `Bridge/tests/test_api.py`, `Bridge/tests/test_market_parser.py` — 18 passed; `Bridge/smoke_bridge.py` — HTTP-проверка; `desktop.py --self-test` — без окна. |
 | Тестовые деньги | В панели «Время» (`K`) кнопка «Выдать 100 000 руб.»: +100 000 за нажатие, статус баланса и тост; смоук `grant=True`. |
+| Рейтинг ферм | Новый `FarmRating` (`Assets/Scripts/Economy/FarmRating.cs`): боты с доходом за игровой день, игрок в том же рейтинге по балансу; панель `L` «Рейтинг ферм». |
 
-Новые флаги смоука: `market=True online=True attachCollide=True grant=True`. Контактный лог: `FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True`. Проверки моста: `FARM3D_BRIDGE_OK quotes=5 sales=3 revenue=3710 adjustments=5 db=connected`, `FARM3D_DESKTOP_SELFTEST_OK quotes=5 crops=2 matplotlib=True`.
+Новые флаги смоука: `market=True online=True attachCollide=True implementCollide=True grant=True rating=True`. Контактный лог: `FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True`. Проверки моста: `FARM3D_BRIDGE_OK quotes=5 sales=3 revenue=3710 adjustments=5 db=connected`, `FARM3D_DESKTOP_SELFTEST_OK quotes=5 crops=2 matplotlib=True`.
+
+### Правки 08.12.2026: живые часы, плавное время, коллизии орудий, рейтинг
+
+| Область | Что изменено |
+|---|---|
+| Живые часы | `HUD` получил виджет часов `ЧЧ:ММ · момент суток` (текст из `GameClock.ClockText`/`TimeOfDayName`), обновляется через `HUD.RefreshClock()` каждый кадр; флаг `clockText` в смоуке. |
+| Плавное время | `EnvironmentSystem.ApplyLighting` демпитирует солнце/интенсивность/`Daylight01` к целевым значениям за 2 с — прыжок часов из панели стал плавным. |
+| Коллизии орудий | `ImplementController.Hull` + sweep-проба при сцепке; плуг/сеялка/разбрасыватель блокируют трактор (смоук `implementCollide=True`). |
+| Рейтинг | `FarmRating` (боты + игрок), панель `L`/`GamePanel.Rating`, `RefreshRating`, статус игрока, цель «1 место по балансу»; боты теперь с средним балансом ~40 000 руб. |
+
+### Правки 07.12.2026 (продолжение): минимальный HUD, бот-баланс, старт 10:00, парковки
+
+| Область | Что изменено |
+|---|---|
+| Минимальный HUD в технике | `HUD` — при движении включается `SetMinimalVehicleMode`: скрываются контекстная карточка, подсказка, тост; видны только окно слева сверху (баланс/время/погода) и панель техники со спидометром. Подсказка 56→44, контекст 106→88. |
+| Баланс ботов | `FarmRating` боты: 20 000 / 30 000 / 40 000 / 50 000 / 60 000 руб. — среднее арифметическое = ровно 40 000 руб. Цель «1 место по балансу» достижима. |
+| Стартовое время | `GameConfig.StartHour` и `Resources/Data/economy.json` `StartHour` → 10 — новая игра стартует в 10:00 (утро). |
+| Парковки | `VehicleManager.ImplementParkingPosition` z: −80 → −90, `TrailerParkingPosition` z: −75 → −85 — прицепы и орудия стоят далеко от забора (`z ≈ −58`), не вплотную, реалистично зацепляются сцепкой. |
+| Парковки после сохранения | `VehicleManager.Restore` больше не возвращает паркованный прицеп/орудие к сохранённым координатам — паркованные возвращаются в безопасные позиции парковки (`TrailerParkingPosition`/`ImplementParkingPosition`). Раньше старый autosave «вешал» технику у забора. |
+| Откат интерфейса | Мини-HUD (`SetMinimalVehicleMode`) удалён, контекстная карточка и подсказка возвращены к прежним размерам (106 / 56). |
+| Разворот прицепа | `TrailerController.RotateYaw` + парковка прицепа с поворотом 90° (hitch налево) вместо прямого положения; позиция прицепа не менялась. |
 
 ---
 

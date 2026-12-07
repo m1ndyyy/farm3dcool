@@ -1,30 +1,49 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 18040)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 25056)
-VBCSCompiler prewarm took 9.84 ms
-[Licensing::Module] Trying to connect to existing licensing client channel...
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 61348)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 59396)
+VBCSCompiler prewarm took 8.53 ms
 Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::Module] Trying to connect to existing licensing client channel...
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-03T08:48:34Z
+Date: 2026-12-07T05:01:08Z
 [Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 23588)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-03T08:48:34.3569622Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 23588, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] Successfully launched the LicensingClient (PId: 43736)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-07T05:01:08.2323054Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 43736, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              4048f070b4934d74bc8e1ed7a2f653aa
+  Correlation Id:          1933a1832ea48039592d44d8f8e34fe1
+  External correlation Id: 3166583402405543801
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.09s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-07T05:01:08.3659959Z"
+[Licensing::Module] Connected to LicensingClient (PId: 43736, launch time: 0.04, total connection time: 0.17s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.22s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
 -batchmode
--quit
 -projectPath
-C:\kawwi\farm3dclod
+C:/kawwi/farm3dclod
 -executeMethod
-Farm3D.Editor.Stage4Snapshot.Capture
+Farm3D.Editor.Stage5Snapshot.Capture
 -logFile
-C:\kawwi\farm3dclod\snapshot4_log.txt
-Successfully changed project path to: C:\kawwi\farm3dclod
+C:/kawwi/farm3dclod/snapshot4_log.txt
+-quit
+Successfully changed project path to: C:/kawwi/farm3dclod
 C:/kawwi/farm3dclod
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
@@ -64,45 +83,18 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [44152]  Target information:
+Player connection [59596]  Target information:
 
-Player connection [44152]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 3198299591 [EditorId] 3198299591 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [59596]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 3115338053 [EditorId] 3115338053 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [44152]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 3198299591 [EditorId] 3198299591 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [59596]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 3115338053 [EditorId] 3115338053 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [44152] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [44152] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [59596] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [59596] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              8781ec27f69e4ab2834f5caf52df515b
-  Correlation Id:          f328abdf5f34e3d1f679c2de34fb6b79
-  External correlation Id: 5283043920884651772
-  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.06s, validation: 0.23s, handshake: 0.06s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-03T08:48:34.6423Z"
-[Licensing::Module] Connected to LicensingClient (PId: 23588, launch time: 0.04, total connection time: 0.35s)
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 10170896072857-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.42s
-Initialising UDS system complete:
-  - System type: Client
-  - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
-  - Shared memory size: 1073741824
-  - Command buffer id: 1052576
-  - Command buffer size: 8192
-  - Hashmap size: 4194304
-  - Service connected: false
-[Package Manager] Connected to IPC stream "Upm-19912" after 0.2 seconds.
+[Package Manager] Connected to IPC stream "Upm-47056" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
@@ -131,7 +123,7 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56912
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56056
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
@@ -139,30 +131,29 @@ Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001329 seconds.
+Registered in 0.001274 seconds.
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.534 seconds
-Domain Reload Profiling: 995ms
-	BeginReloadAssembly (106ms)
-		CreateAndSetChildDomain (20ms)
-	RebuildCommonClasses (3ms)
+- Finished resetting the current domain, in  0.490 seconds
+Domain Reload Profiling: 909ms
+	BeginReloadAssembly (126ms)
+		CreateAndSetChildDomain (4ms)
+	RebuildCommonClasses (4ms)
 	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (46ms)
-	LoadAllAssembliesAndSetupDomain (294ms)
-		LoadAssemblies (84ms)
-		TypeCache.Refresh (218ms)
-			TypeCache.ScanAssembly (208ms)
-		AnalyzeDomain (2ms)
-	FinalizeReload (534ms)
+	initialDomainReloadingComplete (44ms)
+	LoadAllAssembliesAndSetupDomain (233ms)
+		LoadAssemblies (117ms)
+		TypeCache.Refresh (158ms)
+			TypeCache.ScanAssembly (148ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (491ms)
 		SetupLoadedEditorAssemblies (0ms)
-			InitializePlatformSupportModulesInManaged (3ms)
-			BeforeProcessingInitializeOnLoad (92ms)
-			ProcessInitializeOnLoadAttributes (90ms)
-			ProcessInitializeOnLoadMethodAttributes (194ms)
+			BeforeProcessingInitializeOnLoad (90ms)
+			ProcessInitializeOnLoadAttributes (85ms)
+			ProcessInitializeOnLoadMethodAttributes (178ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
 [Package Manager] Restoring resolved packages state from cache
@@ -218,145 +209,258 @@ Application.AssetDatabase Initial Refresh Start
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 0s135ms
+ExitCode: 0 Duration: 0s144ms
 [256/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-*** Tundra build success (0.11 seconds), 1 items updated, 287 evaluated
-Total cache size 11939296
-AssetDatabase: script compilation time: 0.434632s
-Total cache size after purge 11939296, took 00:00:00.0203189
+*** Tundra build success (0.12 seconds), 1 items updated, 287 evaluated
+Total cache size 15418576
+AssetDatabase: script compilation time: 0.463890s
+Total cache size after purge 15418576, took 00:00:00.0236884
 Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 Native extension for WebGL target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.351 seconds
-Domain Reload Profiling: 779ms
-	BeginReloadAssembly (187ms)
+- Finished resetting the current domain, in  0.336 seconds
+Domain Reload Profiling: 735ms
+	BeginReloadAssembly (183ms)
 		DisableScriptedObjects (15ms)
-		CreateAndSetChildDomain (62ms)
-	RebuildCommonClasses (6ms)
+		CreateAndSetChildDomain (58ms)
+	RebuildCommonClasses (7ms)
 	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (35ms)
-	LoadAllAssembliesAndSetupDomain (187ms)
-		LoadAssemblies (161ms)
+	initialDomainReloadingComplete (28ms)
+	LoadAllAssembliesAndSetupDomain (168ms)
+		LoadAssemblies (142ms)
 		TypeCache.Refresh (14ms)
 			TypeCache.ScanAssembly (10ms)
 		AnalyzeDomain (8ms)
 			BuildScriptInfoCaches (6ms)
-	FinalizeReload (352ms)
+	FinalizeReload (337ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (89ms)
-			ProcessInitializeOnLoadAttributes (62ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (63ms)
 			ProcessInitializeOnLoadMethodAttributes (40ms)
-			AfterProcessingInitializeOnLoad (6ms)
+			AfterProcessingInitializeOnLoad (5ms)
 		AwakeInstancesAfterBackupRestoration (17ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=0ad4dd8f6eae819408efb99aaa2fc1b7): Total: 1.435 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=6feea794a5415a448b8b78320aaffab8): Total: 1.382 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=494 ms
-		Asset DB Callback time: managed=19 ms, native=10 ms
-		Scripting: domain reloads=1, domain reload time=452 ms, compile time=437 ms, other=19 ms
-		Project Asset Count: scripts=292, non-scripts=159
+		Asset DB Process Time: managed=0 ms, native=459 ms
+		Asset DB Callback time: managed=17 ms, native=10 ms
+		Scripting: domain reloads=1, domain reload time=417 ms, compile time=466 ms, other=10 ms
+		Project Asset Count: scripts=293, non-scripts=160
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 11.464ms
-	ApplyChangesToAssetFolders: 0.388ms
-	Scan: 30.510ms
-	Collect global state as custom dependencies: 7.867ms
-	CategorizeScriptCompilationAssets: 7.737ms
-	ProcessAssetsWithTransientArtifactChanges: 8.424ms
-	CategorizeAssets: 1.989ms
-	CompileScripts: 437.133ms
-	ImportOutOfDateAssets: 357.596ms (352.446ms without children)
-		UnloadImportedAssets: 1.579ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.058ms
-		ImportSchedulerStart: 3.509ms
-	PostProcessAllAssets: 19.880ms
-		MonoPostProcessAllAssets: 19.821ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.952ms
-			SyncVS.PostprocessSyncProject 2.437ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.978ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.529ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.187ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.145ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.118ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.060ms
-	UnloadStreamsBegin: 0.987ms
-	Untracked: 547.766ms
+	InvokePackagesCallback: 11.508ms
+	ApplyChangesToAssetFolders: 0.367ms
+	Scan: 22.338ms
+	Collect global state as custom dependencies: 5.249ms
+	CategorizeScriptCompilationAssets: 4.283ms
+	ProcessAssetsWithTransientArtifactChanges: 7.321ms
+	CategorizeAssets: 2.108ms
+	CompileScripts: 466.250ms
+	ImportOutOfDateAssets: 342.304ms (337.586ms without children)
+		UnloadImportedAssets: 0.884ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.055ms
+		ImportSchedulerStart: 3.777ms
+	PostProcessAllAssets: 17.953ms
+		MonoPostProcessAllAssets: 17.921ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.317ms
+			SyncVS.PostprocessSyncProject 2.486ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.603ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.531ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.193ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.146ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.134ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.055ms
+	UnloadStreamsBegin: 1.024ms
+	Untracked: 498.098ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.506ms
+Scanning for USB devices : 1.335ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 [MODES] Loading mode Default (0) for mode-current-id-Farm3D Low-Poly
-Unloading 21 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 956 unused Assets / (1.9 MB). Loaded Objects now: 1675.
-Memory consumption went from 235.6 MB to 233.7 MB.
-Total: 4.087000 ms (FindLiveObjects: 0.121700 ms CreateObjectMapping: 0.019800 ms MarkObjects: 3.396400 ms  DeleteObjects: 0.457800 ms)
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: [ (91) to any virtual key
+GetVirtualKey: Could not map char: ] (93) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 949 unused Assets / (0.9 MB). Loaded Objects now: 1705.
+Memory consumption went from 237.0 MB to 236.1 MB.
+Total: 4.896900 ms (FindLiveObjects: 0.129400 ms CreateObjectMapping: 0.021300 ms MarkObjects: 4.324900 ms  DeleteObjects: 0.326200 ms)
 
 Opening scene 'Assets/Scenes/Main.unity'
-Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            0.566 ms
-	Integration:            4.128 ms
-	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.011 ms
-	Total Operation Time:   4.706 ms
-Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 1680.
-Memory consumption went from 233.5 MB to 233.4 MB.
-Total: 3.616800 ms (FindLiveObjects: 0.109800 ms CreateObjectMapping: 0.012800 ms MarkObjects: 3.386600 ms  DeleteObjects: 0.012300 ms)
+	Deserialize:            64.486 ms
+	Integration:            43.347 ms
+	Integration of assets:  1.714 ms
+	Thread Wait Time:       -1.061 ms
+	Total Operation Time:   108.486 ms
+Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 9610.
+Memory consumption went from 249.8 MB to 249.8 MB.
+Total: 4.016500 ms (FindLiveObjects: 0.412400 ms CreateObjectMapping: 0.045400 ms MarkObjects: 3.391700 ms  DeleteObjects: 0.015400 ms)
 
-FARM3D_STAGE4_SNAPSHOT_PLOW pos=(-70.00, 0.05, -15.96) plowed=18 applied=18
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:ApplySeasonColors () (at Assets/Scripts/Core/EnvironmentSystem.cs:264)
+Farm3D.Core.EnvironmentSystem:ApplyLighting () (at Assets/Scripts/Core/EnvironmentSystem.cs:229)
+Farm3D.Core.EnvironmentSystem:Tick (single) (at Assets/Scripts/Core/EnvironmentSystem.cs:91)
+Farm3D.Core.EnvironmentSystem:RefreshNow () (at Assets/Scripts/Core/EnvironmentSystem.cs:80)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:69)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:56)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:120)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:27)
+
+[Assets/Scripts/Core/Game.cs line 120]
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.Stage4Snapshot:Capture () (at Assets/Scripts/Editor/Stage4Snapshot.cs:51)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:152)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:89)
 
-(Filename: Assets/Scripts/Editor/Stage4Snapshot.cs Line: 51)
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
 
-FARM3D_STAGE4_SNAPSHOT Screenshots/stage4.png
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_market.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.Stage4Snapshot:CaptureView (string,UnityEngine.Vector3,UnityEngine.Vector3,single,UnityEngine.Color) (at Assets/Scripts/Editor/Stage4Snapshot.cs:125)
-Farm3D.Editor.Stage4Snapshot:Capture () (at Assets/Scripts/Editor/Stage4Snapshot.cs:58)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:152)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:90)
 
-(Filename: Assets/Scripts/Editor/Stage4Snapshot.cs Line: 125)
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
 
-FARM3D_STAGE4_SNAPSHOT Screenshots/stage4_yard.png
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_saves.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.Stage4Snapshot:CaptureView (string,UnityEngine.Vector3,UnityEngine.Vector3,single,UnityEngine.Color) (at Assets/Scripts/Editor/Stage4Snapshot.cs:125)
-Farm3D.Editor.Stage4Snapshot:Capture () (at Assets/Scripts/Editor/Stage4Snapshot.cs:72)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:152)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:91)
 
-(Filename: Assets/Scripts/Editor/Stage4Snapshot.cs Line: 125)
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
 
-FARM3D_STAGE4_SNAPSHOT_OK
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_map.png
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.Stage4Snapshot:Capture () (at Assets/Scripts/Editor/Stage4Snapshot.cs:81)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:152)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:92)
 
-(Filename: Assets/Scripts/Editor/Stage4Snapshot.cs Line: 81)
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
 
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_time.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:152)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:93)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_hud.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:168)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:96)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_drive.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:188)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:168)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:108)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 188)
+
+FARM3D_STAGE5_SNAPSHOT_OK screen=640x480
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:140)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 140)
+
+Worker ready: AssetImportWorkerHW0 0
 Batchmode quit successfully invoked - shutting down!
 Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -371,9 +475,17 @@ UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 (Filename: ./Library/PackageCache/com.unity.ugui@e13c0366db78/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
 
 Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
-Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '7d91fcd6a3fd5f1691040129fb064423') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=0c953b050db949545d70807412718079 StaticDependenciesID=fdbe4107e71c2e556556d22cfa98c2d4 
-Asset Pipeline Refresh (id=38526730372350c4db768892cc66497e): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-Worker ready: AssetImportWorkerHW0 0
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: 'd498e005090c079101b5d53ec529d55a') in 0.006 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=cf84975873c46626feff2fbe997ebe75 StaticDependenciesID=f7c610a0be17e21a4fc26627f530e64d 
+Asset Pipeline Refresh (id=dcf7743f940cc664f891fce19290c6d9): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:251)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
+
+[Assets/Scripts/Core/Game.cs line 251]
+
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -382,7 +494,6 @@ Input System module state changed to: Shutdown.
 [Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
 [Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
 Lingering sessions upon destruction of worker manager
-Shut down UDS service system complete
 Unity Data Store service was successfully shut down
 UDS shutting down local client system
 AcceleratorClientConnectionCallback - disconnected - :0

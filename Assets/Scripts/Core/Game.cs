@@ -112,7 +112,8 @@ namespace Farm3D.Core
                 context.Wallet,
                 context.Cargo,
                 context.Camera.Camera,
-                context.UI.Hud);
+                context.UI.Hud,
+                context.Player.transform);
 
             context.Vehicles = VehicleManager.Create(context);
             context.Shop = ShopSystem.Create(context);
@@ -122,6 +123,8 @@ namespace Farm3D.Core
                 context.World,
                 context.Clock,
                 context.Camera.Camera);
+            context.Rating = new GameObject("Farm Rating").AddComponent<FarmRating>();
+            context.Rating.Initialize(context.Clock, context.Wallet);
             context.SaveManager = SaveManager.Create(context.Root, context);
             context.Online = OnlineMarketBridge.Create(context);
 
@@ -222,7 +225,21 @@ namespace Farm3D.Core
             if (Context != null && Context.Root != null)
             {
                 Context.Root.name = EditorPreviewRootName;
-                Context.Root.gameObject.hideFlags = HideFlags.DontSave;
+
+                // hideFlags does not cascade: marking only the root left every
+                // child (World, Farmstead, Loose Props...) saveable, so saving
+                // the scene baked a stale copy of the world into Main.unity
+                // and the live session then built a second world on top of it.
+                SetPreviewHideFlags(Context.Root);
+            }
+        }
+
+        private static void SetPreviewHideFlags(Transform node)
+        {
+            node.gameObject.hideFlags = HideFlags.DontSave;
+            for (int i = 0; i < node.childCount; i++)
+            {
+                SetPreviewHideFlags(node.GetChild(i));
             }
         }
 

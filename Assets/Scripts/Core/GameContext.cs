@@ -29,6 +29,7 @@ namespace Farm3D.Core
         public VehicleManager Vehicles;
         public EnvironmentSystem Environment;
         public OnlineMarketBridge Online;
+        public FarmRating Rating;
         public Transform Root;
         public Transform World;
         public PlayerController Player;
@@ -48,6 +49,7 @@ namespace Farm3D.Core
             Vehicles = null;
             Environment = null;
             Online = null;
+            Rating = null;
             Fields = null;
             Market = null;
             Cargo = null;
