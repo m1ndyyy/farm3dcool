@@ -1,0 +1,23 @@
+{
+  "StartingMoney": 25000,
+  "StorageCapacityL": 50000,
+  "LandPricePerHectare": 60000,
+  "LoanLimit": 100000,
+  "LoanDailyInterestRate": 0.005,
+  "MarketMultiplier": 0.9,
+  "MarketDailyDrift": 0.03,
+  "SeedCostMultiplier": 1.0,
+  "FertilizerCostPerCell": 0.19,
+  "SecondsPerHour": 120,
+  "DaysPerMonth": 30,
+  "StartYear": 1,
+  "StartMonth": 3,
+  "StartDay": 1,
+  "StartHour": 10,
+  "BrushRadiusCells": 0,
+  "HarvestBrushRadiusCells": 1,
+  "CellSizeMeters": 2,
+  "SellPointX": 0,
+  "SellPointZ": -85,
+  "SellPointRadius": 6
+}
