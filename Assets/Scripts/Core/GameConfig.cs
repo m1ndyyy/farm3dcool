@@ -12,6 +12,9 @@ namespace Farm3D.Core
     {
         public int StartingMoney = 25000;
         public int StorageCapacityL = 50000;
+        public int LandPricePerHectare = 60000;
+        public int LoanLimit = 100000;
+        public float LoanDailyInterestRate = 0.005f;
         public float MarketMultiplier = 0.9f;
         public float MarketDailyDrift = 0.03f;
         public float SeedCostMultiplier = 1f;
@@ -55,6 +58,9 @@ namespace Farm3D.Core
         {
             StartingMoney = Mathf.Max(0, StartingMoney);
             StorageCapacityL = Mathf.Max(1000, StorageCapacityL);
+            LandPricePerHectare = Mathf.Clamp(LandPricePerHectare, 0, 1000000);
+            LoanLimit = Mathf.Clamp(LoanLimit, 0, 10000000);
+            LoanDailyInterestRate = Mathf.Clamp(LoanDailyInterestRate, 0f, 0.2f);
             MarketMultiplier = Mathf.Clamp(MarketMultiplier, 0.1f, 2f);
             MarketDailyDrift = Mathf.Clamp(MarketDailyDrift, 0f, 0.2f);
             SeedCostMultiplier = Mathf.Clamp(SeedCostMultiplier, 0f, 5f);

@@ -22,6 +22,7 @@ namespace Farm3D.Core
         private static Material _leafA;
         private static Material _leafB;
         private static Material _rock;
+        private static Material _concrete;
 
         public static Material GrassA => _grassA ??= Create("Grass A", new Color(0.31f, 0.49f, 0.23f));
         public static Material GrassB => _grassB ??= Create("Grass B", new Color(0.36f, 0.55f, 0.26f));
@@ -38,6 +39,7 @@ namespace Farm3D.Core
         public static Material LeafA => _leafA ??= Create("Leaf A", new Color(0.24f, 0.45f, 0.19f));
         public static Material LeafB => _leafB ??= Create("Leaf B", new Color(0.32f, 0.54f, 0.23f));
         public static Material Rock => _rock ??= Create("Rock", new Color(0.46f, 0.47f, 0.44f));
+        public static Material Concrete => _concrete ??= Create("Concrete", new Color(0.42f, 0.44f, 0.42f));
 
         private static Material Create(string name, Color color)
         {

@@ -1,4 +1,5 @@
-﻿using Farm3D.Economy;
+﻿using Farm3D.Core;
+using Farm3D.Economy;
 using UnityEngine;
 
 namespace Farm3D.Vehicles
@@ -42,6 +43,68 @@ namespace Farm3D.Vehicles
         private void Awake()
         {
             _hull = GetComponent<BoxCollider>();
+        }
+
+        /// <summary>
+        /// Pushes the trailer out of any static geometry it still overlaps and
+        /// hands the same correction to the tractor. The trailer origin is the
+        /// hitch, so moving only the trailer would detach the tongue; moving
+        /// both keeps the rig together and stops the next frame from snapping
+        /// the trailer straight back into the wall.
+        /// </summary>
+        private void ResolveRigOverlap()
+        {
+            if (_hull == null || !_hull.enabled || Tractor == null)
+            {
+                return;
+            }
+
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Vector3 correction = MachineCollision.ResolveOverlap(
+                    _hull,
+                    Tractor.transform,
+                    null,
+                    1);
+                if (correction.sqrMagnitude < 0.000001f)
+                {
+                    break;
+                }
+
+                Tractor.ApplyRigCorrection(correction);
+                transform.position = HitchPoint;
+                Physics.SyncTransforms();
+            }
+        }
+
+        private void ResolveDockedOverlap()
+        {
+            if (_hull == null || !_hull.enabled)
+            {
+                return;
+            }
+
+            MachineCollision.ResolveOverlap(
+                _hull,
+                Tractor != null ? Tractor.transform : null,
+                null,
+                2);
+            Physics.SyncTransforms();
+        }
+
+        private void MeasureSpeed(Vector3 previousPosition, float dt)
+        {
+            if (dt <= 0f)
+            {
+                return;
+            }
+
+            Vector3 motion = transform.position - previousPosition;
+            motion.y = 0f;
+            _measuredSpeedMps = Mathf.Clamp(
+                Vector3.Dot(motion, transform.forward) / dt,
+                -20f,
+                20f);
         }
 
         /// <summary>
@@ -142,7 +205,11 @@ namespace Farm3D.Vehicles
 
         /// <summary>
         /// Keeps the hitch point glued to the tractor while the trailer yaw
-        /// follows through a damped spring. Public for batchmode smoke tests.
+        /// follows through a damped spring. The move from the previous pose
+        /// to the new one is swept in translation and yaw: if the trailer
+        /// would swing into a wall, the rig stops at the last clear sample
+        /// instead of letting the model pass through it. Public for batchmode
+        /// smoke tests.
         /// </summary>
         public void FollowTick(float deltaTime)
         {
@@ -153,6 +220,7 @@ namespace Farm3D.Vehicles
 
             float dt = Mathf.Clamp(deltaTime, 0f, 0.1f);
             Vector3 previousPosition = transform.position;
+            Quaternion previousRotation = transform.rotation;
             Vector3 hitch = HitchPoint;
             float currentYaw = transform.eulerAngles.y;
             float targetYaw = Tractor.transform.eulerAngles.y;
@@ -177,32 +245,63 @@ namespace Farm3D.Vehicles
                     transform.position = hitch;
                     transform.rotation = Quaternion.Euler(0f, targetYaw, 0f);
                 }
-            }
-            else
-            {
-                transform.position = hitch;
 
-                if (dt > 0f)
-                {
-                    float error = Mathf.DeltaAngle(currentYaw, targetYaw);
-                    _yawVelocity += error * 26f * dt;
-                    _yawVelocity *= Mathf.Exp(-6.5f * dt);
-                    _yawVelocity = Mathf.Clamp(_yawVelocity, -180f, 180f);
-                    transform.rotation = Quaternion.Euler(0f, currentYaw + _yawVelocity * dt, 0f);
-                }
+                ResolveDockedOverlap();
+                MeasureSpeed(previousPosition, dt);
+                return;
             }
+
+            float desiredYaw = currentYaw;
+            if (dt > 0f)
+            {
+                float error = Mathf.DeltaAngle(currentYaw, targetYaw);
+                _yawVelocity += error * 26f * dt;
+                _yawVelocity *= Mathf.Exp(-6.5f * dt);
+                _yawVelocity = Mathf.Clamp(_yawVelocity, -180f, 180f);
+                desiredYaw = currentYaw + _yawVelocity * dt;
+            }
+
+            Quaternion desiredRotation = Quaternion.Euler(0f, desiredYaw, 0f);
+
+            if (dt > 0f
+                && !MachineCollision.SweepPose(
+                    _hull,
+                    previousPosition,
+                    previousRotation,
+                    hitch,
+                    desiredRotation,
+                    Tractor.transform,
+                    null,
+                    out Vector3 safePosition,
+                    out Quaternion safeRotation,
+                    out _))
+            {
+                // Pull the tractor back by the uncovered part of its step so
+                // the hitch stays exactly on the trailer origin. This is what
+                // stops the rig at a fence instead of stretching the tongue.
+                Vector3 correction = safePosition - hitch;
+                correction.y = 0f;
+                Tractor.ApplyRigCorrection(correction);
+                _yawVelocity = 0f;
+                hitch = HitchPoint;
+                desiredRotation = Quaternion.Euler(
+                    0f,
+                    safeRotation.eulerAngles.y,
+                    0f);
+            }
+
+            transform.position = hitch;
+            transform.rotation = desiredRotation;
 
             if (dt <= 0f)
             {
                 return;
             }
 
-            Vector3 motion = transform.position - previousPosition;
-            motion.y = 0f;
-            _measuredSpeedMps = Mathf.Clamp(
-                Vector3.Dot(motion, transform.forward) / dt,
-                -20f,
-                20f);
+            // Rare residual overlaps (docking, a pose that already started
+            // inside geometry) are resolved along with the tractor too.
+            ResolveRigOverlap();
+            MeasureSpeed(previousPosition, dt);
         }
 
         private void LateUpdate()

@@ -1,8 +1,8 @@
 # HANDOFF.md — передача проекта Farm3D Low-Poly
 
-Обновлено: 07.12.2026.  
-Состояние: **Stage 5 завершён; 7 исправлений финальной полировки, реальные коллизии сцепленного прицепа и жатки комбайна, живые часы и плавное время, рейтинг ферм с ботами, а также сквозной онлайн-механизм (Unity + FastAPI/SQLite + Tkinter) проверены. Следующий этап — Stage 6 (магазин земли, кредиты, финансы).**  
-Проект: `C:\kawwi\farm3dclod`, Unity `6000.6.10f1`, Built-in, Linear, Old Input.
+Обновлено: 08.12.2026.  
+Состояние: **Stage 6 завершён и проверен на Unity `6000.6.12f1`: `FARM3D_BUILD_OK` (0 ошибок, 0 предупреждений), `FARM3D_SMOKE_OK` с `land=True loan=True finance=True saves=True`. Выполнена полировка по замечаниям игрока: ворота 12 м, реальные габариты корпуса в road-sweep, коллизия стогов, автоматические фары, статистика на `F2` — смоук `sweep=True reverse=True lights=True bales=True diag=True`. Следующий этап — Stage 7 (силосы, прицепы, точки сбыта с динамическими ценами).**  
+Проект: `C:\Users\yaros\Documents\farm3dcool-main`, Unity `6000.6.12f1`, Built-in, Linear, Old Input.
 
 ---
 
@@ -16,8 +16,26 @@
 | 3 | Low-poly дом/амбар/силос, Farmer с Idle/Walk/Run, клампы культур, процедурная природа, 119 коллайдеров |
 | 4 | Трактор, комбайн, прицеп, плуг/сеялка/разбрасыватель, топливо, износ, сервис, выгрузка, продажа с прицепа |
 | 5 | Магазин техники, рынок с историей/прогнозом, календарь, помощь, карта, 3 слота + автосейв |
+| 6 | Покупка земли C/D, кредит 100 000 руб. под 0,5 %/день, финансовый журнал, панель `O`, сейвы v2 |
 
-Ключевые цифры Stage 5: 6 машин в `machines.json`; покупка плуга в смоуке `owned=1->2`, деньги `17 696`; сохранение содержит 3 единицы техники; панели и рынок проходят; Stage 4-цикл (`vPlowed=28`, `vSown=28`, `vHarvest=370`, `trailer=370`, `vSale=335`) и Stage 2-цикл (150 клеток, 3 097 л, +2 818 руб.) не сломаны.
+Ключевые цифры Stage 6: поля C и D продаются за 29 000 и 14 000 руб. (60 000 руб./га); кредит в смоуке `debt=53 090`; панель `O` с землёй, кредитом и отчётом; сейвы версии 2 с миграцией v1; Stage 2/4/5-циклы не сломаны.
+
+### Stage 6 — земля, кредит, финансы
+
+| Файл | Назначение |
+|---|---|
+| `Economy/LandSystem.cs` | Поля A/B — стартовые, C/D продаются; таблички «ПРОДАЁТСЯ», `TryBuy`, автосейв |
+| `Economy/LoanSystem.cs` | Лимит 100 000 руб., 0,5 %/день с капитализацией, `Borrow`/`Repay`/`RepayAll` |
+| `Economy/FinanceSystem.cs` | Журнал по 12 категориям и по дням (60 дней) |
+| `Fields/FieldGrid.IsOwned` | Работы на некупленной земле заблокированы в ручном, тракторном и комбайновом режимах |
+| `UI/GamePanels.cs` | Панель `O`: участки, кредит, отчёт за 7 дней, итоги по категориям, чистый капитал |
+| `Core/SaveData.cs`, `SaveSystem.cs` | Версия 2: `OwnedFieldIds`, `Loan`, `Finance`; миграция v1 (все поля в собственности) |
+
+Проверено на Unity `6000.6.12f1`: `FARM3D_BUILD_OK` (0 ошибок, 0 предупреждений), `FARM3D_SMOKE_OK` с `land=True loan=True finance=True saves=True autosave=True`, 0 исключений. Логи: `stage6_build_log.txt`, `stage6_smoke_log.txt`.
+
+Ограничения Stage 6: аренды земли нет (только покупка); окна сева/уборки информационные; ставка 0,5 %/день — балансная оценка.
+
+Итерация 06.12.2026 (7 пунктов):
 
 Итерация 06.12.2026 (7 пунктов):
 
@@ -146,6 +164,19 @@
 
 Новые флаги смоука: `market=True online=True attachCollide=True implementCollide=True grant=True rating=True`. Контактный лог: `FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True`. Проверки моста: `FARM3D_BRIDGE_OK quotes=5 sales=3 revenue=3710 adjustments=5 db=connected`, `FARM3D_DESKTOP_SELFTEST_OK quotes=5 crops=2 matplotlib=True`.
 
+### Правки 08.12.2026: полировка по замечаниям игрока
+
+| Область | Что изменено |
+|---|---|
+| Ворота фермы | `FarmsteadBuilder.BuildFence`: `gate` 4.5 → 6 — проём 12 м вместо 9. Комбайн (4,4 м) с жаткой (6,16 м) проезжает свободно. |
+| Габариты корпуса | `VehicleController.ConfigureBody(center, halfExtents)` + свойства `BodyCenter`/`BodyHalfExtents`. `TryFindBlockingHit` больше не хардкодит `(0.72, 0.55, 1.05)`, а кастует реальный `BoxCollider` машины. `VehicleManager.CreateVehicle` вызывает `ConfigureBody` после создания модели. Задняя коллизия комбайна теперь на всю длину корпуса. |
+| Коллизия стогов | `FarmsteadBuilder.CreateBale`: `BoxCollider.size` (1, 2, 1) вместо (1, 1, 1) — высота 1,2 м совпадает с визуалом, машины и игрок не проваливаются в сено. |
+| Автоматические фары | Новый `Assets/Scripts/Vehicles/VehicleLights.cs`: два Spot-Light по габаритам модели (intensity 3.2, range 26, spotAngle 62, без теней). Автовключение по `EnvironmentSystem.Daylight01`: вкл < 0.34, выкл > 0.42 (гистерезис). `Attach` вызывается из `VehicleManager.CreateVehicle`. Публичные `SetOn(bool)` и `EvaluateDaylight(float)` для смоука. |
+| Статистика на F2 | `HUD`: панель `Diagnostics Panel` (FPS, мс, рендереры, коллайдеры, объекты, версия Unity, разрешение), по умолчанию выключена, `F2` — toggle, обновление раз в 0.25 с. Свойство `DiagnosticsVisible`, метод `ToggleDiagnostics()`. |
+| Смоук-проверки | `chassisSweepOk` (габариты различаются и совпадают с коллайдерами), `reverseClearanceOk` (комбайн задним ходом встаёт в 0,3 м от стены), `headlightsOk` (день/ночь/гистерезис), `baleHullsOk` (1,2³ у всех стогов), `hudDiagOk` (F2 скрыт → показан → скрыт). |
+
+Новые флаги смоука: `sweep=True reverse=True lights=True bales=True diag=True`. `revInfo=stop=True clear=True moved=True gap=0,3`.
+
 ### Правки 08.12.2026: живые часы, плавное время, коллизии орудий, рейтинг
 
 | Область | Что изменено |
@@ -174,37 +205,36 @@
 ### Сборка сцены
 
 ```powershell
-& "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe" `
-  -batchmode -quit -projectPath "C:\kawwi\farm3dclod" `
-  -executeMethod Farm3D.Editor.MainSceneBuilder.BuildForBatch `
-  -logFile "C:\kawwi\farm3dclod\build_log.txt"
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\launch_build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\check_build.ps1
 ```
 
-Результат: exit 0, `FARM3D_BUILD_OK`, **0** строк `error CS`.
+`launch_build.ps1` запускает Unity detached (иначе таймаут убивает процесс), лог — `stage7_build_log.txt`, код возврата — `stage7_build_exit.txt`.
+
+Результат: exit 0, `FARM3D_BUILD_OK`, **0** `error CS`, **0** `warning CS`.
 
 ### Смоук-тест
 
 ```powershell
-$cli = "C:\Users\mary\AppData\Local\Packages\UnityTechnologies.UnityHub_2vrhnee42bhxm\LocalCache\Local\Unity\bin\unity.exe"
-& $cli run "C:\kawwi\farm3dclod" -- `
-  -executeMethod Farm3D.Editor.MainSceneBuilder.SmokeTest `
-  -logFile "C:\kawwi\farm3dclod\smoke_log.txt"
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\launch_smoke.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\read_smoke.ps1
 ```
 
-Результат: `FARM3D_SMOKE_OK`. Ключевые поля:
+Смоук пишет в `stage6_smoke_log.txt` (имя файла историческое) и `stage6_smoke_exit.txt`. Прогон занимает ~1,5–2 минуты.
+
+Результат: `FARM3D_SMOKE_OK`, 0 исключений. Ключевые поля последнего прогона (08.12.2026):
 
 ```
-shop=True owned=1->2 panels=True saves=True autosave=True market=True online=True grant=True
-saveVehicles=3 savedMoney=17673 savedPlowed=0
-vPlowed=28 vSown=28 vHarvest=370 trailer=370 vSale=335
-hitch=True gHitch=True wheels=True service=True trailerSale=True
-env=True boundary=True mass=True theme=True menu=True calendar=True
-exit=True vehicleCycle=True push=True trailerWheels=True attachCollide=True
-shove=True envPanel=True
-plowed=150 sown=150 fert=300 harvested=150
-money=17673 earned=2818 liters=3097 target=-1 vSync=0
-FARM3D_CONTACT trailerPush=2,98 trailerBlock=True headerPush=4,41 headerBlock=True
-FARM3D_PUSH moved=2.81 hand=0.70 mass=38
+money=18486 earned=2766 liters=3097 plowed=600 sown=600 harvested=600
+vehicles=True vehicleCycle=True hitch=True gHitch=True gDock=True wheels=True
+attachCollide=True implementCollide=True shove=True push=True
+sweep=True reverse=True lights=True bales=True diag=True
+revInfo=stop=True clear=True moved=True z=103,6 spd=0,00 gap=0,3
+bodyBox=(1.76, 1.24, 2.61)
+land=True loan=True finance=True debt=53090
+saves=True autosave=True market=True online=True serviceStation=True rating=True
+FARM3D_CONTACT trailerPush=3,97 trailerBlock=True headerPush=4,91 headerBlock=True
+FARM3D_PUSH moved=4,33 hand=1,37 mass=28
 ```
 
 Смоук также проверяет мутацию поля после записи слота и восстановление исходного количества вспаханных клеток при загрузке.
@@ -271,7 +301,7 @@ Get-ChildItem -Path $root -Recurse -Filter *.cs | ForEach-Object {
 
 | Этап | Содержание |
 |---|---|
-| 6 | Магазин земли, кредиты, банк, финансы, расширение хозяйства |
+| 6 | ✅ Магазин земли, кредиты, банк, финансы — завершён |
 | 7 | Силосы, прицепы, точки сбыта, динамические цены и логистика |
 | 8 | Расширение сохранений/загрузки под новые системы |
 | 9 | Замена примитивов моделями, прозрачные перекрывающие здания, CC0-звуки, полировка |
@@ -284,17 +314,17 @@ Get-ChildItem -Path $root -Recurse -Filter *.cs | ForEach-Object {
 
 ## 5. Конкретные задачи для следующей нейросети
 
-### Задача A — Stage 6, магазин земли, кредиты и финансы (приоритет)
+### Задача A — Stage 7, силосы, прицепы и точки сбыта (приоритет)
 
-1. Исследовать экономику земли/кредитов FS25 и 2D-прототипа; зафиксировать числа в `MECHANICS.md`.
-2. Добавить каталог участков: поле A–D, цена, доходность, покупка/аренда; визуальные маркеры и панель сделки.
-3. Добавить банк: кредитный лимит, процентная ставка, ежедневный платёж, досрочное погашение; запрет отрицательного баланса.
-4. Расширить `SaveData` (версия 2) полями земли/кредита, сохранив чтение версии 1.
-5. UI: вкладка «Земля/Банк» в магазине или отдельная панель; обновить справку `F1` и HUD.
-6. Смоук: покупка участка, выдача кредита, платёж по дню, погашение, save/load; не сломать Stage 2/4/5.
-7. Обновить бейдж HUD на `STAGE 6` и проверку `StageText.Contains("STAGE 6")`; прогнать build/smoke.
+1. Ресёрч хранения урожая и логистики в FS25: силосные ямы, склады, несколько точек продажи с разными ценами.
+2. Силос/склад на ферме: приём зерна из прицепа, хранение по культурам, выдача обратно.
+3. Вторая-третья точка продажи с разными множителями цен (элеватор дешевле, мельница дороже).
+4. Динамические цены, зависящие от объёма продажи (крупная партия сбивает цену).
+5. UI: панель склада, сравнение цен точек сбыта в панели «Рынок».
+6. Смоук: загрузка в силос, хранение, продажа с разных точек, save/load; не сломать Stage 2/4/5/6.
+7. Обновить бейдж HUD на `STAGE 7` и проверку в смоуке.
 
-### Задача B — визуальная проверка Play (Stage 5)
+### Задача B — визуальная проверка Play (Stage 5/6)
 
 1. Открыть проект, `Assets/Scenes/Main.unity`, Play.
 2. Проверить стартовое меню: Продолжить/Новая игра/Загрузка/Помощь, паузу часов и возврат HUD.
@@ -307,6 +337,7 @@ Get-ChildItem -Path $root -Recurse -Filter *.cs | ForEach-Object {
 9. Сцепить прицеп и проверить, что он останавливается у забора/стены и толкает ящики; жатка комбайна тоже должна упираться в препятствие.
 10. Запустить `Bridge\run_server.bat`, продать урожай, открыть `Bridge\run_desktop.bat`, нажать «Обновить» и «Спарсить и отправить»; через 20 секунд проверить статус в панели «Рынок».
 11. Сделать скриншоты Play 1920×1080 при необходимости.
+12. Проверить полировку 08.12: комбайн заезжает в ворота фермы (проём 12 м), задним ходом упирается в забор, а не проваливается; стога сена держат игрока и технику на полной высоте; ночью на технике сами включаются фары, на рассвете гаснут; `F2` показывает и прячет панель FPS, на старте её нет.
 
 ### Задача C — технический долг
 

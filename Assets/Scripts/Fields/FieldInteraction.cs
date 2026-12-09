@@ -383,6 +383,14 @@ namespace Farm3D.Fields
                 return;
             }
 
+            if (!_hoverGrid.IsOwned)
+            {
+                HoverText = _hoverGrid.DisplayName
+                            + " · земля не куплена"
+                            + "\nКупите участок в разделе «Финансы» (O)";
+                return;
+            }
+
             HoverText = _hoverGrid.DisplayName
                         + " · клетка " + (_hoverX + 1) + "," + (_hoverZ + 1)
                         + "\n" + _hoverGrid.GetCellStateText(_hoverX, _hoverZ)
@@ -408,7 +416,8 @@ namespace Farm3D.Fields
                 0.01f,
                 width * _hoverGrid.CellSize);
 
-            bool valid = !_outOfReach
+            bool valid = _hoverGrid.IsOwned
+                         && !_outOfReach
                          && _hoverGrid.HasValidInBrush(
                              FieldToolInfo.ToOperation(_tool),
                              _hoverX,
@@ -462,6 +471,12 @@ namespace Farm3D.Fields
 
         private void ApplyBrush(FieldGrid grid, int centerX, int centerZ)
         {
+            if (!grid.IsOwned)
+            {
+                ToastThrottled("Земля не куплена: откройте «Финансы» (O) и купите участок.");
+                return;
+            }
+
             if (_strokeGrid != grid)
             {
                 _strokeGrid = grid;
@@ -521,6 +536,11 @@ namespace Farm3D.Fields
             if (cost > 0)
             {
                 _wallet?.Spend(cost);
+                Game.Context?.Finance?.Expense(
+                    operation == FieldOperation.Sow
+                        ? FinanceCategory.Seeds
+                        : FinanceCategory.Fertilizer,
+                    cost);
                 _strokeCost += cost;
             }
 

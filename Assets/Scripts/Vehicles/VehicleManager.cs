@@ -33,6 +33,7 @@ namespace Farm3D.Vehicles
         private Wallet _wallet;
         private HUD _hud;
         private PlayerController _player;
+        private PlayerVisual _playerVisual;
         private CameraRig _cameraRig;
         private FieldManager _fields;
         private FieldInteraction _interaction;
@@ -68,6 +69,16 @@ namespace Farm3D.Vehicles
         public Vector3 LastExitVehiclePosition { get; private set; }
         public Vector3 LastExitPlayerPosition { get; private set; }
         public bool LastExitWasFallback { get; private set; }
+
+        /// <summary>
+        /// True while the farmer model is seated inside a machine. The player
+        /// object stays active and visible, but its controller is switched off
+        /// and the model rides along with the vehicle.
+        /// </summary>
+        public bool PlayerSeated { get; private set; }
+
+        /// <summary>World-space cushion point used by the last boarding, for checks.</summary>
+        public Vector3 LastSeatWorldPosition { get; private set; }
 
         public ImplementController ActiveImplement =>
             FindAttachedImplement(_active != null ? _active : _tractor);
@@ -107,6 +118,9 @@ namespace Farm3D.Vehicles
             _wallet = context.Wallet;
             _hud = context.UI != null ? context.UI.Hud : null;
             _player = context.Player;
+            _playerVisual = _player != null
+                ? _player.GetComponentInChildren<PlayerVisual>(true)
+                : null;
             _cameraRig = context.Camera;
             _fields = context.Fields;
             _interaction = context.Interaction;
@@ -235,9 +249,20 @@ namespace Farm3D.Vehicles
             var shove = root.AddComponent<MachineShove>();
             shove.Configure();
             VehicleWheelVisual.AttachToVehicle(vehicle, visual, definition.Id);
+            VehicleLights.Attach(vehicle, visual);
+
+            // The chassis box built from the model bounds also drives the road
+            // sweep, so each machine stops at obstacles with its own length
+            // instead of one shared probe (a combine rear used to clip fences).
+            BoxCollider chassis = root.GetComponent<BoxCollider>();
+            if (chassis != null)
+            {
+                vehicle.ConfigureBody(chassis.center, chassis.size * 0.5f);
+            }
+
             vehicle.OnBlocked += message => _hud?.ShowToast(message);
             vehicle.OnFuelEmpty += () =>
-                _hud?.ShowToast("Топливо закончилось. Обслужите " + vehicle.DisplayName + " (H).");
+                _hud?.ShowToast("Топливо закончилось. Обслужите " + vehicle.DisplayName + " на СТО (X).");
             vehicle.OnPushed += mass =>
             {
                 if (Time.unscaledTime - _lastPushToastAt < 2f)
@@ -285,10 +310,14 @@ namespace Farm3D.Vehicles
                 Bounds bounds = ModelLibrary.CalculateBounds(visual);
                 var box = root.AddComponent<BoxCollider>();
                 box.center = root.transform.InverseTransformPoint(bounds.center);
+                // Keep only a tiny skin inside the visual bounds. The old
+                // 80%/90% hull let the trailer sides and ends visibly sink
+                // into walls while physics considered it clear. Y stays a
+                // little tighter so the box never scrapes the ground.
                 box.size = new Vector3(
-                    Mathf.Max(0.6f, bounds.size.x * 0.8f),
-                    Mathf.Max(0.6f, bounds.size.y * 0.78f),
-                    Mathf.Max(0.6f, bounds.size.z * 0.9f));
+                    Mathf.Max(0.6f, bounds.size.x - 0.04f),
+                    Mathf.Max(0.6f, bounds.size.y * 0.82f),
+                    Mathf.Max(0.6f, bounds.size.z - 0.04f));
                 box.sharedMaterial = PhysicsMaterials.Vehicle;
             }
 
@@ -410,9 +439,9 @@ namespace Farm3D.Vehicles
             {
                 headerCollider.center = headerRoot.transform.InverseTransformPoint(headerBounds.center);
                 headerCollider.size = new Vector3(
-                    Mathf.Max(0.6f, headerBounds.size.x * 0.92f),
+                    Mathf.Max(0.6f, headerBounds.size.x - 0.04f),
                     Mathf.Max(0.6f, headerBounds.size.y * 0.9f),
-                    Mathf.Max(0.6f, headerBounds.size.z * 0.94f));
+                    Mathf.Max(0.6f, headerBounds.size.z - 0.04f));
             }
             else
             {
@@ -468,7 +497,13 @@ namespace Farm3D.Vehicles
                 // H now toggles the HUD overlay (see HUD), so servicing moved to X.
                 if (Input.GetKeyDown(KeyCode.X))
                 {
-                    TryServiceNearest();
+                    // Inside the service station the same key opens the
+                    // detailed panel instead of the quick field service.
+                    ServiceStation station = _context != null ? _context.ServiceStation : null;
+                    if (station == null || !station.IsInRange(_player.transform.position))
+                    {
+                        TryServiceNearest();
+                    }
                 }
 
                 return;
@@ -502,6 +537,19 @@ namespace Farm3D.Vehicles
             if (Input.GetKeyDown(KeyCode.V))
             {
                 CycleCrop();
+            }
+
+            if (Input.GetKeyDown(KeyCode.X))
+            {
+                ServiceStation station = _context != null ? _context.ServiceStation : null;
+                if (station != null && station.IsInRange(_active.transform.position))
+                {
+                    Service(_active);
+                }
+                else
+                {
+                    _hud?.ShowToast("Заправка и ремонт — на СТО у фермы (жёлтая площадка).");
+                }
             }
 
             float throttle = 0f;
@@ -565,7 +613,9 @@ namespace Farm3D.Vehicles
                 _active.Worker = FindAttachedImplement(_active);
             }
 
-            _player.gameObject.SetActive(false);
+            // Seat the farmer model in the cab instead of hiding the player
+            // object: the model stays visible and rides along with the machine.
+            SeatPlayer(_active);
             _cameraRig?.SetTarget(_active.transform);
             if (_interaction != null)
             {
@@ -636,26 +686,7 @@ namespace Farm3D.Vehicles
 
             _active = null;
 
-            CharacterController controller = _player != null
-                ? _player.GetComponent<CharacterController>()
-                : null;
-            if (controller != null)
-            {
-                controller.enabled = false;
-            }
-
-            if (_player != null)
-            {
-                _player.gameObject.SetActive(true);
-                _player.transform.position = chosen;
-                _player.transform.rotation = Quaternion.Euler(0f, vehicle.transform.eulerAngles.y, 0f);
-                _player.ResetMotion();
-            }
-
-            if (controller != null)
-            {
-                controller.enabled = true;
-            }
+            StandPlayerOnGround(chosen, vehicle.transform.eulerAngles.y);
 
             _cameraRig?.SetTarget(_player != null ? _player.transform : vehicle.transform);
             if (_interaction != null)
@@ -667,6 +698,224 @@ namespace Farm3D.Vehicles
             {
                 _hud?.ShowToast("Вы вышли из техники.");
             }
+        }
+
+        /// <summary>
+        /// Parks the farmer model inside the machine cab. The player object
+        /// stays active so his model keeps rendering instead of vanishing;
+        /// only the walking controller goes to sleep while he is a passenger.
+        /// The pelvis, not the model pivot, is aligned with the seat cushion.
+        /// </summary>
+        private void SeatPlayer(VehicleController vehicle)
+        {
+            if (_player == null || vehicle == null)
+            {
+                return;
+            }
+
+            if (_playerVisual == null)
+            {
+                _playerVisual = _player.GetComponentInChildren<PlayerVisual>(true);
+            }
+
+            CharacterController controller = _player.GetComponent<CharacterController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+            }
+
+            _player.ResetMotion();
+            _player.enabled = false;
+            _player.gameObject.SetActive(true);
+
+            // Prefer the real seat node from the model; the chassis fallback
+            // keeps the combine (whose FBX has no separate seat) usable.
+            Vector3 seat = FindSeatTop(vehicle);
+            LastSeatWorldPosition = seat;
+
+            _player.transform.SetParent(vehicle.transform, false);
+            _player.transform.localRotation = Quaternion.identity;
+            _player.transform.localScale = Vector3.one;
+            _player.transform.localPosition = vehicle.transform.InverseTransformPoint(seat);
+
+            if (_playerVisual != null)
+            {
+                _playerVisual.SetSeated(true);
+
+                // The seated pose folds the legs, so the old feet-pivot
+                // placement left the farmer hovering above the cushion.
+                Vector3 hipOffset = _playerVisual.HipsPosition - _player.transform.position;
+                _player.transform.position = seat
+                    + vehicle.transform.up * _playerVisual.HipsAboveSeatMeters
+                    - hipOffset;
+            }
+
+            PlayerSeated = true;
+        }
+
+        /// <summary>
+        /// Finds the top of the driver's cushion in world space. The tractor
+        /// model names its cushion "Operator seat"; other machines fall back
+        /// to the middle of the chassis, which is where their cab floor is.
+        /// </summary>
+        private static Vector3 FindSeatTop(VehicleController vehicle)
+        {
+            Transform[] parts = vehicle.GetComponentsInChildren<Transform>(true);
+            Transform seat = null;
+
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string partName = parts[i].name;
+                if (partName.StartsWith("Operator seat", StringComparison.OrdinalIgnoreCase))
+                {
+                    seat = parts[i];
+                    break;
+                }
+            }
+
+            if (seat == null)
+            {
+                for (int i = 0; i < parts.Length; i++)
+                {
+                    string partName = parts[i].name;
+                    if (partName.StartsWith("Seat", StringComparison.OrdinalIgnoreCase)
+                        && partName.IndexOf("back", StringComparison.OrdinalIgnoreCase) < 0
+                        && partName.IndexOf("pedestal", StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        seat = parts[i];
+                        break;
+                    }
+                }
+            }
+
+            if (seat != null)
+            {
+                Renderer renderer = seat.GetComponent<Renderer>();
+                if (renderer != null)
+                {
+                    Bounds bounds = renderer.bounds;
+                    return new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+                }
+
+                return seat.position + vehicle.transform.up * 0.45f;
+            }
+
+            // The combine has no seat node: its cab is baked into the body
+            // mesh, but the glass submesh marks the cabin. Seat the driver
+            // just above the bottom of the glass, near its rear edge.
+            if (TryFindGlassCab(vehicle, out Vector3 cabSeat))
+            {
+                return cabSeat;
+            }
+
+            // Safety net for builds where the FBX mesh is not readable: the
+            // combine cab always sits at this local offset in its model.
+            if (vehicle.GetComponent<CombineHarvester>() != null)
+            {
+                return vehicle.transform.TransformPoint(new Vector3(0f, 2.05f, 1.25f));
+            }
+
+            BoxCollider chassis = vehicle.GetComponent<BoxCollider>();
+            if (chassis != null)
+            {
+                return vehicle.transform.TransformPoint(new Vector3(
+                    chassis.center.x,
+                    chassis.center.y,
+                    chassis.center.z - chassis.size.z * 0.1f));
+            }
+
+            return vehicle.transform.position + Vector3.up * 1.1f - vehicle.transform.forward * 0.25f;
+        }
+
+        /// <summary>
+        /// Builds a seat point from the glass submesh of a baked cab mesh.
+        /// Only used when a machine has no named seat transform (the combine).
+        /// </summary>
+        private static bool TryFindGlassCab(VehicleController vehicle, out Vector3 seat)
+        {
+            seat = Vector3.zero;
+            MeshFilter[] filters = vehicle.GetComponentsInChildren<MeshFilter>(true);
+
+            for (int f = 0; f < filters.Length; f++)
+            {
+                Mesh mesh = filters[f].sharedMesh;
+                MeshRenderer renderer = filters[f].GetComponent<MeshRenderer>();
+                if (mesh == null || renderer == null || !mesh.isReadable)
+                {
+                    continue;
+                }
+
+                Material[] materials = renderer.sharedMaterials;
+                int submeshCount = Mathf.Min(mesh.subMeshCount, materials.Length);
+                for (int submesh = 0; submesh < submeshCount; submesh++)
+                {
+                    Material material = materials[submesh];
+                    if (material == null
+                        || material.name.IndexOf("Glass", StringComparison.OrdinalIgnoreCase) < 0)
+                    {
+                        continue;
+                    }
+
+                    int[] triangles = mesh.GetTriangles(submesh);
+                    if (triangles.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    Vector3[] vertices = mesh.vertices;
+                    Bounds bounds = new Bounds(
+                        filters[f].transform.TransformPoint(vertices[triangles[0]]),
+                        Vector3.zero);
+
+                    for (int i = 1; i < triangles.Length; i++)
+                    {
+                        bounds.Encapsulate(
+                            filters[f].transform.TransformPoint(vertices[triangles[i]]));
+                    }
+
+                    seat = new Vector3(
+                        bounds.center.x,
+                        bounds.min.y + bounds.size.y * 0.2f,
+                        bounds.center.z - bounds.size.z * 0.15f);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Returns the farmer to his own feet: unhooks the model from the
+        /// machine, places it on the ground and re-enables the controller.
+        /// </summary>
+        private void StandPlayerOnGround(Vector3 position, float yaw)
+        {
+            if (_player == null)
+            {
+                return;
+            }
+
+            CharacterController controller = _player.GetComponent<CharacterController>();
+            if (controller != null)
+            {
+                controller.enabled = false;
+            }
+
+            _player.transform.SetParent(_context != null ? _context.Root : null, true);
+            _player.transform.localScale = Vector3.one;
+            _player.gameObject.SetActive(true);
+            _player.transform.position = position;
+            _player.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            _player.ResetMotion();
+            _player.enabled = true;
+
+            if (controller != null)
+            {
+                controller.enabled = true;
+            }
+
+            _playerVisual?.SetSeated(false);
+            PlayerSeated = false;
         }
 
         private static void SampleGround(ref Vector3 position)
@@ -926,7 +1175,114 @@ namespace Farm3D.Vehicles
             return best;
         }
 
-        public bool Service(VehicleController vehicle)
+        public int GetServiceCost(VehicleController vehicle)
+        {
+            return vehicle != null
+                ? vehicle.GetServiceCost(DieselPricePerLiter, RepairCostPerPercent)
+                : 0;
+        }
+
+        public int GetRefuelCost(VehicleController vehicle)
+        {
+            if (vehicle == null)
+            {
+                return 0;
+            }
+
+            float missingFuel = Mathf.Max(0f, vehicle.FuelCapacityL - vehicle.FuelL);
+            return Mathf.CeilToInt(missingFuel * DieselPricePerLiter);
+        }
+
+        public int GetRepairCost(VehicleController vehicle)
+        {
+            return vehicle != null
+                ? Mathf.CeilToInt(vehicle.WearPercent * RepairCostPerPercent)
+                : 0;
+        }
+
+        /// <summary>
+        /// Refuels one machine at the service station. Only the missing litres
+        /// are billed, so topping up a nearly full tank stays cheap.
+        /// </summary>
+        public bool RefuelAtStation(VehicleController vehicle, bool notify = true)
+        {
+            if (vehicle == null)
+            {
+                return false;
+            }
+
+            int cost = GetRefuelCost(vehicle);
+            if (cost <= 0)
+            {
+                if (notify)
+                {
+                    _hud?.ShowToast("Бак уже полный.");
+                }
+
+                return false;
+            }
+
+            if (_wallet != null && !_wallet.Spend(cost))
+            {
+                if (notify)
+                {
+                    _hud?.ShowToast("Недостаточно денег на заправку: " + Format.Money(cost));
+                }
+
+                return false;
+            }
+
+            vehicle.Refuel();
+            _context?.Finance?.Expense(FinanceCategory.Fuel, cost);
+            if (notify)
+            {
+                _hud?.ShowToast("Заправка " + vehicle.DisplayName + ": -" + Format.Money(cost));
+            }
+
+            return true;
+        }
+
+        /// <summary>Repairs wear only; fuel is billed separately.</summary>
+        public bool RepairAtStation(VehicleController vehicle, bool notify = true)
+        {
+            if (vehicle == null)
+            {
+                return false;
+            }
+
+            int cost = GetRepairCost(vehicle);
+            if (cost <= 0)
+            {
+                if (notify)
+                {
+                    _hud?.ShowToast("Ремонт не требуется.");
+                }
+
+                return false;
+            }
+
+            if (_wallet != null && !_wallet.Spend(cost))
+            {
+                if (notify)
+                {
+                    _hud?.ShowToast("Недостаточно денег на ремонт: " + Format.Money(cost));
+                }
+
+                return false;
+            }
+
+            vehicle.Repair();
+            _context?.Finance?.Expense(FinanceCategory.Service, cost);
+            if (notify)
+            {
+                _hud?.ShowToast("Ремонт " + vehicle.DisplayName + ": -" + Format.Money(cost));
+            }
+
+            return true;
+        }
+
+        /// <summary>Full refuel and repair in one transaction.</summary>
+        public bool ServiceAtStation(VehicleController vehicle, bool notify = true)
         {
             if (vehicle == null)
             {
@@ -935,22 +1291,42 @@ namespace Farm3D.Vehicles
 
             if (!vehicle.NeedsService)
             {
-                _hud?.ShowToast("Техника в порядке.");
+                if (notify)
+                {
+                    _hud?.ShowToast("Техника в порядке.");
+                }
+
                 return false;
             }
 
-            int cost = vehicle.GetServiceCost(DieselPricePerLiter, RepairCostPerPercent);
-            if (_wallet != null && !_wallet.CanAfford(cost))
+            int cost = GetServiceCost(vehicle);
+            int fuelCost = GetRefuelCost(vehicle);
+            int fuelPart = Mathf.Min(cost, fuelCost);
+            if (_wallet != null && !_wallet.Spend(cost))
             {
-                _hud?.ShowToast("Недостаточно денег на обслуживание: " + Format.Money(cost));
+                if (notify)
+                {
+                    _hud?.ShowToast("Недостаточно денег на обслуживание: " + Format.Money(cost));
+                }
+
                 return false;
             }
 
-            _wallet?.Spend(cost);
             vehicle.Refuel();
             vehicle.Repair();
-            _hud?.ShowToast("Обслуживание " + vehicle.DisplayName + ": -" + Format.Money(cost));
+            _context?.Finance?.Expense(FinanceCategory.Fuel, fuelPart);
+            _context?.Finance?.Expense(FinanceCategory.Service, Mathf.Max(0, cost - fuelPart));
+            if (notify)
+            {
+                _hud?.ShowToast("Обслуживание " + vehicle.DisplayName + ": -" + Format.Money(cost));
+            }
+
             return true;
+        }
+
+        public bool Service(VehicleController vehicle)
+        {
+            return ServiceAtStation(vehicle, true);
         }
 
         public void ToggleWork()
@@ -1489,7 +1865,7 @@ namespace Farm3D.Vehicles
             }
             else if (_player != null)
             {
-                _player.gameObject.SetActive(true);
+                StandPlayerOnGround(_player.transform.position, _player.transform.eulerAngles.y);
                 _cameraRig?.SetTarget(_player.transform);
                 if (_interaction != null)
                 {

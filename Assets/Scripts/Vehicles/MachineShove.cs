@@ -14,6 +14,7 @@ namespace Farm3D.Vehicles
         private VehicleController _vehicle;
         private TrailerController _trailer;
         private ImplementController _implement;
+        private BoxCollider _hull;
         private Vector3 _velocity;
 
         public float MassKg { get; private set; } = 4000f;
@@ -27,6 +28,7 @@ namespace Farm3D.Vehicles
             _vehicle = GetComponent<VehicleController>();
             _trailer = GetComponent<TrailerController>();
             _implement = GetComponent<ImplementController>();
+            _hull = GetComponent<BoxCollider>();
             MassKg = MassBody.GetMass(this, 4000f);
         }
 
@@ -72,7 +74,29 @@ namespace Farm3D.Vehicles
                 return;
             }
 
-            transform.position = WorldBounds.Clamp(transform.position + _velocity * dt);
+            Vector3 target = WorldBounds.Clamp(transform.position + _velocity * dt);
+            if (_hull != null
+                && !MachineCollision.SweepPose(
+                    _hull,
+                    transform.position,
+                    transform.rotation,
+                    target,
+                    transform.rotation,
+                    transform,
+                    null,
+                    out Vector3 safePosition,
+                    out _,
+                    out _))
+            {
+                // A shove is still a collision: a parked machine must not be
+                // scraped through a fence or the farmhouse wall.
+                transform.position = safePosition;
+                _velocity = Vector3.zero;
+                Physics.SyncTransforms();
+                return;
+            }
+
+            transform.position = target;
             _velocity = Vector3.MoveTowards(_velocity, Vector3.zero, 2.2f * dt);
         }
 

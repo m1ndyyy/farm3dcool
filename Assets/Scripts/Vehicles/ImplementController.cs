@@ -167,7 +167,9 @@ namespace Farm3D.Vehicles
 
         /// <summary>
         /// Implements are rigidly mounted, so the yaw spring is much stiffer
-        /// than the trailer's but still avoids a hard parent snap.
+        /// than the trailer's but still avoids a hard parent snap. The yaw
+        /// sweep matters here too: a wide implement turning next to a fence
+        /// can otherwise rotate a wing straight through it.
         /// </summary>
         public void FollowTick(float deltaTime)
         {
@@ -177,6 +179,8 @@ namespace Farm3D.Vehicles
             }
 
             float dt = Mathf.Clamp(deltaTime, 0f, 0.1f);
+            Vector3 previousPosition = transform.position;
+            Quaternion previousRotation = transform.rotation;
             Vector3 hitch = HitchPoint;
             float currentYaw = transform.eulerAngles.y;
             float targetYaw = _tractor.transform.eulerAngles.y;
@@ -200,13 +204,18 @@ namespace Farm3D.Vehicles
                     transform.rotation = Quaternion.Euler(0f, targetYaw, 0f);
                 }
 
+                MachineCollision.ResolveOverlap(
+                    _hull,
+                    _tractor.transform,
+                    null,
+                    2);
+                Physics.SyncTransforms();
                 return;
             }
 
-            transform.position = hitch;
-
             if (dt <= 0f)
             {
+                transform.position = hitch;
                 return;
             }
 
@@ -216,7 +225,67 @@ namespace Farm3D.Vehicles
             _yawVelocity *= Mathf.Exp(-18f * dt);
             _yawVelocity = Mathf.Clamp(_yawVelocity, -360f, 360f);
 
-            transform.rotation = Quaternion.Euler(0f, currentYaw + _yawVelocity * dt, 0f);
+            Quaternion desiredRotation = Quaternion.Euler(
+                0f,
+                currentYaw + _yawVelocity * dt,
+                0f);
+
+            if (!MachineCollision.SweepPose(
+                    _hull,
+                    previousPosition,
+                    previousRotation,
+                    hitch,
+                    desiredRotation,
+                    _tractor.transform,
+                    null,
+                    out Vector3 safePosition,
+                    out Quaternion safeRotation,
+                    out _))
+            {
+                Vector3 correction = safePosition - hitch;
+                correction.y = 0f;
+                _tractor.ApplyRigCorrection(correction);
+                _yawVelocity = 0f;
+                hitch = HitchPoint;
+                desiredRotation = Quaternion.Euler(
+                    0f,
+                    safeRotation.eulerAngles.y,
+                    0f);
+            }
+
+            transform.position = hitch;
+            transform.rotation = desiredRotation;
+            ResolveRigOverlap();
+            Physics.SyncTransforms();
+        }
+
+        /// <summary>
+        /// Pushes residual overlaps out of the implement and gives the same
+        /// correction to the tractor, keeping the drawbar connected.
+        /// </summary>
+        private void ResolveRigOverlap()
+        {
+            if (_hull == null || !_hull.enabled || _tractor == null)
+            {
+                return;
+            }
+
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Vector3 correction = MachineCollision.ResolveOverlap(
+                    _hull,
+                    _tractor.transform,
+                    null,
+                    1);
+                if (correction.sqrMagnitude < 0.000001f)
+                {
+                    break;
+                }
+
+                _tractor.ApplyRigCorrection(correction);
+                transform.position = HitchPoint;
+                Physics.SyncTransforms();
+            }
         }
 
         private void LateUpdate()
@@ -263,6 +332,14 @@ namespace Farm3D.Vehicles
             {
                 _grid = null;
                 _touched.Clear();
+                return;
+            }
+
+            if (!grid.IsOwned)
+            {
+                _grid = null;
+                _touched.Clear();
+                ToastThrottled("Поле не куплено: откройте «Финансы» (O) и купите участок.");
                 return;
             }
 
@@ -321,6 +398,11 @@ namespace Farm3D.Vehicles
             if (cost > 0)
             {
                 _wallet?.Spend(cost);
+                Game.Context?.Finance?.Expense(
+                    Operation == FieldOperation.Sow
+                        ? FinanceCategory.Seeds
+                        : FinanceCategory.Fertilizer,
+                    cost);
             }
 
             AppliedTotal += applied;

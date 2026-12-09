@@ -336,6 +336,7 @@ namespace Farm3D.Economy
             }
 
             _wallet?.Add(total);
+            Game.Context?.Finance?.Income(FinanceCategory.Harvest, total);
 
             foreach (CargoHold hold in holds)
             {

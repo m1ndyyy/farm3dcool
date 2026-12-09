@@ -1,0 +1,45 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 9588)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 8932)
+VBCSCompiler prewarm took 20.79 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-yaros" at "2026-12-08T09:59:58.2737589Z"
+OS: 'Windows 11  (10.0.26300) Core' Language: 'ru' Physical Memory: 16177 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-08T09:59:58Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 15496, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              a9efabb9bcac48e098265751c7068c7b
+  Correlation Id:          27b555a1ffd439d5770667e1e181cc77
+  External correlation Id: 3724777656874345424
+  Machine Id:              jKHB27dhOTeyCj02bNUstxuxpjI=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-yaros" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-yaros-notifications" at "2026-12-08T09:59:58.3325162Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 5774182470687-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.07s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\Users\yaros\Documents\farm3dcool-main
+-executeMethod
+Farm3D.Editor.MainSceneBuilder.BuildForBatch
+-logFile
+C:\Users\yaros\Documents\farm3dcool-main\temp_build_log.txt
+Successfully changed project path to: C:\Users\yaros\Documents\farm3dcool-main
+C:/Users/yaros/Documents/farm3dcool-main
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 1

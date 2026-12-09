@@ -72,7 +72,9 @@ namespace Farm3D.Core
             const float right = 32f;
             const float south = -108f;
             const float north = -58f;
-            const float gate = 4.5f;
+            // 12 m opening: the combine is 4.4 m wide and its header is
+            // 6.16 m, so the old 9 m gate left almost no room to steer.
+            const float gate = 6f;
 
             BuildFenceSegment(fence, new Vector3(left, 0f, north), new Vector3(-gate, 0f, north));
             BuildFenceSegment(fence, new Vector3(gate, 0f, north), new Vector3(right, 0f, north));
@@ -174,9 +176,12 @@ namespace Farm3D.Core
             var hay = new GameObject("Hay Bales").transform;
             hay.SetParent(root, false);
 
-            CreateBale(hay, new Vector3(15f, 0f, -71f), 0f);
-            CreateBale(hay, new Vector3(17.2f, 0f, -71.6f), 35f);
-            CreateBale(hay, new Vector3(16.1f, 0f, -69.7f), -20f);
+            // The bales sit left of the gate: the right side of the yard is
+            // the service station driveway now, so bales there would block
+            // a combine from reaching the pad.
+            CreateBale(hay, new Vector3(-12f, 0f, -70f), 0f);
+            CreateBale(hay, new Vector3(-9.8f, 0f, -70.6f), 35f);
+            CreateBale(hay, new Vector3(-10.9f, 0f, -68.7f), -20f);
         }
 
         private static void CreateBale(Transform parent, Vector3 position, float yaw)
@@ -190,8 +195,14 @@ namespace Farm3D.Core
             bale.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
             RuntimeUtility.Destroy(bale.GetComponent<Collider>());
 
+            // The bale is a cylinder laid on its side: local Y is the length
+            // (2 m before scale) and the model is scaled to 1.2 x 0.6 x 1.2,
+            // then rotated 90 degrees around X. Size (1, 2, 1) keeps the box
+            // at the real 1.2 m diameter and 1.2 m length after that rotation;
+            // the old (1, 1, 1) left only half the visual height collidable,
+            // so machines and the player sank into the bale.
             var box = bale.AddComponent<BoxCollider>();
-            box.size = new Vector3(1f, 1f, 1f);
+            box.size = new Vector3(1f, 2f, 1f);
             box.sharedMaterial = PhysicsMaterials.Prop;
 
             MassBody.Attach(bale, 28f, true, true);

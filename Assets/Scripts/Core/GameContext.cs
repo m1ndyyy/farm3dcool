@@ -19,10 +19,14 @@ namespace Farm3D.Core
         public CropDatabase Crops;
         public FieldManager Fields;
         public Wallet Wallet;
+        public FinanceSystem Finance;
+        public LoanSystem Loan;
+        public LandSystem Land;
         public CargoHold Cargo;
         public MarketSystem Market;
         public SellPoint SellPoint;
         public ShopPoint ShopPoint;
+        public ServiceStation ServiceStation;
         public ShopSystem Shop;
         public SaveManager SaveManager;
         public FieldInteraction Interaction;
@@ -40,9 +44,11 @@ namespace Farm3D.Core
         {
             Fields?.Dispose();
             Market?.Dispose();
+            Loan?.Dispose();
 
             SellPoint = null;
             ShopPoint = null;
+            ServiceStation = null;
             Shop = null;
             SaveManager = null;
             Interaction = null;
@@ -52,6 +58,9 @@ namespace Farm3D.Core
             Rating = null;
             Fields = null;
             Market = null;
+            Finance = null;
+            Loan = null;
+            Land = null;
             Cargo = null;
             Wallet = null;
             Crops = null;

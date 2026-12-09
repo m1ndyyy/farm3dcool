@@ -44,6 +44,10 @@ namespace Farm3D.Vehicles
         private readonly List<BoxCollider> _sweepProbes = new List<BoxCollider>(3);
 
         public string DisplayName { get; private set; } = "Техника";
+        /// <summary>Chassis box centre in vehicle space, used by the road sweep.</summary>
+        public Vector3 BodyCenter => _bodyCenter;
+        /// <summary>Chassis box half size in vehicle space, used by the road sweep.</summary>
+        public Vector3 BodyHalfExtents => _bodyHalfExtents;
         public float FuelCapacityL { get; private set; } = 200f;
         public float FuelL { get; private set; }
         public float WearPercent { get; private set; }
@@ -99,12 +103,45 @@ namespace Farm3D.Vehicles
             }
         }
 
+        /// <summary>
+        /// Sets the chassis box used by the road sweep. VehicleManager derives
+        /// it from the model bounds, so a long combine or a short tractor stop
+        /// at obstacles with their real body instead of one shared probe size.
+        /// </summary>
+        public void ConfigureBody(Vector3 center, Vector3 halfExtents)
+        {
+            _bodyCenter = center;
+            _bodyHalfExtents = new Vector3(
+                Mathf.Max(0.4f, halfExtents.x),
+                Mathf.Max(0.4f, halfExtents.y),
+                Mathf.Max(0.4f, halfExtents.z));
+        }
+
         public void UnregisterSweepProbe(BoxCollider probe)
         {
             if (probe != null)
             {
                 _sweepProbes.Remove(probe);
             }
+        }
+
+        /// <summary>
+        /// Absorbs a collision correction coming from a towed trailer or
+        /// implement. Their origin is the hitch, so the tractor must take the
+        /// same translation to keep the rig connected; the current speed is
+        /// dropped because the rig has just hit something.
+        /// </summary>
+        public void ApplyRigCorrection(Vector3 correction)
+        {
+            correction.y = 0f;
+            if (correction.sqrMagnitude < 0.000001f)
+            {
+                return;
+            }
+
+            transform.position = WorldBounds.Clamp(transform.position + correction);
+            _speed = 0f;
+            Physics.SyncTransforms();
         }
 
         public void SetDriverActive(bool active)
@@ -303,9 +340,9 @@ namespace Farm3D.Vehicles
             out RaycastHit blockingHit)
         {
             blockingHit = default;
-            Vector3 origin = transform.position + Vector3.up * 0.9f;
-            Vector3 halfExtents = new Vector3(0.72f, 0.55f, 1.05f);
             Quaternion orientation = Quaternion.Euler(0f, _yaw, 0f);
+            Vector3 origin = transform.position + orientation * _bodyCenter;
+            Vector3 halfExtents = _bodyHalfExtents;
 
             int count = Physics.BoxCastNonAlloc(
                 origin,

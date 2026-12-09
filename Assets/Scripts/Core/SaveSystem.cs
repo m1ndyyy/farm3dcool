@@ -16,7 +16,7 @@ namespace Farm3D.Core
     /// </summary>
     public static class SaveSystem
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
         public const int AutoSlot = 0;
         public const int FirstManualSlot = 1;
         public const int LastManualSlot = 3;
@@ -74,6 +74,11 @@ namespace Farm3D.Core
                 Money = context.Wallet != null ? context.Wallet.Money : 0,
                 Market = context.Market != null ? context.Market.Capture() : new MarketSaveData(),
                 Fields = context.Fields != null ? context.Fields.Capture() : new List<FieldSaveData>(),
+                OwnedFieldIds = context.Land != null
+                    ? context.Land.CaptureOwnedIds()
+                    : new List<string>(),
+                Loan = context.Loan != null ? context.Loan.Capture() : new LoanSaveData(),
+                Finance = context.Finance != null ? context.Finance.Capture() : new FinanceSaveData(),
                 PlayerCargo = context.Cargo != null ? context.Cargo.Capture() : new CargoSaveData(),
                 Vehicles = context.Vehicles != null ? context.Vehicles.Capture() : new VehiclesSaveData(),
                 Camera = context.Camera != null
@@ -301,12 +306,17 @@ namespace Farm3D.Core
             data.Clock ??= new ClockSaveData();
             data.Market ??= new MarketSaveData();
             data.Fields ??= new List<FieldSaveData>();
+            data.OwnedFieldIds ??= new List<string>();
+            data.Loan ??= new LoanSaveData();
+            data.Finance ??= new FinanceSaveData();
             data.PlayerCargo ??= new CargoSaveData();
             data.Vehicles ??= new VehiclesSaveData();
             data.Player ??= new PlayerSaveData();
             data.Camera ??= new CameraSaveData();
 
             data.Market.Crops ??= new List<MarketCropSaveData>();
+            data.Finance.Categories ??= new List<FinanceCategorySaveData>();
+            data.Finance.Days ??= new List<FinanceDaySaveData>();
             data.PlayerCargo.Entries ??= new List<CargoEntry>();
             data.Vehicles.Vehicles ??= new List<VehicleSaveData>();
             data.Vehicles.ImplementIds ??= new List<string>();

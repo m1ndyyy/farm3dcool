@@ -54,6 +54,7 @@ namespace Farm3D.Economy
             }
 
             _wallet?.Spend(definition.Price);
+            _context?.Finance?.Expense(FinanceCategory.Machinery, definition.Price);
             _hud?.ShowToast("Куплено: " + definition.DisplayName + " · -" + Format.Money(definition.Price));
             _context?.SaveManager?.RequestAutoSave();
             return true;

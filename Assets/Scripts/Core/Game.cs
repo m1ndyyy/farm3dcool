@@ -80,6 +80,7 @@ namespace Farm3D.Core
                 context.Crops);
 
             context.Wallet = new Wallet(context.Config.StartingMoney);
+            context.Finance = new FinanceSystem(context.Clock);
             context.Market = new MarketSystem(
                 context.Crops,
                 context.Clock,
@@ -90,6 +91,21 @@ namespace Farm3D.Core
             context.Camera = CameraRig.Create(context.Root, context.Player.transform);
             context.Player.Initialize(context.Camera);
             context.UI = UIManager.Create(context.Root);
+
+            context.Loan = new LoanSystem(
+                context.Wallet,
+                context.Finance,
+                context.Clock,
+                context.UI.Hud,
+                context.Config.LoanLimit,
+                context.Config.LoanDailyInterestRate);
+            context.Land = new LandSystem(
+                context.Root,
+                context.Fields,
+                context.Wallet,
+                context.Finance,
+                context.UI.Hud,
+                context.Config.LandPricePerHectare);
 
             var clockGo = new GameObject("Game Clock");
             clockGo.transform.SetParent(context.Root, false);
@@ -118,6 +134,7 @@ namespace Farm3D.Core
             context.Vehicles = VehicleManager.Create(context);
             context.Shop = ShopSystem.Create(context);
             context.ShopPoint = ShopPoint.Create(context, new Vector3(10f, 0f, -88f));
+            context.ServiceStation = ServiceStation.Create(context, new Vector3(16f, 0f, -66f));
             context.Environment = EnvironmentSystem.Create(
                 context.Root,
                 context.World,
@@ -153,11 +170,15 @@ namespace Farm3D.Core
             context.Wallet?.Restore(data.Money);
             context.Market?.Restore(data.Market);
             context.Fields?.Restore(data.Fields);
+            context.Land?.Restore(data.OwnedFieldIds, data.Version < 2);
+            context.Loan?.Restore(data.Loan);
+            context.Finance?.Restore(data.Finance);
             context.Cargo?.Restore(data.PlayerCargo);
             context.Vehicles?.Restore(data.Vehicles);
             context.Environment?.RefreshNow();
 
-            if (context.Player != null)
+            if (context.Player != null
+                && (context.Vehicles == null || !context.Vehicles.PlayerSeated))
             {
                 PlayerSaveData player = data.Player ?? new PlayerSaveData();
                 context.Player.transform.position = new Vector3(player.X, player.Y, player.Z);

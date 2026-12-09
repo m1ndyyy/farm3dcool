@@ -95,6 +95,12 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            if (!grid.IsOwned)
+            {
+                ToastThrottled("Поле не куплено: откройте «Финансы» (O) и купите участок.");
+                return;
+            }
+
             float workLength = Mathf.Clamp(Mathf.Abs(speedMps) * Mathf.Max(0.01f, deltaTime) + 2f, 2f, 4.5f);
             _changed.Clear();
 

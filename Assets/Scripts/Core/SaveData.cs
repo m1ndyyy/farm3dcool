@@ -19,6 +19,9 @@ namespace Farm3D.Core
         public int Money;
         public MarketSaveData Market;
         public List<FieldSaveData> Fields = new List<FieldSaveData>();
+        public List<string> OwnedFieldIds = new List<string>();
+        public LoanSaveData Loan;
+        public FinanceSaveData Finance;
         public CargoSaveData PlayerCargo;
         public VehiclesSaveData Vehicles;
         public PlayerSaveData Player;
@@ -80,6 +83,40 @@ namespace Farm3D.Core
     public sealed class MarketSaveData
     {
         public List<MarketCropSaveData> Crops = new List<MarketCropSaveData>();
+    }
+
+    [Serializable]
+    public sealed class LoanSaveData
+    {
+        public int Debt;
+        public int TotalInterest;
+    }
+
+    [Serializable]
+    public sealed class FinanceCategorySaveData
+    {
+        public string Category;
+        public int Income;
+        public int Expense;
+    }
+
+    [Serializable]
+    public sealed class FinanceDaySaveData
+    {
+        public int Year = 1;
+        public int Month = 3;
+        public int Day = 1;
+        public int Income;
+        public int Expense;
+    }
+
+    [Serializable]
+    public sealed class FinanceSaveData
+    {
+        public int TotalIncome;
+        public int TotalExpense;
+        public List<FinanceCategorySaveData> Categories = new List<FinanceCategorySaveData>();
+        public List<FinanceDaySaveData> Days = new List<FinanceDaySaveData>();
     }
 
     [Serializable]

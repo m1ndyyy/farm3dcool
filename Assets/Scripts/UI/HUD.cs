@@ -56,6 +56,15 @@ namespace Farm3D.UI
         private Image _fuelBar;
         private Image _wearBar;
 
+        // Diagnostics are opt-in: F2 shows an FPS/performance card that stays
+        // out of the way otherwise. It lives outside the overlay root so the
+        // H key does not hide it.
+        private RectTransform _diagPanel;
+        private TextMeshProUGUI _diagText;
+        private bool _diagVisible;
+        private float _diagTimer;
+        private float _fpsSmoothed;
+
         public string HintText => _hint != null ? _hint.text : string.Empty;
         public string StageText => _stage != null ? _stage.text : string.Empty;
         public string MoneyText => _money != null ? _money.text : string.Empty;
@@ -94,6 +103,7 @@ namespace Farm3D.UI
             BuildStageBadge();
             BuildClock();
             BuildDriveCard();
+            BuildDiagnostics();
 
             // Hidden by the H key: everything else lives under one overlay.
             var overlay = new GameObject("Overlay", typeof(RectTransform));
@@ -247,7 +257,7 @@ namespace Farm3D.UI
             _stage = CreateStretchText(
                 badge,
                 "Stage Text",
-                "STAGE 5 · ЭКОНОМИКА",
+                "STAGE 6 · ЗЕМЛЯ И ФИНАНСЫ",
                 12f,
                 UITheme.Cream,
                 TextAlignmentOptions.Center,
@@ -563,6 +573,82 @@ namespace Farm3D.UI
         /// </summary>
         public bool UiHidden => _uiHidden;
 
+        /// <summary>Opt-in FPS/performance card, toggled with F2.</summary>
+        public bool DiagnosticsVisible => _diagVisible;
+
+        public void ToggleDiagnostics()
+        {
+            _diagVisible = !_diagVisible;
+            if (_diagPanel != null)
+            {
+                _diagPanel.gameObject.SetActive(_diagVisible);
+            }
+
+            if (_diagVisible)
+            {
+                _fpsSmoothed = 1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime);
+                _diagTimer = 0f;
+                RefreshDiagnostics();
+            }
+        }
+
+        private void BuildDiagnostics()
+        {
+            _diagPanel = CreatePanel(
+                transform,
+                "Diagnostics Panel",
+                new Vector2(1f, 1f),
+                new Vector2(1f, 1f),
+                new Vector2(1f, 1f),
+                new Vector2(-18f, -86f),
+                new Vector2(252f, 178f),
+                SoftCard,
+                true,
+                false);
+
+            _diagText = CreateStretchText(
+                _diagPanel,
+                "Diagnostics Text",
+                string.Empty,
+                11f,
+                UITheme.InkSoft,
+                TextAlignmentOptions.TopLeft,
+                12f);
+
+            _diagPanel.gameObject.SetActive(false);
+        }
+
+        private void RefreshDiagnostics()
+        {
+            if (_diagText == null)
+            {
+                return;
+            }
+
+            float dt = Mathf.Max(0.0001f, Time.unscaledDeltaTime);
+            float instantFps = 1f / dt;
+            _fpsSmoothed = Mathf.Lerp(_fpsSmoothed, instantFps, 0.15f);
+
+            int renderers = 0;
+            int colliders = 0;
+            if (Game.Context != null && Game.Context.Root != null)
+            {
+                renderers = Game.Context.Root.GetComponentsInChildren<Renderer>(true).Length;
+                colliders = Game.Context.Root.GetComponentsInChildren<Collider>(true).Length;
+            }
+
+            _diagText.text = "FPS " + Mathf.RoundToInt(_fpsSmoothed)
+                             + " · " + (1000f / Mathf.Max(1f, _fpsSmoothed)).ToString("F1") + " мс\n"
+                             + "рендереров " + renderers + " · коллайдеров " + colliders + "\n"
+                             + "объектов сцены " + (Game.Context?.Root != null
+                                 ? Game.Context.Root.GetComponentsInChildren<Transform>(true).Length
+                                 : 0) + "\n"
+                             + "Unity " + Application.unityVersion + "\n"
+                             + Screen.width + "×" + Screen.height
+                             + " · " + (Application.isBatchMode ? "batch" : "play") + "\n"
+                             + "F2 — скрыть статистику";
+        }
+
         public void ToggleOverlay()
         {
             _uiHidden = !_uiHidden;
@@ -587,6 +673,21 @@ namespace Farm3D.UI
             if (Input.GetKeyDown(KeyCode.H))
             {
                 ToggleOverlay();
+            }
+
+            if (Input.GetKeyDown(KeyCode.F2))
+            {
+                ToggleDiagnostics();
+            }
+
+            if (_diagVisible)
+            {
+                _diagTimer -= Time.unscaledDeltaTime;
+                if (_diagTimer <= 0f)
+                {
+                    _diagTimer = 0.25f;
+                    RefreshDiagnostics();
+                }
             }
 
             _refreshTimer -= Time.unscaledDeltaTime;
@@ -741,7 +842,7 @@ namespace Farm3D.UI
                 VehicleController vehicle = context.Vehicles.ActiveVehicle;
                 _tool.text = vehicle != null ? vehicle.DisplayName : "Техника";
                 _hint.text = "W/S — газ и тормоз · A/D — руль · G — сцепить · F — выйти\n"
-                             + "Space — работа · V — культура · P — продать · H — интерфейс";
+                             + "Space — работа · V — культура · P — продать · O — финансы · H — интерфейс";
                 RefreshDashboard(context, vehicle);
                 return;
             }
@@ -749,8 +850,8 @@ namespace Farm3D.UI
             _tool.text = context != null && context.Interaction != null
                 ? context.Interaction.ToolShortText
                 : "—";
-            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\n"
-                         + "1–4 — инструмент · X — сервис · F1 — помощь · H — интерфейс";
+            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · O — финансы\n"
+                         + "1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — интерфейс";
         }
 
         private void RefreshDashboard(GameContext context, VehicleController vehicle)
@@ -828,6 +929,15 @@ namespace Farm3D.UI
 
             if (context.Vehicles != null && context.Vehicles.IsDriving)
             {
+                VehicleController active = context.Vehicles.ActiveVehicle;
+                if (context.ServiceStation != null
+                    && active != null
+                    && context.ServiceStation.IsInRange(active.transform.position))
+                {
+                    _context.text = context.ServiceStation.GetDrivingPrompt(active);
+                    return;
+                }
+
                 _context.text = context.Vehicles.ContextText;
                 return;
             }
@@ -841,6 +951,12 @@ namespace Farm3D.UI
             if (context.ShopPoint != null && context.ShopPoint.PlayerInRange)
             {
                 _context.text = context.ShopPoint.GetPrompt();
+                return;
+            }
+
+            if (context.ServiceStation != null && context.ServiceStation.PlayerInRange)
+            {
+                _context.text = context.ServiceStation.GetPrompt();
                 return;
             }
 

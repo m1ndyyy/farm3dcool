@@ -15,6 +15,8 @@ namespace Farm3D.Fields
         private static readonly Color StubbleColor = new Color(0.58f, 0.50f, 0.33f);
         private static readonly Color PlowedColor = new Color(0.29f, 0.21f, 0.14f);
         private static readonly Color UnknownCropColor = new Color(0.35f, 0.55f, 0.20f);
+        private static readonly Color ForSaleColor = new Color(0.42f, 0.44f, 0.25f);
+        private static readonly Color ForSaleStripe = new Color(0.49f, 0.49f, 0.28f);
 
         private CropDatabase _crops;
         private Texture2D _texture;
@@ -157,6 +159,13 @@ namespace Farm3D.Fields
         private Color32 GetCellColor(FieldCell cell, int x, int z)
         {
             float checker = ((x + z) & 1) == 0 ? 1.04f : 0.96f;
+
+            if (!Grid.IsOwned)
+            {
+                Color wild = ((x / 3 + z / 3) & 1) == 0 ? ForSaleColor : ForSaleStripe;
+                return ToColor32(wild, checker);
+            }
+
             Color color;
 
             switch (cell.Soil)

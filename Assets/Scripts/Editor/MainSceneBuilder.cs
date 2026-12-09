@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using Farm3D.Core;
+using Farm3D.Economy;
 using Farm3D.Fields;
 using Farm3D.Player;
 using Farm3D.UI;
@@ -85,10 +86,14 @@ namespace Farm3D.Editor
                              && context.Wallet != null
                              && context.Cargo != null
                              && context.Market != null
+                             && context.Finance != null
+                             && context.Loan != null
+                             && context.Land != null
                              && context.Fields != null
                              && context.SellPoint != null
                              && context.Shop != null
                              && context.ShopPoint != null
+                             && context.ServiceStation != null
                              && context.SaveManager != null
                              && context.Interaction != null
                              && context.Vehicles != null
@@ -98,6 +103,85 @@ namespace Farm3D.Editor
 
             bool runtimeOk = Application.targetFrameRate == -1
                              && QualitySettings.vSyncCount == 0;
+
+            bool landOk = false;
+            bool loanOk = false;
+            bool financeOk = false;
+            if (context != null
+                && context.Wallet != null
+                && context.Clock != null
+                && context.Finance != null
+                && context.Loan != null
+                && context.Land != null
+                && context.Fields != null
+                && context.Root != null)
+            {
+                LandPlot plotC = context.Land.GetPlot("C");
+                LandPlot plotD = context.Land.GetPlot("D");
+                int cPrice = plotC != null ? plotC.Price : 0;
+                int dPrice = plotD != null ? plotD.Price : 0;
+                bool cForSale = plotC != null && !plotC.IsOwned;
+                bool dForSale = plotD != null && !plotD.IsOwned;
+                bool saleSignsBefore = context.Root.Find("Land For Sale C") != null
+                                       && context.Root.Find("Land For Sale D") != null;
+
+                int moneyBeforeLoan = context.Wallet.Money;
+                bool borrowed = context.Loan.Borrow(50000);
+                bool loanCredited = borrowed
+                                    && context.Wallet.Money == moneyBeforeLoan + 50000
+                                    && context.Loan.Debt == 50000;
+                bool overLimitRejected = !context.Loan.Borrow(200000)
+                                         && context.Loan.Debt == 50000;
+
+                int debtBeforeInterest = context.Loan.Debt;
+                context.Clock.AdvanceHours(24);
+                int interest = Mathf.Max(
+                    1,
+                    Mathf.CeilToInt(debtBeforeInterest * context.Loan.DailyInterestRate));
+                bool interestOk = context.Loan.Debt == debtBeforeInterest + interest
+                                  && context.Loan.TotalInterestAccrued == interest;
+
+                int moneyBeforeLand = context.Wallet.Money;
+                bool boughtC = context.Land.TryBuy("C");
+                bool boughtD = context.Land.TryBuy("D");
+                int landSpent = cPrice + dPrice;
+                bool landWalletOk = boughtC
+                                    && boughtD
+                                    && context.Wallet.Money == moneyBeforeLand - landSpent;
+                bool landOwned = plotC != null
+                                 && plotC.Field != null
+                                 && plotC.Field.IsOwned
+                                 && plotD != null
+                                 && plotD.Field != null
+                                 && plotD.Field.IsOwned;
+                bool saleSignsGone = context.Root.Find("Land For Sale C") == null
+                                     && context.Root.Find("Land For Sale D") == null;
+
+                FinanceCategoryTotal landTotal =
+                    context.Finance.GetCategory(FinanceCategory.Land);
+                FinanceCategoryTotal loanTotal =
+                    context.Finance.GetCategory(FinanceCategory.Loan);
+                FinanceCategoryTotal interestTotal =
+                    context.Finance.GetCategory(FinanceCategory.Interest);
+
+                financeOk = context.Finance.TotalIncome == 50000
+                            && context.Finance.TotalExpense == landSpent + interest
+                            && landTotal != null
+                            && landTotal.Expense == landSpent
+                            && loanTotal != null
+                            && loanTotal.Income == 50000
+                            && interestTotal != null
+                            && interestTotal.Expense == interest;
+
+                landOk = cForSale
+                         && dForSale
+                         && saleSignsBefore
+                         && landWalletOk
+                         && landOwned
+                         && saleSignsGone;
+
+                loanOk = loanCredited && overLimitRejected && interestOk;
+            }
 
             bool fieldsOk = context != null
                             && context.Fields != null
@@ -334,6 +418,9 @@ namespace Farm3D.Editor
 
             bool vehiclesOk = false;
             bool vehicleCycleOk = false;
+            bool seatedPoseOk = false;
+            bool standPoseOk = false;
+            bool combineSeatOk = false;
             bool hitchOk = false;
             bool exitOk = false;
             bool gHitchOk = false;
@@ -344,8 +431,16 @@ namespace Farm3D.Editor
             bool machineShoveOk = false;
             bool trailerWheelOk = false;
             bool attachmentCollisionOk = false;
+            bool trailerSwingOk = false;
+            bool trailerMeshOk = false;
             bool implementCollisionOk = false;
+            bool chassisSweepOk = false;
+            bool reverseClearanceOk = false;
+            string reverseInfo = "<skipped>";
+            bool headlightsOk = false;
+            bool baleHullsOk = false;
             bool serviceOk = false;
+            bool serviceStationOk = false;
             bool trailerSaleOk = false;
             bool grainFilledOk = false;
             bool grainClearedOk = false;
@@ -561,7 +656,35 @@ namespace Farm3D.Editor
                 vehicles.Enter(tractor);
                 bool enteredTractor = vehicles.IsDriving
                                       && context.Player != null
-                                      && !context.Player.gameObject.activeSelf;
+                                      && context.Player.gameObject.activeSelf
+                                      && vehicles.PlayerSeated
+                                      && context.Player.transform.IsChildOf(tractor.transform);
+
+                // The model has to switch from the walk rig to the procedural
+                // seat pose and the pelvis has to land on the actual cushion.
+                PlayerVisual seatedVisual = context.Player != null
+                    ? context.Player.GetComponentInChildren<PlayerVisual>(true)
+                    : null;
+                Animator seatedAnimator = seatedVisual != null
+                    ? seatedVisual.GetComponent<Animator>()
+                    : null;
+                float seatHipDelta = seatedVisual != null
+                    ? seatedVisual.HipsPosition.y
+                      - (vehicles.LastSeatWorldPosition.y + seatedVisual.HipsAboveSeatMeters)
+                    : 999f;
+                seatedPoseOk = enteredTractor
+                               && seatedVisual != null
+                               && seatedVisual.IsSeated
+                               && seatedAnimator != null
+                               && !seatedAnimator.enabled
+                               && Mathf.Abs(seatHipDelta) < 0.06f;
+                Debug.Log("FARM3D_SEAT seated=" + seatedPoseOk
+                          + " hipDelta=" + seatHipDelta.ToString("0.000")
+                          + " seatY=" + vehicles.LastSeatWorldPosition.y.ToString("0.00")
+                          + " hipsY=" + (seatedVisual != null
+                              ? seatedVisual.HipsPosition.y.ToString("0.00")
+                              : "<none>")
+                          + " animator=" + (seatedAnimator != null && seatedAnimator.enabled));
 
                 vehicles.TeleportVehicle(tractor, start, 0f);
                 vehicles.SelectImplement(0);
@@ -592,7 +715,17 @@ namespace Farm3D.Editor
                 vehicles.ExitVehicle();
                 bool exitedTractor = !vehicles.IsDriving
                                      && context.Player != null
-                                     && context.Player.gameObject.activeSelf;
+                                     && context.Player.gameObject.activeSelf
+                                     && !vehicles.PlayerSeated
+                                     && !context.Player.transform.IsChildOf(tractor.transform);
+
+                // Exiting has to return the rig to the animated Idle pose.
+                standPoseOk = seatedVisual != null
+                              && !seatedVisual.IsSeated
+                              && seatedAnimator != null
+                              && seatedAnimator.enabled;
+                Debug.Log("FARM3D_SEAT stand=" + standPoseOk
+                          + " animator=" + (seatedAnimator != null && seatedAnimator.enabled));
 
                 exitOk = exitedTractor
                          && !vehicles.LastExitWasFallback
@@ -607,6 +740,20 @@ namespace Farm3D.Editor
                 vehicles.TeleportVehicle(combine, start, 0f);
                 vehicles.Enter(combine);
                 bool enteredCombine = vehicles.IsDriving;
+                combineSeatOk = enteredCombine
+                                && seatedVisual != null
+                                && seatedVisual.IsSeated
+                                && seatedAnimator != null
+                                && !seatedAnimator.enabled
+                                && Mathf.Abs(
+                                    seatedVisual.HipsPosition.y
+                                    - (vehicles.LastSeatWorldPosition.y
+                                       + seatedVisual.HipsAboveSeatMeters)) < 0.06f;
+                Debug.Log("FARM3D_SEAT combine=" + combineSeatOk
+                          + " seatY=" + vehicles.LastSeatWorldPosition.y.ToString("0.00")
+                          + " hipsY=" + (seatedVisual != null
+                              ? seatedVisual.HipsPosition.y.ToString("0.00")
+                              : "<none>"));
                 vehicles.SetWorkLowered(true);
                 for (int i = 0; i < 90; i++)
                 {
@@ -742,6 +889,144 @@ namespace Farm3D.Editor
                                      && !trailerHull.bounds.Intersects(trailerWallCollider.bounds);
                     UnityEngine.Object.DestroyImmediate(trailerWall);
 
+                    // Swing test: the trailer is transform-driven, so a turn
+                    // can wedge its side into a wall. Depenetration must shove
+                    // it back out instead of letting it clip through.
+                    vehicles.TeleportVehicle(tractor, new Vector3(120f, 0f, 60f), 0f);
+                    trailer.FollowTick(0.02f);
+                    Physics.SyncTransforms();
+                    Bounds swingHull = trailerHull.bounds;
+                    GameObject swingWall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    swingWall.name = "Smoke Swing Wall";
+                    swingWall.layer = 0;
+                    swingWall.transform.position = new Vector3(
+                        swingHull.center.x + swingHull.extents.x * 0.5f,
+                        1.2f,
+                        swingHull.center.z);
+                    swingWall.transform.localScale = new Vector3(2f, 2.4f, 4f);
+                    Physics.SyncTransforms();
+                    Collider swingWallCollider = swingWall.GetComponent<Collider>();
+                    bool swingOverlapped = trailerHull.bounds.Intersects(swingWallCollider.bounds);
+                    trailer.FollowTick(0.05f);
+                    Physics.SyncTransforms();
+                    bool swingCleared = !trailerHull.bounds.Intersects(swingWallCollider.bounds);
+                    trailerSwingOk = swingOverlapped && swingCleared;
+                    UnityEngine.Object.DestroyImmediate(swingWall);
+
+                    // A real building uses a non-convex MeshCollider. Reverse
+                    // the rig into the silo: the full-size hull and the pose
+                    // sweep must stop the trailer at the curved wall instead
+                    // of letting the model pass through it. A shallow overlap
+                    // afterwards must also be pushed back out.
+                    Transform meshBuilding = farmstead != null
+                        ? farmstead.Find("Farm Silo")
+                        : null;
+                    MeshCollider buildingCollider = meshBuilding != null
+                        ? meshBuilding.GetComponentInChildren<MeshCollider>()
+                        : null;
+                    if (buildingCollider != null)
+                    {
+                        Bounds buildingBounds = buildingCollider.bounds;
+                        Vector3 meshStart = new Vector3(
+                            buildingBounds.center.x,
+                            0f,
+                            buildingBounds.min.z - 8f);
+                        vehicles.TeleportVehicle(tractor, meshStart, 180f);
+                        trailer.transform.position = trailer.HitchPoint;
+                        trailer.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+                        Physics.SyncTransforms();
+
+                        bool startClear = !Physics.ComputePenetration(
+                            trailerHull,
+                            trailerHull.transform.position,
+                            trailerHull.transform.rotation,
+                            buildingCollider,
+                            buildingCollider.transform.position,
+                            buildingCollider.transform.rotation,
+                            out _,
+                            out _);
+                        float gapBefore = buildingBounds.min.z - trailerHull.bounds.max.z;
+                        Vector3 tractorBeforeDrive = tractor.transform.position;
+
+                        for (int i = 0; i < 80; i++)
+                        {
+                            tractor.Tick(0.1f, -1f, 0f);
+                            trailer.FollowTick(0.1f);
+                        }
+
+                        Physics.SyncTransforms();
+                        bool drivePenetrating = Physics.ComputePenetration(
+                            trailerHull,
+                            trailerHull.transform.position,
+                            trailerHull.transform.rotation,
+                            buildingCollider,
+                            buildingCollider.transform.position,
+                            buildingCollider.transform.rotation,
+                            out _,
+                            out _);
+                        float gapAfter = buildingBounds.min.z - trailerHull.bounds.max.z;
+                        float driveDistance = Vector3.Distance(
+                            tractorBeforeDrive,
+                            tractor.transform.position);
+                        bool driveOk = startClear
+                                       && !buildingCollider.convex
+                                       && !drivePenetrating
+                                       && driveDistance > 0.5f
+                                       && gapAfter > -0.05f
+                                       && gapAfter < 0.6f;
+
+                        // Nudge the stopped rig 0.3 m into the silo; the
+                        // depenetration fallback must push it back out.
+                        tractor.transform.position += Vector3.forward * 0.3f;
+                        trailer.transform.position = trailer.HitchPoint;
+                        Physics.SyncTransforms();
+                        bool shallowStart = Physics.ComputePenetration(
+                            trailerHull,
+                            trailerHull.transform.position,
+                            trailerHull.transform.rotation,
+                            buildingCollider,
+                            buildingCollider.transform.position,
+                            buildingCollider.transform.rotation,
+                            out _,
+                            out _);
+                        Vector3 recoveryStart = tractor.transform.position;
+                        trailer.FollowTick(0.05f);
+                        Physics.SyncTransforms();
+                        bool recovered = !Physics.ComputePenetration(
+                            trailerHull,
+                            trailerHull.transform.position,
+                            trailerHull.transform.rotation,
+                            buildingCollider,
+                            buildingCollider.transform.position,
+                            buildingCollider.transform.rotation,
+                            out _,
+                            out _);
+                        float recoveryPush = Vector3.Distance(
+                            recoveryStart,
+                            tractor.transform.position);
+                        bool recoveryOk = shallowStart
+                                          && recovered
+                                          && recoveryPush > 0.05f;
+
+                        trailerMeshOk = driveOk && recoveryOk;
+                        Debug.Log("FARM3D_MESH drive=" + driveOk
+                                  + " clear0=" + startClear
+                                  + " pen=" + drivePenetrating
+                                  + " gap0=" + gapBefore.ToString("0.00")
+                                  + " gap=" + gapAfter.ToString("0.00")
+                                  + " moved=" + driveDistance.ToString("0.00")
+                                  + " shallow=" + shallowStart
+                                  + " recovered=" + recovered
+                                  + " push=" + recoveryPush.ToString("0.00")
+                                  + " hull=" + trailerHull.bounds.size);
+
+                        vehicles.TeleportVehicle(
+                            tractor,
+                            new Vector3(120f, 0f, 60f),
+                            0f);
+                        trailer.FollowTick(0.02f);
+                    }
+
                     // Drive the combine into a crate placed in front of the
                     // header. The chassis is still metres away, so only the
                     // header collider can contact the crate.
@@ -805,6 +1090,7 @@ namespace Farm3D.Editor
 
                     Debug.Log("FARM3D_CONTACT trailerPush=" + trailerContactMoved.ToString("0.00")
                               + " trailerBlock=" + trailerBlockOk
+                              + " trailerMesh=" + trailerMeshOk
                               + " headerPush=" + headerContactMoved.ToString("0.00")
                               + " headerBlock=" + headerBlockOk
                               + " hull=" + trailerHull.bounds.size
@@ -826,6 +1112,8 @@ namespace Farm3D.Editor
                         MassBody.PushableLayer)
                     && trailerPushOk
                     && trailerBlockOk
+                    && trailerSwingOk
+                    && trailerMeshOk
                     && headerPushOk
                     && headerBlockOk;
 
@@ -995,11 +1283,84 @@ namespace Farm3D.Editor
                     implementCollisionOk = implementContactOk;
                 }
 
+                // The road sweep must use each machine's own chassis box.
+                // Before this check the sweep was one shared 1.05 m probe, so
+                // the combine rear drove straight through fences.
+                BoxCollider tractorHull = tractor != null
+                    ? tractor.GetComponent<BoxCollider>()
+                    : null;
+                BoxCollider combineHull = combine != null
+                    ? combine.GetComponent<BoxCollider>()
+                    : null;
+                chassisSweepOk = tractorHull != null
+                                 && combineHull != null
+                                 && Mathf.Abs(tractor.BodyHalfExtents.z - tractorHull.size.z * 0.5f) < 0.01f
+                                 && Mathf.Abs(combine.BodyHalfExtents.z - combineHull.size.z * 0.5f) < 0.01f
+                                 && Mathf.Abs(tractor.BodyHalfExtents.x - tractorHull.size.x * 0.5f) < 0.01f
+                                 && Mathf.Abs(combine.BodyHalfExtents.x - combineHull.size.x * 0.5f) < 0.01f
+                                 // The combine is the longer machine, so the two
+                                 // probes must differ instead of sharing a size.
+                                 && combine.BodyHalfExtents.z - tractor.BodyHalfExtents.z > 0.2f;
+
+                reverseClearanceOk = ReversesIntoWallWithoutClipping(
+                    vehicles, combine, out reverseInfo);
+
+                headlightsOk = MachineLightsSwitchOk(tractor)
+                               && MachineLightsSwitchOk(combine);
+
+                baleHullsOk = BaleHullSizesOk(context.World != null
+                    ? context.World.Find("Farmstead/Hay Bales")
+                    : null);
+
                 int moneyBeforeService = context.Wallet.Money;
                 serviceOk = vehicles.Service(combine)
                             && combine.FuelL >= combine.FuelCapacityL - 0.01f
                             && combine.WearPercent <= 0.01f
                             && context.Wallet.Money <= moneyBeforeService;
+
+                int moneyBeforeStation = context.Wallet.Money;
+                combine.RestoreState(combine.FuelCapacityL * 0.5f, 25f);
+                bool stationRefuelOk = vehicles.RefuelAtStation(combine)
+                                       && combine.FuelL >= combine.FuelCapacityL - 0.01f
+                                       && combine.WearPercent > 24f;
+                bool stationRepairOk = vehicles.RepairAtStation(combine)
+                                       && combine.WearPercent <= 0.01f;
+
+                // Temporarily park the combine on the station pad to verify
+                // that the zone exposes it to the service panel.
+                bool stationListsCombine = false;
+                bool stationRangeOk = false;
+                if (context.ServiceStation != null)
+                {
+                    Vector3 probePosition = combine.transform.position;
+                    Quaternion probeRotation = combine.transform.rotation;
+                    combine.transform.position = context.ServiceStation.transform.position;
+                    combine.transform.rotation = probeRotation;
+                    Physics.SyncTransforms();
+
+                    IReadOnlyList<VehicleController> stationFleet = context.ServiceStation.NearbyVehicles;
+                    for (int i = 0; i < stationFleet.Count; i++)
+                    {
+                        if (stationFleet[i] == combine)
+                        {
+                            stationListsCombine = true;
+                        }
+                    }
+
+                    combine.transform.position = probePosition;
+                    combine.transform.rotation = probeRotation;
+                    Physics.SyncTransforms();
+
+                    stationRangeOk = context.ServiceStation.IsInRange(
+                                         context.ServiceStation.transform.position)
+                                     && !context.ServiceStation.IsInRange(Vector3.zero);
+                }
+
+                serviceStationOk = stationRangeOk
+                                   && stationListsCombine
+                                   && stationRefuelOk
+                                   && stationRepairOk
+                                   && context.Wallet.Money < moneyBeforeStation;
 
                 vehicles.PlaceTrailerNear(context.SellPoint.transform.position);
                 int moneyBeforeSale = context.Wallet.Money;
@@ -1020,6 +1381,9 @@ namespace Farm3D.Editor
                 vehicleCycleOk = vehiclesOk
                                  && enteredTractor
                                  && exitedTractor
+                                 && seatedPoseOk
+                                 && standPoseOk
+                                 && combineSeatOk
                                  && exitOk
                                  && enteredCombine
                                  && vehiclePlowed > 0
@@ -1038,10 +1402,12 @@ namespace Farm3D.Editor
                                  && grainFilledOk
                                  && grainClearedOk
                                  && !vehicles.IsDriving
-                                 && context.Player.gameObject.activeSelf;
+                                 && context.Player.gameObject.activeSelf
+                                 && !vehicles.PlayerSeated;
             }
 
             bool hudOk = false;
+            bool hudDiagOk = false;
             if (context != null && context.UI != null && context.UI.Hud != null && context.Wallet != null)
             {
                 context.UI.Hud.RefreshNow();
@@ -1051,10 +1417,18 @@ namespace Farm3D.Editor
                         && context.UI.Hud.DateText.Contains("марта")
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
-                        && context.UI.Hud.StageText.Contains("STAGE 5")
+                        && context.UI.Hud.StageText.Contains("STAGE 6")
                         && context.UI.Hud.ToastText.Contains("Продано")
                         && moneyGainOk
                         && context.UI.Hud.ClockText.Length > 0;
+
+                // The FPS card is opt-in: hidden on start, shown by F2, hidden
+                // again by a second press.
+                hudDiagOk = !context.UI.Hud.DiagnosticsVisible;
+                context.UI.Hud.ToggleDiagnostics();
+                hudDiagOk = hudDiagOk && context.UI.Hud.DiagnosticsVisible;
+                context.UI.Hud.ToggleDiagnostics();
+                hudDiagOk = hudDiagOk && !context.UI.Hud.DiagnosticsVisible;
             }
 
             bool shopOk = false;
@@ -1074,6 +1448,9 @@ namespace Farm3D.Editor
             int savedPlowed = 0;
             float savedHour = 0f;
             int savedVehicleCount = 0;
+            int savedDebt = 0;
+            int savedFinanceIncome = 0;
+            bool savedLandOwned = false;
 
             if (context != null
                 && context.Shop != null
@@ -1117,6 +1494,10 @@ namespace Farm3D.Editor
                                 && UIManager.IsModalOpen;
                 panels.OpenMarket();
                 bool marketOpen = panels.Current == GamePanel.Market;
+                panels.OpenFinance();
+                bool financeOpen = panels.Current == GamePanel.Finance
+                                   && panels.FinanceReady
+                                   && panels.FinanceSummaryText.Contains("чистый капитал");
                 panels.OpenCalendar();
                 bool calendarOpen = panels.Current == GamePanel.Calendar;
 
@@ -1163,11 +1544,13 @@ namespace Farm3D.Editor
                                     && context.Rating.Bots != null
                                     && context.Rating.Bots.Count > 0
                                     && context.Rating.GetPlayerRank() >= 1;
+                panels.OpenService();
+                bool servicePanelOpen = panels.Current == GamePanel.Service;
                 panels.Close();
                 bool closed = !panels.IsOpen && !UIManager.IsModalOpen;
 
-                panelsOk = shopOpen && marketOpen && calendarOpen && helpOpen
-                           && mapOpen && savesPanelOpen && ratingOpen && closed
+                panelsOk = shopOpen && marketOpen && financeOpen && calendarOpen && helpOpen
+                           && mapOpen && savesPanelOpen && ratingOpen && servicePanelOpen && closed
                            && ratingRowsOk;
 
                 ratingOk = ratingOpen && ratingRowsOk;
@@ -1218,6 +1601,13 @@ namespace Farm3D.Editor
                 savedPlowed = vehicleField != null
                     ? vehicleField.CountSoil(SoilState.Plowed)
                     : 0;
+                savedDebt = context.Loan != null ? context.Loan.Debt : 0;
+                savedFinanceIncome = context.Finance != null
+                    ? context.Finance.TotalIncome
+                    : 0;
+                savedLandOwned = context.Land != null
+                                 && context.Land.IsOwned("C")
+                                 && context.Land.IsOwned("D");
 
                 SaveData snapshot = SaveSystem.Capture(context);
                 savedVehicleCount = snapshot != null && snapshot.Vehicles != null
@@ -1227,8 +1617,14 @@ namespace Farm3D.Editor
                 bool captureOk = snapshot != null
                                  && snapshot.Fields != null
                                  && snapshot.Fields.Count == 4
+                                 && snapshot.OwnedFieldIds != null
+                                 && snapshot.OwnedFieldIds.Count >= 3
                                  && snapshot.Market != null
                                  && snapshot.Market.Crops.Count > 0
+                                 && snapshot.Loan != null
+                                 && snapshot.Loan.Debt == savedDebt
+                                 && snapshot.Finance != null
+                                 && snapshot.Finance.TotalIncome == savedFinanceIncome
                                  && savedVehicleCount >= 3
                                  && snapshot.Vehicles.ImplementIds.Count >= 4;
 
@@ -1242,7 +1638,13 @@ namespace Farm3D.Editor
                 bool readOk = loadedData != null
                               && loadedData.Money == savedMoney
                               && loadedData.Fields != null
-                              && loadedData.Fields.Count == 4;
+                              && loadedData.Fields.Count == 4
+                              && loadedData.OwnedFieldIds != null
+                              && loadedData.OwnedFieldIds.Count >= 3
+                              && loadedData.Loan != null
+                              && loadedData.Loan.Debt == savedDebt
+                              && loadedData.Finance != null
+                              && loadedData.Finance.TotalIncome == savedFinanceIncome;
 
                 bool fieldMutated = false;
                 if (vehicleField != null)
@@ -1266,6 +1668,11 @@ namespace Farm3D.Editor
                               && context.Vehicles.Tractors.Count >= 1
                               && context.Vehicles.Combines.Count >= 1
                               && context.Vehicles.Trailers.Count >= 1
+                              && context.Loan.Debt == savedDebt
+                              && context.Finance.TotalIncome == savedFinanceIncome
+                              && savedLandOwned
+                              && context.Land.IsOwned("C")
+                              && context.Land.IsOwned("D")
                               && (vehicleField == null
                                   || (fieldMutated
                                       && vehicleField.CountSoil(SoilState.Plowed) == savedPlowed));
@@ -1287,12 +1694,17 @@ namespace Farm3D.Editor
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
+                      && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && boundaryOk && massOk && themeOk
                       && clockOk
+                      && landOk && loanOk && financeOk
                       && shopOk && panelsOk && menuOk && calendarOk
                       && environmentPanelOk && moneyGrantOk
                       && savesOk && autosaveOk && marketOk && onlineOk
                       && implementCollisionOk
+                      && chassisSweepOk && reverseClearanceOk
+                      && headlightsOk && baleHullsOk && hudDiagOk
+                      && serviceStationOk
                       && ratingOk;
 
             string hint = context != null && context.UI != null && context.UI.Hud != null
@@ -1309,10 +1721,14 @@ namespace Farm3D.Editor
                   + $" env={environmentOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
+                  + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
                   + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
-                  + $" service={serviceOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
+                  + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
+                  + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
+                  + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
                   + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed}"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
@@ -1402,6 +1818,198 @@ namespace Farm3D.Editor
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Drives a machine backwards into a wall and requires the sweep to
+        /// stop it before the chassis box reaches the obstacle. This is the
+        /// exact bug players hit when the combine reversed into fences.
+        /// </summary>
+        private static bool ReversesIntoWallWithoutClipping(
+            VehicleManager vehicles,
+            VehicleController machine,
+            out string info)
+        {
+            info = "<no machine>";
+            if (vehicles == null || machine == null)
+            {
+                return false;
+            }
+
+            BoxCollider hull = machine.GetComponent<BoxCollider>();
+            if (hull == null)
+            {
+                info = "<no hull>";
+                return false;
+            }
+
+            SimulationMode previousMode = Physics.simulationMode;
+            bool manualPhysics = !Application.isPlaying;
+            if (manualPhysics)
+            {
+                Physics.simulationMode = SimulationMode.Script;
+            }
+
+            Vector3 homePosition = machine.transform.position;
+            Quaternion homeRotation = machine.transform.rotation;
+            GameObject wall = null;
+            bool ok = false;
+
+            try
+            {
+                // An empty patch of the map, well away from the farmstead and
+                // the field blocks used by the other checks.
+                vehicles.TeleportVehicle(machine, new Vector3(120f, 0f, 112f), 0f);
+                Physics.SyncTransforms();
+
+                Bounds hullBounds = hull.bounds;
+                wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                wall.name = "Smoke Reverse Wall";
+                wall.layer = 0;
+                wall.transform.position = new Vector3(
+                    hullBounds.center.x,
+                    1.2f,
+                    hullBounds.min.z - 9f);
+                wall.transform.localScale = new Vector3(7f, 2.4f, 0.6f);
+                Physics.SyncTransforms();
+                Collider wallCollider = wall.GetComponent<Collider>();
+
+                // Full reverse until the machine stops: a combine only creeps
+                // backwards at about 1.5 m/s, so the sweep needs a few hundred
+                // steps to reach the wall and prove it does not clip through.
+                int frames = 0;
+                while (frames++ < 600)
+                {
+                    machine.Tick(0.1f, -1f, 0f);
+                    Physics.SyncTransforms();
+                    if (Mathf.Abs(machine.SpeedMps) < 0.2f
+                        && Mathf.Abs(hull.bounds.min.z - wallCollider.bounds.max.z) > 0.05f)
+                    {
+                        break;
+                    }
+                }
+
+                bool stopped = Mathf.Abs(machine.SpeedMps) < 0.2f;
+                bool clear = wallCollider != null
+                             && !hull.bounds.Intersects(wallCollider.bounds);
+                // It has to actually travel towards the wall, otherwise a
+                // machine that never moved would pass the test by standing still.
+                bool moved = machine.transform.position.z < 112f - 4f;
+                ok = stopped && clear && moved;
+                info = $"stop={stopped} clear={clear} moved={moved}"
+                       + $" z={machine.transform.position.z:0.0}"
+                       + $" spd={machine.SpeedMps:0.00}"
+                       + $" gap={(hull.bounds.min.z - wallCollider.bounds.max.z):0.0}"
+                       + $" fuel={machine.FuelL:0}"
+                       + $" near={DescribeHits(hull.bounds.center, 1.2f)}";
+            }
+            finally
+            {
+                if (wall != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(wall);
+                }
+
+                machine.SetDriverActive(false);
+                vehicles.TeleportVehicle(
+                    machine,
+                    new Vector3(homePosition.x, 0f, homePosition.z),
+                    homeRotation.eulerAngles.y);
+                Physics.SyncTransforms();
+
+                if (manualPhysics)
+                {
+                    Physics.simulationMode = previousMode;
+                }
+            }
+
+            return ok;
+        }
+
+        /// <summary>
+        /// Walks the headlights through a full day and checks the night switch
+        /// and its hysteresis. Machines must light up on their own at dusk.
+        /// </summary>
+        private static bool MachineLightsSwitchOk(VehicleController machine)
+        {
+            if (machine == null)
+            {
+                return false;
+            }
+
+            VehicleLights lights = machine.GetComponent<VehicleLights>();
+            if (lights == null)
+            {
+                return false;
+            }
+
+            Light[] bulbs = machine.GetComponentsInChildren<Light>(true);
+            if (bulbs.Length < 2)
+            {
+                return false;
+            }
+
+            bool ok = true;
+
+            // Noon: dark.
+            lights.EvaluateDaylight(1f);
+            ok &= !lights.IsOn;
+            for (int i = 0; i < bulbs.Length; i++)
+            {
+                ok &= !bulbs[i].enabled;
+            }
+
+            // Night (0.2 is below the 0.34 switch-on point): lit.
+            lights.EvaluateDaylight(0.2f);
+            ok &= lights.IsOn;
+            for (int i = 0; i < bulbs.Length; i++)
+            {
+                ok &= bulbs[i].enabled;
+            }
+
+            // 0.38 sits between the two thresholds, so the lights stay on.
+            lights.EvaluateDaylight(0.38f);
+            ok &= lights.IsOn;
+
+            // 0.45 is above the 0.42 switch-off point: they go out again.
+            lights.EvaluateDaylight(0.45f);
+            ok &= !lights.IsOn;
+
+            lights.SetOn(false);
+            return ok;
+        }
+
+        /// <summary>
+        /// Every scattered bale must expose a box that matches the visual
+        /// cylinder (1.2 m across, 1.2 m long). The old (1, 1, 1) box was half
+        /// the height, so machines and the player sank into the straw.
+        /// </summary>
+        private static bool BaleHullSizesOk(Transform bales)
+        {
+            if (bales == null || bales.childCount == 0)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < bales.childCount; i++)
+            {
+                Transform bale = bales.GetChild(i);
+                BoxCollider box = bale.GetComponent<BoxCollider>();
+                if (box == null)
+                {
+                    return false;
+                }
+
+                Vector3 worldSize = Vector3.Scale(box.size, bale.lossyScale);
+                if (Mathf.Abs(worldSize.x - 1.2f) > 0.05f
+                    || Mathf.Abs(worldSize.y - 1.2f) > 0.05f
+                    || Mathf.Abs(worldSize.z - 1.2f) > 0.05f)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         private static string DescribeHits(Vector3 center, float radius)

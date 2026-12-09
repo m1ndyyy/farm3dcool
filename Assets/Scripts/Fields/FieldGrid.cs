@@ -49,6 +49,12 @@ namespace Farm3D.Fields
         public float Depth => CellsZ * CellSize;
         public Vector3 Center => Origin + new Vector3(Width * 0.5f, 0f, Depth * 0.5f);
 
+        /// <summary>
+        /// False for plots that are still for sale. Field work is blocked on
+        /// unowned land; LandSystem flips this flag after a purchase.
+        /// </summary>
+        public bool IsOwned { get; private set; } = true;
+
         public event Action Changed;
 
         public FieldGrid(FieldDefinition definition, CropDatabase crops, float cellSize)
@@ -75,6 +81,34 @@ namespace Farm3D.Fields
         public FieldCell GetCell(int x, int z)
         {
             return IsInside(x, z) ? _cells[z * CellsX + x] : FieldCell.CreateStubble();
+        }
+
+        /// <summary>
+        /// Changes ownership. Selling/creating a plot resets it to stubble so
+        /// an unowned field can never hold a harvest the player did not earn.
+        /// </summary>
+        public void SetOwned(bool owned)
+        {
+            if (IsOwned == owned)
+            {
+                return;
+            }
+
+            IsOwned = owned;
+            if (!owned)
+            {
+                ResetCells();
+            }
+
+            Changed?.Invoke();
+        }
+
+        private void ResetCells()
+        {
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                _cells[i] = FieldCell.CreateStubble();
+            }
         }
 
         public bool IsInside(int x, int z)

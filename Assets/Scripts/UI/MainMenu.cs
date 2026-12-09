@@ -93,7 +93,7 @@ namespace Farm3D.UI
             CreateText(
                 window,
                 "Subtitle",
-                "НИЗКОПОЛИГОНАЛЬНАЯ ФЕРМА · STAGE 5",
+                "НИЗКОПОЛИГОНАЛЬНАЯ ФЕРМА · STAGE 6",
                 16f,
                 UITheme.OrangeLight,
                 TextAlignmentOptions.Center,
