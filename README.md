@@ -12,7 +12,7 @@
 
 ## Как запустить
 
-1. Установи **Unity Hub** и редактор **Unity 6000.6.10f1** (Windows 10/11).
+1. Установи **Unity Hub** и редактор **Unity 6000.6.12f1** (Windows 10/11).
 2. В Unity Hub: `Add` → `Add project from disk` → выбери папку `C:\kawwi\farm3dclod`.
 3. Открой проект редактором **6000.6.12f1**. Первый импорт занимает 1–3 минуты.
 4. Открой `Assets/Scenes/Main.unity` и нажми **Play** (▶).
