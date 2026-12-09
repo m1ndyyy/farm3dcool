@@ -1925,11 +1925,39 @@ namespace Farm3D.UI
             if (_environmentStatus != null)
             {
                 EnvironmentSystem environment = context.Environment;
-                _environmentStatus.text = environment != null
-                    ? "Погода: " + environment.WeatherName
-                      + (environment.WeatherOverrideActive ? " (вручную)" : " (авто)")
-                      + " · Сезон: " + clock.SeasonName
-                    : "Погода: — · Сезон: " + clock.SeasonName;
+                if (environment == null)
+                {
+                    _environmentStatus.text = "Погода: — · Сезон: " + clock.SeasonName;
+                }
+                else
+                {
+                    // The forecast is a schedule: a running event shows how
+                    // long it still lasts, a calm day shows when the next one
+                    // is due. Otherwise "why is it raining forever" is a
+                    // reasonable question.
+                    string suffix = string.Empty;
+                    if (!environment.WeatherOverrideActive)
+                    {
+                        if (environment.WeatherHoursLeft > 0.01f)
+                        {
+                            suffix = " · ещё "
+                                     + Format.Decimal(environment.WeatherHoursLeft, 0)
+                                     + " ч";
+                        }
+                        else
+                        {
+                            int daysLeft = DaysToNextWeatherEvent(clock, environment);
+                            suffix = daysLeft <= 0
+                                ? " · событие сегодня"
+                                : " · событие через " + daysLeft + " дн.";
+                        }
+                    }
+
+                    _environmentStatus.text = "Погода: " + environment.WeatherName
+                                              + (environment.WeatherOverrideActive ? " (вручную)" : " (авто)")
+                                              + suffix
+                                              + " · Сезон: " + clock.SeasonName;
+                }
             }
 
             if (_calendarStatus != null)
@@ -1938,8 +1966,44 @@ namespace Farm3D.UI
             }
         }
 
-        private static string FormatMonths(int[] months)
+        /// <summary>
+        /// Days until the next scheduled weather event, 0 when one starts
+        /// today. Mirrors the schedule inside EnvironmentSystem.
+        /// </summary>
+        private static int DaysToNextWeatherEvent(GameClock clock, EnvironmentSystem environment)
         {
+            if (clock == null || environment == null)
+            {
+                return -1;
+            }
+
+            int daysPerMonth = Mathf.Max(1, clock.DaysPerMonth);
+            for (int offset = 0; offset <= EnvironmentSystem.EventPeriodDays; offset++)
+            {
+                int day = clock.Day + offset;
+                int month = clock.Month;
+                int year = clock.Year;
+                while (day > daysPerMonth)
+                {
+                    day -= daysPerMonth;
+                    month++;
+                    if (month > 12)
+                    {
+                        month = 1;
+                        year++;
+                    }
+                }
+
+                if (environment.TryGetScheduledEvent(year, month, day, out _, out _, out _))
+                {
+                    return offset;
+                }
+            }
+
+            return -1;
+        }
+
+        private static string FormatMonths(int[] months)        {
             if (months == null || months.Length == 0)
             {
                 return "—";

@@ -5,6 +5,7 @@ using Farm3D.Vehicles;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Farm3D.Editor
 {
@@ -101,6 +102,28 @@ namespace Farm3D.Editor
             cameraGo.transform.position = position;
             cameraGo.transform.LookAt(focus);
 
+            // The world clock keeps running between runs, so a shot taken at
+            // night came out almost black. A flat bright ambient, fog off and
+            // one temporary sun make the screenshots readable at any hour; the
+            // scene settings are restored right after the frame.
+            bool fog = RenderSettings.fog;
+            AmbientMode ambientMode = RenderSettings.ambientMode;
+            Color ambientSky = RenderSettings.ambientSkyColor;
+            Color ambientEquator = RenderSettings.ambientEquatorColor;
+            Color ambientGround = RenderSettings.ambientGroundColor;
+
+            var lightGo = new GameObject("Stage 4 Snapshot Sun");
+            Light light = lightGo.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = 1.25f;
+            lightGo.transform.rotation = Quaternion.Euler(48f, 32f, 0f);
+
+            RenderSettings.fog = false;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.78f, 0.80f, 0.78f);
+            RenderSettings.ambientEquatorColor = new Color(0.62f, 0.64f, 0.62f);
+            RenderSettings.ambientGroundColor = new Color(0.42f, 0.44f, 0.42f);
+
             var renderTexture = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32)
             {
                 antiAliasing = 4
@@ -128,7 +151,14 @@ namespace Farm3D.Editor
             camera.targetTexture = null;
             Object.DestroyImmediate(texture);
             Object.DestroyImmediate(renderTexture);
+            Object.DestroyImmediate(lightGo);
             Object.DestroyImmediate(cameraGo);
+
+            RenderSettings.fog = fog;
+            RenderSettings.ambientMode = ambientMode;
+            RenderSettings.ambientSkyColor = ambientSky;
+            RenderSettings.ambientEquatorColor = ambientEquator;
+            RenderSettings.ambientGroundColor = ambientGround;
         }
     }
 }

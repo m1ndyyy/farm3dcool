@@ -1,7 +1,7 @@
 # HANDOFF.md — передача проекта Farm3D Low-Poly
 
-Обновлено: 08.12.2026.  
-Состояние: **Stage 6 завершён и проверен на Unity `6000.6.12f1`: `FARM3D_BUILD_OK` (0 ошибок, 0 предупреждений), `FARM3D_SMOKE_OK` с `land=True loan=True finance=True saves=True`. Выполнена полировка по замечаниям игрока: ворота 12 м, реальные габариты корпуса в road-sweep, коллизия стогов, автоматические фары, статистика на `F2` — смоук `sweep=True reverse=True lights=True bales=True diag=True`. Следующий этап — Stage 7 (силосы, прицепы, точки сбыта с динамическими ценами).**  
+Обновлено: 09.12.2026.  
+Состояние: **Stage 6 завершён. Выполнена полировка по замечаниям игрока (ворота, габариты корпуса, стога, фары, статистика на F2). Последняя правка 09.12.2026: три стога сена сдвинуты на 5 м левее и получили выпуклую цилиндрическую коллизию — `FARM3D_BUILD_OK`, `FARM3D_SMOKE_OK` (`bales=True push=True`), `FARM3D_PREVIEW_OK=True`. Следующий этап — Stage 7 (силосы, прицепы, точки сбыта с динамическими ценами); без команды «дальше» не начинать.**  
 Проект: `C:\Users\yaros\Documents\farm3dcool-main`, Unity `6000.6.12f1`, Built-in, Linear, Old Input.
 
 ---
@@ -198,6 +198,14 @@
 | Откат интерфейса | Мини-HUD (`SetMinimalVehicleMode`) удалён, контекстная карточка и подсказка возвращены к прежним размерам (106 / 56). |
 | Разворот прицепа | `TrailerController.RotateYaw` + парковка прицепа с поворотом 90° (hitch налево) вместо прямого положения; позиция прицепа не менялась. |
 
+### Правки 09.12.2026: стога сена
+
+| Область | Что изменено |
+|---|---|
+| Позиции | Три стога сдвинуты на 5 м левее, к дому: `(-12; -9,8; -10,9)` → `(-17; -15; -16)`, z −70…−68,7. Полоса свободна: дом кончается на x = −20, стоящий комбайн занимает x = −10,6…−6,2. |
+| Коллизия | Вместо `BoxCollider` 1,2³ — выпуклый `MeshCollider` из 16-гранного цилиндра Ø1,2 × 1,2 м (`LowPolyMesh.CreateCylinder`). Корень стога оставлен с единичным масштабом, визуальный цилиндр — дочерний объект, чтобы обойти ограничения convex-меша при неравномерном масштабе. Стог катится и отъезжает, а не цепляется углами; масса 28 кг сохранена. |
+| Смоук | `BaleHullSizesOk` теперь проверяет выпуклый `MeshCollider` и размеры меша 1,2³; флаг `bales=True`. |
+
 ---
 
 ## 3. Последние проверки
@@ -222,19 +230,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\read_smok
 
 Смоук пишет в `stage6_smoke_log.txt` (имя файла историческое) и `stage6_smoke_exit.txt`. Прогон занимает ~1,5–2 минуты.
 
-Результат: `FARM3D_SMOKE_OK`, 0 исключений. Ключевые поля последнего прогона (08.12.2026):
+Результат: `FARM3D_SMOKE_OK`, 0 исключений. Ключевые поля последнего прогона (09.12.2026):
 
 ```
-money=18486 earned=2766 liters=3097 plowed=600 sown=600 harvested=600
+money=18617 earned=2766 liters=3097 plowed=600 sown=600 harvested=600
 vehicles=True vehicleCycle=True hitch=True gHitch=True gDock=True wheels=True
 attachCollide=True implementCollide=True shove=True push=True
 sweep=True reverse=True lights=True bales=True diag=True
-revInfo=stop=True clear=True moved=True z=103,6 spd=0,00 gap=0,3
-bodyBox=(1.76, 1.24, 2.61)
+revInfo=stop=True clear=True moved=True z=103,4 spd=0,00 gap=0,1
+bodyBox=(2.18, 1.30, 2.88)
 land=True loan=True finance=True debt=53090
 saves=True autosave=True market=True online=True serviceStation=True rating=True
-FARM3D_CONTACT trailerPush=3,97 trailerBlock=True headerPush=4,91 headerBlock=True
-FARM3D_PUSH moved=4,33 hand=1,37 mass=28
+FARM3D_CONTACT trailerPush=4,19 trailerBlock=True headerPush=5,02 headerBlock=True
+FARM3D_PUSH moved=3,93 hand=1,37 mass=28
 ```
 
 Смоук также проверяет мутацию поля после записи слота и восстановление исходного количества вспаханных клеток при загрузке.

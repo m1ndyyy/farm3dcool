@@ -176,34 +176,51 @@ namespace Farm3D.Core
             var hay = new GameObject("Hay Bales").transform;
             hay.SetParent(root, false);
 
-            // The bales sit left of the gate: the right side of the yard is
-            // the service station driveway now, so bales there would block
-            // a combine from reaching the pad.
-            CreateBale(hay, new Vector3(-12f, 0f, -70f), 0f);
-            CreateBale(hay, new Vector3(-9.8f, 0f, -70.6f), 35f);
-            CreateBale(hay, new Vector3(-10.9f, 0f, -68.7f), -20f);
+            // The bales sit left of the gate, clear of the service station
+            // driveway: the house ends at x = -20 and the parked combine
+            // occupies x = -10.6 .. -6.2, so this strip stays free for both.
+            CreateBale(hay, new Vector3(-17f, 0f, -70f), 0f);
+            CreateBale(hay, new Vector3(-15f, 0f, -70.6f), 35f);
+            CreateBale(hay, new Vector3(-16f, 0f, -68.7f), -20f);
         }
+
+        private static Mesh _baleHull;
 
         private static void CreateBale(Transform parent, Vector3 position, float yaw)
         {
-            var bale = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            bale.name = "Hay Bale";
+            var bale = new GameObject("Hay Bale");
             bale.transform.SetParent(parent, false);
             bale.transform.position = position + Vector3.up * 0.6f;
             bale.transform.rotation = Quaternion.Euler(0f, yaw, 90f);
-            bale.transform.localScale = new Vector3(1.2f, 0.6f, 1.2f);
-            bale.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
-            RuntimeUtility.Destroy(bale.GetComponent<Collider>());
 
-            // The bale is a cylinder laid on its side: local Y is the length
-            // (2 m before scale) and the model is scaled to 1.2 x 0.6 x 1.2,
-            // then rotated 90 degrees around X. Size (1, 2, 1) keeps the box
-            // at the real 1.2 m diameter and 1.2 m length after that rotation;
-            // the old (1, 1, 1) left only half the visual height collidable,
-            // so machines and the player sank into the bale.
-            var box = bale.AddComponent<BoxCollider>();
-            box.size = new Vector3(1f, 2f, 1f);
-            box.sharedMaterial = PhysicsMaterials.Prop;
+            // Keep the root at a uniform scale: a convex MeshCollider baked
+            // from a non-uniformly scaled primitive is unreliable in Unity 6.
+            // The visible drum is a child, while the collider mesh below is
+            // generated at the real 1.2 m diameter and 1.2 m length.
+            var straw = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            straw.name = "Straw";
+            straw.transform.SetParent(bale.transform, false);
+            straw.transform.localScale = new Vector3(1.2f, 0.6f, 1.2f);
+            straw.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
+            RuntimeUtility.Destroy(straw.GetComponent<Collider>());
+
+            // The bale is a barrel lying on its side, so it gets the barrel's
+            // shape: a convex collider built from a low-poly cylinder. A box
+            // collider left square corners that snagged on the tractor and made
+            // the bale sit on them instead of rolling; a capsule cannot work
+            // here because the barrel's length equals its diameter. The convex
+            // hull follows the visual, so machines and the player shove it
+            // aside instead of hitting a small wall.
+            if (_baleHull == null)
+            {
+                _baleHull = LowPolyMesh.CreateCylinder(0.6f, 1.2f, 16);
+                _baleHull.name = "Hay Bale Hull";
+            }
+
+            var hull = bale.AddComponent<MeshCollider>();
+            hull.sharedMesh = _baleHull;
+            hull.convex = true;
+            hull.sharedMaterial = PhysicsMaterials.Prop;
 
             MassBody.Attach(bale, 28f, true, true);
         }

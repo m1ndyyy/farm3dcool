@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using Farm3D.Core;
+using Farm3D.Economy;
 using Farm3D.UI;
 using Farm3D.Vehicles;
 using UnityEditor;
@@ -92,6 +93,18 @@ namespace Farm3D.Editor
             CapturePanel(panels, GamePanel.Saves, camera, renderTexture, "Screenshots/stage5_saves.png");
             CapturePanel(panels, GamePanel.Map, camera, renderTexture, "Screenshots/stage5_map.png");
             CapturePanel(panels, GamePanel.Calendar, camera, renderTexture, "Screenshots/stage5_time.png");
+
+            // Stage 6 finance report: give the wallet a visible history so the
+            // land, loan and interest lines are not all zero in the shot.
+            if (context.Finance != null && context.Wallet != null)
+            {
+                context.Wallet.Add(50000);
+                context.Finance.Income(FinanceCategory.Harvest, 50000);
+                context.Wallet.Spend(28000);
+                context.Finance.Expense(FinanceCategory.Land, 28000);
+                CapturePanel(panels, GamePanel.Finance, camera, renderTexture, "Screenshots/stage6_finance.png");
+            }
+
             panels.Close();
 
             CaptureHud(context, camera, renderTexture, "Screenshots/stage5_hud.png");

@@ -1691,11 +1691,14 @@ namespace Farm3D.Editor
             }
 
             bool cropsOk = cropsReady && cropClumpsOk;
+            bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
+            bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
-                      && environmentOk && boundaryOk && massOk && themeOk
+                      && environmentOk && weatherScheduleOk && seasonGroundOk
+                      && boundaryOk && massOk && themeOk
                       && clockOk
                       && landOk && loanOk && financeOk
                       && shopOk && panelsOk && menuOk && calendarOk
@@ -1718,7 +1721,7 @@ namespace Farm3D.Editor
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
-                  + $" env={environmentOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk}"
+                  + $" env={environmentOk} weather={weatherScheduleOk} ground={seasonGroundOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
@@ -1927,6 +1930,143 @@ namespace Farm3D.Editor
         }
 
         /// <summary>
+        /// The forecast has to be a schedule and not a stuck switch: exactly
+        /// one event per third day, it starts in daylight, lasts a bounded
+        /// number of hours, then ends, and it fits the season (no rain in
+        /// January, no snow in July).
+        /// </summary>
+        private static bool WeatherScheduleOk(EnvironmentSystem environment, GameClock clock)
+        {
+            if (environment == null || clock == null)
+            {
+                return false;
+            }
+
+            int daysPerMonth = clock.DaysPerMonth;
+            int[] months = { 1, 3, 7, 10 };
+            int events = 0;
+            bool ok = true;
+
+            foreach (int month in months)
+            {
+                for (int day = 1; day <= daysPerMonth; day++)
+                {
+                    int index = (month - 1) * daysPerMonth + (day - 1);
+                    bool eventDay = index % EnvironmentSystem.EventPeriodDays == 0;
+                    bool hasEvent = environment.TryGetScheduledEvent(
+                        1,
+                        month,
+                        day,
+                        out FarmWeather weather,
+                        out float startHour,
+                        out float durationHours);
+
+                    if (hasEvent != eventDay)
+                    {
+                        Debug.LogWarning(
+                            "Farm3D weather: day " + day + "." + month
+                            + " event=" + hasEvent + " expected=" + eventDay);
+                        ok = false;
+                        continue;
+                    }
+
+                    if (!hasEvent)
+                    {
+                        continue;
+                    }
+
+                    events++;
+                    ok &= startHour >= 5f && startHour <= 18.01f;
+                    ok &= durationHours >= 3f && durationHours <= 48f;
+
+                    if (month == 1 && weather == FarmWeather.Rain)
+                    {
+                        ok = false;
+                    }
+
+                    if (month == 7 && weather == FarmWeather.Snow)
+                    {
+                        ok = false;
+                    }
+
+                    // The event must really start and really end.
+                    if (startHour + 0.25f < 23.9f)
+                    {
+                        FarmWeather atStart = environment.ForecastAt(1, month, day, startHour + 0.25f);
+                        if (atStart != weather)
+                        {
+                            Debug.LogWarning(
+                                "Farm3D weather: event on " + day + "." + month
+                                + " (" + weather + ") is not active at its start.");
+                            ok = false;
+                        }
+                    }
+
+                    // A cloudy spell can blend into a cloudy background, so the
+                    // "it ends" check only covers the three strong events.
+                    if (weather != FarmWeather.Cloudy)
+                    {
+                        float after = startHour + durationHours + 0.5f;
+                        int afterDay = day + Mathf.FloorToInt(after / 24f);
+                        float afterHour = after % 24f;
+                        if (afterDay <= daysPerMonth)
+                        {
+                            FarmWeather later = environment.ForecastAt(1, month, afterDay, afterHour);
+                            if (later == weather)
+                            {
+                                Debug.LogWarning(
+                                    "Farm3D weather: event on " + day + "." + month
+                                    + " (" + weather + ", " + durationHours.ToString("0.0")
+                                    + " h) did not end.");
+                                ok = false;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (events < 8)
+            {
+                Debug.LogWarning("Farm3D weather: only " + events + " events in four months.");
+                ok = false;
+            }
+
+            return ok;
+        }
+
+        /// <summary>
+        /// The ground plane has to be a different colour in winter and summer.
+        /// Before the repaint the tint differed by a few percent and the field
+        /// looked the same all year round.
+        /// </summary>
+        private static bool SeasonGroundOk(EnvironmentSystem environment, GameClock clock)
+        {
+            if (environment == null || clock == null || !environment.GroundPaletteReady)
+            {
+                return false;
+            }
+
+            ClockSaveData snapshot = clock.Capture();
+
+            clock.SetMonth(1);
+            environment.RefreshNow();
+            Color winter = environment.SeasonGroundLightColor;
+
+            clock.SetMonth(7);
+            environment.RefreshNow();
+            Color summer = environment.SeasonGroundLightColor;
+
+            clock.Restore(snapshot);
+            environment.RefreshNow();
+
+            float gap = Mathf.Abs(winter.r - summer.r)
+                        + Mathf.Abs(winter.g - summer.g)
+                        + Mathf.Abs(winter.b - summer.b);
+
+            return gap > 0.3f && winter.b > winter.r && summer.g > summer.b;
+        }
+
+        /// <summary>
         /// Walks the headlights through a full day and checks the night switch
         /// and its hysteresis. Machines must light up on their own at dusk.
         /// </summary>
@@ -1975,6 +2115,29 @@ namespace Farm3D.Editor
             lights.EvaluateDaylight(0.45f);
             ok &= !lights.IsOn;
 
+            // The lamps must sit inside the nose of the machine, not metres in
+            // front of it: the cone has to start at the headlight, otherwise
+            // the pool of light floats ahead of the tractor.
+            Bounds hull = ModelLibrary.CalculateBounds(machine.gameObject);
+            Vector3 hullCenter = machine.transform.InverseTransformPoint(hull.center);
+            Vector3 hullExtents = hull.extents;
+            for (int i = 0; i < 2; i++)
+            {
+                if (!lights.TryGetBeam(i, out Vector3 beam, out Vector3 aim))
+                {
+                    ok = false;
+                    continue;
+                }
+
+                bool insideNose = beam.z <= hullCenter.z + hullExtents.z + 0.05f
+                                  && beam.z >= hullCenter.z
+                                  && Mathf.Abs(beam.x) <= hullExtents.x + 0.05f
+                                  && beam.y >= 0.2f
+                                  && beam.y <= hullCenter.y + hullExtents.y + 0.05f;
+                bool aimsForward = aim.z > 0.8f && aim.y < 0f;
+                ok &= insideNose && aimsForward;
+            }
+
             lights.SetOn(false);
             return ok;
         }
@@ -1994,16 +2157,28 @@ namespace Farm3D.Editor
             for (int i = 0; i < bales.childCount; i++)
             {
                 Transform bale = bales.GetChild(i);
-                BoxCollider box = bale.GetComponent<BoxCollider>();
-                if (box == null)
+                Collider hull = bale.GetComponent<Collider>();
+                if (hull == null)
                 {
                     return false;
                 }
 
-                Vector3 worldSize = Vector3.Scale(box.size, bale.lossyScale);
-                if (Mathf.Abs(worldSize.x - 1.2f) > 0.05f
-                    || Mathf.Abs(worldSize.y - 1.2f) > 0.05f
-                    || Mathf.Abs(worldSize.z - 1.2f) > 0.05f)
+                // The bale is a barrel lying on its side, so its hull must be
+                // the rounded convex shape, not a box with square corners.
+                var mesh = hull as MeshCollider;
+                if (mesh == null || !mesh.convex || mesh.sharedMesh == null)
+                {
+                    return false;
+                }
+
+                // Measured along the bale's own axes: hull.bounds is a world
+                // AABB, so a bale rotated by its yaw would read up to 1/sqrt(2)
+                // wider than the barrel really is. Diameter and length are both
+                // 1.2 m, so every local axis must match.
+                Vector3 localSize = Vector3.Scale(mesh.sharedMesh.bounds.size, bale.lossyScale);
+                if (Mathf.Abs(localSize.x - 1.2f) > 0.05f
+                    || Mathf.Abs(localSize.y - 1.2f) > 0.05f
+                    || Mathf.Abs(localSize.z - 1.2f) > 0.05f)
                 {
                     return false;
                 }

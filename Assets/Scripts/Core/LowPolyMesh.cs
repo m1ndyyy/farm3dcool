@@ -67,6 +67,56 @@ namespace Farm3D.Core
             return BuildFlatMesh("Cone", points.ToArray(), faces.ToArray());
         }
 
+        public static Mesh CreateCylinder(float radius, float height, int segments)
+        {
+            segments = Mathf.Max(3, segments);
+            float half = height * 0.5f;
+            var points = new List<Vector3>(segments * 2 + 2);
+            var faces = new List<int>(segments * 12);
+
+            for (int i = 0; i < segments; i++)
+            {
+                float angle = (Mathf.PI * 2f * i) / segments;
+                points.Add(new Vector3(Mathf.Cos(angle) * radius, -half, Mathf.Sin(angle) * radius));
+            }
+
+            for (int i = 0; i < segments; i++)
+            {
+                float angle = (Mathf.PI * 2f * i) / segments;
+                points.Add(new Vector3(Mathf.Cos(angle) * radius, half, Mathf.Sin(angle) * radius));
+            }
+
+            int bottomCenter = points.Count;
+            points.Add(new Vector3(0f, -half, 0f));
+            int topCenter = points.Count;
+            points.Add(new Vector3(0f, half, 0f));
+
+            for (int i = 0; i < segments; i++)
+            {
+                int next = (i + 1) % segments;
+                int top = segments + i;
+                int topNext = segments + next;
+
+                faces.Add(i);
+                faces.Add(top);
+                faces.Add(next);
+
+                faces.Add(next);
+                faces.Add(top);
+                faces.Add(topNext);
+
+                faces.Add(bottomCenter);
+                faces.Add(i);
+                faces.Add(next);
+
+                faces.Add(topCenter);
+                faces.Add(topNext);
+                faces.Add(top);
+            }
+
+            return BuildFlatMesh("Cylinder", points.ToArray(), faces.ToArray());
+        }
+
         private static Mesh BuildFlatMesh(string name, Vector3[] points, int[] faces)
         {
             var vertices = new Vector3[faces.Length];
