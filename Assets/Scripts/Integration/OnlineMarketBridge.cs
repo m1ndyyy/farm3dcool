@@ -67,7 +67,7 @@ namespace Farm3D.Integration
         }
 
         private MarketSystem _market;
-        private SellPoint _sellPoint;
+        private List<SellPoint> _sellPoints;
         private GameClock _clock;
         private HUD _hud;
         private BridgeConfig _config = new BridgeConfig();
@@ -100,7 +100,7 @@ namespace Farm3D.Integration
         private void Initialize(GameContext context)
         {
             _market = context.Market;
-            _sellPoint = context.SellPoint;
+            _sellPoints = context.SellPoints;
             _clock = context.Clock;
             _hud = context.UI != null ? context.UI.Hud : null;
             _playing = Application.isPlaying;
@@ -127,9 +127,16 @@ namespace Farm3D.Integration
                 return;
             }
 
-            if (_sellPoint != null)
+            if (_sellPoints != null && _sellPoints.Count > 0)
             {
-                _sellPoint.Sold += OnSold;
+                for (int i = 0; i < _sellPoints.Count; i++)
+                {
+                    if (_sellPoints[i] != null)
+                    {
+                        _sellPoints[i].Sold += OnSold;
+                    }
+                }
+
                 _subscribed = true;
             }
 
@@ -149,11 +156,18 @@ namespace Farm3D.Integration
 
         private void OnDisable()
         {
-            if (_subscribed && _sellPoint != null)
+            if (_subscribed && _sellPoints != null)
             {
-                _sellPoint.Sold -= OnSold;
-                _subscribed = false;
+                for (int i = 0; i < _sellPoints.Count; i++)
+                {
+                    if (_sellPoints[i] != null)
+                    {
+                        _sellPoints[i].Sold -= OnSold;
+                    }
+                }
             }
+
+            _subscribed = false;
 
             if (_playing)
             {

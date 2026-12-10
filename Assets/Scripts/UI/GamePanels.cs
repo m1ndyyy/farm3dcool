@@ -22,7 +22,8 @@ namespace Farm3D.UI
         Saves = 6,
         Rating = 7,
         Service = 8,
-        Finance = 9
+        Finance = 9,
+        Warehouse = 10
     }
 
     /// <summary>
@@ -72,10 +73,22 @@ namespace Farm3D.UI
         {
             public CropDefinition Crop;
             public TextMeshProUGUI BasePrice;
-            public TextMeshProUGUI Price;
+            public TextMeshProUGUI FarmPrice;
+            public TextMeshProUGUI ElevatorPrice;
+            public TextMeshProUGUI MillPrice;
             public TextMeshProUGUI Trend;
+            public Image TrendIcon;
             public TextMeshProUGUI History;
             public TextMeshProUGUI Forecast;
+        }
+
+        private sealed class WarehouseRow
+        {
+            public CropDefinition Crop;
+            public TextMeshProUGUI Stored;
+            public TextMeshProUGUI Cargo;
+            public Button Deposit;
+            public Button Withdraw;
         }
 
         private sealed class SaveRow
@@ -121,7 +134,16 @@ namespace Farm3D.UI
         private readonly List<ShopRow> _shopRows = new List<ShopRow>();
         private RectTransform _marketPage;
         private TextMeshProUGUI _marketSummary;
+        private TextMeshProUGUI _marketPoints;
         private readonly List<MarketRow> _marketRows = new List<MarketRow>();
+        private RectTransform _warehousePage;
+        private TextMeshProUGUI _warehouseSummary;
+        private TextMeshProUGUI _warehouseStatus;
+        private Button _warehouseDepositAll;
+        private Button _warehouseFillCargo;
+        private readonly List<WarehouseRow> _warehouseRows = new List<WarehouseRow>();
+        private string _warehouseMessage = string.Empty;
+        private float _warehouseMessageUntil;
         private RectTransform _calendarPage;
         private TextMeshProUGUI _calendarHeader;
         private readonly List<TextMeshProUGUI> _monthCells = new List<TextMeshProUGUI>();
@@ -204,6 +226,7 @@ namespace Farm3D.UI
             BuildOverlay();
             BuildShopPage();
             BuildMarketPage();
+            BuildWarehousePage();
             BuildFinancePage();
             BuildServicePage();
             BuildCalendarPage();
@@ -258,6 +281,14 @@ namespace Farm3D.UI
                 new Vector2(0f, 4f),
                 AccentColor);
 
+            CreateIcon(
+                _window,
+                "Title Icon",
+                FarmIcon.Tractor,
+                new Vector2(24f, -12f),
+                28f,
+                new Vector2(0f, 1f));
+
             _title = CreateText(
                 _window,
                 "Title",
@@ -265,8 +296,8 @@ namespace Farm3D.UI
                 24f,
                 AccentColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(24f, -14f),
-                new Vector2(1000f, 30f));
+                new Vector2(60f, -14f),
+                new Vector2(960f, 30f));
 
             CreateButton(
                 _window,
@@ -280,6 +311,7 @@ namespace Farm3D.UI
             {
                 GamePanel.Shop,
                 GamePanel.Market,
+                GamePanel.Warehouse,
                 GamePanel.Finance,
                 GamePanel.Calendar,
                 GamePanel.Map,
@@ -289,9 +321,8 @@ namespace Farm3D.UI
                 GamePanel.Service
             };
 
-            // Nine tabs must fit inside the 1360 px window together with the
-            // close button, so every tab is slightly narrower than the
-            // original eight-tab layout.
+            // Ten tabs share the 1400 px window with the close button, so the
+            // strip is a little denser than the nine-tab Stage 6 layout.
             for (int i = 0; i < tabs.Length; i++)
             {
                 GamePanel panel = tabs[i];
@@ -299,9 +330,10 @@ namespace Farm3D.UI
                     _window,
                     "Tab " + panel,
                     TabLabel(panel),
-                    new Vector2(24f + i * 148f, -56f),
-                    new Vector2(140f, 38f),
-                    () => Show(panel));
+                    new Vector2(24f + i * 130f, -56f),
+                    new Vector2(126f, 38f),
+                    () => Show(panel),
+                    TabIcon(panel));
                 _tabs[panel] = button;
             }
 
@@ -318,7 +350,7 @@ namespace Farm3D.UI
             _footer = CreateText(
                 _window,
                 "Footer",
-                "B — магазин   J — рынок   O — земля и финансы   K — время/погода   M — карта   L — рейтинг   X — СТО   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
+                "B — магазин   J — рынок   I — склад   O — финансы   K — время/погода   M — карта   L — рейтинг   X — СТО   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
                 13f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -334,6 +366,8 @@ namespace Farm3D.UI
                     return "Магазин";
                 case GamePanel.Market:
                     return "Рынок";
+                case GamePanel.Warehouse:
+                    return "Склад";
                 case GamePanel.Finance:
                     return "Финансы";
                 case GamePanel.Calendar:
@@ -353,6 +387,50 @@ namespace Farm3D.UI
             }
         }
 
+        private static FarmIcon TabIcon(GamePanel panel)
+        {
+            switch (panel)
+            {
+                case GamePanel.Shop:
+                    return FarmIcon.Tractor;
+                case GamePanel.Market:
+                    return FarmIcon.Wheat;
+                case GamePanel.Warehouse:
+                    return FarmIcon.Silo;
+                case GamePanel.Finance:
+                    return FarmIcon.Coin;
+                case GamePanel.Calendar:
+                    return FarmIcon.Calendar;
+                case GamePanel.Map:
+                    return FarmIcon.MapPin;
+                case GamePanel.Saves:
+                    return FarmIcon.Save;
+                case GamePanel.Help:
+                    return FarmIcon.Help;
+                case GamePanel.Rating:
+                    return FarmIcon.ArrowUp;
+                case GamePanel.Service:
+                    return FarmIcon.Wrench;
+                default:
+                    return FarmIcon.Gear;
+            }
+        }
+
+        private static FarmIcon CropIcon(string id)
+        {
+            switch (id)
+            {
+                case "corn":
+                    return FarmIcon.Corn;
+                case "canola":
+                    return FarmIcon.Canola;
+                case "grass":
+                    return FarmIcon.Grass;
+                default:
+                    return FarmIcon.Wheat;
+            }
+        }
+
         private static string PanelTitle(GamePanel panel)
         {
             switch (panel)
@@ -361,6 +439,8 @@ namespace Farm3D.UI
                     return "МАГАЗИН ТЕХНИКИ";
                 case GamePanel.Market:
                     return "РЫНОК ЗЕРНА";
+                case GamePanel.Warehouse:
+                    return "СКЛАД · СИЛОС";
                 case GamePanel.Finance:
                     return "ЗЕМЛЯ, КРЕДИТ И ФИНАНСЫ";
                 case GamePanel.Calendar:
@@ -643,7 +723,8 @@ namespace Farm3D.UI
                     "Заправить",
                     new Vector2(660f, -19f),
                     new Vector2(195f, 46f),
-                    () => RefuelServiceRow(captured));
+                    () => RefuelServiceRow(captured),
+                    FarmIcon.Fuel);
                 row.RefuelLabel = row.Refuel.GetComponentInChildren<TextMeshProUGUI>();
                 row.Repair = CreateButton(
                     rowRect,
@@ -651,7 +732,8 @@ namespace Farm3D.UI
                     "Починить",
                     new Vector2(870f, -19f),
                     new Vector2(195f, 46f),
-                    () => RepairServiceRow(captured));
+                    () => RepairServiceRow(captured),
+                    FarmIcon.Wrench);
                 row.RepairLabel = row.Repair.GetComponentInChildren<TextMeshProUGUI>();
                 row.Full = CreateButton(
                     rowRect,
@@ -659,7 +741,8 @@ namespace Farm3D.UI
                     "Обслужить",
                     new Vector2(1080f, -19f),
                     new Vector2(195f, 46f),
-                    () => FullServiceRow(captured));
+                    () => FullServiceRow(captured),
+                    FarmIcon.Gear);
                 row.FullLabel = row.Full.GetComponentInChildren<TextMeshProUGUI>();
 
                 rowRect.gameObject.SetActive(false);
@@ -831,7 +914,7 @@ namespace Farm3D.UI
             CreateText(
                 _marketPage,
                 "Note",
-                "Цены за 1 000 л. Дрейф происходит раз в игровой день; прогноз — простая линейная оценка.",
+                "Цены за 1 000 л до объёмной скидки. Дрейф — раз в игровой день; крупные партии снижают цену точки до конца дня.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -854,17 +937,35 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(250f, -34f),
-                new Vector2(150f, 20f));
+                new Vector2(238f, -34f),
+                new Vector2(100f, 20f));
             CreateText(
                 _marketPage,
-                "Header Price",
-                "СЕЙЧАС",
+                "Header Farm",
+                "ФЕРМА",
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(410f, -34f),
-                new Vector2(180f, 20f));
+                new Vector2(350f, -34f),
+                new Vector2(120f, 20f));
+            CreateText(
+                _marketPage,
+                "Header Elevator",
+                "ЭЛЕВАТОР",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(488f, -34f),
+                new Vector2(130f, 20f));
+            CreateText(
+                _marketPage,
+                "Header Mill",
+                "МЕЛЬНИЦА",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(632f, -34f),
+                new Vector2(120f, 20f));
             CreateText(
                 _marketPage,
                 "Header Trend",
@@ -872,8 +973,8 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(600f, -34f),
-                new Vector2(100f, 20f));
+                new Vector2(770f, -34f),
+                new Vector2(80f, 20f));
             CreateText(
                 _marketPage,
                 "Header History",
@@ -881,8 +982,8 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(720f, -34f),
-                new Vector2(380f, 20f));
+                new Vector2(850f, -34f),
+                new Vector2(320f, 20f));
             CreateText(
                 _marketPage,
                 "Header Forecast",
@@ -890,8 +991,8 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(1120f, -34f),
-                new Vector2(180f, 20f));
+                new Vector2(1188f, -34f),
+                new Vector2(150f, 20f));
 
             CropDatabase crops = CropDatabase.Load();
             if (crops != null && crops.Crops != null)
@@ -921,8 +1022,8 @@ namespace Farm3D.UI
                         19f,
                         TextColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(16f, -10f),
-                        new Vector2(220f, 26f));
+                        new Vector2(46f, -10f),
+                        new Vector2(190f, 26f));
                     CreateText(
                         row,
                         "Yield",
@@ -930,27 +1031,53 @@ namespace Farm3D.UI
                         13f,
                         MutedColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(16f, -42f),
-                        new Vector2(220f, 20f));
+                        new Vector2(46f, -42f),
+                        new Vector2(190f, 20f));
+
+                    CreateIcon(
+                        row,
+                        "Crop Icon",
+                        CropIcon(crop.Id),
+                        new Vector2(16f, -12f),
+                        22f,
+                        new Vector2(0f, 1f));
 
                     TextMeshProUGUI basePrice = CreateText(
                         row,
                         "Base",
                         Format.Number(Mathf.RoundToInt(crop.PricePer1000L)),
-                        18f,
+                        17f,
                         MutedColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(250f, -20f),
-                        new Vector2(150f, 26f));
-                    TextMeshProUGUI price = CreateText(
+                        new Vector2(238f, -20f),
+                        new Vector2(100f, 26f));
+                    TextMeshProUGUI farmPrice = CreateText(
                         row,
-                        "Price",
+                        "Farm",
                         "—",
-                        20f,
-                        AccentColor,
+                        17f,
+                        TextColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(410f, -20f),
-                        new Vector2(180f, 26f));
+                        new Vector2(350f, -13f),
+                        new Vector2(120f, 54f));
+                    TextMeshProUGUI elevatorPrice = CreateText(
+                        row,
+                        "Elevator",
+                        "—",
+                        17f,
+                        TextColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(488f, -13f),
+                        new Vector2(130f, 54f));
+                    TextMeshProUGUI millPrice = CreateText(
+                        row,
+                        "Mill",
+                        "—",
+                        17f,
+                        TextColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(632f, -13f),
+                        new Vector2(120f, 54f));
                     TextMeshProUGUI trend = CreateText(
                         row,
                         "Trend",
@@ -958,8 +1085,16 @@ namespace Farm3D.UI
                         22f,
                         MutedColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(600f, -18f),
-                        new Vector2(100f, 28f));
+                        new Vector2(770f, -18f),
+                        new Vector2(80f, 28f));
+                    Image trendIcon = CreateIcon(
+                        row,
+                        "Trend Icon",
+                        FarmIcon.ArrowUp,
+                        new Vector2(772f, -17f),
+                        22f,
+                        new Vector2(0f, 1f));
+                    trendIcon.gameObject.SetActive(false);
                     TextMeshProUGUI history = CreateText(
                         row,
                         "History",
@@ -967,8 +1102,8 @@ namespace Farm3D.UI
                         15f,
                         MutedColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(720f, -22f),
-                        new Vector2(380f, 26f));
+                        new Vector2(850f, -22f),
+                        new Vector2(320f, 26f));
                     TextMeshProUGUI forecast = CreateText(
                         row,
                         "Forecast",
@@ -976,15 +1111,18 @@ namespace Farm3D.UI
                         16f,
                         TextColor,
                         TextAlignmentOptions.TopLeft,
-                        new Vector2(1120f, -20f),
-                        new Vector2(180f, 26f));
+                        new Vector2(1188f, -20f),
+                        new Vector2(150f, 26f));
 
                     _marketRows.Add(new MarketRow
                     {
                         Crop = crop,
                         BasePrice = basePrice,
-                        Price = price,
+                        FarmPrice = farmPrice,
+                        ElevatorPrice = elevatorPrice,
+                        MillPrice = millPrice,
                         Trend = trend,
+                        TrendIcon = trendIcon,
                         History = history,
                         Forecast = forecast
                     });
@@ -999,6 +1137,16 @@ namespace Farm3D.UI
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(0f, -570f),
+                new Vector2(1320f, 24f));
+
+            _marketPoints = CreateText(
+                _marketPage,
+                "Points",
+                string.Empty,
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -596f),
                 new Vector2(1320f, 24f));
         }
 
@@ -1024,15 +1172,55 @@ namespace Farm3D.UI
                 float trend = market.GetTrend(row.Crop.Id);
                 float forecast = market.GetForecastMultiplier(row.Crop.Id);
 
+                SellPoint farm = context.GetSalesPoint("farm");
+                SellPoint elevator = context.GetSalesPoint("elevator");
+                SellPoint mill = context.GetSalesPoint("mill");
+                float farmPrice = farm != null ? farm.GetPricePer1000L(row.Crop.Id) : price;
+                float elevatorPrice = elevator != null ? elevator.GetPricePer1000L(row.Crop.Id) : price;
+                float millPrice = mill != null ? mill.GetPricePer1000L(row.Crop.Id) : price;
+                bool farmBest = farmPrice >= elevatorPrice - 0.01f
+                                && farmPrice >= millPrice - 0.01f;
+                bool elevatorBest = elevatorPrice >= farmPrice - 0.01f
+                                    && elevatorPrice >= millPrice - 0.01f;
+                bool millBest = millPrice >= farmPrice - 0.01f
+                                && millPrice >= elevatorPrice - 0.01f;
+
                 row.BasePrice.text = Format.Number(Mathf.RoundToInt(row.Crop.PricePer1000L));
-                row.Price.text = Format.Number(Mathf.RoundToInt(price))
-                                 + "  (" + Mathf.RoundToInt(multiplier * 100f) + "%)";
-                row.Trend.text = trend > 0.005f ? "↑" : trend < -0.005f ? "↓" : "→";
-                row.Trend.color = trend > 0.005f
-                    ? GoodColor
-                    : trend < -0.005f
-                        ? BadColor
-                        : MutedColor;
+                SetPointPrice(
+                    row.FarmPrice,
+                    farmPrice,
+                    farm != null ? Mathf.RoundToInt(
+                        farm.PriceMultiplier * farm.GetVolumeFactor(row.Crop.Id) * 100f) : 0,
+                    farmBest);
+                SetPointPrice(
+                    row.ElevatorPrice,
+                    elevatorPrice,
+                    elevator != null ? Mathf.RoundToInt(
+                        elevator.PriceMultiplier
+                        * elevator.GetVolumeFactor(row.Crop.Id) * 100f) : 0,
+                    elevatorBest);
+                SetPointPrice(
+                    row.MillPrice,
+                    millPrice,
+                    mill != null ? Mathf.RoundToInt(
+                        mill.PriceMultiplier * mill.GetVolumeFactor(row.Crop.Id) * 100f) : 0,
+                    millBest);
+
+                bool rising = trend > 0.005f;
+                bool falling = trend < -0.005f;
+                if (row.TrendIcon != null)
+                {
+                    row.TrendIcon.gameObject.SetActive(rising || falling);
+                    if (rising || falling)
+                    {
+                        row.TrendIcon.sprite = FarmIcons.Get(
+                            rising ? FarmIcon.ArrowUp : FarmIcon.ArrowDown);
+                    }
+                }
+
+                row.Trend.gameObject.SetActive(!rising && !falling);
+                row.Trend.text = "→";
+                row.Trend.color = MutedColor;
 
                 IReadOnlyList<float> history = market.GetHistory(row.Crop.Id);
                 var builder = new StringBuilder();
@@ -1053,16 +1241,443 @@ namespace Farm3D.UI
                 row.Forecast.color = forecast >= multiplier ? GoodColor : BadColor;
             }
 
-            if (_marketSummary != null && context.SellPoint != null)
+            if (_marketSummary != null)
             {
                 string online = context.Online != null
                     ? " · Онлайн: " + context.Online.StatusText
                     : string.Empty;
-                _marketSummary.text = "Точка продажи: ×"
-                                      + Format.Decimal(context.SellPoint.PriceMultiplier, 2)
-                                      + " · груз игрока: "
-                                      + Format.Liters(context.Cargo != null ? context.Cargo.TotalLiters : 0f)
+                float soldToday = 0f;
+                if (context.SellPoints != null)
+                {
+                    for (int i = 0; i < context.SellPoints.Count; i++)
+                    {
+                        if (context.SellPoints[i] != null)
+                        {
+                            soldToday += context.SellPoints[i].TotalSoldToday;
+                        }
+                    }
+                }
+
+                _marketSummary.text = "Груз игрока: "
+                                      + Format.Liters(context.Cargo != null
+                                          ? context.Cargo.TotalLiters
+                                          : 0f)
+                                      + " · продано сегодня: " + Format.Liters(soldToday)
                                       + online;
+            }
+
+            if (_marketPoints != null)
+            {
+                var builder = new StringBuilder("Точки (пшеница): ");
+                if (context.SellPoints != null)
+                {
+                    for (int i = 0; i < context.SellPoints.Count; i++)
+                    {
+                        SellPoint point = context.SellPoints[i];
+                        if (point == null)
+                        {
+                            continue;
+                        }
+
+                        if (i > 0)
+                        {
+                            builder.Append(" · ");
+                        }
+
+                        builder.Append(point.DisplayName);
+                        builder.Append(' ');
+                        builder.Append(Format.Number(Mathf.RoundToInt(
+                            point.GetPricePer1000L("wheat"))));
+                    }
+                }
+
+                _marketPoints.text = builder.ToString();
+            }
+        }
+
+        private static void SetPointPrice(
+            TextMeshProUGUI text,
+            float pricePer1000,
+            int multiplierPercent,
+            bool best)
+        {
+            if (text == null)
+            {
+                return;
+            }
+
+            text.text = Format.Number(Mathf.RoundToInt(pricePer1000))
+                        + "\n<size=11>×" + multiplierPercent + "%</size>";
+            text.color = best ? GoodColor : TextColor;
+        }
+
+        private void BuildWarehousePage()
+        {
+            _warehousePage = CreatePage("Warehouse Page", GamePanel.Warehouse);
+
+            _warehouseSummary = CreateText(
+                _warehousePage,
+                "Summary",
+                string.Empty,
+                15f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, 0f),
+                new Vector2(900f, 44f));
+
+            _warehouseDepositAll = CreateButton(
+                _warehousePage,
+                "Deposit All",
+                "Сдать всё",
+                new Vector2(966f, -8f),
+                new Vector2(178f, 38f),
+                DepositAllToStorage,
+                FarmIcon.Silo);
+            _warehouseFillCargo = CreateButton(
+                _warehousePage,
+                "Fill Cargo",
+                "Забрать всё",
+                new Vector2(1154f, -8f),
+                new Vector2(178f, 38f),
+                FillCargoFromStorage,
+                FarmIcon.Trailer);
+
+            CreateText(
+                _warehousePage,
+                "Header Name",
+                "КУЛЬТУРА",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(16f, -48f),
+                new Vector2(250f, 20f));
+            CreateText(
+                _warehousePage,
+                "Header Stored",
+                "НА СКЛАДЕ",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(300f, -48f),
+                new Vector2(190f, 20f));
+            CreateText(
+                _warehousePage,
+                "Header Cargo",
+                "В ПРИЦЕПЕ / ГРУЗЕ",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(510f, -48f),
+                new Vector2(250f, 20f));
+            CreateText(
+                _warehousePage,
+                "Header Actions",
+                "ПЕРЕГРУЗКА",
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(800f, -48f),
+                new Vector2(250f, 20f));
+
+            CropDatabase crops = CropDatabase.Load();
+            if (crops != null && crops.Crops != null)
+            {
+                for (int i = 0; i < crops.Crops.Length; i++)
+                {
+                    CropDefinition crop = crops.Crops[i];
+                    if (crop == null)
+                    {
+                        continue;
+                    }
+
+                    RectTransform row = CreatePanel(
+                        _warehousePage,
+                        "Warehouse Row " + crop.Id,
+                        new Vector2(0f, 1f),
+                        new Vector2(0f, 1f),
+                        new Vector2(0f, 1f),
+                        new Vector2(0f, -72f - i * 86f),
+                        new Vector2(1320f, 78f),
+                        i % 2 == 0 ? RowColor : RowAltColor);
+
+                    CreateIcon(
+                        row,
+                        "Crop Icon",
+                        CropIcon(crop.Id),
+                        new Vector2(16f, -12f),
+                        24f,
+                        new Vector2(0f, 1f));
+
+                    CreateText(
+                        row,
+                        "Name",
+                        crop.DisplayName,
+                        19f,
+                        TextColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(46f, -8f),
+                        new Vector2(240f, 26f));
+                    CreateText(
+                        row,
+                        "Yield",
+                        Format.Number(Mathf.RoundToInt(crop.YieldLPerHa)) + " л/га",
+                        12f,
+                        MutedColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(46f, -38f),
+                        new Vector2(240f, 18f));
+
+                    TextMeshProUGUI stored = CreateText(
+                        row,
+                        "Stored",
+                        "0 л",
+                        20f,
+                        AccentColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(300f, -14f),
+                        new Vector2(190f, 28f));
+                    TextMeshProUGUI cargo = CreateText(
+                        row,
+                        "Cargo",
+                        "0 л",
+                        18f,
+                        TextColor,
+                        TextAlignmentOptions.TopLeft,
+                        new Vector2(510f, -14f),
+                        new Vector2(250f, 28f));
+
+                    var warehouseRow = new WarehouseRow
+                    {
+                        Crop = crop,
+                        Stored = stored,
+                        Cargo = cargo
+                    };
+
+                    warehouseRow.Deposit = CreateButton(
+                        row,
+                        "Deposit",
+                        "Сдать",
+                        new Vector2(800f, -20f),
+                        new Vector2(130f, 38f),
+                        () => DepositCrop(warehouseRow));
+                    warehouseRow.Withdraw = CreateButton(
+                        row,
+                        "Withdraw",
+                        "Выдать",
+                        new Vector2(950f, -20f),
+                        new Vector2(130f, 38f),
+                        () => WithdrawCrop(warehouseRow));
+
+                    _warehouseRows.Add(warehouseRow);
+                }
+            }
+
+            _warehouseStatus = CreateText(
+                _warehousePage,
+                "Status",
+                string.Empty,
+                14f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -520f),
+                new Vector2(1320f, 54f));
+        }
+
+        private void RefreshWarehouse()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.Storage == null || _warehouseSummary == null)
+            {
+                return;
+            }
+
+            GrainStorage storage = context.Storage;
+            StoragePoint point = context.StoragePoint;
+            bool driving = context.Vehicles != null && context.Vehicles.IsDriving;
+            bool near = point != null && point.PlayerInRange && !driving;
+
+            string holdLabel = "нет груза";
+            CargoHold hold = point != null ? point.GetTransferCargo(out holdLabel) : null;
+            float cargoTotal = hold != null ? hold.TotalLiters : 0f;
+            float nearby = point != null ? point.NearbyTrailerLiters() : cargoTotal;
+
+            _warehouseSummary.text = "Силос: <b>" + Format.Liters(storage.TotalLiters)
+                                     + " / " + Format.Liters(storage.CapacityL)
+                                     + "</b> · свободно "
+                                     + Format.Liters(storage.FreeLiters)
+                                     + "\nЗерно: " + storage.Describe(context.Crops, 3)
+                                     + " · рядом: " + holdLabel
+                                     + " (" + Format.Liters(nearby) + ")";
+
+            if (Time.unscaledTime > _warehouseMessageUntil)
+            {
+                _warehouseMessage = string.Empty;
+            }
+
+            string status;
+            if (!near)
+            {
+                status = driving
+                    ? "Остановитесь у силоса и выйдите из техники, чтобы перегружать зерно."
+                    : "Подойдите к синему силосу у фермы и нажмите F. Клавиша I открывает склад из любого места, но перегрузка доступна только рядом.";
+            }
+            else
+            {
+                status = "Перегрузка у силоса: выберите культуру или используйте «Сдать всё» / «Забрать всё». Кнопка F у силоса тоже открывает эту страницу.";
+            }
+
+            if (!string.IsNullOrEmpty(_warehouseMessage))
+            {
+                status = _warehouseMessage + "\n" + status;
+            }
+
+            _warehouseStatus.text = status;
+
+            bool canDeposit = near && storage.FreeLiters > 0.5f && nearby > 0.5f;
+            bool canWithdraw = near
+                               && storage.TotalLiters > 0.5f
+                               && hold != null
+                               && hold.FreeLiters > 0.5f;
+            if (_warehouseDepositAll != null)
+            {
+                _warehouseDepositAll.interactable = canDeposit;
+            }
+
+            if (_warehouseFillCargo != null)
+            {
+                _warehouseFillCargo.interactable = canWithdraw;
+            }
+
+            for (int i = 0; i < _warehouseRows.Count; i++)
+            {
+                WarehouseRow row = _warehouseRows[i];
+                if (row.Crop == null)
+                {
+                    continue;
+                }
+
+                float stored = storage.GetLiters(row.Crop.Id);
+                float inCargo = hold != null ? hold.GetLiters(row.Crop.Id) : 0f;
+
+                row.Stored.text = Format.Liters(stored);
+                row.Stored.color = stored > 0.5f ? AccentColor : MutedColor;
+                row.Cargo.text = Format.Liters(inCargo);
+                row.Cargo.color = inCargo > 0.5f ? TextColor : MutedColor;
+
+                if (row.Deposit != null)
+                {
+                    row.Deposit.interactable = near
+                                               && inCargo > 0.5f
+                                               && storage.FreeLiters > 0.5f;
+                }
+
+                if (row.Withdraw != null)
+                {
+                    row.Withdraw.interactable = near
+                                                && stored > 0.5f
+                                                && hold != null
+                                                && hold.FreeLiters > 0.5f;
+                }
+            }
+        }
+
+        private void DepositAllToStorage()
+        {
+            GameContext context = Game.Context;
+            StoragePoint point = context != null ? context.StoragePoint : null;
+            if (context == null
+                || context.Storage == null
+                || point == null
+                || !point.PlayerInRange
+                || (context.Vehicles != null && context.Vehicles.IsDriving))
+            {
+                SetWarehouseMessage("Подойдите к силосу пешком, чтобы перегрузить зерно.");
+                return;
+            }
+
+            float moved = point.DepositAllNearby(context.Storage);
+            SetWarehouseMessage(moved > 0.5f
+                ? "На склад принято: " + Format.Liters(moved) + "."
+                : "Рядом нет зерна для приёма.");
+            RefreshWarehouse();
+        }
+
+        private void DepositCrop(WarehouseRow row)
+        {
+            GameContext context = Game.Context;
+            StoragePoint point = context != null ? context.StoragePoint : null;
+            CargoHold hold = point != null ? point.GetTransferCargo(out _) : null;
+            if (context == null
+                || context.Storage == null
+                || point == null
+                || hold == null
+                || !point.PlayerInRange
+                || (context.Vehicles != null && context.Vehicles.IsDriving))
+            {
+                SetWarehouseMessage("Подойдите к силосу пешком, чтобы перегрузить зерно.");
+                return;
+            }
+
+            float moved = context.Storage.DepositCrop(hold, row.Crop.Id);
+            SetWarehouseMessage(moved > 0.5f
+                ? row.Crop.DisplayName + ": на склад " + Format.Liters(moved) + "."
+                : "В ближайшем грузе нет " + row.Crop.DisplayName.ToLowerInvariant() + ".");
+            RefreshWarehouse();
+        }
+
+        private void WithdrawCrop(WarehouseRow row)
+        {
+            GameContext context = Game.Context;
+            StoragePoint point = context != null ? context.StoragePoint : null;
+            CargoHold hold = point != null ? point.GetTransferCargo(out _) : null;
+            if (context == null
+                || context.Storage == null
+                || point == null
+                || hold == null
+                || !point.PlayerInRange
+                || (context.Vehicles != null && context.Vehicles.IsDriving))
+            {
+                SetWarehouseMessage("Подойдите к силосу пешком, чтобы перегрузить зерно.");
+                return;
+            }
+
+            float moved = context.Storage.WithdrawTo(row.Crop.Id, hold);
+            SetWarehouseMessage(moved > 0.5f
+                ? row.Crop.DisplayName + ": выдано " + Format.Liters(moved) + "."
+                : "Нет места в ближайшем грузе или на складе пусто.");
+            RefreshWarehouse();
+        }
+
+        private void FillCargoFromStorage()
+        {
+            GameContext context = Game.Context;
+            StoragePoint point = context != null ? context.StoragePoint : null;
+            CargoHold hold = point != null ? point.GetTransferCargo(out _) : null;
+            if (context == null
+                || context.Storage == null
+                || point == null
+                || hold == null
+                || !point.PlayerInRange
+                || (context.Vehicles != null && context.Vehicles.IsDriving))
+            {
+                SetWarehouseMessage("Подойдите к силосу пешком, чтобы перегрузить зерно.");
+                return;
+            }
+
+            float moved = context.Storage.WithdrawFill(hold);
+            SetWarehouseMessage(moved > 0.5f
+                ? "Из силоса выдано: " + Format.Liters(moved) + "."
+                : "Прицеп или груз уже полон, либо склад пуст.");
+            RefreshWarehouse();
+        }
+
+        private void SetWarehouseMessage(string message)
+        {
+            _warehouseMessage = message;
+            _warehouseMessageUntil = Time.unscaledTime + 6f;
+            if (Game.Context != null && Game.Context.UI != null && Game.Context.UI.Hud != null)
+            {
+                Game.Context.UI.Hud.ShowToast(message);
             }
         }
 
@@ -2058,7 +2673,9 @@ namespace Farm3D.UI
             var builder = new StringBuilder();
             builder.AppendLine("<b><color=#E0A050>ПЕШКОМ</color></b>");
             builder.AppendLine("W A S D — ходьба, Shift — бег, Q/E — поворот камеры, C — вернуть камеру.");
-            builder.AppendLine("F — сесть в технику / выйти / продать урожай / открыть магазин.");
+            builder.AppendLine("F — сесть в технику / выйти / продать урожай / открыть магазин / открыть склад у силоса.");
+            builder.AppendLine("I — склад и силос: хранение урожая, перегрузка в прицеп и обратно.");
+            builder.AppendLine("Урожай можно продать на ферме, элеваторе или мельнице — цены и суточный спрос различаются.");
             builder.AppendLine("X — заправить и отремонтировать технику рядом. На СТО у фермы X открывает меню обслуживания.");
             builder.AppendLine("В жёлтой зоне СТО можно заправить или починить трактор и комбайн по отдельности либо всё сразу.");
             builder.AppendLine("1–4 — ручные инструменты, ЛКМ — работа по полю.");
@@ -2117,7 +2734,10 @@ namespace Farm3D.UI
                 + "<color=#478443>●</color> прицеп\n"
                 + "<color=#3D8FA6>■</color> магазин\n"
                 + "<color=#F59E2E>■</color> СТО (заправка и ремонт)\n"
-                + "<color=#C9792F>■</color> точка продажи\n\n"
+                + "<color=#E0C24A>■</color> ферма · продажа\n"
+                + "<color=#6BB8DB>■</color> элеватор · продажа\n"
+                + "<color=#B88CDB>■</color> мельница · продажа\n"
+                + "<color=#E6E0BD>■</color> склад · силос\n\n"
                 + "Цвет поля показывает преобладающее состояние: стерня, вспашка или посевы.",
                 16f,
                 TextColor,
@@ -2178,9 +2798,31 @@ namespace Farm3D.UI
                 new Color(0.36f, 0.27f, 0.17f, 0.9f),
                 string.Empty);
 
-            if (context.SellPoint != null)
+            if (context.SellPoints != null)
             {
-                CreateMapMarker(context.SellPoint.transform.position, new Color(0.88f, 0.76f, 0.29f), 14f);
+                for (int i = 0; i < context.SellPoints.Count; i++)
+                {
+                    SellPoint point = context.SellPoints[i];
+                    if (point == null)
+                    {
+                        continue;
+                    }
+
+                    Color color = point.Id == "mill"
+                        ? new Color(0.72f, 0.55f, 0.86f)
+                        : point.Id == "elevator"
+                            ? new Color(0.42f, 0.72f, 0.86f)
+                            : new Color(0.88f, 0.76f, 0.29f);
+                    CreateMapMarker(point.transform.position, color, 14f);
+                }
+            }
+
+            if (context.StoragePoint != null)
+            {
+                CreateMapMarker(
+                    context.StoragePoint.transform.position,
+                    new Color(0.90f, 0.88f, 0.74f),
+                    12f);
             }
 
             if (context.ShopPoint != null)
@@ -2625,6 +3267,10 @@ namespace Farm3D.UI
             {
                 Show(GamePanel.Market);
             }
+            else if (Input.GetKeyDown(KeyCode.I))
+            {
+                Show(GamePanel.Warehouse);
+            }
             else if (Input.GetKeyDown(KeyCode.O))
             {
                 Show(GamePanel.Finance);
@@ -2676,6 +3322,11 @@ namespace Farm3D.UI
         public void OpenFinance()
         {
             Show(GamePanel.Finance);
+        }
+
+        public void OpenWarehouse()
+        {
+            Show(GamePanel.Warehouse);
         }
 
         public void OpenCalendar()
@@ -2823,6 +3474,10 @@ namespace Farm3D.UI
 
                 case GamePanel.Market:
                     RefreshMarket();
+                    break;
+
+                case GamePanel.Warehouse:
+                    RefreshWarehouse();
                     break;
 
                 case GamePanel.Finance:
@@ -2973,13 +3628,39 @@ namespace Farm3D.UI
             return tmp;
         }
 
+        private static Image CreateIcon(
+            Transform parent,
+            string name,
+            FarmIcon icon,
+            Vector2 position,
+            float size,
+            Vector2 anchor)
+        {
+            Image image = UITheme.CreateImage(
+                parent,
+                name,
+                anchor,
+                anchor,
+                anchor,
+                position,
+                new Vector2(size, size),
+                Color.white,
+                false,
+                false);
+            image.sprite = FarmIcons.Get(icon);
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
+        }
+
         private static Button CreateButton(
             Transform parent,
             string name,
             string label,
             Vector2 anchoredPosition,
             Vector2 size,
-            Action onClick)
+            Action onClick,
+            FarmIcon? icon = null)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
             var rect = go.GetComponent<RectTransform>();
@@ -3019,6 +3700,19 @@ namespace Farm3D.UI
                 UITheme.Cream,
                 TextAlignmentOptions.Center);
             text.raycastTarget = false;
+
+            if (icon.HasValue)
+            {
+                CreateIcon(
+                    rect,
+                    "Icon",
+                    icon.Value,
+                    new Vector2(10f, 0f),
+                    18f,
+                    new Vector2(0f, 0.5f));
+                text.rectTransform.offsetMin = new Vector2(28f, 4f);
+            }
+
             return button;
         }
     }

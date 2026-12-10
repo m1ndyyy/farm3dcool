@@ -36,6 +36,9 @@ namespace Farm3D.Core
 
             var renderer = ground.GetComponent<Renderer>();
             renderer.sharedMaterial = CreateGroundMaterial();
+            // A flat ground never needs to cast shadows onto itself, and the
+            // huge plane would otherwise stripe under the headlight shadow map.
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
 
             var collider = ground.GetComponent<Collider>();
             if (collider != null)
@@ -78,7 +81,11 @@ namespace Farm3D.Core
             road.transform.SetParent(world, false);
             road.transform.localPosition = new Vector3(0f, 0.01f, 25f);
             road.transform.localScale = new Vector3(300f, 0.02f, 6f);
-            road.GetComponent<Renderer>().sharedMaterial = Palette.Dirt;
+            Renderer roadRenderer = road.GetComponent<Renderer>();
+            roadRenderer.sharedMaterial = Palette.Dirt;
+            // The road is one huge flat cube; letting it cast shadows creates
+            // long acne stripes in the spot-light shadow map at night.
+            roadRenderer.shadowCastingMode = ShadowCastingMode.Off;
             RuntimeUtility.Destroy(road.GetComponent<Collider>());
 
             var driveway = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -86,7 +93,9 @@ namespace Farm3D.Core
             driveway.transform.SetParent(world, false);
             driveway.transform.localPosition = new Vector3(0f, 0.01f, -30f);
             driveway.transform.localScale = new Vector3(6f, 0.02f, 110f);
-            driveway.GetComponent<Renderer>().sharedMaterial = Palette.Dirt;
+            Renderer drivewayRenderer = driveway.GetComponent<Renderer>();
+            drivewayRenderer.sharedMaterial = Palette.Dirt;
+            drivewayRenderer.shadowCastingMode = ShadowCastingMode.Off;
             RuntimeUtility.Destroy(driveway.GetComponent<Collider>());
         }
 
@@ -97,7 +106,9 @@ namespace Farm3D.Core
             yard.transform.SetParent(world, false);
             yard.transform.localPosition = new Vector3(0f, 0.02f, -85f);
             yard.transform.localScale = new Vector3(16f, 0.01f, 16f);
-            yard.GetComponent<Renderer>().sharedMaterial = Palette.Dirt;
+            Renderer yardRenderer = yard.GetComponent<Renderer>();
+            yardRenderer.sharedMaterial = Palette.Dirt;
+            yardRenderer.shadowCastingMode = ShadowCastingMode.Off;
             RuntimeUtility.Destroy(yard.GetComponent<Collider>());
         }
 

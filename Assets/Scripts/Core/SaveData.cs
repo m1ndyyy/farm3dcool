@@ -23,6 +23,8 @@ namespace Farm3D.Core
         public LoanSaveData Loan;
         public FinanceSaveData Finance;
         public CargoSaveData PlayerCargo;
+        public StorageSaveData Storage;
+        public SalesSaveData Sales;
         public VehiclesSaveData Vehicles;
         public PlayerSaveData Player;
         public CameraSaveData Camera;
@@ -62,6 +64,25 @@ namespace Farm3D.Core
     public sealed class CargoSaveData
     {
         public List<CargoEntry> Entries = new List<CargoEntry>();
+    }
+
+    [Serializable]
+    public sealed class StorageSaveData
+    {
+        public List<CargoEntry> Entries = new List<CargoEntry>();
+    }
+
+    [Serializable]
+    public sealed class SalesPointSaveData
+    {
+        public string Id;
+        public List<CargoEntry> SoldToday = new List<CargoEntry>();
+    }
+
+    [Serializable]
+    public sealed class SalesSaveData
+    {
+        public List<SalesPointSaveData> Points = new List<SalesPointSaveData>();
     }
 
     [Serializable]

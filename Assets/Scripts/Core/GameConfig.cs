@@ -12,6 +12,7 @@ namespace Farm3D.Core
     {
         public int StartingMoney = 25000;
         public int StorageCapacityL = 50000;
+        public int SiloCapacityL = 200000;
         public int LandPricePerHectare = 60000;
         public int LoanLimit = 100000;
         public float LoanDailyInterestRate = 0.005f;
@@ -58,6 +59,7 @@ namespace Farm3D.Core
         {
             StartingMoney = Mathf.Max(0, StartingMoney);
             StorageCapacityL = Mathf.Max(1000, StorageCapacityL);
+            SiloCapacityL = Mathf.Clamp(SiloCapacityL, 10000, 2000000);
             LandPricePerHectare = Mathf.Clamp(LandPricePerHectare, 0, 1000000);
             LoanLimit = Mathf.Clamp(LoanLimit, 0, 10000000);
             LoanDailyInterestRate = Mathf.Clamp(LoanDailyInterestRate, 0f, 0.2f);

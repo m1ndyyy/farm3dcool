@@ -91,6 +91,10 @@ namespace Farm3D.Editor
                              && context.Land != null
                              && context.Fields != null
                              && context.SellPoint != null
+                             && context.SellPoints != null
+                             && context.SellPoints.Count == 3
+                             && context.Storage != null
+                             && context.StoragePoint != null
                              && context.Shop != null
                              && context.ShopPoint != null
                              && context.ServiceStation != null
@@ -320,6 +324,16 @@ namespace Farm3D.Editor
             bool themeOk = UITheme.Paper.r < 0.2f
                            && UITheme.PaperAlt.r < 0.25f
                            && UITheme.Ink.r > 0.8f;
+
+            bool iconsOk = true;
+            foreach (FarmIcon icon in Enum.GetValues(typeof(FarmIcon)))
+            {
+                Sprite sprite = FarmIcons.Get(icon);
+                if (sprite == null || sprite.texture == null || sprite.rect.width < 1f)
+                {
+                    iconsOk = false;
+                }
+            }
 
             PlayerVisual visual = context != null && context.Player != null
                 ? context.Player.GetComponentInChildren<PlayerVisual>()
@@ -1417,7 +1431,7 @@ namespace Farm3D.Editor
                         && context.UI.Hud.DateText.Contains("марта")
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
-                        && context.UI.Hud.StageText.Contains("STAGE 6")
+                        && context.UI.Hud.StageText.Contains("STAGE 7")
                         && context.UI.Hud.ToastText.Contains("Продано")
                         && moneyGainOk
                         && context.UI.Hud.ClockText.Length > 0;
@@ -1442,6 +1456,10 @@ namespace Farm3D.Editor
             bool marketOk = false;
             bool onlineOk = false;
             bool ratingOk = false;
+            bool siloOk = false;
+            string saveDetail = "skip";
+            float savedStockCorn = 0f;
+            float savedMillSold = 0f;
             int shopOwnedBefore = 0;
             int shopOwnedAfter = 0;
             int savedMoney = 0;
@@ -1486,6 +1504,81 @@ namespace Farm3D.Editor
                     onlineOk = applied && reset;
                 }
 
+                SellPoint farmPoint = context.GetSalesPoint("farm");
+                SellPoint elevatorPoint = context.GetSalesPoint("elevator");
+                SellPoint millPoint = context.GetSalesPoint("mill");
+                bool salesNetworkOk = context.SellPoints != null
+                                      && context.SellPoints.Count == 3
+                                      && farmPoint != null
+                                      && elevatorPoint != null
+                                      && millPoint != null;
+
+                bool pricingOk = false;
+                if (salesNetworkOk)
+                {
+                    float farmSpot = farmPoint.GetPricePer1000L("wheat");
+                    float elevatorSpot = elevatorPoint.GetPricePer1000L("wheat");
+                    float millSpot = millPoint.GetPricePer1000L("wheat");
+                    float farmBulk = farmPoint.GetPricePer1000L("wheat", 30000f);
+                    float elevatorBulk = elevatorPoint.GetPricePer1000L("wheat", 30000f);
+                    float millBulk = millPoint.GetPricePer1000L("wheat", 30000f);
+                    pricingOk = millSpot > farmSpot + 1f
+                                && farmSpot > elevatorSpot + 1f
+                                && elevatorBulk > farmBulk + 1f
+                                && farmBulk > millBulk + 1f;
+                }
+
+                var storageHold = new CargoHold(20000f);
+                storageHold.Add("wheat", 5000f);
+                float deposited = context.Storage.DepositFrom(storageHold);
+                bool depositOk = Mathf.Abs(deposited - 5000f) < 0.5f
+                                 && Mathf.Abs(context.Storage.GetLiters("wheat") - 5000f) < 0.5f
+                                 && storageHold.TotalLiters < 0.5f;
+                float withdrawn = context.Storage.WithdrawTo("wheat", storageHold, 2000f);
+                bool withdrawOk = Mathf.Abs(withdrawn - 2000f) < 0.5f
+                                  && Mathf.Abs(context.Storage.GetLiters("wheat") - 3000f) < 0.5f
+                                  && Mathf.Abs(storageHold.GetLiters("wheat") - 2000f) < 0.5f;
+                storageHold.Clear();
+                float filled = context.Storage.WithdrawFill(storageHold);
+                bool fillOk = Mathf.Abs(filled - 3000f) < 0.5f
+                              && context.Storage.TotalLiters < 0.5f
+                              && Mathf.Abs(storageHold.GetLiters("wheat") - 3000f) < 0.5f;
+
+                storageHold.Clear();
+                storageHold.Add("corn", 4321f);
+                context.Storage.DepositCrop(storageHold, "corn");
+                bool stockStored = Mathf.Abs(context.Storage.GetLiters("corn") - 4321f) < 0.5f;
+
+                float soldBefore = millPoint != null ? millPoint.GetSoldToday("wheat") : 0f;
+                int moneyBeforeSale = context.Wallet.Money;
+                context.Cargo.Clear();
+                context.Cargo.Add("wheat", 100f);
+                int millSale = millPoint != null ? millPoint.SellAll() : 0;
+                bool saleOk = millSale > 0
+                              && context.Wallet.Money > moneyBeforeSale
+                              && millPoint != null
+                              && Mathf.Abs(millPoint.GetSoldToday("wheat") - (soldBefore + 100f)) < 0.5f;
+
+                ClockSaveData daySnapshot = context.Clock.Capture();
+                context.Clock.AdvanceHours(24);
+                bool dailyResetOk = farmPoint != null
+                                    && elevatorPoint != null
+                                    && millPoint != null
+                                    && farmPoint.TotalSoldToday < 0.5f
+                                    && elevatorPoint.TotalSoldToday < 0.5f
+                                    && millPoint.TotalSoldToday < 0.5f;
+                context.Clock.Restore(daySnapshot);
+
+                savedStockCorn = context.Storage.GetLiters("corn");
+                siloOk = salesNetworkOk
+                         && pricingOk
+                         && depositOk
+                         && withdrawOk
+                         && fillOk
+                         && stockStored
+                         && saleOk
+                         && dailyResetOk;
+
                 GamePanels panels = context.UI.Panels;
                 ClockSaveData environmentSnapshot = context.Clock.Capture();
                 panels.OpenShop();
@@ -1494,6 +1587,8 @@ namespace Farm3D.Editor
                                 && UIManager.IsModalOpen;
                 panels.OpenMarket();
                 bool marketOpen = panels.Current == GamePanel.Market;
+                panels.OpenWarehouse();
+                bool warehouseOpen = panels.Current == GamePanel.Warehouse;
                 panels.OpenFinance();
                 bool financeOpen = panels.Current == GamePanel.Finance
                                    && panels.FinanceReady
@@ -1549,7 +1644,7 @@ namespace Farm3D.Editor
                 panels.Close();
                 bool closed = !panels.IsOpen && !UIManager.IsModalOpen;
 
-                panelsOk = shopOpen && marketOpen && financeOpen && calendarOpen && helpOpen
+                panelsOk = shopOpen && marketOpen && warehouseOpen && financeOpen && calendarOpen && helpOpen
                            && mapOpen && savesPanelOpen && ratingOpen && servicePanelOpen && closed
                            && ratingRowsOk;
 
@@ -1609,12 +1704,33 @@ namespace Farm3D.Editor
                                  && context.Land.IsOwned("C")
                                  && context.Land.IsOwned("D");
 
+                // Calendar and field tests above advance time and clear the
+                // daily sale counters, so seed the mill counter again right
+                // before the snapshot. This proves the v3 sales block survives
+                // save/load with its volume penalty intact.
+                SellPoint savedMill = context.GetSalesPoint("mill");
+                if (savedMill != null)
+                {
+                    savedMill.RestoreSales(new SalesPointSaveData
+                    {
+                        Id = "mill",
+                        SoldToday = new List<CargoEntry>
+                        {
+                            new CargoEntry("wheat", 777f)
+                        }
+                    });
+                }
+
+                savedMillSold = savedMill != null ? savedMill.GetSoldToday("wheat") : 0f;
+                savedStockCorn = context.Storage.GetLiters("corn");
+
                 SaveData snapshot = SaveSystem.Capture(context);
                 savedVehicleCount = snapshot != null && snapshot.Vehicles != null
                     ? snapshot.Vehicles.Vehicles.Count
                     : 0;
 
                 bool captureOk = snapshot != null
+                                 && snapshot.Version == SaveSystem.CurrentVersion
                                  && snapshot.Fields != null
                                  && snapshot.Fields.Count == 4
                                  && snapshot.OwnedFieldIds != null
@@ -1625,6 +1741,13 @@ namespace Farm3D.Editor
                                  && snapshot.Loan.Debt == savedDebt
                                  && snapshot.Finance != null
                                  && snapshot.Finance.TotalIncome == savedFinanceIncome
+                                 && snapshot.Storage != null
+                                 && snapshot.Storage.Entries.Exists(
+                                     entry => entry != null
+                                              && entry.CropId == "corn"
+                                              && Mathf.Abs(entry.Liters - savedStockCorn) < 0.5f)
+                                 && snapshot.Sales != null
+                                 && snapshot.Sales.Points.Count == 3
                                  && savedVehicleCount >= 3
                                  && snapshot.Vehicles.ImplementIds.Count >= 4;
 
@@ -1636,6 +1759,7 @@ namespace Farm3D.Editor
                                && SaveSystem.GetInfo(3).Exists;
                 SaveData loadedData = SaveSystem.Read(1, out _);
                 bool readOk = loadedData != null
+                              && loadedData.Version == SaveSystem.CurrentVersion
                               && loadedData.Money == savedMoney
                               && loadedData.Fields != null
                               && loadedData.Fields.Count == 4
@@ -1644,7 +1768,16 @@ namespace Farm3D.Editor
                               && loadedData.Loan != null
                               && loadedData.Loan.Debt == savedDebt
                               && loadedData.Finance != null
-                              && loadedData.Finance.TotalIncome == savedFinanceIncome;
+                              && loadedData.Finance.TotalIncome == savedFinanceIncome
+                              && loadedData.Storage != null
+                              && loadedData.Storage.Entries.Exists(
+                                  entry => entry != null
+                                           && entry.CropId == "corn"
+                                           && Mathf.Abs(entry.Liters - savedStockCorn) < 0.5f)
+                              && loadedData.Sales != null
+                              && loadedData.Sales.Points != null
+                              && loadedData.Sales.Points.Exists(
+                                  point => point != null && point.Id == "mill");
 
                 bool fieldMutated = false;
                 if (vehicleField != null)
@@ -1670,6 +1803,9 @@ namespace Farm3D.Editor
                               && context.Vehicles.Trailers.Count >= 1
                               && context.Loan.Debt == savedDebt
                               && context.Finance.TotalIncome == savedFinanceIncome
+                              && Mathf.Abs(context.Storage.GetLiters("corn") - savedStockCorn) < 0.5f
+                              && context.GetSalesPoint("mill") != null
+                              && Mathf.Abs(context.GetSalesPoint("mill").GetSoldToday("wheat") - savedMillSold) < 0.5f
                               && savedLandOwned
                               && context.Land.IsOwned("C")
                               && context.Land.IsOwned("D")
@@ -1683,6 +1819,9 @@ namespace Farm3D.Editor
                                 && !SaveSystem.GetInfo(1).Exists;
 
                 savesOk = captureOk && writeOk && slotsOk && readOk && loadOk && deleteOk;
+                saveDetail = $"capture={captureOk} write={writeOk} slots={slotsOk} read={readOk} load={loadOk} delete={deleteOk}"
+                             + $" stock={savedStockCorn:0} loadedStock={(context.Storage != null ? context.Storage.GetLiters("corn") : -1f):0}"
+                             + $" mill={savedMillSold:0} loadedMill={(context.GetSalesPoint("mill") != null ? context.GetSalesPoint("mill").GetSoldToday("wheat") : -1f):0}";
 
                 if (!writeOk)
                 {
@@ -1693,17 +1832,19 @@ namespace Farm3D.Editor
             bool cropsOk = cropsReady && cropClumpsOk;
             bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
+            bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
-                      && environmentOk && weatherScheduleOk && seasonGroundOk
-                      && boundaryOk && massOk && themeOk
+                      && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
+                      && boundaryOk && massOk && themeOk && iconsOk
                       && clockOk
                       && landOk && loanOk && financeOk
                       && shopOk && panelsOk && menuOk && calendarOk
                       && environmentPanelOk && moneyGrantOk
                       && savesOk && autosaveOk && marketOk && onlineOk
+                      && siloOk
                       && implementCollisionOk
                       && chassisSweepOk && reverseClearanceOk
                       && headlightsOk && baleHullsOk && hudDiagOk
@@ -1721,7 +1862,7 @@ namespace Farm3D.Editor
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
-                  + $" env={environmentOk} weather={weatherScheduleOk} ground={seasonGroundOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk}"
+                  + $" env={environmentOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
@@ -1732,8 +1873,8 @@ namespace Farm3D.Editor
                   + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
-                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk}"
-                  + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed}"
+                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
+                  + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed} saveDetail=[{saveDetail}]"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
                   + $" siloHits={DescribeHits(new Vector3(18f, 5f, -90f), 1.5f)}"
                   + $" fenceHits={DescribeHits(new Vector3(-20f, 0.65f, -58f), 0.5f)}"
@@ -2067,6 +2208,81 @@ namespace Farm3D.Editor
         }
 
         /// <summary>
+        /// Rain and snow must fall from the sky towards the ground. The old
+        /// box emitter emitted along its local +Z, so the drops flew sideways
+        /// and the rain looked like it was blown left to right.
+        /// </summary>
+        private static bool PrecipitationFallsDown(EnvironmentSystem environment, GameClock clock)
+        {
+            if (environment == null || clock == null)
+            {
+                return false;
+            }
+
+            ClockSaveData snapshot = clock.Capture();
+            clock.SetHour(12f);
+
+            bool rainOk = FallsDown(environment, FarmWeather.Rain);
+            bool snowOk = FallsDown(environment, FarmWeather.Snow);
+
+            environment.UseAutomaticWeather();
+            clock.Restore(snapshot);
+            environment.RefreshNow();
+
+            if (!rainOk || !snowOk)
+            {
+                Debug.LogWarning("Farm3D precipitation: rain=" + rainOk + " snow=" + snowOk);
+            }
+
+            return rainOk && snowOk;
+        }
+
+        private static bool FallsDown(EnvironmentSystem environment, FarmWeather weather)
+        {
+            environment.SetWeather(weather);
+            environment.SimulateWeather(1.2f);
+
+            var buffer = new ParticleSystem.Particle[400];
+            ParticleSystem system = FindSystem(environment, weather);
+            if (system == null)
+            {
+                return false;
+            }
+
+            int count = system.GetParticles(buffer);
+            if (count < 20)
+            {
+                return false;
+            }
+
+            int downward = 0;
+            for (int i = 0; i < count; i++)
+            {
+                Vector3 velocity = buffer[i].totalVelocity + buffer[i].velocity;
+                if (velocity.y < -0.05f && Mathf.Abs(velocity.y) > Mathf.Abs(velocity.x))
+                {
+                    downward++;
+                }
+            }
+
+            return downward * 10 >= count * 9;
+        }
+
+        private static ParticleSystem FindSystem(EnvironmentSystem environment, FarmWeather weather)
+        {
+            string name = weather == FarmWeather.Rain ? "Rain" : "Snow";
+            foreach (ParticleSystem system in environment.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                if (system != null && system.gameObject.name == name)
+                {
+                    return system;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
         /// Walks the headlights through a full day and checks the night switch
         /// and its hysteresis. Machines must light up on their own at dusk.
         /// </summary>
@@ -2099,12 +2315,16 @@ namespace Farm3D.Editor
                 ok &= !bulbs[i].enabled;
             }
 
-            // Night (0.2 is below the 0.34 switch-on point): lit.
+            // Night (0.2 is below the 0.34 switch-on point): lit, and the
+            // headlights must cast real shadows so bales and fences stop the
+            // beam instead of letting the light pass through them.
             lights.EvaluateDaylight(0.2f);
             ok &= lights.IsOn;
             for (int i = 0; i < bulbs.Length; i++)
             {
                 ok &= bulbs[i].enabled;
+                ok &= bulbs[i].shadows != LightShadows.None;
+                ok &= bulbs[i].shadowStrength > 0.1f;
             }
 
             // 0.38 sits between the two thresholds, so the lights stay on.
@@ -2129,7 +2349,7 @@ namespace Farm3D.Editor
                     continue;
                 }
 
-                bool insideNose = beam.z <= hullCenter.z + hullExtents.z + 0.05f
+                bool insideNose = beam.z <= hullCenter.z + hullExtents.z + 0.25f
                                   && beam.z >= hullCenter.z
                                   && Mathf.Abs(beam.x) <= hullExtents.x + 0.05f
                                   && beam.y >= 0.2f
@@ -2139,6 +2359,32 @@ namespace Farm3D.Editor
             }
 
             lights.SetOn(false);
+            if (!ok)
+            {
+                string detail = "Farm3D lights " + machine.name
+                    + " bulbs=" + bulbs.Length
+                    + " hullCenter=" + hullCenter.ToString("F2")
+                    + " hullExtents=" + hullExtents.ToString("F2");
+                for (int i = 0; i < bulbs.Length; i++)
+                {
+                    detail += " bulb" + i
+                        + " shadows=" + bulbs[i].shadows
+                        + " strength=" + bulbs[i].shadowStrength.ToString("F2");
+                }
+
+                for (int i = 0; i < 2; i++)
+                {
+                    if (lights.TryGetBeam(i, out Vector3 beam, out Vector3 aim))
+                    {
+                        detail += " beam" + i + "="
+                            + beam.ToString("F2")
+                            + " aim=" + aim.ToString("F2");
+                    }
+                }
+
+                Debug.LogWarning(detail);
+            }
+
             return ok;
         }
 

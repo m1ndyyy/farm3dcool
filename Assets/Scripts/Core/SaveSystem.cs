@@ -16,7 +16,7 @@ namespace Farm3D.Core
     /// </summary>
     public static class SaveSystem
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
         public const int AutoSlot = 0;
         public const int FirstManualSlot = 1;
         public const int LastManualSlot = 3;
@@ -80,6 +80,8 @@ namespace Farm3D.Core
                 Loan = context.Loan != null ? context.Loan.Capture() : new LoanSaveData(),
                 Finance = context.Finance != null ? context.Finance.Capture() : new FinanceSaveData(),
                 PlayerCargo = context.Cargo != null ? context.Cargo.Capture() : new CargoSaveData(),
+                Storage = context.Storage != null ? context.Storage.Capture() : new StorageSaveData(),
+                Sales = CaptureSales(context),
                 Vehicles = context.Vehicles != null ? context.Vehicles.Capture() : new VehiclesSaveData(),
                 Camera = context.Camera != null
                     ? new CameraSaveData { Yaw = context.Camera.Yaw, Zoom = context.Camera.Zoom }
@@ -105,6 +107,26 @@ namespace Farm3D.Core
                     Yaw = context.Player.transform.eulerAngles.y,
                     InVehicle = context.Vehicles != null && context.Vehicles.IsDriving
                 };
+            }
+
+            return data;
+        }
+
+        private static SalesSaveData CaptureSales(GameContext context)
+        {
+            var data = new SalesSaveData();
+            if (context.SellPoints == null)
+            {
+                return data;
+            }
+
+            for (int i = 0; i < context.SellPoints.Count; i++)
+            {
+                SellPoint point = context.SellPoints[i];
+                if (point != null)
+                {
+                    data.Points.Add(point.CaptureSales());
+                }
             }
 
             return data;
@@ -310,6 +332,8 @@ namespace Farm3D.Core
             data.Loan ??= new LoanSaveData();
             data.Finance ??= new FinanceSaveData();
             data.PlayerCargo ??= new CargoSaveData();
+            data.Storage ??= new StorageSaveData();
+            data.Sales ??= new SalesSaveData();
             data.Vehicles ??= new VehiclesSaveData();
             data.Player ??= new PlayerSaveData();
             data.Camera ??= new CameraSaveData();
@@ -318,8 +342,16 @@ namespace Farm3D.Core
             data.Finance.Categories ??= new List<FinanceCategorySaveData>();
             data.Finance.Days ??= new List<FinanceDaySaveData>();
             data.PlayerCargo.Entries ??= new List<CargoEntry>();
+            data.Storage.Entries ??= new List<CargoEntry>();
+            data.Sales.Points ??= new List<SalesPointSaveData>();
             data.Vehicles.Vehicles ??= new List<VehicleSaveData>();
             data.Vehicles.ImplementIds ??= new List<string>();
+
+            for (int i = 0; i < data.Sales.Points.Count; i++)
+            {
+                data.Sales.Points[i] ??= new SalesPointSaveData();
+                data.Sales.Points[i].SoldToday ??= new List<CargoEntry>();
+            }
 
             for (int i = 0; i < data.Fields.Count; i++)
             {

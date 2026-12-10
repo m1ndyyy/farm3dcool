@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Farm3D.Economy;
 using Farm3D.Fields;
 using Farm3D.Integration;
@@ -25,6 +26,9 @@ namespace Farm3D.Core
         public CargoHold Cargo;
         public MarketSystem Market;
         public SellPoint SellPoint;
+        public List<SellPoint> SellPoints = new List<SellPoint>(3);
+        public GrainStorage Storage;
+        public StoragePoint StoragePoint;
         public ShopPoint ShopPoint;
         public ServiceStation ServiceStation;
         public ShopSystem Shop;
@@ -40,6 +44,53 @@ namespace Farm3D.Core
         public CameraRig Camera;
         public UIManager UI;
 
+        /// <summary>Nearest sales point whose interaction radius covers a position.</summary>
+        public SellPoint FindSalesPoint(Vector3 worldPosition, float rangeMultiplier = 2f)
+        {
+            SellPoint best = null;
+            float bestDistance = float.MaxValue;
+            float multiplier = Mathf.Max(0.1f, rangeMultiplier);
+
+            for (int i = 0; i < SellPoints.Count; i++)
+            {
+                SellPoint point = SellPoints[i];
+                if (point == null)
+                {
+                    continue;
+                }
+
+                Vector3 delta = worldPosition - point.transform.position;
+                delta.y = 0f;
+                float distance = delta.magnitude;
+                if (distance <= point.Radius * multiplier && distance < bestDistance)
+                {
+                    best = point;
+                    bestDistance = distance;
+                }
+            }
+
+            return best;
+        }
+
+        public SellPoint GetSalesPoint(string id)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+
+            for (int i = 0; i < SellPoints.Count; i++)
+            {
+                SellPoint point = SellPoints[i];
+                if (point != null && string.Equals(point.Id, id, StringComparison.OrdinalIgnoreCase))
+                {
+                    return point;
+                }
+            }
+
+            return null;
+        }
+
         public void Dispose()
         {
             Fields?.Dispose();
@@ -47,6 +98,10 @@ namespace Farm3D.Core
             Loan?.Dispose();
 
             SellPoint = null;
+            SellPoints?.Clear();
+            SellPoints = null;
+            Storage = null;
+            StoragePoint = null;
             ShopPoint = null;
             ServiceStation = null;
             Shop = null;

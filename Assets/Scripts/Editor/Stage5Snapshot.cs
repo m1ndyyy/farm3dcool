@@ -90,6 +90,23 @@ namespace Farm3D.Editor
             GamePanels panels = context.UI.Panels;
             CapturePanel(panels, GamePanel.Shop, camera, renderTexture, "Screenshots/stage5.png");
             CapturePanel(panels, GamePanel.Market, camera, renderTexture, "Screenshots/stage5_market.png");
+
+            // Stage 7 warehouse page with a partially filled silo, so the
+            // per-crop rows and both transfer actions are visible in the shot.
+            if (context.Storage != null)
+            {
+                context.Storage.Restore(new StorageSaveData
+                {
+                    Entries = new System.Collections.Generic.List<CargoEntry>
+                    {
+                        new CargoEntry("wheat", 54000f),
+                        new CargoEntry("corn", 18500f),
+                        new CargoEntry("canola", 7200f)
+                    }
+                });
+                CapturePanel(panels, GamePanel.Warehouse, camera, renderTexture, "Screenshots/stage7_warehouse.png");
+            }
+
             CapturePanel(panels, GamePanel.Saves, camera, renderTexture, "Screenshots/stage5_saves.png");
             CapturePanel(panels, GamePanel.Map, camera, renderTexture, "Screenshots/stage5_map.png");
             CapturePanel(panels, GamePanel.Calendar, camera, renderTexture, "Screenshots/stage5_time.png");
@@ -122,6 +139,14 @@ namespace Farm3D.Editor
                 CaptureHud(context, camera, renderTexture, "Screenshots/stage5_drive.png");
                 context.Vehicles.ExitVehicle();
             }
+
+            // Stage 7 sales network from above: the farm point, elevator and
+            // windmill must read as three distinct destinations.
+            Capture3DView(
+                "Screenshots/stage7_sales.png",
+                new Vector3(0f, 62f, -168f),
+                new Vector3(0f, 0f, -108f),
+                36f);
 
             // Grain-in-the-trailer view: half-full bed proves the cargo hold
             // drives the pile height, so the fill state is checked visually.

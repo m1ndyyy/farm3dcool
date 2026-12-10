@@ -100,6 +100,7 @@
     <Compile Include="Assets\Scripts\Player\PlayerVisual.cs" />
     <Compile Include="Assets\Scripts\Core\CameraRig.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyMesh.cs" />
+    <Compile Include="Assets\Scripts\Economy\GrainStorage.cs" />
     <Compile Include="Assets\Scripts\Core\FarmsteadBuilder.cs" />
     <Compile Include="Assets\Scripts\UI\UIManager.cs" />
     <Compile Include="Assets\Scripts\Economy\LoanSystem.cs" />
@@ -107,6 +108,7 @@
     <Compile Include="Assets\Scripts\Player\PlayerController.cs" />
     <Compile Include="Assets\Scripts\Vehicles\VehicleLights.cs" />
     <Compile Include="Assets\Scripts\Vehicles\ImplementController.cs" />
+    <Compile Include="Assets\Scripts\UI\FarmIcons.cs" />
     <Compile Include="Assets\Scripts\Core\GameClock.cs" />
     <Compile Include="Assets\Scripts\Core\MachineCatalog.cs" />
     <Compile Include="Assets\Scripts\UI\GamePanels.cs" />
@@ -129,6 +131,7 @@
     <Compile Include="Assets\Scripts\Core\SaveData.cs" />
     <Compile Include="Assets\Scripts\Core\WorldBounds.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldTool.cs" />
+    <Compile Include="Assets\Scripts\Economy\StoragePoint.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldInteraction.cs" />
   </ItemGroup>
   <ItemGroup>

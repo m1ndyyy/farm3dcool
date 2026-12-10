@@ -38,6 +38,7 @@ namespace Farm3D.Vehicles
         private FieldManager _fields;
         private FieldInteraction _interaction;
         private SellPoint _sellPoint;
+        private List<SellPoint> _salesPoints;
         private Transform _vehiclesRoot;
         private MachineCatalog _catalog;
         private VehicleController _tractor;
@@ -125,6 +126,7 @@ namespace Farm3D.Vehicles
             _fields = context.Fields;
             _interaction = context.Interaction;
             _sellPoint = context.SellPoint;
+            _salesPoints = context.SellPoints;
             _vehiclesRoot = transform;
             _catalog = MachineCatalog.Load();
 
@@ -220,7 +222,14 @@ namespace Farm3D.Vehicles
             // yaw is now -90 degrees (the requested 180 degree flip).
             trailer.RotateYaw(-90f);
 
-            if (_sellPoint != null)
+            if (_salesPoints != null && _salesPoints.Count > 0)
+            {
+                for (int i = 0; i < _salesPoints.Count; i++)
+                {
+                    _salesPoints[i]?.RegisterExternalCargo(trailer.Cargo, trailer.transform);
+                }
+            }
+            else if (_sellPoint != null)
             {
                 _sellPoint.RegisterExternalCargo(trailer.Cargo, trailer.transform);
             }
@@ -1564,12 +1573,30 @@ namespace Farm3D.Vehicles
 
         public void SellTrailerCargo()
         {
-            if (_sellPoint == null)
+            SellPoint point = FindNearestSalesPoint();
+            if (point == null)
             {
+                _hud?.ShowToast("Подъедьте к точке продажи: ферма, элеватор или мельница.");
                 return;
             }
 
-            _sellPoint.SellAll();
+            point.SellAll();
+        }
+
+        private SellPoint FindNearestSalesPoint()
+        {
+            GameContext context = _context != null ? _context : Game.Context;
+            if (context == null)
+            {
+                return null;
+            }
+
+            Vector3 position = _active != null
+                ? _active.transform.position
+                : _tractor != null
+                    ? _tractor.transform.position
+                    : Vector3.zero;
+            return context.FindSalesPoint(position, 2f);
         }
 
         public void TeleportVehicle(VehicleController vehicle, Vector3 position, float yaw)
@@ -1953,9 +1980,19 @@ namespace Farm3D.Vehicles
                 int last = _trailers.Count - 1;
                 TrailerController trailer = _trailers[last];
                 _trailers.RemoveAt(last);
-                if (_sellPoint != null && trailer != null)
+                if (trailer != null)
                 {
-                    _sellPoint.UnregisterExternalCargo(trailer.Cargo);
+                    if (_salesPoints != null && _salesPoints.Count > 0)
+                    {
+                        for (int i = 0; i < _salesPoints.Count; i++)
+                        {
+                            _salesPoints[i]?.UnregisterExternalCargo(trailer.Cargo);
+                        }
+                    }
+                    else if (_sellPoint != null)
+                    {
+                        _sellPoint.UnregisterExternalCargo(trailer.Cargo);
+                    }
                 }
 
                 RuntimeUtility.Destroy(trailer != null ? trailer.gameObject : null);
@@ -2196,15 +2233,16 @@ namespace Farm3D.Vehicles
                     return "Техника на ферме";
                 }
 
-                if (_sellPoint != null
+                SellPoint salesPoint = FindNearestSalesPoint();
+                if (salesPoint != null
                     && _trailers.Count > 0
-                    && _sellPoint.HasExternalCargoInRange())
+                    && salesPoint.HasExternalCargoInRange())
                 {
-                    return "P — продать урожай (~"
-                           + Format.Money(_sellPoint.EstimatedValueInRange())
+                    return "P — продать на точке «" + salesPoint.DisplayName + "» (~"
+                           + Format.Money(salesPoint.EstimatedValueInRange())
                            + ")\n"
-                           + Format.Liters(_sellPoint.ExternalLitersInRange())
-                           + " у точки продажи";
+                           + Format.Liters(salesPoint.ExternalLitersInRange())
+                           + " в прицепе у точки";
                 }
 
                 if (_active.Worker != null)

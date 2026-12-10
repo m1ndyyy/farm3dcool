@@ -1,34 +1,18 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 45524)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 43736)
-VBCSCompiler prewarm took 9.20 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 46352)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 37952)
+VBCSCompiler prewarm took 11.84 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-09T13:05:41.9139937Z"
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
 BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-09T13:05:41Z
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 30244, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+Date: 2026-12-10T08:39:11Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 20880)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-10T08:39:11.4275804Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 20880, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              43ad95a38ebe41f6813725433d7eaf01
-  Correlation Id:          b271ca6e0f949ae7361752b799165cd2
-  External correlation Id: 5980716472654748118
-  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-09T13:05:41.9790666Z"
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 10170896072857-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.07s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
@@ -73,18 +57,37 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [30792]  Target information:
+Player connection [47260]  Target information:
 
-Player connection [30792]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1621840341 [EditorId] 1621840341 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [47260]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 3152072876 [EditorId] 3152072876 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [30792]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1621840341 [EditorId] 1621840341 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [47260]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 3152072876 [EditorId] 3152072876 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [30792] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [30792] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [47260] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [47260] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Package Manager] Connected to IPC stream "Upm-23428" after 0.2 seconds.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              5797b8703a9645909c1ce14bee433958
+  Correlation Id:          bb3abefae8260420cfa38aa6f2c8f4b0
+  External correlation Id: 940626693217808368
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.03s, validation: 0.22s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-10T08:39:11.685515Z"
+[Licensing::Module] Connected to LicensingClient (PId: 20880, launch time: 0.04, total connection time: 0.29s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.34s
+[Package Manager] Connected to IPC stream "Upm-21332" after 0.2 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Tools/Unity.DataStore.exe 
@@ -111,38 +114,37 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56428
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56332
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001158 seconds.
+Registered in 0.001100 seconds.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.536 seconds
-Domain Reload Profiling: 928ms
-	BeginReloadAssembly (106ms)
-		CreateAndSetChildDomain (23ms)
+- Finished resetting the current domain, in  0.557 seconds
+Domain Reload Profiling: 925ms
+	BeginReloadAssembly (83ms)
 	RebuildCommonClasses (3ms)
 	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (44ms)
-	LoadAllAssembliesAndSetupDomain (225ms)
-		LoadAssemblies (81ms)
-		TypeCache.Refresh (155ms)
-			TypeCache.ScanAssembly (145ms)
+	initialDomainReloadingComplete (43ms)
+	LoadAllAssembliesAndSetupDomain (224ms)
+		LoadAssemblies (80ms)
+		TypeCache.Refresh (154ms)
+			TypeCache.ScanAssembly (144ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (537ms)
+	FinalizeReload (559ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (81ms)
-			ProcessInitializeOnLoadAttributes (100ms)
-			ProcessInitializeOnLoadMethodAttributes (156ms)
+			BeforeProcessingInitializeOnLoad (84ms)
+			ProcessInitializeOnLoadAttributes (97ms)
+			ProcessInitializeOnLoadMethodAttributes (177ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
-[Package Manager] Done resolving packages in 2.27 seconds
+[Package Manager] Done resolving packages in 2.28 seconds
 [Licensing::Client] Successfully resolved entitlement details
 [Package Manager] Registered 43 packages:
   Packages from [https://packages.unity.com]:
@@ -193,238 +195,238 @@ Application.AssetDatabase Initial Refresh Start
 [Subsystems] No new subsystems found in resolved package list.
 [Package Manager] Done registering packages in 0.00 seconds
 Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
-Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Clearing Bee directory 'Library/Bee', since bee backend hash ('Library/Bee/bee_backend.info') is different, previous hash was 7c2bd51646529579663f26d3aee1e799e0147687dd08f9d468a6f5b71a414bec (Unity version: 6000.6.10f1), current hash is 2a2887ba80b650f0eb1edc582b8ce35ecf3e1eb15abfa4a3386f3a2401b29ec9 (Unity version: 6000.6.12f1).
+Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Directory monitor buffer overflow for 'Packages'Next Refresh will do full enumeration.Clearing Bee directory 'Library/Bee', since bee backend hash ('Library/Bee/bee_backend.info') is different, previous hash was 7c2bd51646529579663f26d3aee1e799e0147687dd08f9d468a6f5b71a414bec (Unity version: 6000.6.10f1), current hash is 2a2887ba80b650f0eb1edc582b8ce35ecf3e1eb15abfa4a3386f3a2401b29ec9 (Unity version: 6000.6.12f1).
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 4 Duration: 0s63ms
+ExitCode: 4 Duration: 0s65ms
 [             ] Require frontend run.  Library/Bee/1900b0aE.dag couldn't be loaded
-ExitCode: 0 Duration: 0s221ms
+ExitCode: 0 Duration: 0s216ms
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 0 Duration: 2s609ms
+ExitCode: 0 Duration: 2s306ms
 Finished compiling graph: 289 nodes, 2852 flattened edges (2630 ToBuild, 24 ToUse), maximum node priority 167
 [  1/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.rsp2
 [  2/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.UnityAdditionalFile.txt
-[  3/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SubstanceModule.dll_C2BDEAA3E9E17402.mvfrm
-[  4/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TilemapModule.dll_B55517E6847AABF0.mvfrm
-[  5/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsBackendPhysXModule.dll_D82F1E2787043EA0.mvfrm
-[  6/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TreeModule.dll_02D098937C880040.mvfrm
-[  7/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.QuickSearchModule.dll_76C8C91C5728C437.mvfrm
-[  8/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderBuildSettingsModule.dll_45B1E88D3C01DA1E.mvfrm
-[  9/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SketchUpModule.dll_7C42BC7C0C1713D9.mvfrm
-[ 10/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SyntaxTreeModule.dll_E9F1D5E638311AA3.mvfrm
-[ 11/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderPreprocessorModule.dll_8C6C63FED119D9F6.mvfrm
-[ 12/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderCompilationModule.dll_DD6D525717B05A70.mvfrm
-[ 13/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SceneTemplateModule.dll_B406B59D9973BF98.mvfrm
-[ 14/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextRenderingModule.dll_FDA9D7D8EBD070F1.mvfrm
-[ 15/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SceneViewModule.dll_578E40D24F4C6903.mvfrm
-[ 16/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextCoreFontEngineModule.dll_69875A5BD2F1075F.mvfrm
-[ 17/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.U2DModule.dll_DEAA5A8179C0F659.mvfrm
+[  3/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SpriteShapeModule.dll_CE4D59D95CF7A0AE.mvfrm
+[  4/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderPreprocessorModule.dll_8C6C63FED119D9F6.mvfrm
+[  5/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderBuildSettingsModule.dll_45B1E88D3C01DA1E.mvfrm
+[  6/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TimelineFoundationModule.dll_6BCCD9686D436C96.mvfrm
+[  7/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SceneTemplateModule.dll_B406B59D9973BF98.mvfrm
+[  8/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIBuilderModule.dll_6D670AE6CCE21529.mvfrm
+[  9/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SceneViewModule.dll_578E40D24F4C6903.mvfrm
+[ 10/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextRenderingModule.dll_FDA9D7D8EBD070F1.mvfrm
+[ 11/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SketchUpModule.dll_7C42BC7C0C1713D9.mvfrm
+[ 12/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.QuickInstallModule.dll_94403E237DC62350.mvfrm
+[ 13/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderFoundryModule.dll_F2E685E0BC233C26.mvfrm
+[ 14/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIElementsSamplesModule.dll_D19EEFDF34AC65A0.mvfrm
+[ 15/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SpriteMaskModule.dll_2DB50FA40DE53093.mvfrm
+[ 16/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsBackendPhysXModule.dll_D82F1E2787043EA0.mvfrm
+[ 17/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextCoreTextEngineModule.dll_B16F90CD6274C07D.mvfrm
 [ 18/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PropertiesModule.dll_71C3DC525F60FF55.mvfrm
-[ 19/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIElementsSamplesModule.dll_D19EEFDF34AC65A0.mvfrm
-[ 20/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIElementsModule.dll_9CA0D76DDF59549D.mvfrm
-[ 21/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.QuickInstallModule.dll_94403E237DC62350.mvfrm
-[ 22/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SpriteMaskModule.dll_2DB50FA40DE53093.mvfrm
-[ 23/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderFoundryModule.dll_F2E685E0BC233C26.mvfrm
-[ 24/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIBuilderModule.dll_6D670AE6CCE21529.mvfrm
-[ 25/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SafeModeModule.dll_942DD72BC0E577C2.mvfrm
-[ 26/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextCoreTextEngineModule.dll_B16F90CD6274C07D.mvfrm
-[ 27/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SpriteShapeModule.dll_CE4D59D95CF7A0AE.mvfrm
-[ 28/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TimelineFoundationModule.dll_6BCCD9686D436C96.mvfrm
-[ 29/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIAutomationModule.dll_6601DED4D8B37DDD.mvfrm
+[ 19/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SyntaxTreeModule.dll_E9F1D5E638311AA3.mvfrm
+[ 20/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SubstanceModule.dll_C2BDEAA3E9E17402.mvfrm
+[ 21/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TilemapModule.dll_B55517E6847AABF0.mvfrm
+[ 22/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TextCoreFontEngineModule.dll_69875A5BD2F1075F.mvfrm
+[ 23/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.U2DModule.dll_DEAA5A8179C0F659.mvfrm
+[ 24/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderCompilationModule.dll_DD6D525717B05A70.mvfrm
+[ 25/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.QuickSearchModule.dll_76C8C91C5728C437.mvfrm
+[ 26/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TreeModule.dll_02D098937C880040.mvfrm
+[ 27/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIAutomationModule.dll_6601DED4D8B37DDD.mvfrm
+[ 28/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.SafeModeModule.dll_942DD72BC0E577C2.mvfrm
+[ 29/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIElementsModule.dll_9CA0D76DDF59549D.mvfrm
 [ 30/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.TerrainModule.dll_1658B0656CBDCAE7.mvfrm
 [ 31/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ProjectAuditorModule.dll_D470BE380E55BA27.mvfrm
 [ 32/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PlayModeModule.dll_DA21C8E55FAE8729.mvfrm
-[ 33/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MathematicsModule.dll_DA00DA581BCD5FD8.mvfrm
-[ 34/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.HierarchyModule.dll_065264A61808DAB7.mvfrm
+[ 33/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PhysicsCore2DModule.dll_482F06B87F9658FA.mvfrm
+[ 34/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PhysicsModule.dll_FC1234F696FF81F9.mvfrm
 [ 35/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.Physics2DModule.dll_7E23D8FAF003B64B.mvfrm
-[ 36/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GenericRemoteModule.dll_F06C84E882958D0F.mvfrm
-[ 37/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PresetsUIModule.dll_D44496AC5C81F3FA.mvfrm
-[ 38/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GIModule.dll_276BF92780471784.mvfrm
-[ 39/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.EmbreeModule.dll_28C424B33D11AD6A.mvfrm
-[ 40/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GraphicsStateCollectionSerializerModule.dll_C99656D84D623A38.mvfrm
-[ 41/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.LightingModule.dll_8E354EA813D140EE.mvfrm
-[ 42/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.CoreBusinessMetricsModule.dll_BD769B5E8F49D7D6.mvfrm
-[ 43/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.DeviceSimulatorModule.dll_4B1F07035F327990.mvfrm
-[ 44/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GridModule.dll_8295BF730D1700F8.mvfrm
-[ 45/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.BurstModule.dll_304978D9EACE9A12.mvfrm
-[ 46/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PhysicsModule.dll_FC1234F696FF81F9.mvfrm
-[ 47/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.BuildProfileModule.dll_B560EFE43C3FB51D.mvfrm
-[ 48/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.DiagnosticsModule.dll_EBB9480EFE51C7DE.mvfrm
-[ 49/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GridAndSnapModule.dll_F5722E9081B684CD.mvfrm
-[ 50/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PhysicsCore2DModule.dll_482F06B87F9658FA.mvfrm
+[ 36/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.PresetsUIModule.dll_D44496AC5C81F3FA.mvfrm
+[ 37/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GIModule.dll_276BF92780471784.mvfrm
+[ 38/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MultiplayerModule.dll_3494490B601CF61C.mvfrm
+[ 39/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.CoreBusinessMetricsModule.dll_BD769B5E8F49D7D6.mvfrm
+[ 40/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GridModule.dll_8295BF730D1700F8.mvfrm
+[ 41/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GenericRemoteModule.dll_F06C84E882958D0F.mvfrm
+[ 42/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MathematicsModule.dll_DA00DA581BCD5FD8.mvfrm
+[ 43/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GridAndSnapModule.dll_F5722E9081B684CD.mvfrm
+[ 44/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.LightingModule.dll_8E354EA813D140EE.mvfrm
+[ 45/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GraphicsStateCollectionSerializerModule.dll_C99656D84D623A38.mvfrm
+[ 46/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.EmbreeModule.dll_28C424B33D11AD6A.mvfrm
+[ 47/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GraphViewModule.dll_18DE5DCA5A299BF5.mvfrm
+[ 48/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.HierarchyModule.dll_065264A61808DAB7.mvfrm
+[ 49/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.DeviceSimulatorModule.dll_4B1F07035F327990.mvfrm
+[ 50/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.DiagnosticsModule.dll_EBB9480EFE51C7DE.mvfrm
 [ 51/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.EditorToolbarModule.dll_906744DF9A871560.mvfrm
-[ 52/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ContentLoadModule.dll_4E0285BF75D81091.mvfrm
-[ 53/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GraphViewModule.dll_18DE5DCA5A299BF5.mvfrm
-[ 54/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ClothModule.dll_2E39E47C9D95610C.mvfrm
-[ 55/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MultiplayerModule.dll_3494490B601CF61C.mvfrm
+[ 52/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ClothModule.dll_2E39E47C9D95610C.mvfrm
+[ 53/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ContentLoadModule.dll_4E0285BF75D81091.mvfrm
+[ 54/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.BurstModule.dll_304978D9EACE9A12.mvfrm
+[ 55/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.BuildProfileModule.dll_B560EFE43C3FB51D.mvfrm
 [ 56/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.GraphToolkitModule.dll_D13DD48F2CEEE3A2.mvfrm
 [ 57/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.BuildAnalysisModule.dll_B2B46C8FC2CB6C2C.mvfrm
 [ 58/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.CoreModule.dll_A524A384F4C26B01.mvfrm
 [ 59/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AssetComplianceModule.dll_83FA16F1D9EE5DBD.mvfrm
-[ 60/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AIModule.dll_8F2FB019E4982F6A.mvfrm
-[ 61/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AdaptivePerformanceModule.dll_3D8BA1E46902A8DC.mvfrm
+[ 60/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AdaptivePerformanceModule.dll_3D8BA1E46902A8DC.mvfrm
+[ 61/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AccessibilityModule.dll_5A6B2F0D20F16410.mvfrm
 [ 62/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AnimationWindowModule.dll_E682FADB94C06A46.mvfrm
-[ 63/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AccessibilityModule.dll_5A6B2F0D20F16410.mvfrm
+[ 63/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.AIModule.dll_8F2FB019E4982F6A.mvfrm
 [ 64/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_3E9452002DFE5495.mvfrm
-[ 65/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Scripting.dll_6F8C8A747EF74E27.mvfrm
-[ 66/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.dll_ECEB20748F287BA9.mvfrm
-[ 67/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_4EA2C960D7513BB7.mvfrm
-[ 68/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VirtualTexturingModule.dll_664F2D6510FF61CA.mvfrm
-[ 69/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VehiclesModule.dll_0707932BBEDA1EE4.mvfrm
-[ 70/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VideoModule.dll_B287C850B787CE72.mvfrm
-[ 71/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VFXModule.dll_BEF351F1B3D4A3FF.mvfrm
-[ 72/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestWWWModule.dll_FA91517C65323BB4.mvfrm
-[ 73/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityConnectModule.dll_9DFA81695BAB9AE2.mvfrm
-[ 74/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestModule.dll_CE5CCECF5C06D987.mvfrm
-[ 75/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityConsentModule.dll_6FA0189568B63132.mvfrm
-[ 76/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestTextureModule.dll_8661ADA8328595B8.mvfrm
-[ 77/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UmbraModule.dll_0852EFFE821C5E40.mvfrm
-[ 78/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestAudioModule.dll_F4E5828281D36183.mvfrm
-[ 79/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityCurlModule.dll_1A807B24A49A6288.mvfrm
+[ 65/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.dll_ECEB20748F287BA9.mvfrm
+[ 66/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VectorGraphicsModule.dll_DC27ABA267AFFF1B.mvfrm
+[ 67/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Scripting.dll_6F8C8A747EF74E27.mvfrm
+[ 68/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VehiclesModule.dll_0707932BBEDA1EE4.mvfrm
+[ 69/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestTextureModule.dll_8661ADA8328595B8.mvfrm
+[ 70/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VFXModule.dll_BEF351F1B3D4A3FF.mvfrm
+[ 71/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestWWWModule.dll_FA91517C65323BB4.mvfrm
+[ 72/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VideoModule.dll_B287C850B787CE72.mvfrm
+[ 73/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VirtualTexturingModule.dll_664F2D6510FF61CA.mvfrm
+[ 74/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_4EA2C960D7513BB7.mvfrm
+[ 75/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestAudioModule.dll_F4E5828281D36183.mvfrm
+[ 76/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityConsentModule.dll_6FA0189568B63132.mvfrm
+[ 77/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestAssetBundleModule.dll_24AE5E122D99681F.mvfrm
+[ 78/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityCurlModule.dll_1A807B24A49A6288.mvfrm
+[ 79/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UmbraModule.dll_0852EFFE821C5E40.mvfrm
 [ 80/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityAnalyticsModule.dll_647FE63781D0DACE.mvfrm
-[ 81/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityAnalyticsCommonModule.dll_1827EBE815513549.mvfrm
-[ 82/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestAssetBundleModule.dll_24AE5E122D99681F.mvfrm
-[ 83/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.VectorGraphicsModule.dll_DC27ABA267AFFF1B.mvfrm
+[ 81/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityWebRequestModule.dll_CE5CCECF5C06D987.mvfrm
+[ 82/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityConnectModule.dll_9DFA81695BAB9AE2.mvfrm
+[ 83/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UnityAnalyticsCommonModule.dll_1827EBE815513549.mvfrm
 [ 84/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UIModule.dll_C911DFD6AC5C68E1.mvfrm
 [ 85/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.U2DRuntimeModule.dll_69ED3414AECCA7FE.mvfrm
 [ 86/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UIElementsModule.dll_9D4F44B5E19D6DE8.mvfrm
 [ 87/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TimelineFoundationModule.dll_EA2C54BB80412B61.mvfrm
-[ 88/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextCoreTextEngineModule.dll_2FCF0C2075727F48.mvfrm
-[ 89/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextRenderingModule.dll_89EACA0064C8F416.mvfrm
-[ 90/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TilemapModule.dll_A7CFD090E9899335.mvfrm
-[ 91/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TetgenModule.dll_78C41CB7978EB59A.mvfrm
-[ 92/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextCoreFontEngineModule.dll_E7E6D5AEE5EEC62A.mvfrm
-[ 93/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TerrainPhysicsModule.dll_455B1E40EEEC835F.mvfrm
-[ 94/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TerrainModule.dll_08D3690FD1CCB22C.mvfrm
-[ 95/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TLSModule.dll_3E14B982DD673A92.mvfrm
-[ 96/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SubsystemsModule.dll_9910E34DDE7131F1.mvfrm
-[ 97/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SubstanceModule.dll_78A3DB8CCF6125E7.mvfrm
-[ 98/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.StreamingModule.dll_9BF8C743840E27D9.mvfrm
-[ 99/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SpriteShapeModule.dll_D41329686F31B133.mvfrm
-[100/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ShaderVariantAnalyticsModule.dll_471BCB58DE51D133.mvfrm
-[101/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll_C0A4EDCF553138F9.mvfrm
-[102/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SpriteMaskModule.dll_2E637CEC102949DE.mvfrm
+[ 88/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextRenderingModule.dll_89EACA0064C8F416.mvfrm
+[ 89/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextCoreTextEngineModule.dll_2FCF0C2075727F48.mvfrm
+[ 90/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TLSModule.dll_3E14B982DD673A92.mvfrm
+[ 91/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TerrainPhysicsModule.dll_455B1E40EEEC835F.mvfrm
+[ 92/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TetgenModule.dll_78C41CB7978EB59A.mvfrm
+[ 93/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TilemapModule.dll_A7CFD090E9899335.mvfrm
+[ 94/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TextCoreFontEngineModule.dll_E7E6D5AEE5EEC62A.mvfrm
+[ 95/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ShaderVariantAnalyticsModule.dll_471BCB58DE51D133.mvfrm
+[ 96/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SubstanceModule.dll_78A3DB8CCF6125E7.mvfrm
+[ 97/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.StreamingModule.dll_9BF8C743840E27D9.mvfrm
+[ 98/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.TerrainModule.dll_08D3690FD1CCB22C.mvfrm
+[ 99/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SubsystemsModule.dll_9910E34DDE7131F1.mvfrm
+[100/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll_C0A4EDCF553138F9.mvfrm
+[101/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SpriteMaskModule.dll_2E637CEC102949DE.mvfrm
+[102/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.RenderAs2DModule.dll_B3AA0C2040FF62D7.mvfrm
 [103/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ScreenCaptureModule.dll_60AB57F5AD917421.mvfrm
 [104/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ScriptingModule.dll_FE8532B9B40E1F4E.mvfrm
-[105/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MediaModule.dll_9311A11341C50AB6.mvfrm
-[106/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.Physics2DModule.dll_3409C9E3D5836830.mvfrm
-[107/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PerformanceReportingModule.dll_7CE92EA3FB6896EB.mvfrm
-[108/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.RenderAs2DModule.dll_B3AA0C2040FF62D7.mvfrm
-[109/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsCore2DModule.dll_D46FF8DFF88EDC1F.mvfrm
-[110/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PropertiesModule.dll_7272499A61A518A0.mvfrm
-[111/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsModule.dll_EE8CEDA0FC0E693E.mvfrm
+[105/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.SpriteShapeModule.dll_D41329686F31B133.mvfrm
+[106/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsCore2DModule.dll_D46FF8DFF88EDC1F.mvfrm
+[107/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.MediaModule.dll_9311A11341C50AB6.mvfrm
+[108/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PhysicsModule.dll_EE8CEDA0FC0E693E.mvfrm
+[109/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PerformanceReportingModule.dll_7CE92EA3FB6896EB.mvfrm
+[110/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.Physics2DModule.dll_3409C9E3D5836830.mvfrm
+[111/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.PropertiesModule.dll_7272499A61A518A0.mvfrm
 [112/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ParticleSystemModule.dll_44E0756DD5A988D2.mvfrm
 [113/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.MultiplayerModule.dll_3A5A189A725706A1.mvfrm
 [114/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.MathematicsModule.dll_DFC6A9E72E07705D.mvfrm
 [115/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ManagedKernelModule.dll_096259B9891F1643.mvfrm
-[116/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.LocalizationModule.dll_6E843CC2AA275FF6.mvfrm
-[117/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.MarshallingModule.dll_631A9AA29DB7A67B.mvfrm
-[118/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.JSONSerializeModule.dll_46C3AA70992547BF.mvfrm
+[116/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.MarshallingModule.dll_631A9AA29DB7A67B.mvfrm
+[117/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.LocalizationModule.dll_6E843CC2AA275FF6.mvfrm
+[118/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputLegacyModule.dll_4BF7172C51812F1A.mvfrm
 [119/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InsightsModule.dll_290B623CCF2D9EC8.mvfrm
-[120/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputForUIModule.dll_47E964754EDA5120.mvfrm
-[121/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputModule.dll_F3F40B966B2DD771.mvfrm
-[122/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ImageConversionModule.dll_BCBDC72551123F08.mvfrm
-[123/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HotReloadModule.dll_68AC97F90FB98C1D.mvfrm
-[124/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputLegacyModule.dll_4BF7172C51812F1A.mvfrm
-[125/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GraphicsStateCollectionSerializerModule.dll_D28A23C81A61839D.mvfrm
-[126/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.IMGUIModule.dll_C5DDE34CBB2746AE.mvfrm
-[127/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.IdentifiersModule.dll_933B84037C084741.mvfrm
-[128/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GIModule.dll_65DA8AB6EBC44B4F.mvfrm
-[129/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HierarchyCoreModule.dll_5DC6BE0F0897402B.mvfrm
+[120/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputModule.dll_F3F40B966B2DD771.mvfrm
+[121/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HotReloadModule.dll_68AC97F90FB98C1D.mvfrm
+[122/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HierarchyCoreModule.dll_5DC6BE0F0897402B.mvfrm
+[123/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ImageConversionModule.dll_BCBDC72551123F08.mvfrm
+[124/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.IMGUIModule.dll_C5DDE34CBB2746AE.mvfrm
+[125/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GIModule.dll_65DA8AB6EBC44B4F.mvfrm
+[126/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.JSONSerializeModule.dll_46C3AA70992547BF.mvfrm
+[127/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.InputForUIModule.dll_47E964754EDA5120.mvfrm
+[128/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GraphicsStateCollectionSerializerModule.dll_D28A23C81A61839D.mvfrm
+[129/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GridModule.dll_A5B692C5B51C6C23.mvfrm
 [130/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll.mvfrm.rsp
-[131/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.rsp
-[132/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.UnityAdditionalFile.txt
-[133/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp2
-[134/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GameCenterModule.dll_45370A5BEEB9B464.mvfrm
-[135/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GridModule.dll_A5B692C5B51C6C23.mvfrm
+[131/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.IdentifiersModule.dll_933B84037C084741.mvfrm
+[132/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.rsp
+[133/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.DSPGraphModule.dll_9495FB15B711206A.mvfrm
+[134/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp2
+[135/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.UnityAdditionalFile.txt
 [136/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.UnityAdditionalFile.txt
 [137/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.rsp2
-[138/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.DSPGraphModule.dll_9495FB15B711206A.mvfrm
-[139/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.DirectorModule.dll_8F4499AC44B04F49.mvfrm
-[140/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.CrashReportingModule.dll_F1CE2C216797FD44.mvfrm
-[141/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClusterInputModule.dll_3037727012AB6CFD.mvfrm
-[142/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm.rsp
-[143/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp
-[144/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll.mvfrm.rsp
+[138/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.DirectorModule.dll_8F4499AC44B04F49.mvfrm
+[139/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.CrashReportingModule.dll_F1CE2C216797FD44.mvfrm
+[140/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.GameCenterModule.dll_45370A5BEEB9B464.mvfrm
+[141/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm.rsp
+[142/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp
+[143/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll.mvfrm.rsp
+[144/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClothModule.dll_F466A0E0CF1291B1.mvfrm
 [145/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.rsp
-[146/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ContentLoadModule.dll_53C8554E88122116.mvfrm
-[147/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.UnityAdditionalFile.txt
-[148/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClusterRendererModule.dll_50CBC974CEED8714.mvfrm
-[149/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp2
-[150/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll.mvfrm.rsp
-[151/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp
-[152/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp2
-[153/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.UnityAdditionalFile.txt
-[154/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm.rsp
-[155/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp2
-[156/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp
-[157/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll.mvfrm.rsp
-[158/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.UnityAdditionalFile.txt
-[159/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp
-[160/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.rsp2
-[161/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.UnityAdditionalFile.txt
-[162/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp2
-[163/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.UnityAdditionalFile.txt
-[164/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.UnityAdditionalFile.txt
-[165/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp2
-[166/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll.mvfrm.rsp
-[167/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm.rsp
-[168/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm.rsp
-[169/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.rsp
-[170/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp
-[171/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp2
-[172/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp
+[146/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.UnityAdditionalFile.txt
+[147/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp2
+[148/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll.mvfrm.rsp
+[149/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp
+[150/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp2
+[151/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClusterRendererModule.dll_50CBC974CEED8714.mvfrm
+[152/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.UnityAdditionalFile.txt
+[153/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm.rsp
+[154/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClusterInputModule.dll_3037727012AB6CFD.mvfrm
+[155/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp
+[156/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp2
+[157/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.UnityAdditionalFile.txt
+[158/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll.mvfrm.rsp
+[159/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.rsp2
+[160/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp
+[161/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp2
+[162/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.CoreModule.dll_C84576D79CC7D62C.mvfrm
+[163/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.UnityAdditionalFile.txt
+[164/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.UnityAdditionalFile.txt
+[165/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.UnityAdditionalFile.txt
+[166/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp2
+[167/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll.mvfrm.rsp
+[168/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm.rsp
+[169/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm.rsp
+[170/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.rsp
+[171/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp
+[172/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp
 [173/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.UnityAdditionalFile.txt
 [174/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm.rsp
-[175/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm.rsp
+[175/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp2
 [176/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp
-[177/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.UnityAdditionalFile.txt
-[178/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp2
-[179/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.CoreModule.dll_C84576D79CC7D62C.mvfrm
-[180/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll.mvfrm.rsp
-[181/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.rsp2
-[182/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp
-[183/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.UnityAdditionalFile.txt
-[184/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/3071285868016441895.rsp
-[185/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/13686715218353603589.rsp
+[177/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm.rsp
+[178/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.UnityAdditionalFile.txt
+[179/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp2
+[180/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.rsp2
+[181/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ContentLoadModule.dll_53C8554E88122116.mvfrm
+[182/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll.mvfrm.rsp
+[183/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.rsp
+[184/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.UnityAdditionalFile.txt
+[185/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/3071285868016441895.rsp
 [186/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/7606483801609891643.rsp
-[187/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/5546506141355401238.rsp
-[188/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/10678863128556690338.rsp
-[189/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/12812556936427222528.rsp
-[190/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/2655319114021734818.rsp
-[191/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/14566447020836459352.rsp
-[192/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ClothModule.dll_F466A0E0CF1291B1.mvfrm
-[193/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/10292501669419677951.rsp
-[194/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/2781082588993088484.rsp
-[195/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.rsp
+[187/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/10678863128556690338.rsp
+[188/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/2655319114021734818.rsp
+[189/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/5546506141355401238.rsp
+[190/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/13686715218353603589.rsp
+[191/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/12812556936427222528.rsp
+[192/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/14566447020836459352.rsp
+[193/286    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.rsp
+[194/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/10292501669419677951.rsp
+[195/286    0s] WriteResponseFile Library/Bee/artifacts/rsp/2781082588993088484.rsp
 [196/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.BurstModule.dll_F676353E1C4BCAB7.mvfrm
 [197/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AudioModule.dll_8D7E43E5F4F5B2CD.mvfrm
 [198/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AssetBundleModule.dll_BAB1FC0DB98F7929.mvfrm
-[199/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AndroidJNIModule.dll_1AE9C0412878C373.mvfrm
-[200/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AnimationModule.dll_E763D9F33486709B.mvfrm
-[201/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AdaptivePerformanceModule.dll_FE1B369AA447FBE1.mvfrm
-[202/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AccessibilityModule.dll_E6AC213499E9E735.mvfrm
-[203/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AIModule.dll_CD9E41A950156335.mvfrm
-[204/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.XRModule.dll_103437D16BD407EC.mvfrm
-[205/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ARModule.dll_871106ACAD32C1FE.mvfrm
-[206/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.dll_BA46D99C30B4EEC4.mvfrm
-[207/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UmbraModule.dll_4226339A509F2D9B.mvfrm
-[208/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VectorGraphicsModule.dll_21034A074BC36B10.mvfrm
-[209/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UnityConnectModule.dll_B09AFD5A61239A37.mvfrm
-[210/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VFXModule.dll_B2D1AF9E442495FA.mvfrm
-[211/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIToolkitAuthoringModule.dll_9CDDEEE8F1778B1F.mvfrm
-[212/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.NVIDIAModule.dll_80D53C9A9AAEC818.mvfrm
-[213/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AMDModule.dll_3F84F61DB636BF3F.mvfrm
-[214/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HierarchyModule.dll_BC38558EFD888C9C.mvfrm
-[215/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VideoModule.dll_EC5B0BEC860A9DCD.mvfrm
-[216/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.Graphs.dll_5043A76D5684B433.mvfrm
+[199/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AdaptivePerformanceModule.dll_FE1B369AA447FBE1.mvfrm
+[200/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AndroidJNIModule.dll_1AE9C0412878C373.mvfrm
+[201/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AnimationModule.dll_E763D9F33486709B.mvfrm
+[202/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VectorGraphicsModule.dll_21034A074BC36B10.mvfrm
+[203/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AccessibilityModule.dll_E6AC213499E9E735.mvfrm
+[204/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.ARModule.dll_871106ACAD32C1FE.mvfrm
+[205/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.XRModule.dll_103437D16BD407EC.mvfrm
+[206/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UmbraModule.dll_4226339A509F2D9B.mvfrm
+[207/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AIModule.dll_CD9E41A950156335.mvfrm
+[208/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.dll_BA46D99C30B4EEC4.mvfrm
+[209/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VFXModule.dll_B2D1AF9E442495FA.mvfrm
+[210/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AMDModule.dll_3F84F61DB636BF3F.mvfrm
+[211/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HierarchyModule.dll_BC38558EFD888C9C.mvfrm
+[212/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UnityConnectModule.dll_B09AFD5A61239A37.mvfrm
+[213/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.Graphs.dll_5043A76D5684B433.mvfrm
+[214/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.NVIDIAModule.dll_80D53C9A9AAEC818.mvfrm
+[215/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UIToolkitAuthoringModule.dll_9CDDEEE8F1778B1F.mvfrm
+[216/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.VideoModule.dll_EC5B0BEC860A9DCD.mvfrm
 [217/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_23D71F9D71F52FAF.mvfrm
 [218/286    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-[219/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm
-[220/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll.mvfrm
+[219/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll.mvfrm
+[220/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm
 [220/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll (+2 others) [CacheHit a0a7b12d7125aecda2d3fe52c716c3f800000000000000000000000000000006]
 [221/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll (+2 others)
 [221/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll (+2 others) [CacheHit c98562c900e4e3f784b67684511bd61f00000000000000000000000000000006]
@@ -434,22 +436,22 @@ Finished compiling graph: 289 nodes, 2852 flattened edges (2630 ToBuild, 24 ToUs
 [227/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll.mvfrm
 [225/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll (+2 others) [CacheHit 69df658a8ca0e0119c37c48b4bde614000000000000000000000000000000006]
 [228/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll (+2 others)
-[230/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEngine.TestRunner.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll, with 149 defines and 287 references
-
-processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
-
-1 processor(s) skipped this assembly
-[231/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEngine.UI.dll (+pdb)
+[230/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEngine.UI.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll, with 153 defines and 289 references
 
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[232/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.pdb
-[233/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.dll
-[234/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.dll
-[235/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb
+[231/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEngine.TestRunner.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/UnityEngine.TestRunner.dll, with 149 defines and 287 references
+
+processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+[232/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.dll
+[233/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb
+[234/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.dll
+[235/286    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.TestRunner.pdb
 [236/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEditor.TestRunner.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/UnityEditor.TestRunner.dll, with 147 defines and 296 references
 
@@ -471,19 +473,19 @@ processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 1 processor(s) skipped this assembly
 [245/286    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.pdb
 [246/286    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.dll
-[247/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll.mvfrm
+[247/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll.mvfrm
 [248/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm
-[249/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll.mvfrm
-[245/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll (+2 others) [CacheHit 8888534d3c3b216b43fff70fbcf032d000000000000000000000000000000006]
-[250/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll (+2 others)
-[246/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others) [CacheHit 2f047e223befb8fe5115538643756ea800000000000000000000000000000006]
-[252/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others)
+[249/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll.mvfrm
+[245/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others) [CacheHit 2f047e223befb8fe5115538643756ea800000000000000000000000000000006]
+[250/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others)
+[246/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll (+2 others) [CacheHit 8888534d3c3b216b43fff70fbcf032d000000000000000000000000000000006]
+[252/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Rider.Editor.dll (+2 others)
 [247/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll (+2 others) [CacheHit 09aac92b81db28ea2c9fbeb2c398d0dc00000000000000000000000000000006]
 [254/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.VisualStudio.Editor.dll (+2 others)
 [256/286    0s] CopyFiles Library/ScriptAssemblies/Unity.Rider.Editor.pdb
-[257/286    0s] CopyFiles Library/ScriptAssemblies/Unity.VisualStudio.Editor.pdb
-[258/286    0s] CopyFiles Library/ScriptAssemblies/Unity.VisualStudio.Editor.dll
-[259/286    0s] CopyFiles Library/ScriptAssemblies/Unity.Rider.Editor.dll
+[257/286    0s] CopyFiles Library/ScriptAssemblies/Unity.Rider.Editor.dll
+[258/286    0s] CopyFiles Library/ScriptAssemblies/Unity.VisualStudio.Editor.pdb
+[259/286    0s] CopyFiles Library/ScriptAssemblies/Unity.VisualStudio.Editor.dll
 [260/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.InternalAPIEngineBridge.004.ref.dll_9F91F1CFF2D20E26.mvfrm
 [261/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.VisualStudio.Editor.ref.dll_3A975DBA53ABA4AD.mvfrm
 [262/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.InternalAPIEngineBridge.004.dll (+pdb)
@@ -504,32 +506,32 @@ Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll, wi
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[270/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb
-[271/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll
+[270/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll
+[271/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb
 [272/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm
 [273/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm
 [265/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll (+2 others) [CacheHit b655038f4c3d3a6b910ff25bb4ade3a400000000000000000000000000000006]
 [274/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll (+2 others)
 [266/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll (+2 others) [CacheHit 7d168b8e8dae9cb84c8f3a13269151b800000000000000000000000000000006]
 [276/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll (+2 others)
-[278/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.TextMeshPro.Editor.ref.dll_159E061D77A10B86.mvfrm
-[279/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UI.Analytics.ref.dll_3B64A5A3A726AD5D.mvfrm
+[278/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UI.Analytics.ref.dll_3B64A5A3A726AD5D.mvfrm
+[279/286    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.TextMeshPro.Editor.ref.dll_159E061D77A10B86.mvfrm
 [280/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Unity.TextMeshPro.Editor.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll, with 146 defines and 301 references
 
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[281/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEditor.UI.Analytics.dll (+pdb)
+[281/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
+[282/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
+[283/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/UnityEditor.UI.Analytics.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll, with 146 defines and 301 references
 
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[282/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
-[283/286    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
-[284/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm
-[285/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm
+[284/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll.mvfrm
+[285/286    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm
 [286/286    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.dll
 [287/286    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.pdb
 [288/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)
@@ -539,8 +541,8 @@ Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll, with
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[290/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
-[291/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[290/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[291/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
 [292/286    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
 [293/286    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
 Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 306 references
@@ -548,41 +550,41 @@ Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dl
 processors: zzzUnity.Burst.CodeGen.BurstILPostProcessor
 
 1 processor(s) skipped this assembly
-[294/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
-[295/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
-*** Tundra build success (2.59 seconds), 275 items updated, 286 evaluated
-AssetDatabase: script compilation time: 3.297679s
+[294/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[295/286    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (2.29 seconds), 275 items updated, 286 evaluated
+AssetDatabase: script compilation time: 2.988106s
 Total cache size 21390968
-Total cache size after purge 21390968, took 00:00:00.0457734
+Total cache size after purge 21390968, took 00:00:00.0285553
 Begin MonoManager ReloadAssembly
 Importing 'GUID: 32a6385c919e04a8b678a766a2399384 - Path: Packages/com.unity.ugui' with importer (DefaultImporter)
-Imported 'GUID: 32a6385c919e04a8b678a766a2399384' -> (Import Result ID: 'cdc92f0445c048f2e0b99afc38bc3c9d') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=d06efcbe214efb8548200bea84d2d7a3 DependenciesID=e2e9becbcfc1190187af90998184253f StaticDependenciesID=3bcc069d4364ce0a64034281b60257f5 
+Imported 'GUID: 32a6385c919e04a8b678a766a2399384' -> (Import Result ID: 'cdc92f0445c048f2e0b99afc38bc3c9d') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=d06efcbe214efb8548200bea84d2d7a3 DependenciesID=e2e9becbcfc1190187af90998184253f StaticDependenciesID=3bcc069d4364ce0a64034281b60257f5 
 Importing 'GUID: 975fed19546e58f4d483036d51a831ee - Path: Packages/com.unity.test-framework' with importer (DefaultImporter)
-Imported 'GUID: 975fed19546e58f4d483036d51a831ee' -> (Import Result ID: 'aebcfdd7e8ddd883b10050c99d86baf8') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=1445521e10924d3c611ca3f798909dd7 DependenciesID=5436e4a784f1f10fc289d87ce5ca612c StaticDependenciesID=ec2716cd20a862beafecd7f305725c14 
+Imported 'GUID: 975fed19546e58f4d483036d51a831ee' -> (Import Result ID: 'aebcfdd7e8ddd883b10050c99d86baf8') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=1445521e10924d3c611ca3f798909dd7 DependenciesID=5436e4a784f1f10fc289d87ce5ca612c StaticDependenciesID=ec2716cd20a862beafecd7f305725c14 
 Native extension for WindowsStandalone target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.382 seconds
-Domain Reload Profiling: 795ms
-	BeginReloadAssembly (162ms)
+- Finished resetting the current domain, in  0.344 seconds
+Domain Reload Profiling: 710ms
+	BeginReloadAssembly (148ms)
 		DisableScriptedObjects (15ms)
-		CreateAndSetChildDomain (39ms)
+		CreateAndSetChildDomain (26ms)
 	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (204ms)
-		LoadAssemblies (170ms)
-		TypeCache.Refresh (15ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (29ms)
+	LoadAllAssembliesAndSetupDomain (171ms)
+		LoadAssemblies (146ms)
+		TypeCache.Refresh (16ms)
 			TypeCache.ScanAssembly (11ms)
-		AnalyzeDomain (13ms)
-			BuildScriptInfoCaches (11ms)
-	FinalizeReload (383ms)
+		AnalyzeDomain (8ms)
+			BuildScriptInfoCaches (6ms)
+	FinalizeReload (345ms)
 		SetupLoadedEditorAssemblies (0ms)
 			BeforeProcessingInitializeOnLoad (77ms)
-			ProcessInitializeOnLoadAttributes (76ms)
-			ProcessInitializeOnLoadMethodAttributes (39ms)
-			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (18ms)
+			ProcessInitializeOnLoadAttributes (72ms)
+			ProcessInitializeOnLoadMethodAttributes (37ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
 Importing 'GUID: 319b8889f363f5947acf209c17a94149 - Path: Packages/com.unity.ugui/package.json' with importer (PackageManifestImporter)
 Imported 'GUID: 319b8889f363f5947acf209c17a94149' -> (Import Result ID: 'a365eff962378957c660d8e083a200aa') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=76f627706a4bcdf5d177e4f266078d3f DependenciesID=26e2a5b8c2cf0ec185c979bf6e02ad91 StaticDependenciesID=918c10c2c9848fc70e3ec6e447a586a3 
@@ -598,66 +600,65 @@ Loading style catalogs (6)
 	StyleSheets/Extensions/base/dark.uss
 	UIPackageResources/StyleSheets/Default/Northstar/Palette/dark.uss
 
-Asset Pipeline Refresh (id=c85e83415d8942541aa1ec14cb8ebc5b): Total: 6.745 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=9b97d42a35d442e4eaac21206aab569a): Total: 6.357 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=43 (actual=5, local cache=38, cache server=0)
-		Asset DB Process Time: managed=2 ms, native=556 ms
-		Asset DB Callback time: managed=100 ms, native=2340 ms
-		Scripting: domain reloads=1, domain reload time=433 ms, compile time=3300 ms, other=11 ms
+		Asset DB Process Time: managed=2 ms, native=509 ms
+		Asset DB Callback time: managed=102 ms, native=2354 ms
+		Scripting: domain reloads=1, domain reload time=386 ms, compile time=2991 ms, other=10 ms
 		Project Asset Count: scripts=293, non-scripts=160
-		Asset File Changes: new=6, changed=18, moved=0, deleted=2
+		Asset File Changes: new=6, changed=17, moved=0, deleted=2
 		Scan Filter Count: 0
-	InvokePackagesCallback: 2340.062ms
-	ApplyChangesToAssetFolders: 0.401ms
-	Scan: 59.547ms
-	Collect global state as custom dependencies: 5.631ms
-	OnSourceAssetsModified: 0.497ms
-	CategorizeScriptCompilationAssets: 4.416ms
-	ProcessAssetsWithTransientArtifactChanges: 7.622ms
-	CategorizeAssets: 2.192ms
-	CompileScripts: 3300.011ms
-	ImportOutOfDateAssets: 411.877ms (384.006ms without children)
-		ImportManagerImport: 19.279ms (3.466ms without children)
-		UnloadImportedAssets: 0.384ms
-		ReloadImportedAssets: 5.017ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.067ms
-		ImportSchedulerStart: 3.123ms
-	PostProcessAllAssets: 101.369ms
+	InvokePackagesCallback: 2353.914ms
+	ApplyChangesToAssetFolders: 0.391ms
+	Scan: 61.005ms
+	Collect global state as custom dependencies: 5.373ms
+	OnSourceAssetsModified: 0.492ms
+	CategorizeScriptCompilationAssets: 4.786ms
+	ProcessAssetsWithTransientArtifactChanges: 7.525ms
+	CategorizeAssets: 2.029ms
+	CompileScripts: 2990.562ms
+	ImportOutOfDateAssets: 367.263ms (345.533ms without children)
+		ImportManagerImport: 13.169ms (2.301ms without children)
+		UnloadImportedAssets: 0.344ms
+		ReloadImportedAssets: 5.090ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.058ms
+		ImportSchedulerStart: 3.067ms
+	PostProcessAllAssets: 102.829ms
 		VCAutoAddAssetPostprocess 0.541ms
-		PostProcessCallbackCreateDeferredMaterials 0.073ms
-		MonoPostProcessAllAssets: 99.902ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 60.420ms
-			AssetPostprocessor.OnPostprocessAllAssets 12.796ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.252ms
-			AssetChangedListener.OnPostprocessAllAssets 4.414ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.935ms
-			SyncVS.PostprocessSyncProject 3.054ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.866ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.604ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.594ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 0.488ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.404ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.217ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.193ms
+		PostProcessCallbackCreateDeferredMaterials 0.065ms
+		MonoPostProcessAllAssets: 101.466ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 60.949ms
+			AssetPostprocessor.OnPostprocessAllAssets 12.929ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.266ms
+			AssetChangedListener.OnPostprocessAllAssets 4.327ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.884ms
+			SyncVS.PostprocessSyncProject 2.976ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.713ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.923ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.587ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.468ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.377ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.220ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.185ms
 			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.175ms
-			AssetEvents.OnPostprocessAllAssets 0.168ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.156ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.112ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.111ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.098ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.091ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.084ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.070ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.052ms
-	PostAssetChangesProfiler: 0.661ms
-	UnloadStreamsBegin: 1.125ms
-	PersistCurrentRevisions: 0.089ms
-	Untracked: 504.965ms
+			AssetEvents.OnPostprocessAllAssets 0.163ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.145ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.118ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.114ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.112ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.095ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.094ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.080ms
+	PostAssetChangesProfiler: 0.665ms
+	UnloadStreamsBegin: 1.094ms
+	PersistCurrentRevisions: 0.087ms
+	Untracked: 455.293ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.414ms
+Scanning for USB devices : 1.258ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
@@ -721,14 +722,14 @@ UnityEditor.EditorApplication:Internal_RestoreLastOpenedScenes ()
 [Assets/Scripts/Core/EnvironmentSystem.cs line 119]
 
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            0.992 ms
-	Integration:            236.457 ms
+	Deserialize:            0.611 ms
+	Integration:            351.312 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.014 ms
-	Total Operation Time:   237.464 ms
-Unloading 967 unused Assets / (0.9 MB). Loaded Objects now: 8964.
-Memory consumption went from 272.2 MB to 271.2 MB.
-Total: 5.078800 ms (FindLiveObjects: 0.370500 ms CreateObjectMapping: 0.072200 ms MarkObjects: 4.193800 ms  DeleteObjects: 0.288700 ms)
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   351.936 ms
+Unloading 968 unused Assets / (1.0 MB). Loaded Objects now: 9179.
+Memory consumption went from 273.9 MB to 272.9 MB.
+Total: 5.058200 ms (FindLiveObjects: 0.374300 ms CreateObjectMapping: 0.057000 ms MarkObjects: 4.180100 ms  DeleteObjects: 0.295500 ms)
 
 [LAYOUT] About to load UserSettings\Layouts\default-6000.dwlt, keepMainWindow=False
 [LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
@@ -778,34 +779,34 @@ GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
 <RI> Initializing input.
 <RI> Input initialized.
-[Project] Loading completed in 24.788 seconds
-	Project init time: 				23.715 seconds
+[Project] Loading completed in 15.242 seconds
+	Project init time: 				14.092 seconds
 		Template init time: 		0.000 seconds
-		Package Manager init time: 		0.171 seconds
-		Asset Database init time: 		15.280 seconds
+		Package Manager init time: 		0.181 seconds
+		Asset Database init time: 		6.024 seconds
 		Global illumination init time: 	0.002 seconds
-		Assemblies load time: 			0.964 seconds
-		Unity extensions init time: 	0.002 seconds
-		Asset Database refresh time: 	6.745 seconds
-	Scene opening time: 			0.844 seconds
-##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796821566686,"processId":23428,"projectLoad":24.787856899999998,"projectInit":23.7153568,"templateInit":0.0,"packageManagerInit":0.1710704,"assetDatabaseInit":15.2804171,"globalIlluminationInit":0.002031,"assembliesLoad":0.9640686,"unityExtensionsInit":0.0018095,"assetDatabaseRefresh":6.7453318,"sceneOpening":0.8435266}
-##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796821566686,"processId":23428,"editorVersion":"6000.6.12f1 (ab2f669eaf9f)","branch":"6000.6/respin/6000.6.12f1-9a7125b7478e","buildType":"Release","platform":"Windows"}
+		Assemblies load time: 			0.960 seconds
+		Unity extensions init time: 	0.003 seconds
+		Asset Database refresh time: 	6.357 seconds
+	Scene opening time: 			0.949 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796891966578,"processId":21332,"projectLoad":15.2421257,"projectInit":14.091875,"templateInit":0.0,"packageManagerInit":0.1812839,"assetDatabaseInit":6.0239303,"globalIlluminationInit":0.0019712,"assembliesLoad":0.9597626,"unityExtensionsInit":0.0026372,"assetDatabaseRefresh":6.3566736,"sceneOpening":0.9494461}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796891966578,"processId":21332,"editorVersion":"6000.6.12f1 (ab2f669eaf9f)","branch":"6000.6/respin/6000.6.12f1-9a7125b7478e","buildType":"Release","platform":"Windows"}
 Worker ready: AssetImportWorkerHW0 0
+Asset Pipeline Refresh (id=f0111f61f4e081944911ff2d82c23131): Total: 0.018 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
 [MODES] ModeService[default].LoadModes
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated access token: "iAB4RHW9"... (expires: 2026-12-09T13:30:19Z)
-Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.021s, timestamps: [25.339 - 25.360]
-[Licensing::Client] Successfully resolved entitlement details
-Asset Pipeline Refresh (id=4f32ca8ff4424974badb5eb20f0796da): Total: 0.017 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
 Start Indexing on Editor startup
 [Indexing] Starting Initial Indexing for Assets
+Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.024s, timestamps: [15.735 - 15.759]
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Starting new worker id: 1 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW1.log
+[Worker0] Imported GUID: ceecee23e75979e41a247dd048be6b4b - Path: Assets/Scripts/Core/WorldBuilder.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B -> (ImportResultId: 'faa23c17e3150e50090b5da505870ba4') in 0.0712804 seconds
 Reloading assemblies for play mode.
 Reloading assemblies after forced synchronous recompile.
 Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Worker ready: AssetImportWorkerHW1 1
 Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -823,105 +824,102 @@ Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  1.041 seconds
-Domain Reload Profiling: 1516ms
-	BeginReloadAssembly (342ms)
-		DisableScriptedObjects (55ms)
-		CreateAndSetChildDomain (179ms)
-	RebuildCommonClasses (7ms)
+- Finished resetting the current domain, in  1.128 seconds
+Domain Reload Profiling: 1648ms
+	BeginReloadAssembly (387ms)
+		DisableScriptedObjects (53ms)
+		CreateAndSetChildDomain (224ms)
+	RebuildCommonClasses (6ms)
 	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (28ms)
+	initialDomainReloadingComplete (29ms)
 	LoadAllAssembliesAndSetupDomain (86ms)
-		LoadAssemblies (70ms)
+		LoadAssemblies (72ms)
 		TypeCache.Refresh (3ms)
 		AnalyzeDomain (2ms)
-	FinalizeReload (1041ms)
+	FinalizeReload (1129ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (75ms)
-			ProcessInitializeOnLoadAttributes (55ms)
-			ProcessInitializeOnLoadMethodAttributes (71ms)
+			BeforeProcessingInitializeOnLoad (74ms)
+			ProcessInitializeOnLoadAttributes (54ms)
+			ProcessInitializeOnLoadMethodAttributes (70ms)
 			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (596ms)
+		AwakeInstancesAfterBackupRestoration (690ms)
 No restricted APIs configured; Validation skipped.
 Checking 2 assemblies for restricted APIs found 0 usage(s) in 2 ms
 
-Asset Pipeline Refresh (id=8d266e6c64a5791448e0572de0994b03): Total: 1.717 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+Asset Pipeline Refresh (id=78c8e0689b39a2841b62b1905fadb5c5): Total: 1.851 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=1081 ms
-		Asset DB Callback time: managed=114 ms, native=24 ms
-		Scripting: domain reloads=1, domain reload time=495 ms, compile time=2 ms, other=0 ms
+		Asset DB Process Time: managed=0 ms, native=1168 ms
+		Asset DB Callback time: managed=111 ms, native=23 ms
+		Scripting: domain reloads=1, domain reload time=544 ms, compile time=2 ms, other=0 ms
 		Project Asset Count: scripts=293, non-scripts=160
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 0.953ms
-	ApplyChangesToAssetFolders: 0.118ms
-	Collect global state as custom dependencies: 0.462ms
-	ProcessAssetsWithTransientArtifactChanges: 16.721ms
-	CategorizeAssets: 1.481ms
-	CompileScripts: 1.624ms
-	ImportOutOfDateAssets: 1043.107ms (1041.696ms without children)
-		CollectScriptTypesHashes: 0.156ms
-		ReloadNativeAssets: 0.164ms
-		UnloadImportedAssets: 0.996ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.057ms
-		ImportSchedulerStart: 0.192ms
-	PostProcessAllAssets: 135.995ms
-		PostProcessCallbackCreateDeferredMaterials 1.471ms
-		AssemblyValidation.PostprocessAllAssets 1.121ms
-		ShaderAssetModifiedCallback 0.691ms
-		ComputeShaderImportPostprocess 0.538ms
-		RaytracingShaderImportPostprocess 0.533ms
-		SpeedTreeImporter.PostprocessAllAssets 0.438ms
-		LocalizationDatabase.AssetDatabasePostprocessCallback 0.245ms
-		BlockShaderImporter.PostprocessAllAssets 0.229ms
-		MonoPostProcessAllAssets: 112.680ms
-			SyncVS.PostprocessSyncProject 79.917ms
-			AssetPostprocessor.OnPostprocessAllAssets 5.813ms
-			AssetChangedListener.OnPostprocessAllAssets 4.684ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.220ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 4.081ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 1.882ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.249ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.919ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.400ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.204ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.199ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.198ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.197ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.186ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.160ms
-			AssetEvents.OnPostprocessAllAssets 0.145ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.139ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.116ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.114ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.104ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.094ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.086ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.061ms
-	PostAssetChangesProfiler: 2.236ms
-	UnloadStreamsBegin: 0.857ms
-	GenerateScriptTypeHashes: 0.304ms
-	GenerateScriptTypeSerializationHashes: 0.613ms
-	Untracked: 510.702ms
+	InvokePackagesCallback: 1.305ms
+	ApplyChangesToAssetFolders: 0.142ms
+	Collect global state as custom dependencies: 0.624ms
+	ProcessAssetsWithTransientArtifactChanges: 15.095ms
+	CategorizeAssets: 1.486ms
+	CompileScripts: 1.643ms
+	ImportOutOfDateAssets: 1130.298ms (1128.873ms without children)
+		CollectScriptTypesHashes: 0.253ms
+		ReloadNativeAssets: 0.152ms
+		UnloadImportedAssets: 1.011ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.054ms
+		ImportSchedulerStart: 0.207ms
+	PostProcessAllAssets: 132.900ms
+		PostProcessCallbackCreateDeferredMaterials 1.554ms
+		AssemblyValidation.PostprocessAllAssets 1.078ms
+		ShaderAssetModifiedCallback 0.705ms
+		RaytracingShaderImportPostprocess 0.536ms
+		ComputeShaderImportPostprocess 0.497ms
+		SpeedTreeImporter.PostprocessAllAssets 0.437ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.242ms
+		BlockShaderImporter.PostprocessAllAssets 0.230ms
+		MonoPostProcessAllAssets: 110.140ms
+			SyncVS.PostprocessSyncProject 80.265ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 6.466ms
+			AssetPostprocessor.OnPostprocessAllAssets 5.088ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.634ms
+			AssetChangedListener.OnPostprocessAllAssets 2.019ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.772ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.861ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.823ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.412ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.232ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.186ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.182ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.177ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.173ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.153ms
+			AssetEvents.OnPostprocessAllAssets 0.133ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.112ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.098ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.096ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.094ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.074ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.056ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.052ms
+	PostAssetChangesProfiler: 2.386ms
+	UnloadStreamsBegin: 1.388ms
+	GenerateScriptTypeHashes: 0.389ms
+	GenerateScriptTypeSerializationHashes: 0.778ms
+	Untracked: 560.860ms
 
 Some objects were not cleaned up when closing the scene. (Did you spawn new GameObjects from OnDestroy?)
 The following scene GameObjects were found:
 Farm Rating
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.311 ms
-	Integration:            114.328 ms
+	Deserialize:            0.343 ms
+	Integration:            120.218 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.011 ms
-	Total Operation Time:   114.651 ms
+	Thread Wait Time:       0.010 ms
+	Total Operation Time:   120.572 ms
 Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Project ID request failed, Reason: The requested URL returned error: 403 (403).
-Unknown Unity Connect error (400). Please contact support at support@unity.com while processing request "https://services.unity.com/api/unity/legacy/v1/projects/17da0eb0-c203-411a-902a-fb365f19f302", HTTP error code 403
-.[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
 Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -1010,23 +1008,87 @@ UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr
 (Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 446)
 
 Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:446)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:435)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:245)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:119)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:138)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:244)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
 
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 446)
+[Assets/Scripts/Core/EnvironmentSystem.cs line 119]
 
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-MonoPathRemapper: Attempts to remap: 11654; Successful remaps: 5568
+MissingReferenceException: The object of type 'UnityEngine.Material' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.GetFirstPropertyNameIdByAttribute (UnityEngine.Rendering.ShaderPropertyFlags attributeFlag) [0x00006] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.set_color (UnityEngine.Color value) [0x00000] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at Farm3D.Core.EnvironmentSystem.ApplySeasonColors () [0x0014d] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:413 
+  at Farm3D.Core.EnvironmentSystem.ApplyLighting () [0x0046a] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:375 
+  at Farm3D.Core.EnvironmentSystem.Tick (System.Single deltaTime) [0x0000f] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:200 
+  at Farm3D.Core.EnvironmentSystem.RefreshNow () [0x00000] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:139 
+  at Farm3D.Core.EnvironmentSystem.Initialize (UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x00044] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:97 
+  at Farm3D.Core.EnvironmentSystem.Create (UnityEngine.Transform parent, UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x0001c] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:85 
+  at Farm3D.Core.Game.Create () [0x002eb] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:138 
+  at Farm3D.Core.Game.BuildEditorPreview (System.Boolean force) [0x00058] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:244 
+  at Farm3D.Core.PreviewWorld.OnEnable () [0x00014] in C:\kawwi\farm3dclod\Assets\Scripts\Core\PreviewWorld.cs:23 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: Assets/Scripts/Core/EnvironmentSystem.cs Line: 413)
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.297 ms
+	Integration:            78.326 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   78.634 ms
+Unloading 843 unused Assets / (17.5 MB). Loaded Objects now: 10183.
+Memory consumption went from 470.3 MB to 452.8 MB.
+Total: 10.044800 ms (FindLiveObjects: 0.581200 ms CreateObjectMapping: 0.055300 ms MarkObjects: 7.326700 ms  DeleteObjects: 1.932700 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:119)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:138)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:244)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Core/EnvironmentSystem.cs line 119]
+
+MissingReferenceException: The object of type 'UnityEngine.Material' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.GetFirstPropertyNameIdByAttribute (UnityEngine.Rendering.ShaderPropertyFlags attributeFlag) [0x00006] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.set_color (UnityEngine.Color value) [0x00000] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at Farm3D.Core.EnvironmentSystem.ApplySeasonColors () [0x0014d] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:413 
+  at Farm3D.Core.EnvironmentSystem.ApplyLighting () [0x0046a] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:375 
+  at Farm3D.Core.EnvironmentSystem.Tick (System.Single deltaTime) [0x0000f] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:200 
+  at Farm3D.Core.EnvironmentSystem.RefreshNow () [0x00000] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:139 
+  at Farm3D.Core.EnvironmentSystem.Initialize (UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x00044] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:97 
+  at Farm3D.Core.EnvironmentSystem.Create (UnityEngine.Transform parent, UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x0001c] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:85 
+  at Farm3D.Core.Game.Create () [0x002eb] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:138 
+  at Farm3D.Core.Game.BuildEditorPreview (System.Boolean force) [0x00058] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:244 
+  at Farm3D.Editor.PreviewWorldEditor+<>c.<OnPlayModeChanged>b__2_0 () [0x00029] in C:\kawwi\farm3dclod\Assets\Scripts\Editor\PreviewWorldEditor.cs:41 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x00029] in <f55519412ee942b8895d185c6d279cf0>:0 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: Assets/Scripts/Core/EnvironmentSystem.cs Line: 413)
+
+MonoPathRemapper: Attempts to remap: 11345; Successful remaps: 5568
 Serialized file version minimum: 23, current 23
 [LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
 [LAYOUT] About to save layout C:/Users/mary/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
@@ -1044,7 +1106,16 @@ UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 
 Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
 Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '6f861becf0a37be99af7b54825981014') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=ec4df29d0264fce57bfcb6045febb2f5 StaticDependenciesID=babe0ae0277c7ce88da72e4c9328d245 
-Asset Pipeline Refresh (id=ee01699154d8ded4aa10146d447a3bae): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=94bc18fe8debddb42a5845f723b867c0): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:287)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
+
+[Assets/Scripts/Core/Game.cs line 287]
+
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -1062,4 +1133,4 @@ VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
 [Package Manager] Server process was shutdown
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796821633432,"processId":23428,"allocatedMemory":11770273,"memoryLabels":[{"Default":180164},{"Permanent":15516},{"NewDelete":71269},{"Thread":4197056},{"Manager":38429},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":851597},{"Material":132},{"GfxDevice":55968},{"GfxThread":48},{"Animation":1696},{"Audio":32},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":33088},{"Input":42840},{"JobScheduler":264},{"TextLib":42838},{"Mono":48},{"ScriptingNativeRuntime":1259880},{"BaseObject":50640},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":7389},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":672103},{"StaticString":3808},{"Utility":2676586},{"Curl":1492},{"PoolAlloc":2168},{"AI":80},{"TypeTree":14869},{"ScriptManager":19032},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":7552},{"CloudService":7728},{"WebRequest":7919},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":173},{"EditorUtility":249759},{"VersionControl":8},{"Undo":931},{"AssetDatabase":690102},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":37790},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":258},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":12900},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796892022578,"processId":21332,"allocatedMemory":12221531,"memoryLabels":[{"Default":179972},{"Permanent":15516},{"NewDelete":71349},{"Thread":4179384},{"Manager":38653},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":851597},{"Material":132},{"GfxDevice":55968},{"GfxThread":48},{"Animation":2192},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":33088},{"Input":42840},{"JobScheduler":264},{"TextLib":42838},{"Mono":48},{"ScriptingNativeRuntime":1259880},{"BaseObject":68848},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":7389},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":1103599},{"StaticString":3808},{"Utility":2676610},{"Curl":48},{"PoolAlloc":2168},{"AI":80},{"TypeTree":14869},{"ScriptManager":19032},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":7056},{"CloudService":16944},{"WebRequest":10977},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":385},{"EditorUtility":275039},{"VersionControl":8},{"Undo":931},{"AssetDatabase":690102},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":32546},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":210},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":1536},{"AssetReference":32},{"IPCStream":32}]}

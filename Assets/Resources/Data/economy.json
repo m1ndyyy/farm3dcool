@@ -1,6 +1,7 @@
 {
   "StartingMoney": 25000,
   "StorageCapacityL": 50000,
+  "SiloCapacityL": 200000,
   "LandPricePerHectare": 60000,
   "LoanLimit": 100000,
   "LoanDailyInterestRate": 0.005,

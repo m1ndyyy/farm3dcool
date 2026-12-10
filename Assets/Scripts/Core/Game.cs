@@ -1,4 +1,5 @@
-﻿using Farm3D.Economy;
+﻿using System;
+using Farm3D.Economy;
 using Farm3D.Fields;
 using Farm3D.Integration;
 using Farm3D.Player;
@@ -111,14 +112,30 @@ namespace Farm3D.Core
             clockGo.transform.SetParent(context.Root, false);
             clockGo.AddComponent<GameClockRunner>().Initialize(context.Clock);
 
-            context.SellPoint = SellPoint.Create(
+            context.Storage = new GrainStorage(context.Config.SiloCapacityL);
+            SalesPointDefinition[] salesNetwork = SellPoint.CreateNetwork(context.Config);
+            for (int i = 0; i < salesNetwork.Length; i++)
+            {
+                context.SellPoints.Add(SellPoint.Create(
+                    context.Root,
+                    salesNetwork[i],
+                    context.Config,
+                    context.Wallet,
+                    context.Cargo,
+                    context.Market,
+                    context.Crops,
+                    context.Player.transform,
+                    context.Clock));
+            }
+
+            context.SellPoint = context.SellPoints.Count > 0 ? context.SellPoints[0] : null;
+            context.StoragePoint = StoragePoint.Create(
                 context.Root,
-                context.Config,
-                context.Wallet,
+                context.Storage,
                 context.Cargo,
-                context.Market,
-                context.Crops,
-                context.Player.transform);
+                context.Player.transform,
+                new Vector3(18f, 0f, -90f),
+                8f);
 
             context.Interaction = FieldInteraction.Create(
                 context.Root,
@@ -174,6 +191,8 @@ namespace Farm3D.Core
             context.Loan?.Restore(data.Loan);
             context.Finance?.Restore(data.Finance);
             context.Cargo?.Restore(data.PlayerCargo);
+            context.Storage?.Restore(data.Storage);
+            RestoreSales(context, data.Sales);
             context.Vehicles?.Restore(data.Vehicles);
             context.Environment?.RefreshNow();
 
@@ -192,6 +211,40 @@ namespace Farm3D.Core
             context.UI?.Panels?.RefreshAll();
             context.Online?.RequestSync();
             return true;
+        }
+
+        private static void RestoreSales(GameContext context, SalesSaveData data)
+        {
+            if (context == null || context.SellPoints == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < context.SellPoints.Count; i++)
+            {
+                SellPoint point = context.SellPoints[i];
+                if (point == null)
+                {
+                    continue;
+                }
+
+                SalesPointSaveData saved = null;
+                if (data != null && data.Points != null)
+                {
+                    for (int p = 0; p < data.Points.Count; p++)
+                    {
+                        SalesPointSaveData candidate = data.Points[p];
+                        if (candidate != null
+                            && string.Equals(candidate.Id, point.Id, StringComparison.OrdinalIgnoreCase))
+                        {
+                            saved = candidate;
+                            break;
+                        }
+                    }
+                }
+
+                point.RestoreSales(saved);
+            }
         }
 
         public static void Shutdown()
@@ -278,7 +331,7 @@ namespace Farm3D.Core
 
                 if (root != null)
                 {
-                    Object.DestroyImmediate(root.gameObject);
+                    UnityEngine.Object.DestroyImmediate(root.gameObject);
                 }
 
                 return;
@@ -287,7 +340,7 @@ namespace Farm3D.Core
             GameObject existing = GameObject.Find(EditorPreviewRootName);
             if (existing != null)
             {
-                Object.DestroyImmediate(existing);
+                UnityEngine.Object.DestroyImmediate(existing);
             }
         }
     }

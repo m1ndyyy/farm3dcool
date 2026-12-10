@@ -60,6 +60,38 @@ namespace Farm3D.Economy
         }
 
         /// <summary>
+        /// Removes up to the requested liters of one crop. Used when grain is
+        /// tipped into the farm silo. Returns the liters actually removed.
+        /// </summary>
+        public float Remove(string cropId, float liters)
+        {
+            if (string.IsNullOrEmpty(cropId) || liters <= 0f)
+            {
+                return 0f;
+            }
+
+            if (!_contents.TryGetValue(cropId, out float current) || current <= 0f)
+            {
+                return 0f;
+            }
+
+            float removed = Mathf.Min(current, liters);
+            float left = current - removed;
+            if (left > 0.001f)
+            {
+                _contents[cropId] = left;
+            }
+            else
+            {
+                _contents.Remove(cropId);
+            }
+
+            TotalLiters = Mathf.Max(0f, TotalLiters - removed);
+            OnChanged?.Invoke();
+            return removed;
+        }
+
+        /// <summary>
         /// Moves as much cargo as possible into another hold. Used when the
         /// combine unloads into a trailer. Returns the moved liters.
         /// </summary>

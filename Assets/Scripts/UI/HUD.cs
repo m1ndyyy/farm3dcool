@@ -30,6 +30,10 @@ namespace Farm3D.UI
         private TextMeshProUGUI _weather;
         private TextMeshProUGUI _cargo;
         private TextMeshProUGUI _stage;
+
+        // Weather glyph of the status card: swapped with the current weather.
+        private Image _weatherIcon;
+        private FarmIcon _weatherIconKind;
         private TextMeshProUGUI _tool;
         private TextMeshProUGUI _context;
         private TextMeshProUGUI _hint;
@@ -138,13 +142,22 @@ namespace Farm3D.UI
                 true,
                 false);
 
+            CreateIcon(
+                panel,
+                "Clock Icon",
+                FarmIcon.Clock,
+                new Vector2(10f, 0f),
+                15f,
+                new Vector2(0f, 0.5f));
+
             _clock = CreateStretchText(
                 panel,
                 "Clock Text",
                 "06:00 · День",
                 14f,
                 UITheme.Cream,
-                TextAlignmentOptions.Center);
+                TextAlignmentOptions.Center,
+                26f);
         }
 
         private void BuildStatusCard()
@@ -171,6 +184,14 @@ namespace Farm3D.UI
                 true,
                 false);
 
+            CreateIcon(
+                card,
+                "Money Icon",
+                FarmIcon.Coin,
+                new Vector2(16f, -13f),
+                28f,
+                new Vector2(0f, 1f));
+
             _money = CreateText(
                 card,
                 "Money",
@@ -178,8 +199,8 @@ namespace Farm3D.UI
                 26f,
                 UITheme.Ink,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -12f),
-                new Vector2(298f, 32f));
+                new Vector2(50f, -12f),
+                new Vector2(264f, 32f));
 
             // Sale income flash: sits on the same line as the wallet amount,
             // right-aligned, so "+12 400 руб." appears right next to the sum.
@@ -190,10 +211,18 @@ namespace Farm3D.UI
                 21f,
                 UITheme.Good,
                 TextAlignmentOptions.TopRight,
-                new Vector2(16f, -15f),
-                new Vector2(298f, 28f));
-            _gainBase = new Vector2(16f, -15f);
+                new Vector2(50f, -15f),
+                new Vector2(264f, 28f));
+            _gainBase = new Vector2(50f, -15f);
             _gain.gameObject.SetActive(false);
+
+            CreateIcon(
+                card,
+                "Date Icon",
+                FarmIcon.Calendar,
+                new Vector2(18f, -49f),
+                15f,
+                new Vector2(0f, 1f));
 
             _date = CreateText(
                 card,
@@ -202,8 +231,17 @@ namespace Farm3D.UI
                 12.5f,
                 UITheme.CreamSoft,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -48f),
-                new Vector2(298f, 18f));
+                new Vector2(38f, -48f),
+                new Vector2(276f, 18f));
+
+            _weatherIcon = CreateIcon(
+                card,
+                "Weather Icon",
+                FarmIcon.Sun,
+                new Vector2(18f, -67f),
+                15f,
+                new Vector2(0f, 1f));
+            _weatherIconKind = FarmIcon.Sun;
 
             _weather = CreateText(
                 card,
@@ -212,8 +250,16 @@ namespace Farm3D.UI
                 11f,
                 UITheme.InkSoft,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -66f),
-                new Vector2(298f, 16f));
+                new Vector2(38f, -66f),
+                new Vector2(276f, 16f));
+
+            CreateIcon(
+                card,
+                "Cargo Icon",
+                FarmIcon.Trailer,
+                new Vector2(18f, -89f),
+                15f,
+                new Vector2(0f, 1f));
 
             _cargo = CreateText(
                 card,
@@ -222,8 +268,8 @@ namespace Farm3D.UI
                 11f,
                 UITheme.Ink,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -88f),
-                new Vector2(298f, 34f),
+                new Vector2(38f, -88f),
+                new Vector2(276f, 34f),
                 true);
         }
 
@@ -241,27 +287,22 @@ namespace Farm3D.UI
                 true,
                 false);
 
-            Image dot = UITheme.CreateImage(
+            CreateIcon(
                 badge,
-                "Dot",
-                new Vector2(0f, 0.5f),
-                new Vector2(0f, 0.5f),
-                new Vector2(0f, 0.5f),
-                new Vector2(14f, 0f),
-                new Vector2(7f, 7f),
-                UITheme.OrangeLight,
-                false,
-                false);
-            dot.raycastTarget = false;
+                "Stage Icon",
+                FarmIcon.Tractor,
+                new Vector2(12f, 0f),
+                18f,
+                new Vector2(0f, 0.5f));
 
             _stage = CreateStretchText(
                 badge,
                 "Stage Text",
-                "STAGE 6 · ЗЕМЛЯ И ФИНАНСЫ",
+                "STAGE 7 · СИЛОС И СБЫТ",
                 12f,
                 UITheme.Cream,
                 TextAlignmentOptions.Center,
-                16f);
+                26f);
 
             RectTransform help = CreatePanel(
                 transform,
@@ -275,6 +316,14 @@ namespace Farm3D.UI
                 true,
                 false);
 
+            CreateIcon(
+                help,
+                "Help Icon",
+                FarmIcon.Help,
+                new Vector2(10f, 0f),
+                14f,
+                new Vector2(0f, 0.5f));
+
             CreateStretchText(
                 help,
                 "Help Text",
@@ -282,7 +331,7 @@ namespace Farm3D.UI
                 10.5f,
                 UITheme.InkSoft,
                 TextAlignmentOptions.Center,
-                12f);
+                22f);
         }
 
         private void BuildContextCard()
@@ -309,6 +358,14 @@ namespace Farm3D.UI
                 true,
                 false);
 
+            CreateIcon(
+                card,
+                "Context Icon",
+                FarmIcon.MapPin,
+                new Vector2(16f, -13f),
+                18f,
+                new Vector2(0f, 1f));
+
             _context = CreateText(
                 card,
                 "Context Text",
@@ -316,8 +373,8 @@ namespace Farm3D.UI
                 13.5f,
                 UITheme.Ink,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -12f),
-                new Vector2(438f, 56f),
+                new Vector2(40f, -12f),
+                new Vector2(414f, 56f),
                 true);
 
             // Key hints live here instead of a wide strip across the bottom.
@@ -802,6 +859,10 @@ namespace Farm3D.UI
                                 ? context.Environment.TemperatureC
                                 : 14)
                             + " °C";
+            SetWeatherIcon(
+                context.Environment != null
+                    ? context.Environment.CurrentWeather
+                    : FarmWeather.Clear);
 
             if (context.Cargo != null)
             {
@@ -850,7 +911,7 @@ namespace Farm3D.UI
             _tool.text = context != null && context.Interaction != null
                 ? context.Interaction.ToolShortText
                 : "—";
-            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · O — финансы\n"
+            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · I — склад\n"
                          + "1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — интерфейс";
         }
 
@@ -938,14 +999,28 @@ namespace Farm3D.UI
                     return;
                 }
 
+                if (context.StoragePoint != null
+                    && active != null
+                    && context.StoragePoint.IsInRange(active.transform.position))
+                {
+                    _context.text = context.StoragePoint.GetDrivingPrompt();
+                    return;
+                }
+
                 _context.text = context.Vehicles.ContextText;
                 return;
             }
 
-            if (context.SellPoint != null && context.SellPoint.PlayerInRange)
+            if (context.Player != null)
             {
-                _context.text = context.SellPoint.GetPrompt();
-                return;
+                SellPoint salesPoint = context.FindSalesPoint(
+                    context.Player.transform.position,
+                    1f);
+                if (salesPoint != null)
+                {
+                    _context.text = salesPoint.GetPrompt();
+                    return;
+                }
             }
 
             if (context.ShopPoint != null && context.ShopPoint.PlayerInRange)
@@ -957,6 +1032,12 @@ namespace Farm3D.UI
             if (context.ServiceStation != null && context.ServiceStation.PlayerInRange)
             {
                 _context.text = context.ServiceStation.GetPrompt();
+                return;
+            }
+
+            if (context.StoragePoint != null && context.StoragePoint.PlayerInRange)
+            {
+                _context.text = context.StoragePoint.GetPrompt();
                 return;
             }
 
@@ -1035,6 +1116,52 @@ namespace Farm3D.UI
             fillImage.raycastTarget = false;
             SetBar(fillImage, 0f);
             return fillImage;
+        }
+
+        /// <summary>
+        /// Small farm glyph placed inside a card: a square UI image filled
+        /// with a cached code-generated sprite, never a raycast target.
+        /// </summary>
+        private static Image CreateIcon(
+            Transform parent,
+            string name,
+            FarmIcon icon,
+            Vector2 position,
+            float size,
+            Vector2 anchor)
+        {
+            Image image = UITheme.CreateImage(
+                parent,
+                name,
+                anchor,
+                anchor,
+                anchor,
+                position,
+                new Vector2(size, size),
+                Color.white,
+                false,
+                false);
+            image.sprite = FarmIcons.Get(icon);
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private void SetWeatherIcon(FarmWeather weather)
+        {
+            if (_weatherIcon == null)
+            {
+                return;
+            }
+
+            FarmIcon kind = FarmIcons.ForWeather(weather);
+            if (kind == _weatherIconKind && _weatherIcon.sprite != null)
+            {
+                return;
+            }
+
+            _weatherIconKind = kind;
+            _weatherIcon.sprite = FarmIcons.Get(kind);
         }
 
         private static RectTransform CreatePanel(

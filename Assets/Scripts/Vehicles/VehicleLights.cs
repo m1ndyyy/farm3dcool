@@ -1,5 +1,6 @@
 ﻿using Farm3D.Core;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Farm3D.Vehicles
 {
@@ -7,9 +8,9 @@ namespace Farm3D.Vehicles
     /// Two headlights on a machine that switch on automatically when the sun
     /// goes down. The lamps are placed from the mesh vertices instead of the
     /// bounding box: the box includes mirrors and antennas, which used to push
-    /// the light cones several metres ahead of the actual nose. Lights have no
-    /// shadows and a short range so a handful of machines stay cheap in the
-    /// built-in forward renderer.
+    /// the light cones several metres ahead of the actual nose. The lamps cast
+    /// soft shadows so fences, bales and other machines block the beam at
+    /// night instead of the light passing through them.
     /// </summary>
     public sealed class VehicleLights : MonoBehaviour
     {
@@ -21,7 +22,10 @@ namespace Farm3D.Vehicles
         // roughly 2.5 m in front of the bumper and the wide cone fills the
         // strip between the lamps and that point.
         private const float BeamPitch = 17f;
-        private const float BeamInset = 0.12f;
+        // The shadow map would let the machine's own nose block the beam if
+        // the lamp sat on or inside the front face; the cone apex therefore
+        // sits just ahead of the measured nose.
+        private const float BeamOutset = 0.15f;
 
         private Light[] _headlights;
         private bool _on;
@@ -80,7 +84,16 @@ namespace Farm3D.Vehicles
                 // starts at the lamps instead of floating metres ahead.
                 light.spotAngle = 82f;
                 light.innerSpotAngle = 46f;
-                light.shadows = LightShadows.None;
+                // Night shadows: barriers, bales and machines caught in the
+                // beam must throw a shadow on the ground, otherwise the pool
+                // of light looks painted on. A medium-resolution soft map is
+                // enough for the low-poly world and keeps four lamps cheap.
+                light.shadows = LightShadows.Soft;
+                light.shadowStrength = 0.85f;
+                light.shadowBias = 0.05f;
+                light.shadowNormalBias = 0.35f;
+                light.shadowNearPlane = 0.25f;
+                light.shadowResolution = LightShadowResolution.Medium;
                 light.renderMode = LightRenderMode.ForcePixel;
                 light.enabled = false;
 
@@ -199,7 +212,7 @@ namespace Farm3D.Vehicles
 
             ys.Sort();
             height = Mathf.Clamp(ys[PercentileIndex(ys.Count, 0.7f)], 0.45f, 2.8f);
-            front = maxZ - BeamInset;
+            front = maxZ + BeamOutset;
             return true;
         }
 
