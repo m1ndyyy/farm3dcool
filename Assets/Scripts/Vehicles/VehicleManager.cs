@@ -65,6 +65,8 @@ namespace Farm3D.Vehicles
         public IReadOnlyList<ImplementController> Implements => _implements;
         public VehicleController ActiveVehicle => _active;
         public bool IsDriving => _active != null;
+        public int HangarCount => ShopArea.Bays.Length;
+        public int ClearHangarCount => ShopArea.CountClearBays();
         public int SelectedImplementIndex => _implementIndex;
         public int SelectedCropIndex => _cropIndex;
         public Vector3 LastExitVehiclePosition { get; private set; }
@@ -198,7 +200,11 @@ namespace Farm3D.Vehicles
             return vehicle;
         }
 
-        private TrailerController CreateTrailer(MachineDefinition definition, Vector3 position, float yaw)
+        private TrailerController CreateTrailer(
+            MachineDefinition definition,
+            Vector3 position,
+            float yaw,
+            bool rotateParked = true)
         {
             if (definition == null)
             {
@@ -217,10 +223,15 @@ namespace Farm3D.Vehicles
             trailer.Grain = TrailerGrainVisual.Attach(trailer, visual);
             _trailers.Add(trailer);
 
-            // Parked trailers keep the hitch turned to the left side: the
+            // Parked yard trailers keep the hitch turned to the left side: the
             // earlier +90 degree turn pointed it the wrong way, so the parked
-            // yaw is now -90 degrees (the requested 180 degree flip).
-            trailer.RotateYaw(-90f);
+            // yaw is now -90 degrees (the requested 180 degree flip). A trailer
+            // delivered into a shop bay keeps its spawn yaw so it can be driven
+            // straight out through the open front.
+            if (rotateParked)
+            {
+                trailer.RotateYaw(-90f);
+            }
 
             if (_salesPoints != null && _salesPoints.Count > 0)
             {
@@ -1617,37 +1628,258 @@ namespace Farm3D.Vehicles
             _trailer.Teleport(position + new Vector3(-4f, 0f, 0f), 0f);
         }
 
-        public bool Purchase(MachineDefinition definition)
+        /// <summary>
+        /// Delivers a bought machine into the first hangar bay whose whole
+        /// clear volume is empty. No bay is reserved and money is charged by
+        /// ShopSystem only after this method succeeds, so a blocked yard can
+        /// never swallow a purchase or stack machines on top of each other.
+        /// </summary>
+        public bool Purchase(MachineDefinition definition, out string failureReason)
         {
+            failureReason = null;
             if (definition == null)
             {
+                failureReason = "Такая техника не продаётся.";
+                return false;
+            }
+
+            if (!TryFindClearHangar(out HangarBay bay))
+            {
+                failureReason = HangarCount <= 0
+                    ? "Площадка доставки техники недоступна."
+                    : "Нет свободного ангара: освободите один из "
+                      + HangarCount
+                      + " ангаров и повторите покупку.";
                 return false;
             }
 
             if (definition.IsTractor)
             {
-                Vector3 position = new Vector3(2f + _tractors.Count * 7f, 0f, -70f);
-                return CreateTractor(definition, position, 0f) != null;
+                VehicleController vehicle = CreateTractor(definition, bay.SpawnPosition, bay.Yaw);
+                if (ValidateBaySpawn(bay, vehicle != null ? vehicle.gameObject : null))
+                {
+                    return true;
+                }
+
+                RemoveTractor(vehicle);
+                failureReason = "Ангар " + (bay.Index + 1)
+                                + " заблокирован. Освободите его и повторите покупку.";
+                return false;
             }
 
             if (definition.IsCombine)
             {
-                Vector3 position = new Vector3(-8f - _combines.Count * 10f, 0f, -70f);
-                return CreateCombine(definition, position, 0f) != null;
+                VehicleController vehicle = CreateCombine(definition, bay.SpawnPosition, bay.Yaw);
+                if (ValidateBaySpawn(bay, vehicle != null ? vehicle.gameObject : null))
+                {
+                    return true;
+                }
+
+                RemoveCombine(vehicle);
+                failureReason = "Ангар " + (bay.Index + 1)
+                                + " заблокирован. Освободите его и повторите покупку.";
+                return false;
             }
 
             if (definition.IsTrailer)
             {
-                Vector3 position = TrailerParkingPosition(_trailers.Count);
-                return CreateTrailer(definition, position, 0f) != null;
+                TrailerController trailer = CreateTrailer(
+                    definition,
+                    bay.SpawnPosition,
+                    bay.Yaw,
+                    false);
+                if (ValidateBaySpawn(bay, trailer != null ? trailer.gameObject : null))
+                {
+                    return true;
+                }
+
+                RemoveTrailer(trailer);
+                failureReason = "Ангар " + (bay.Index + 1)
+                                + " заблокирован. Освободите его и повторите покупку.";
+                return false;
             }
 
             if (definition.IsImplement)
             {
-                return CreateImplement(definition.Id, definition) != null;
+                ImplementController implement = CreateImplementAt(
+                    definition.Id,
+                    definition,
+                    bay.SpawnPosition,
+                    bay.Yaw);
+                if (ValidateBaySpawn(bay, implement != null ? implement.gameObject : null))
+                {
+                    return true;
+                }
+
+                RemoveImplement(implement);
+                failureReason = "Ангар " + (bay.Index + 1)
+                                + " заблокирован. Освободите его и повторите покупку.";
+                return false;
             }
 
+            failureReason = "Не удалось купить " + definition.DisplayName + ".";
             return false;
+        }
+
+        private static bool TryFindClearHangar(out HangarBay bay)
+        {
+            HangarBay[] bays = ShopArea.Bays;
+            for (int i = 0; i < bays.Length; i++)
+            {
+                if (ShopArea.IsBayClear(bays[i]))
+                {
+                    bay = bays[i];
+                    return true;
+                }
+            }
+
+            bay = null;
+            return false;
+        }
+
+        /// <summary>
+        /// Final safety check after spawn: the rest of the bay must still be
+        /// empty and the new machine's collider bounds must fit inside it.
+        /// </summary>
+        private static bool ValidateBaySpawn(HangarBay bay, GameObject spawned)
+        {
+            if (bay == null || spawned == null)
+            {
+                return false;
+            }
+
+            Physics.SyncTransforms();
+            if (!ShopArea.IsBayClear(bay, spawned.transform))
+            {
+                return false;
+            }
+
+            if (!TryGetMachineBounds(spawned, out Bounds bounds))
+            {
+                return true;
+            }
+
+            return ShopArea.FitsInsideBay(bay, bounds);
+        }
+
+        private static bool TryGetMachineBounds(GameObject root, out Bounds bounds)
+        {
+            bounds = default;
+            bool hasBounds = false;
+            Collider[] colliders = root.GetComponentsInChildren<Collider>(true);
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (collider == null || collider.isTrigger || !collider.enabled)
+                {
+                    continue;
+                }
+
+                if (!hasBounds)
+                {
+                    bounds = collider.bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            return hasBounds;
+        }
+
+        private void RemoveTractor(VehicleController vehicle)
+        {
+            if (vehicle == null)
+            {
+                return;
+            }
+
+            if (_active == vehicle)
+            {
+                ExitVehicleInternal(false);
+            }
+
+            _tractors.Remove(vehicle);
+            RuntimeUtility.Destroy(vehicle.gameObject);
+            RefreshPrimaryRefs();
+        }
+
+        private void RemoveCombine(VehicleController vehicle)
+        {
+            if (vehicle == null)
+            {
+                return;
+            }
+
+            if (_active == vehicle)
+            {
+                ExitVehicleInternal(false);
+            }
+
+            _combines.Remove(vehicle);
+            _harvesters.Remove(vehicle);
+            RuntimeUtility.Destroy(vehicle.gameObject);
+            RefreshPrimaryRefs();
+        }
+
+        private void RemoveTrailer(TrailerController trailer)
+        {
+            if (trailer == null)
+            {
+                return;
+            }
+
+            UnregisterTrailerCargo(trailer);
+            _trailers.Remove(trailer);
+            RuntimeUtility.Destroy(trailer.gameObject);
+            RefreshPrimaryRefs();
+        }
+
+        private void UnregisterTrailerCargo(TrailerController trailer)
+        {
+            if (trailer == null)
+            {
+                return;
+            }
+
+            if (_salesPoints != null && _salesPoints.Count > 0)
+            {
+                for (int i = 0; i < _salesPoints.Count; i++)
+                {
+                    _salesPoints[i]?.UnregisterExternalCargo(trailer.Cargo);
+                }
+            }
+            else if (_sellPoint != null)
+            {
+                _sellPoint.UnregisterExternalCargo(trailer.Cargo);
+            }
+        }
+
+        private void RemoveImplement(ImplementController implement)
+        {
+            if (implement == null)
+            {
+                return;
+            }
+
+            int index = _implements.IndexOf(implement);
+            if (index >= 0)
+            {
+                _implements.RemoveAt(index);
+                if (index < _implementIds.Count)
+                {
+                    _implementIds.RemoveAt(index);
+                }
+            }
+
+            RuntimeUtility.Destroy(implement.gameObject);
+            if (_implementIndex >= _implements.Count)
+            {
+                _implementIndex = -1;
+            }
         }
 
         public int OwnedCount(string machineId)
@@ -1980,21 +2212,7 @@ namespace Farm3D.Vehicles
                 int last = _trailers.Count - 1;
                 TrailerController trailer = _trailers[last];
                 _trailers.RemoveAt(last);
-                if (trailer != null)
-                {
-                    if (_salesPoints != null && _salesPoints.Count > 0)
-                    {
-                        for (int i = 0; i < _salesPoints.Count; i++)
-                        {
-                            _salesPoints[i]?.UnregisterExternalCargo(trailer.Cargo);
-                        }
-                    }
-                    else if (_sellPoint != null)
-                    {
-                        _sellPoint.UnregisterExternalCargo(trailer.Cargo);
-                    }
-                }
-
+                UnregisterTrailerCargo(trailer);
                 RuntimeUtility.Destroy(trailer != null ? trailer.gameObject : null);
             }
         }

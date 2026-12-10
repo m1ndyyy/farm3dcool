@@ -223,6 +223,48 @@ namespace Farm3D.Editor
                                && farmSign != null
                                && farmstead.Find("Hay Bales") != null;
 
+            Transform shopArea = context != null && context.World != null
+                ? context.World.Find("Machinery Shop")
+                : null;
+            Transform shopOffice = shopArea != null ? shopArea.Find("Shop Office") : null;
+            Transform shopEntrance = shopArea != null ? shopArea.Find("Shop Entrance") : null;
+            Transform hangarOne = shopArea != null ? shopArea.Find("Hangar 1") : null;
+            TextMeshPro hangarLabel = hangarOne != null
+                ? hangarOne.GetComponentInChildren<TextMeshPro>()
+                : null;
+            Physics.SyncTransforms();
+            int builtHangars = 0;
+            bool shopBaysClear = ShopArea.Bays.Length == ShopArea.BayCount;
+            for (int i = 0; i < ShopArea.BayCount; i++)
+            {
+                if (shopArea != null && shopArea.Find("Hangar " + (i + 1)) != null)
+                {
+                    builtHangars++;
+                }
+
+                if (!ShopArea.IsBayClear(ShopArea.Bays[i]))
+                {
+                    shopBaysClear = false;
+                }
+            }
+
+            bool shopAreaOk = shopArea != null
+                              && shopOffice != null
+                              && shopEntrance != null
+                              && builtHangars == ShopArea.BayCount
+                              && shopBaysClear
+                              && hangarLabel != null
+                              && hangarLabel.text.Contains("АНГАР")
+                              && shopOffice.GetComponentInChildren<TextMeshPro>() != null
+                              && context != null
+                              && context.ShopPoint != null
+                              && Vector3.Distance(
+                                  context.ShopPoint.transform.position,
+                                  ShopArea.ShopPointPosition) < 0.1f
+                              && Vector3.Distance(
+                                  context.ShopPoint.transform.position,
+                                  new Vector3(10f, 0f, -88f)) > 30f;
+
             TextMeshPro farmLabel = farmSign != null
                 ? farmSign.GetComponentInChildren<TextMeshPro>()
                 : null;
@@ -1446,6 +1488,9 @@ namespace Farm3D.Editor
             }
 
             bool shopOk = false;
+            bool hangarBlockOk = false;
+            bool hangarSpawnOk = false;
+            string hangarDetail = "skip";
             bool panelsOk = false;
             bool menuOk = false;
             bool calendarOk = false;
@@ -1678,6 +1723,105 @@ namespace Farm3D.Editor
                                  && testCell.GrowthStage >= FieldGrid.GrowthStages - 1;
                 }
 
+                MachineDefinition spreader = context.Shop.Catalog != null
+                    ? context.Shop.Catalog.Get("spreader")
+                    : null;
+                VehicleController testTractor = context.Vehicles.Tractor;
+                Vector3 tractorHome = testTractor != null
+                    ? testTractor.transform.position
+                    : Vector3.zero;
+                float tractorHomeYaw = testTractor != null
+                    ? testTractor.transform.eulerAngles.y
+                    : 0f;
+
+                bool occupiedBayDetected = false;
+                bool occupiedBayReleased = false;
+                if (testTractor != null && ShopArea.Bays.Length > 0)
+                {
+                    context.Vehicles.TeleportVehicle(
+                        testTractor,
+                        ShopArea.Bays[0].SpawnPosition,
+                        ShopArea.Bays[0].Yaw);
+                    Physics.SyncTransforms();
+                    occupiedBayDetected = !ShopArea.IsBayClear(ShopArea.Bays[0])
+                                          && context.Vehicles.ClearHangarCount
+                                          == ShopArea.Bays.Length - 1;
+                    context.Vehicles.TeleportVehicle(testTractor, tractorHome, tractorHomeYaw);
+                    Physics.SyncTransforms();
+                    occupiedBayReleased = ShopArea.IsBayClear(ShopArea.Bays[0]);
+                }
+
+                // A machine parked on the drive-out strip also counts as an
+                // obstruction: the bay is skipped even though its interior is
+                // free, so the delivered machine cannot be boxed in.
+                bool exitBlockDetected = false;
+                if (ShopArea.Bays.Length > 0)
+                {
+                    GameObject exitBlocker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    exitBlocker.name = "Smoke Exit Blocker";
+                    exitBlocker.transform.SetParent(context.Root, false);
+                    exitBlocker.transform.position = ShopArea.Bays[0].ExitCenter;
+                    exitBlocker.transform.localScale = new Vector3(1.6f, 1.6f, 1.6f);
+                    Physics.SyncTransforms();
+                    exitBlockDetected = !ShopArea.IsBayClear(ShopArea.Bays[0])
+                                        && context.Vehicles.ClearHangarCount
+                                        == ShopArea.Bays.Length - 1;
+                    RuntimeUtility.Destroy(exitBlocker);
+                    Physics.SyncTransforms();
+                }
+
+                // A blocked bay must reject delivery without creating or
+                // charging anything. Every bay is blocked for this probe.
+                int spreaderBefore = context.Shop.OwnedCount("spreader");
+                int implementsBeforeBlock = context.Vehicles.Implements.Count;
+                int moneyBeforeBlock = context.Wallet.Money;
+                var bayBlockers = new List<GameObject>();
+                for (int i = 0; i < ShopArea.Bays.Length; i++)
+                {
+                    GameObject blocker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    blocker.name = "Smoke Bay Blocker " + (i + 1);
+                    blocker.transform.SetParent(context.Root, false);
+                    blocker.transform.position = ShopArea.Bays[i].ClearCenter;
+                    blocker.transform.localScale = new Vector3(1.6f, 1.6f, 1.6f);
+                    bayBlockers.Add(blocker);
+                }
+
+                Physics.SyncTransforms();
+                bool blockedPurchaseRejected = spreader != null
+                                               && !context.Vehicles.Purchase(
+                                                   spreader,
+                                                   out string blockedReason)
+                                               && !string.IsNullOrEmpty(blockedReason)
+                                               && context.Shop.OwnedCount("spreader") == spreaderBefore
+                                               && context.Vehicles.Implements.Count == implementsBeforeBlock
+                                               && context.Wallet.Money == moneyBeforeBlock;
+
+                for (int i = 0; i < bayBlockers.Count; i++)
+                {
+                    RuntimeUtility.Destroy(bayBlockers[i]);
+                }
+
+                Physics.SyncTransforms();
+                bool baysFreeAgain = true;
+                for (int i = 0; i < ShopArea.Bays.Length; i++)
+                {
+                    if (!ShopArea.IsBayClear(ShopArea.Bays[i]))
+                    {
+                        baysFreeAgain = false;
+                    }
+                }
+
+                hangarBlockOk = occupiedBayDetected
+                                && occupiedBayReleased
+                                && exitBlockDetected
+                                && blockedPurchaseRejected
+                                && baysFreeAgain;
+                hangarDetail = "occupied=" + occupiedBayDetected
+                               + " released=" + occupiedBayReleased
+                               + " exit=" + exitBlockDetected
+                               + " rejected=" + blockedPurchaseRejected
+                               + " clear=" + baysFreeAgain;
+
                 MachineDefinition plow = context.Shop.Catalog != null
                     ? context.Shop.Catalog.Get("plow")
                     : null;
@@ -1685,9 +1829,25 @@ namespace Farm3D.Editor
                 shopOwnedBefore = context.Shop.OwnedCount("plow");
                 bool bought = plow != null && context.Shop.Buy(plow.Id);
                 shopOwnedAfter = context.Shop.OwnedCount("plow");
+
+                ImplementController delivered = context.Vehicles.Implements.Count > 0
+                    ? context.Vehicles.Implements[context.Vehicles.Implements.Count - 1]
+                    : null;
+                Bounds deliveredBounds = CollectMachineBounds(
+                    delivered != null ? delivered.gameObject : null);
+                hangarSpawnOk = delivered != null
+                                && Vector3.Distance(
+                                    delivered.transform.position,
+                                    ShopArea.Bays[0].SpawnPosition) < 0.25f
+                                && ShopArea.FitsInsideBay(ShopArea.Bays[0], deliveredBounds)
+                                && !ShopArea.IsBayClear(ShopArea.Bays[0])
+                                && ShopArea.IsBayClear(ShopArea.Bays[0], delivered.transform);
+
                 shopOk = bought
                          && shopOwnedAfter == shopOwnedBefore + 1
-                         && context.Wallet.Money == moneyBeforeBuy - plow.Price;
+                         && context.Wallet.Money == moneyBeforeBuy - plow.Price
+                         && hangarBlockOk
+                         && hangarSpawnOk;
 
                 autosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists;
 
@@ -1834,7 +1994,7 @@ namespace Farm3D.Editor
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
-                      && modelsOk && farmsteadOk && labelsOk && collisionOk && farmerOk
+                      && modelsOk && farmsteadOk && shopAreaOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
@@ -1858,7 +2018,7 @@ namespace Farm3D.Editor
                 ? $"money={context.Wallet.Money} earned={earned} liters={harvestedLiters:0}"
                   + $" target={Application.targetFrameRate} vSync={QualitySettings.vSyncCount}"
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
-                  + $" models={modelsOk} farmstead={farmsteadOk} labels={labelsOk} colliders={worldColliders}"
+                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
@@ -1871,7 +2031,7 @@ namespace Farm3D.Editor
                   + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
                   + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
-                  + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter}"
+                  + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
                   + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed} saveDetail=[{saveDetail}]"
@@ -1944,6 +2104,40 @@ namespace Farm3D.Editor
             {
                 throw new Exception("Farm3D editor preview validation failed.");
             }
+        }
+
+        private static Bounds CollectMachineBounds(GameObject root)
+        {
+            if (root == null)
+            {
+                return new Bounds(Vector3.zero, Vector3.zero);
+            }
+
+            bool hasBounds = false;
+            Bounds bounds = default;
+            Collider[] colliders = root.GetComponentsInChildren<Collider>(true);
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (collider == null || collider.isTrigger || !collider.enabled)
+                {
+                    continue;
+                }
+
+                if (!hasBounds)
+                {
+                    bounds = collider.bounds;
+                    hasBounds = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            return hasBounds
+                ? bounds
+                : new Bounds(root.transform.position, Vector3.one);
         }
 
         private static string DescribeTransform(Transform target)

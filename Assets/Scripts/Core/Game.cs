@@ -150,7 +150,7 @@ namespace Farm3D.Core
 
             context.Vehicles = VehicleManager.Create(context);
             context.Shop = ShopSystem.Create(context);
-            context.ShopPoint = ShopPoint.Create(context, new Vector3(10f, 0f, -88f));
+            context.ShopPoint = ShopPoint.Create(context, ShopArea.ShopPointPosition);
             context.ServiceStation = ServiceStation.Create(context, new Vector3(16f, 0f, -66f));
             context.Environment = EnvironmentSystem.Create(
                 context.Root,

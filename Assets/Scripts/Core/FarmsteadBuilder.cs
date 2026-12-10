@@ -80,7 +80,20 @@ namespace Farm3D.Core
             BuildFenceSegment(fence, new Vector3(gate, 0f, north), new Vector3(right, 0f, north));
             BuildFenceSegment(fence, new Vector3(left, 0f, south), new Vector3(right, 0f, south));
             BuildFenceSegment(fence, new Vector3(left, 0f, south), new Vector3(left, 0f, north));
-            BuildFenceSegment(fence, new Vector3(right, 0f, south), new Vector3(right, 0f, north));
+
+            // East gate to the separate machinery dealership. Position and
+            // width come from ShopArea so the fence opening, road and gate
+            // posts always stay aligned.
+            float shopGateZ = ShopArea.GateCenter.z;
+            float shopGateHalfWidth = ShopArea.GateHalfWidth;
+            BuildFenceSegment(
+                fence,
+                new Vector3(right, 0f, south),
+                new Vector3(right, 0f, shopGateZ - shopGateHalfWidth));
+            BuildFenceSegment(
+                fence,
+                new Vector3(right, 0f, shopGateZ + shopGateHalfWidth),
+                new Vector3(right, 0f, north));
         }
 
         private static void BuildFenceSegment(Transform parent, Vector3 start, Vector3 end)

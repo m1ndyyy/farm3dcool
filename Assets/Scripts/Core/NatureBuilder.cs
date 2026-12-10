@@ -240,6 +240,13 @@ namespace Farm3D.Core
                 return false;
             }
 
+            // Separate machinery dealership east of the farm: apron, office,
+            // hangars and the access road through the east gate.
+            if (Inside(point, 26f, 110f, -130f, -56f))
+            {
+                return false;
+            }
+
             return true;
         }
 

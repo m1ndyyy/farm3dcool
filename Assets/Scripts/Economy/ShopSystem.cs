@@ -17,6 +17,8 @@ namespace Farm3D.Economy
         private readonly HUD _hud;
 
         public MachineCatalog Catalog => _catalog;
+        public int HangarCount => _vehicles != null ? _vehicles.HangarCount : 0;
+        public int ClearHangars => _vehicles != null ? _vehicles.ClearHangarCount : 0;
 
         private ShopSystem(GameContext context, MachineCatalog catalog)
         {
@@ -47,9 +49,17 @@ namespace Farm3D.Economy
                 return false;
             }
 
-            if (_vehicles == null || !_vehicles.Purchase(definition))
+            if (_vehicles == null)
             {
-                _hud?.ShowToast("Не удалось купить " + definition.DisplayName + ".");
+                _hud?.ShowToast("Техника недоступна.");
+                return false;
+            }
+
+            if (!_vehicles.Purchase(definition, out string failureReason))
+            {
+                _hud?.ShowToast(string.IsNullOrEmpty(failureReason)
+                    ? "Не удалось купить " + definition.DisplayName + "."
+                    : failureReason);
                 return false;
             }
 

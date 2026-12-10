@@ -484,7 +484,7 @@ namespace Farm3D.UI
             CreateText(
                 _shopPage,
                 "Note",
-                "Стартовый набор уже в хозяйстве. Покупка добавляет ещё одну рабочую единицу техники.",
+                "Стартовый набор уже в хозяйстве. Новая техника выезжает из свободного ангара на площадке к востоку от фермы. Занятый или заблокированный ангар не принимает покупку.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -630,6 +630,7 @@ namespace Farm3D.UI
                 return;
             }
 
+            int clearHangars = context.Shop.ClearHangars;
             for (int i = 0; i < _shopRows.Count; i++)
             {
                 ShopRow row = _shopRows[i];
@@ -640,10 +641,15 @@ namespace Farm3D.UI
 
                 row.Owned.text = "× " + context.Shop.OwnedCount(row.Definition.Id);
                 bool affordable = context.Shop.CanAfford(row.Definition);
-                row.Buy.interactable = affordable;
+                bool hasRoom = clearHangars > 0;
+                row.Buy.interactable = affordable && hasRoom;
                 if (row.BuyLabel != null)
                 {
-                    row.BuyLabel.text = affordable ? "Купить" : "Нет денег";
+                    row.BuyLabel.text = !affordable
+                        ? "Нет денег"
+                        : hasRoom
+                            ? "Купить"
+                            : "Нет места";
                 }
             }
 
@@ -656,7 +662,11 @@ namespace Farm3D.UI
                                   + "   Прицепы: "
                                   + context.Vehicles.Trailers.Count
                                   + "   Орудия: "
-                                  + context.Vehicles.Implements.Count;
+                                  + context.Vehicles.Implements.Count
+                                  + "   Свободные ангары: "
+                                  + clearHangars
+                                  + "/"
+                                  + context.Shop.HangarCount;
             }
         }
 

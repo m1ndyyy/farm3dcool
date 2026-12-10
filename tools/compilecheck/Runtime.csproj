@@ -6,23 +6,24 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AssemblyName>Farm3DCheck</AssemblyName>
+    <UnityEditorPath>C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data</UnityEditorPath>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Core\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Economy\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Fields\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Integration\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Player\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\UI\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Vehicles\**\*.cs" />
-    <Compile Include="C:\kawwi\farm3dclod\Assets\Scripts\Animals\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Core\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Economy\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Fields\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Integration\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Player\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\UI\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Vehicles\**\*.cs" />
+    <Compile Include="..\..\Assets\Scripts\Animals\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Managed\UnityEngine\UnityEngine*.dll" />
-    <Reference Include="C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Managed\UnityEngine\Unity.*.dll" />
-    <Reference Include="C:\kawwi\farm3dclod\Library\ScriptAssemblies\Unity.TextMeshPro.dll" />
-    <Reference Include="C:\kawwi\farm3dclod\Library\ScriptAssemblies\UnityEngine.UI.dll" />
+    <Reference Include="$(UnityEditorPath)\Managed\UnityEngine\UnityEngine*.dll" />
+    <Reference Include="$(UnityEditorPath)\Managed\UnityEngine\Unity.*.dll" />
+    <Reference Include="..\..\Library\ScriptAssemblies\Unity.TextMeshPro.dll" />
+    <Reference Include="..\..\Library\ScriptAssemblies\UnityEngine.UI.dll" />
   </ItemGroup>
 </Project>

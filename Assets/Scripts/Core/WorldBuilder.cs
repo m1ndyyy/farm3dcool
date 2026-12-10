@@ -19,6 +19,7 @@ namespace Farm3D.Core
             BuildYard(world);
             BuildBoundary(world);
             FarmsteadBuilder.Build(world);
+            ShopArea.Build(world);
             NatureBuilder.Build(world);
             BuildSun(world);
             ConfigureEnvironment();
