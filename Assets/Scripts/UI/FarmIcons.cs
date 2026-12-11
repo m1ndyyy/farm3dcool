@@ -29,7 +29,9 @@ namespace Farm3D.UI
         Tractor,
         MapPin,
         Save,
-        Help
+        Help,
+        Play,
+        Exit
     }
 
     /// <summary>
@@ -142,6 +144,12 @@ namespace Farm3D.UI
                     break;
                 case FarmIcon.Help:
                     DrawHelp(canvas);
+                    break;
+                case FarmIcon.Play:
+                    DrawPlay(canvas);
+                    break;
+                case FarmIcon.Exit:
+                    DrawExit(canvas);
                     break;
             }
 
@@ -471,8 +479,35 @@ namespace Farm3D.UI
             canvas.Fill((x, y) => Circle(x, y, 0.50f, 0.24f, 0.06f), Leaf);
         }
 
-        private static float CloudShape(float x, float y)
+        private static void DrawPlay(Canvas canvas)
         {
+            canvas.Fill((x, y) => Polygon(x, y, PlayPoints), LeafLight);
+        }
+
+        private static readonly Vector2[] PlayPoints =
+        {
+            new Vector2(0.82f, 0.50f),
+            new Vector2(0.30f, 0.84f),
+            new Vector2(0.30f, 0.16f)
+        };
+
+        private static void DrawExit(Canvas canvas)
+        {
+            // Door frame with a gap on the right, plus an arrow leaving it.
+            canvas.Fill((x, y) => RoundRect(x, y, 0.40f, 0.50f, 0.26f, 0.32f, 0.06f), Bone);
+            canvas.Fill((x, y) => RoundRect(x, y, 0.40f, 0.50f, 0.17f, 0.23f, 0.03f), Alert);
+            canvas.Fill((x, y) => Segment(x, y, 0.52f, 0.50f, 0.88f, 0.50f, 0.045f), Bone);
+            canvas.Fill((x, y) => Polygon(x, y, ExitArrowPoints), Bone);
+        }
+
+        private static readonly Vector2[] ExitArrowPoints =
+        {
+            new Vector2(0.92f, 0.50f),
+            new Vector2(0.70f, 0.68f),
+            new Vector2(0.70f, 0.32f)
+        };
+
+        private static float CloudShape(float x, float y)        {
             float left = Circle(x, y, 0.35f, 0.52f, 0.17f);
             float top = Circle(x, y, 0.54f, 0.62f, 0.21f);
             float right = Circle(x, y, 0.72f, 0.50f, 0.15f);

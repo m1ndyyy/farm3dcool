@@ -34,6 +34,13 @@ namespace Farm3D.Core
 
         public float Yaw => _yaw;
         public float Zoom => _zoom;
+
+        /// <summary>
+        /// Ground point the camera is centred on right now: the followed
+        /// target plus the manual pan. Systems that hide roofs and other
+        /// cover check this point, so the view is never blocked.
+        /// </summary>
+        public Vector3 FocusPoint => _focus + _panOffset;
         public bool IsOrthographic => _camera != null && _camera.orthographic;
         public Camera Camera => _camera;
 

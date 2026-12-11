@@ -9,6 +9,7 @@
     ".NETStandard,Version=v2.1/": {
       "Farm3DCheck/1.0.0": {
         "dependencies": {
+          "Farm3DCheck": "1.0.0",
           "Unity.BuildService": "1.0.0.0",
           "Unity.Cecil": "0.10.0.0",
           "Unity.Cecil.Mdb": "0.10.0.0",

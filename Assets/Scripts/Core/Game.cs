@@ -74,6 +74,11 @@ namespace Farm3D.Core
             context.Crops = CropDatabase.Load();
 
             context.World = WorldBuilder.Build(context.Root);
+
+            // Sheds fade their roof while the camera stands inside, so parked
+            // machines stay visible. Shop hangars configure themselves; this
+            // call also covers buildings added by hand in the scene.
+            HangarRoofFade.AttachToScene();
             context.Fields = FieldManager.Create(
                 context.Root,
                 context.Config,

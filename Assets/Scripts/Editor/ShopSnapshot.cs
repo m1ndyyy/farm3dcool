@@ -72,6 +72,8 @@ namespace Farm3D.Editor
                         new Vector3(48f, 3.6f, -90f),
                         new Vector3(56f, 1.2f, -106f),
                         7f);
+
+                    CaptureRoofFade(context, firstBay);
                 }
 
                 CaptureShopOffice();
@@ -144,6 +146,49 @@ namespace Farm3D.Editor
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Roof fade check. The same bay is rendered twice from the gameplay
+        /// camera angle: once with the player outside (solid roof) and once
+        /// with the player inside the bay (transparent roof, machine visible).
+        /// Update does not run in batchmode, so the fade is stepped by hand.
+        /// </summary>
+        private static void CaptureRoofFade(GameContext context, HangarBay bay)
+        {
+            Transform hangar = context.World != null
+                ? context.World.Find("Machinery Shop/Hangar 1")
+                : null;
+            HangarRoofFade fade = hangar != null ? hangar.GetComponent<HangarRoofFade>() : null;
+            if (fade == null)
+            {
+                Debug.LogWarning("Farm3D shop snapshot: HangarRoofFade is missing on Hangar 1.");
+                return;
+            }
+
+            Vector3 bayCenter = new Vector3(bay.Center.x, 0f, bay.Center.z);
+            Vector3 eye = new Vector3(0f, 23f, -40f);
+            float orthoSize = 13f;
+
+            Vector3 outside = bayCenter + new Vector3(0f, 0f, 26f);
+            fade.Tick(30f, outside);
+            Capture3DView(
+                "Screenshots/stage7_hangar_roof_solid.png",
+                bayCenter + eye,
+                bayCenter,
+                orthoSize);
+
+            Vector3 inside = bayCenter + new Vector3(-2.6f, 0f, 1.5f);
+            fade.Tick(30f, inside);
+            Capture3DView(
+                "Screenshots/stage7_hangar_roof_faded.png",
+                inside + eye,
+                inside,
+                orthoSize);
+
+            fade.Tick(30f, outside);
+            Debug.Log("FARM3D_SHOP_ROOF_FADE alpha=" + fade.Alpha.ToString("0.00")
+                      + " hidden=" + fade.IsHidden);
         }
 
         private static void CaptureShopPanel(GameContext context)

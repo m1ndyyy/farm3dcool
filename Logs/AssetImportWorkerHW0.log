@@ -1,12 +1,12 @@
-Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
+Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-10T10:14:42Z
+Date: 2026-12-11T13:52:02Z
 
 COMMAND LINE ARGUMENTS:
-C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
+C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
 -adb2
 -batchMode
 -noUpm
@@ -17,9 +17,9 @@ C:/kawwi/farm3dclod
 -logFile
 Logs/AssetImportWorkerHW0.log
 -srvPort
-54554
+57891
 -parentPid
-9688
+48932
 -analyticsCloudUserId
 anonymous
 -analyticsCloudProjectId
@@ -40,7 +40,6 @@ ab00fb42d10308a57e536c8d012a7bcb7cddc8a0
 -asset-garbage-collectors
 1
 -force-d3d12
--import-worker-d3d12-device-filter
 -name
 AssetImport
 Successfully changed project path to: C:/kawwi/farm3dclod
@@ -82,14 +81,14 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [48032]  Target information:
+Player connection [47704]  Target information:
 
-Player connection [48032]  * "[IP] 26.187.174.214 [Port] 0 [Flags] 2 [Guid] 1689380535 [EditorId] 1689380535 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [47704]  * "[IP] 26.187.174.214 [Port] 0 [Flags] 2 [Guid] 162900336 [EditorId] 162900336 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [48032]  * "[IP] 192.168.0.11 [Port] 0 [Flags] 2 [Guid] 1689380535 [EditorId] 1689380535 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [47704]  * "[IP] 192.168.0.11 [Port] 0 [Flags] 2 [Guid] 162900336 [EditorId] 162900336 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [48032] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [48032] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [47704] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [47704] Host joined alternative multi-casting on [225.0.0.222:34997]...
 JobSystem: Creating JobQueue using job-worker-count value 13
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -101,18 +100,11 @@ Library Redirect Path: Library/
 [Physics::Module] SDK Version: 4.1.2
 [Physics::Module] Integration Version: 1.0.0
 [Physics::Module] Threading Mode: Multi-Threaded
-Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
 [EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
-[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/UnitySubsystems
 [Subsystems] Discovering subsystems at path C:/kawwi/farm3dclod/Assets
 Forcing GfxDevice: Direct3D 12
-[D3D12 Device Filter] Vendor Name: NVIDIA
-[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4070 Ti
-[D3D12 Device Filter] Driver Version: 32.0.16.2101
-[D3D12 Device Filter] Feature Level: 12.2
-[D3D12 Device Filter] Graphics Memory: 11994 MB
-[D3D12 Device Filter] Processor Count: 28
-[D3D12 Device Filter] Device Type: Discrete
 GfxDevice: creating device client; kGfxThreadingModeNonThreaded
 d3d12: failed to query info queue interface (0x80004002).
 Direct3D:
@@ -123,52 +115,55 @@ Direct3D:
     App VRAM Budget: 11226 MB
     Driver:          32.0.16.2101
 Initialize mono
-Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Managed'
-Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
-Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
-Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56784
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56428
 CodeReloadManager initialized
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
-Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001054 seconds.
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.002326 seconds.
 Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
 Package Manager log level set to [2]
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.314 seconds
-Domain Reload Profiling: 726ms
-	BeginReloadAssembly (84ms)
+- Finished resetting the current domain, in  0.414 seconds
+Domain Reload Profiling: 922ms
+	BeginReloadAssembly (85ms)
 	RebuildCommonClasses (3ms)
 	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (43ms)
-	LoadAllAssembliesAndSetupDomain (269ms)
-		LoadAssemblies (81ms)
-		TypeCache.Refresh (179ms)
-			TypeCache.ScanAssembly (169ms)
-		AnalyzeDomain (1ms)
-	FinalizeReload (314ms)
+	initialDomainReloadingComplete (75ms)
+	LoadAllAssembliesAndSetupDomain (332ms)
+		LoadAssemblies (83ms)
+		TypeCache.Refresh (253ms)
+			TypeCache.ScanAssembly (237ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (415ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (77ms)
-			ProcessInitializeOnLoadAttributes (66ms)
-			ProcessInitializeOnLoadMethodAttributes (113ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (98ms)
+			ProcessInitializeOnLoadAttributes (98ms)
+			ProcessInitializeOnLoadMethodAttributes (153ms)
 Initializing Unity extensions:
 [Licensing::Module] Connecting to the Unity Licensing Client...
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-10T10:14:43.769885Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 2144, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-11T13:52:04.4910794Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 53652, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              e9e1d4999e694b8f951c5e86df58ad00
-  Correlation Id:          b96cfd9b874b2215e09f6082931dd8f8
-  External correlation Id: 9044732602564043649
+  Session Id:              0c8d935a49dc4c53b252540eea492308
+  Correlation Id:          7b864d7e15123108d9297a15fc2eaa30
+  External correlation Id: 5810294813240248801
   Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.00s, validation: 0.00s, handshake: 0.04s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-10T10:14:43.8057696Z"
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-11T13:52:04.5279657Z"
 [Licensing::Module] The re-connection attempt was successful.
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -180,103 +175,42 @@ Initializing Unity extensions:
 Worker process is ready to serve import requests
 Import Worker Mode flag is 0x00
 Begin MonoManager ReloadAssembly
+Editor requested this worker to shutdown with reason: Editor is closing down
 Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
 [Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
 [Package Manager] Unable to send message (not connected to server process).
 [Package Manager] Cannot connect to Unity Package Manager local server
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.282 seconds
-Domain Reload Profiling: 724ms
-	BeginReloadAssembly (150ms)
-		DisableScriptedObjects (9ms)
-		CreateAndSetChildDomain (21ms)
-	RebuildCommonClasses (9ms)
-	RebuildNativeTypeToScriptingClass (21ms)
-	initialDomainReloadingComplete (55ms)
-	LoadAllAssembliesAndSetupDomain (205ms)
-		LoadAssemblies (180ms)
+- Finished resetting the current domain, in  0.281 seconds
+Domain Reload Profiling: 713ms
+	BeginReloadAssembly (174ms)
+		DisableScriptedObjects (10ms)
+		CreateAndSetChildDomain (20ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (50ms)
+	LoadAllAssembliesAndSetupDomain (188ms)
+		LoadAssemblies (170ms)
 		TypeCache.Refresh (17ms)
 			TypeCache.ScanAssembly (11ms)
 		AnalyzeDomain (8ms)
 			BuildScriptInfoCaches (6ms)
-	FinalizeReload (283ms)
+	FinalizeReload (282ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (75ms)
+			BeforeProcessingInitializeOnLoad (74ms)
 			ProcessInitializeOnLoadAttributes (58ms)
 			ProcessInitializeOnLoadMethodAttributes (26ms)
-			AfterProcessingInitializeOnLoad (4ms)
+			AfterProcessingInitializeOnLoad (5ms)
 		AwakeInstancesAfterBackupRestoration (5ms)
 AcceleratorClientConnectionCallback - disconnected - :0
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 952 unused Assets / (389.9 KB). Loaded Objects now: 1669.
-Memory consumption went from 194.7 MB to 194.4 MB.
-Total: 3.082100 ms (FindLiveObjects: 0.118900 ms CreateObjectMapping: 0.022100 ms MarkObjects: 2.694300 ms  DeleteObjects: 0.156700 ms)
+Unloading 955 unused Assets / (413.5 KB). Loaded Objects now: 1672.
+Memory consumption went from 194.5 MB to 194.1 MB.
+Total: 3.029000 ms (FindLiveObjects: 0.123000 ms CreateObjectMapping: 0.020000 ms MarkObjects: 2.638500 ms  DeleteObjects: 0.156900 ms)
 
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 1669.
-Memory consumption went from 193.7 MB to 193.7 MB.
-Total: 2.652200 ms (FindLiveObjects: 0.099900 ms CreateObjectMapping: 0.012100 ms MarkObjects: 2.449600 ms  DeleteObjects: 0.002300 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Import Request.
-  Time of request: 2026-12-10T10:14:45.306779Z
-  Time since last request: 224949.74343239999143 seconds.
-  importAddress: GUID: 2200f2f111133da41950a45d381da6bf - Path: Assets/Scripts/UI/GamePanels.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B
-Importing 'GUID: 2200f2f111133da41950a45d381da6bf - Path: Assets/Scripts/UI/GamePanels.cs - Importer: ScriptedImporter/UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B' with importer (ScriptedImporter : UnityEditor.QuickSearchModule:UnityEditor.Search:ASIAI0B)
-Imported 'GUID: 2200f2f111133da41950a45d381da6bf' -> (Import Result ID: '77adf2b48638854d09df30b7bedab703') in 0.058 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=daaacbd82072cf4842650c5ca1808b5b DependenciesID=3c1e74e8bc00029a827f938fad7b6451 StaticDependenciesID=8231c68ca8058633bc168aae61b329d3 
-Number of updated asset objects reloaded before import = 0
-Number of asset objects unloaded after import = 0
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Begin MonoManager ReloadAssembly
-Native extension for WindowsStandalone target not found
-[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] Unable to send message (not connected to server process).
-[Package Manager] Cannot connect to Unity Package Manager local server
-ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
-Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.314 seconds
-Domain Reload Profiling: 659ms
-	BeginReloadAssembly (154ms)
-		DisableScriptedObjects (5ms)
-		CreateAndSetChildDomain (28ms)
-	RebuildCommonClasses (6ms)
-	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (144ms)
-		LoadAssemblies (141ms)
-		TypeCache.Refresh (3ms)
-		AnalyzeDomain (2ms)
-	FinalizeReload (315ms)
-		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (77ms)
-			ProcessInitializeOnLoadAttributes (68ms)
-			ProcessInitializeOnLoadMethodAttributes (26ms)
-			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (5ms)
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 950 unused Assets / (346.2 KB). Loaded Objects now: 1671.
-Memory consumption went from 195.3 MB to 194.9 MB.
-Total: 2.865800 ms (FindLiveObjects: 0.116600 ms CreateObjectMapping: 0.019500 ms MarkObjects: 2.527500 ms  DeleteObjects: 0.113100 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-========================================================================
-Received Prepare
-AcceleratorClientConnectionCallback - disconnected - :0
-Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 0 unused Assets / (0 B). Loaded Objects now: 1671.
-Memory consumption went from 195.2 MB to 195.2 MB.
-Total: 2.783600 ms (FindLiveObjects: 0.112600 ms CreateObjectMapping: 0.013200 ms MarkObjects: 2.566400 ms  DeleteObjects: 0.003300 ms)
-
-Prepare: number of updated asset objects reloaded= 0
-Editor requested this worker to shutdown with reason: Editor is closing down
 AcceleratorClientConnectionCallback - disconnected - :0
 AssetImportWorker is now disconnected from the server
 Process exiting

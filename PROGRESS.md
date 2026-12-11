@@ -936,3 +936,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\compilecheck\run_smoke
 ```
 
 Снимки: `Unity.exe -batchmode -quit -projectPath <path> -executeMethod Farm3D.Editor.Stage5Snapshot.Capture -logFile stage7_crop_snapshot_log.txt`.
+
+
+### 14.7. Прозрачный потолок ангаров
+
+- Новый `Assets/Scripts/Core/HangarRoofFade.cs`: компонент на крыше ангара.
+  Пока точка интереса камеры (`CameraRig.FocusPoint`, она же цель-follow + панорама)
+  находится внутри объёма ангара, крышка плавно уходит в альфу `HiddenAlpha = 0.14`
+  и возвращается к 1.0 при выходе. Коллайдер и тени остаются — прозрачным рендерится
+  только крыша, и только тот ангар, в который смотрит камера.
+- Крыша получает копию материала в режиме Standard/Transparent (`_Mode 3`,
+  ZWrite off, RenderQueue.Transparent); общая палитра `Palette.SiloRoof` не меняется.
+- Подключение: `ShopArea.BuildHangar` вызывает `Configure` для каждой из 4 бок-крыш;
+  `Game.Create` дополнительно вызывает `HangarRoofFade.AttachToScene()` — он навешивает
+  компонент на любые вручную добавленные объекты с именами `hangar/ангар/barn/сарай`,
+  у которых есть рендер с `roof/ceiling/крыш/потолок`.
+- Смоук: `hangarRoofOk` в `MainSceneBuilder` прокручивает `Tick` наружу → внутрь → наружу.
+  Флаги: `hangarRoof=True roofDetail=[solid=True hidden=True restored=True alpha=1,00]`.
+- Снимки: `ShopSnapshot.CaptureRoofFade` даёт пару кадров одного бокса с игрового
+  угла камеры — `Screenshots/stage7_hangar_roof_solid.png` и `stage7_hangar_roof_faded.png`.

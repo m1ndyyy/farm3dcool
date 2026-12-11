@@ -304,6 +304,14 @@ namespace Farm3D.Core
                 new Vector3(10.4f, 0.3f, 15.4f),
                 Palette.SiloRoof,
                 true);
+
+            // The roof turns see-through while the camera is inside the bay,
+            // so a delivered machine stays visible from the top-down camera.
+            var roofFade = hangar.gameObject.AddComponent<HangarRoofFade>();
+            roofFade.Configure(
+                hangar.Find("Roof").GetComponent<Renderer>(),
+                new Vector3(0f, 2.5f, 0f),
+                new Vector3(10.4f, 5f, 15.4f));
             CreateCube(
                 hangar,
                 "Front Beam",

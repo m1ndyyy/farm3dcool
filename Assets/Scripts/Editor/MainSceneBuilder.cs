@@ -265,6 +265,33 @@ namespace Farm3D.Editor
                                   context.ShopPoint.transform.position,
                                   new Vector3(10f, 0f, -88f)) > 30f;
 
+            // Roofs of the shop hangars fade out while the camera focus is
+            // inside the bay and come back after the player drives out.
+            bool hangarRoofOk = false;
+            string hangarRoofDetail = "<none>";
+            if (hangarOne != null && ShopArea.Bays.Length > 0)
+            {
+                HangarRoofFade roofFade = hangarOne.GetComponent<HangarRoofFade>();
+                if (roofFade != null)
+                {
+                    Vector3 inside = ShopArea.Bays[0].ClearCenter;
+                    Vector3 outside = inside + new Vector3(0f, 0f, 40f);
+
+                    roofFade.Tick(30f, outside);
+                    bool solidOutside = !roofFade.IsHidden && roofFade.Alpha > 0.99f;
+
+                    roofFade.Tick(30f, inside);
+                    bool hiddenInside = roofFade.IsHidden
+                                        && roofFade.Alpha <= HangarRoofFade.HiddenAlpha + 0.01f;
+
+                    roofFade.Tick(30f, outside);
+                    bool restored = !roofFade.IsHidden && roofFade.Alpha > 0.99f;
+
+                    hangarRoofOk = solidOutside && hiddenInside && restored;
+                    hangarRoofDetail = $"solid={solidOutside} hidden={hiddenInside} restored={restored} alpha={roofFade.Alpha:0.00}";
+                }
+            }
+
             TextMeshPro farmLabel = farmSign != null
                 ? farmSign.GetComponentInChildren<TextMeshPro>()
                 : null;
@@ -1794,8 +1821,10 @@ namespace Farm3D.Editor
                 {
                     menu.Show();
                     bool menuShown = menu.IsOpen && UIManager.IsModalOpen;
+                    bool menuArtOk = menu.BackdropReady && menu.ButtonCount >= 5;
                     menu.Hide();
                     menuOk = menuShown
+                             && menuArtOk
                              && !menu.IsOpen
                              && !UIManager.IsModalOpen
                              && context.UI.Hud.gameObject.activeSelf;
@@ -2088,7 +2117,7 @@ namespace Farm3D.Editor
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
-                      && modelsOk && farmsteadOk && shopAreaOk && labelsOk && collisionOk && farmerOk
+                      && modelsOk && farmsteadOk && shopAreaOk && hangarRoofOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
@@ -2112,7 +2141,7 @@ namespace Farm3D.Editor
                 ? $"money={context.Wallet.Money} earned={earned} liters={harvestedLiters:0}"
                   + $" target={Application.targetFrameRate} vSync={QualitySettings.vSyncCount}"
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
-                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} labels={labelsOk} colliders={worldColliders}"
+                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"

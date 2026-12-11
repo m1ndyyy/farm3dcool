@@ -496,7 +496,7 @@
     <member name="M:Unity.Hierarchy.Hierarchy.SetDirty">
       <summary>
         <para>
- Force an update of the hierarchy, even if no changes are pending.
+ Requests an update of the hierarchy and a refresh of all its views, even if no changes are pending.
  </para>
       </summary>
     </member>
@@ -583,7 +583,7 @@
  </para>
       </summary>
       <returns>
-        <para>true if additional invocations are needed to complete the update, false otherwise.</para>
+        <para>true if the current update cycle needs more invocations to complete. Otherwise, false.</para>
       </returns>
     </member>
     <member name="M:Unity.Hierarchy.Hierarchy.UpdateIncrementalTimed(System.Double)">
@@ -594,7 +594,7 @@
       </summary>
       <param name="milliseconds">The time period in milliseconds.</param>
       <returns>
-        <para>true if additional invocations are needed to complete the update, false otherwise.</para>
+        <para>true if the current update cycle needs more invocations to complete. Otherwise, false.</para>
       </returns>
     </member>
     <member name="P:Unity.Hierarchy.Hierarchy.UpdateNeeded">
@@ -824,11 +824,11 @@
     <member name="M:Unity.Hierarchy.HierarchyCommandList.SetDirty">
       <summary>
         <para>
- Force an update of the hierarchy, even if no changes are pending.
+ Requests an update of the hierarchy and a refresh of all its views, even if no changes are pending.
  </para>
       </summary>
       <returns>
-        <para>true if the command was appended to the list, false otherwise.</para>
+        <para>true if the update was requested, false otherwise.</para>
       </returns>
     </member>
     <member name="M:Unity.Hierarchy.HierarchyCommandList.SetName(Unity.Hierarchy.HierarchyNode&amp;,System.String)">

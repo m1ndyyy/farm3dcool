@@ -20,7 +20,7 @@ m_EmbeddedPackageManifests:
 m_LocalPackages:
   m_LocalFileStatus: []
 m_ProjectPath: C:/kawwi/farm3dclod/Packages
-m_EditorVersion: 6000.6.12f1 (ab2f669eaf9f)
+m_EditorVersion: 6000.6.10f1 (40e81493c67d)
 m_ResolvedPackages:
 - packageId: com.unity.ugui@2.6.0
   testable: 0
@@ -28,7 +28,7 @@ m_ResolvedPackages:
   isInstalled: 1
   version: 2.6.0
   source: 2
-  resolvedPath: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ugui@94a7352bff9c
+  resolvedPath: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ugui@e13c0366db78
   assetPath: Packages/com.unity.ugui
   name: com.unity.ugui
   displayName: uGUI
@@ -132,7 +132,7 @@ m_ResolvedPackages:
     errorCode: 
   assetStore:
     productId: 
-  fingerprint: 94a7352bff9cd8657181d0d07561f3e5d10158ff
+  fingerprint: e13c0366db78fad22e5afdc9409c8472b9ee11ab
   editorCompatibility:
     compatibilityLevel: 0
     minimumPackageVersion: 2.6.0
@@ -4030,7 +4030,7 @@ m_ResolvedPackages:
   isInstalled: 1
   version: 1.8.0
   source: 2
-  resolvedPath: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.test-framework@2722643cd836
+  resolvedPath: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6
   assetPath: Packages/com.unity.test-framework
   name: com.unity.test-framework
   displayName: Test Framework
@@ -4117,7 +4117,7 @@ m_ResolvedPackages:
     errorCode: 
   assetStore:
     productId: 
-  fingerprint: 2722643cd836a274b5d857771c0f493f891ad400
+  fingerprint: 01a8b42f9cf63ff6c81da13c94a521aa4e09d268
   editorCompatibility:
     compatibilityLevel: 0
     minimumPackageVersion: 1.8.0
@@ -4221,4 +4221,4 @@ m_ResolvedPackages:
       scopePatternExpression: 
       message: 
       readMoreLink: 
-m_BuiltInPackagesHash: 2ea4bb143d7c98a0abe342dc028027cfb4ed7d0a
+m_BuiltInPackagesHash: a4f926499b5aca400f4cb7db76b670c1fa695976
