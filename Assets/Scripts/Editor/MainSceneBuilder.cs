@@ -1582,6 +1582,7 @@ namespace Farm3D.Editor
             bool hangarSpawnOk = false;
             string hangarDetail = "skip";
             bool panelsOk = false;
+            bool cropScrollOk = false;
             bool menuOk = false;
             bool calendarOk = false;
             bool environmentPanelOk = false;
@@ -1722,8 +1723,11 @@ namespace Farm3D.Editor
                                 && UIManager.IsModalOpen;
                 panels.OpenMarket();
                 bool marketOpen = panels.Current == GamePanel.Market;
+                bool marketScrollOk = panels.MarketScrollReady;
                 panels.OpenWarehouse();
                 bool warehouseOpen = panels.Current == GamePanel.Warehouse;
+                bool warehouseScrollOk = panels.WarehouseScrollReady;
+                cropScrollOk = marketScrollOk && warehouseScrollOk;
                 panels.OpenFinance();
                 bool financeOpen = panels.Current == GamePanel.Finance
                                    && panels.FinanceReady
@@ -1781,7 +1785,7 @@ namespace Farm3D.Editor
 
                 panelsOk = shopOpen && marketOpen && warehouseOpen && financeOpen && calendarOpen && helpOpen
                            && mapOpen && savesPanelOpen && ratingOpen && servicePanelOpen && closed
-                           && ratingRowsOk;
+                           && ratingRowsOk && cropScrollOk;
 
                 ratingOk = ratingOpen && ratingRowsOk;
 
@@ -2123,7 +2127,7 @@ namespace Farm3D.Editor
                   + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
-                  + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
+                  + $" panels={panelsOk} cropScroll={cropScrollOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed} saveDetail=[{saveDetail}]"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
                   + $" siloHits={DescribeHits(new Vector3(18f, 5f, -90f), 1.5f)}"

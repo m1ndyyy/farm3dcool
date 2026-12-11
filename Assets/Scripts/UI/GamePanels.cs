@@ -133,10 +133,12 @@ namespace Farm3D.UI
         private TextMeshProUGUI _shopFleet;
         private readonly List<ShopRow> _shopRows = new List<ShopRow>();
         private RectTransform _marketPage;
+        private ScrollRect _marketScroll;
         private TextMeshProUGUI _marketSummary;
         private TextMeshProUGUI _marketPoints;
         private readonly List<MarketRow> _marketRows = new List<MarketRow>();
         private RectTransform _warehousePage;
+        private ScrollRect _warehouseScroll;
         private TextMeshProUGUI _warehouseSummary;
         private TextMeshProUGUI _warehouseStatus;
         private Button _warehouseDepositAll;
@@ -195,6 +197,8 @@ namespace Farm3D.UI
             _financeSummary != null && _financeDays != null && _landRows.Count == 2 && _borrow10 != null;
         public string FinanceSummaryText =>
             _financeSummary != null ? _financeSummary.text : string.Empty;
+        public bool MarketScrollReady => ScrollReady(_marketScroll);
+        public bool WarehouseScrollReady => ScrollReady(_warehouseScroll);
 
         public static GamePanels Create(Transform parent)
         {
@@ -1005,6 +1009,15 @@ namespace Farm3D.UI
                 new Vector2(150f, 20f));
 
             CropDatabase crops = CropDatabase.Load();
+            int marketCropCount = CountCrops(crops);
+            _marketScroll = CreateScrollList(
+                _marketPage,
+                "Market Scroll",
+                new Vector2(0f, -60f),
+                new Vector2(ContentWidth, 460f),
+                6f + marketCropCount * 92f + 10f,
+                out RectTransform marketRows);
+
             if (crops != null && crops.Crops != null)
             {
                 for (int i = 0; i < crops.Crops.Length; i++)
@@ -1015,15 +1028,16 @@ namespace Farm3D.UI
                         continue;
                     }
 
+                    int rowIndex = _marketRows.Count;
                     RectTransform row = CreatePanel(
-                        _marketPage,
+                        marketRows,
                         "Market Row " + crop.Id,
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
-                        new Vector2(0f, -62f - i * 92f),
+                        new Vector2(0f, -6f - rowIndex * 92f),
                         new Vector2(1320f, 82f),
-                        i % 2 == 0 ? RowColor : RowAltColor);
+                        rowIndex % 2 == 0 ? RowColor : RowAltColor);
 
                     CreateText(
                         row,
@@ -1146,7 +1160,7 @@ namespace Farm3D.UI
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -570f),
+                new Vector2(0f, -550f),
                 new Vector2(1320f, 24f));
 
             _marketPoints = CreateText(
@@ -1156,7 +1170,7 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -596f),
+                new Vector2(0f, -576f),
                 new Vector2(1320f, 24f));
         }
 
@@ -1390,6 +1404,15 @@ namespace Farm3D.UI
                 new Vector2(250f, 20f));
 
             CropDatabase crops = CropDatabase.Load();
+            int warehouseCropCount = CountCrops(crops);
+            _warehouseScroll = CreateScrollList(
+                _warehousePage,
+                "Warehouse Scroll",
+                new Vector2(0f, -70f),
+                new Vector2(ContentWidth, 516f),
+                4f + warehouseCropCount * 86f + 10f,
+                out RectTransform warehouseRows);
+
             if (crops != null && crops.Crops != null)
             {
                 for (int i = 0; i < crops.Crops.Length; i++)
@@ -1400,15 +1423,16 @@ namespace Farm3D.UI
                         continue;
                     }
 
+                    int rowIndex = _warehouseRows.Count;
                     RectTransform row = CreatePanel(
-                        _warehousePage,
+                        warehouseRows,
                         "Warehouse Row " + crop.Id,
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
-                        new Vector2(0f, -72f - i * 86f),
+                        new Vector2(0f, -4f - rowIndex * 86f),
                         new Vector2(1320f, 78f),
-                        i % 2 == 0 ? RowColor : RowAltColor);
+                        rowIndex % 2 == 0 ? RowColor : RowAltColor);
 
                     CreateIcon(
                         row,
@@ -1489,8 +1513,8 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -520f),
-                new Vector2(1320f, 54f));
+                new Vector2(0f, -596f),
+                new Vector2(1320f, 70f));
         }
 
         private void RefreshWarehouse()
@@ -3408,6 +3432,26 @@ namespace Farm3D.UI
             ApplyPause();
             _refreshTimer = 0.5f;
             RefreshCurrent();
+            ResetPageScroll(panel);
+        }
+
+        private void ResetPageScroll(GamePanel panel)
+        {
+            ScrollRect scroll = panel == GamePanel.Market
+                ? _marketScroll
+                : panel == GamePanel.Warehouse
+                    ? _warehouseScroll
+                    : null;
+            if (scroll == null)
+            {
+                return;
+            }
+
+            // Inactive pages are first laid out while hidden, so Unity can
+            // restore the list at the bottom. Always open crop tables at the
+            // first row instead of showing the last crops.
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
         }
 
         public void Close()
@@ -3533,6 +3577,128 @@ namespace Farm3D.UI
                     label.color = active ? UITheme.Cream : TextColor;
                 }
             }
+        }
+
+        private static bool ScrollReady(ScrollRect scroll)
+        {
+            return scroll != null
+                   && scroll.viewport != null
+                   && scroll.content != null
+                   && scroll.content.rect.height > scroll.viewport.rect.height + 0.5f;
+        }
+
+        private static int CountCrops(CropDatabase crops)
+        {
+            if (crops == null || crops.Crops == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int i = 0; i < crops.Crops.Length; i++)
+            {
+                if (crops.Crops[i] != null)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// Clipped vertical list for pages whose crop rows no longer fit on
+        /// screen. The content is laid out from the top; a thin permanent
+        /// scrollbar makes the hidden rows reachable with the wheel or drag.
+        /// </summary>
+        private static ScrollRect CreateScrollList(
+            Transform parent,
+            string name,
+            Vector2 anchoredPosition,
+            Vector2 size,
+            float contentHeight,
+            out RectTransform content)
+        {
+            var rootGo = new GameObject(
+                name,
+                typeof(RectTransform),
+                typeof(Image),
+                typeof(ScrollRect));
+            var root = rootGo.GetComponent<RectTransform>();
+            root.SetParent(parent, false);
+            root.anchorMin = new Vector2(0f, 1f);
+            root.anchorMax = new Vector2(0f, 1f);
+            root.pivot = new Vector2(0f, 1f);
+            root.anchoredPosition = anchoredPosition;
+            root.sizeDelta = size;
+
+            var rootImage = rootGo.GetComponent<Image>();
+            rootImage.color = new Color(0f, 0f, 0f, 0f);
+            rootImage.raycastTarget = true;
+
+            var viewportGo = new GameObject(
+                "Viewport",
+                typeof(RectTransform),
+                typeof(RectMask2D));
+            var viewport = viewportGo.GetComponent<RectTransform>();
+            viewport.SetParent(root, false);
+            viewport.anchorMin = Vector2.zero;
+            viewport.anchorMax = Vector2.one;
+            viewport.offsetMin = new Vector2(0f, 2f);
+            viewport.offsetMax = new Vector2(-18f, -2f);
+
+            var contentGo = new GameObject("Content", typeof(RectTransform));
+            content = contentGo.GetComponent<RectTransform>();
+            content.SetParent(viewport, false);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0f, Mathf.Max(contentHeight, size.y));
+
+            Image track = UITheme.CreateImage(
+                root,
+                "Scrollbar",
+                new Vector2(1f, 0f),
+                new Vector2(1f, 1f),
+                new Vector2(1f, 0.5f),
+                new Vector2(-4f, 0f),
+                new Vector2(10f, -8f),
+                UITheme.PaperDeep,
+                true,
+                false);
+            var scrollbar = track.gameObject.AddComponent<Scrollbar>();
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+
+            Image handle = UITheme.CreateImage(
+                track.transform,
+                "Handle",
+                Vector2.zero,
+                Vector2.one,
+                new Vector2(0.5f, 0.5f),
+                Vector2.zero,
+                Vector2.zero,
+                UITheme.Green,
+                true,
+                false);
+            handle.rectTransform.offsetMin = new Vector2(1f, 2f);
+            handle.rectTransform.offsetMax = new Vector2(-1f, -2f);
+            scrollbar.handleRect = handle.rectTransform;
+            scrollbar.targetGraphic = handle;
+
+            var scroll = rootGo.GetComponent<ScrollRect>();
+            scroll.content = content;
+            scroll.viewport = viewport;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = true;
+            scroll.decelerationRate = 0.135f;
+            scroll.scrollSensitivity = 35f;
+            scroll.verticalScrollbar = scrollbar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            scroll.verticalScrollbarSpacing = 0f;
+            return scroll;
         }
 
         private static RectTransform CreatePanel(
