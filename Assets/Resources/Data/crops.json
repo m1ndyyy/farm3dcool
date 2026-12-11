@@ -54,6 +54,61 @@
       "StageColors": ["#2f5a22", "#3f7027", "#4f862c", "#5f9a32", "#71ad3a"],
       "SowMonths": [3, 4, 5, 6, 7, 8, 9, 10, 11],
       "HarvestMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "Id": "oats",
+      "DisplayName": "Овёс",
+      "YieldLPerHa": 6400,
+      "SeedLPerHa": 240,
+      "PricePer1000L": 1042,
+      "GrowthHours": 54,
+      "StageColors": ["#4a6a26", "#62822e", "#8d9836", "#c2b551", "#efe0a8"],
+      "SowMonths": [3, 4, 9, 10],
+      "HarvestMonths": [7, 8]
+    },
+    {
+      "Id": "sorghum",
+      "DisplayName": "Сорго",
+      "YieldLPerHa": 11400,
+      "SeedLPerHa": 62,
+      "PricePer1000L": 1145,
+      "GrowthHours": 108,
+      "StageColors": ["#3a5c21", "#4b7526", "#628c2d", "#8f9c39", "#a85f32"],
+      "SowMonths": [4, 5],
+      "HarvestMonths": [9, 10, 11]
+    },
+    {
+      "Id": "sunflower",
+      "DisplayName": "Подсолнечник",
+      "YieldLPerHa": 6050,
+      "SeedLPerHa": 55,
+      "PricePer1000L": 2480,
+      "GrowthHours": 120,
+      "StageColors": ["#3d5f23", "#4f7828", "#66902e", "#8ea135", "#f2c42e"],
+      "SowMonths": [4, 5],
+      "HarvestMonths": [9, 10]
+    },
+    {
+      "Id": "soy",
+      "DisplayName": "Соя",
+      "YieldLPerHa": 4300,
+      "SeedLPerHa": 145,
+      "PricePer1000L": 2600,
+      "GrowthHours": 90,
+      "StageColors": ["#3f6624", "#527f2b", "#6b9430", "#93a83c", "#9c8f3f"],
+      "SowMonths": [4, 5],
+      "HarvestMonths": [9, 10]
+    },
+    {
+      "Id": "beet",
+      "DisplayName": "Сахарная свёкла",
+      "YieldLPerHa": 42000,
+      "SeedLPerHa": 140,
+      "PricePer1000L": 402,
+      "GrowthHours": 132,
+      "StageColors": ["#31591f", "#3f7026", "#4d852d", "#5b9a34", "#5a9b34"],
+      "SowMonths": [4],
+      "HarvestMonths": [9, 10]
     }
   ]
 }

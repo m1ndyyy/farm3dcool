@@ -393,6 +393,28 @@ namespace Farm3D.Editor
             bool cropsReady = context != null
                               && context.Fields != null
                               && context.Fields.Visualizers.Count == 4;
+
+            // Every catalog crop has to map to its own plant silhouette, so a
+            // new crop cannot silently fall back to the wheat mesh.
+            bool cropVarietyOk = context != null && context.Crops != null;
+            if (cropVarietyOk)
+            {
+                string[] requiredCrops =
+                {
+                    "wheat", "barley", "oats", "canola", "corn",
+                    "sorghum", "sunflower", "soy", "beet", "grass"
+                };
+                var shapes = new HashSet<CropShape>();
+                for (int i = 0; i < requiredCrops.Length; i++)
+                {
+                    CropDefinition crop = context.Crops.Get(requiredCrops[i]);
+                    if (crop == null || !shapes.Add(CropMeshFactory.ShapeFor(crop.Id)))
+                    {
+                        cropVarietyOk = false;
+                    }
+                }
+            }
+
             bool natureOk = nature != null
                             && nature.GetComponentsInChildren<Collider>().Length >= 5;
 
@@ -439,8 +461,13 @@ namespace Farm3D.Editor
 
                 if (context.Fields.Visualizers.Count > 3)
                 {
-                    context.Fields.Visualizers[3].RefreshNow();
-                    cropClumpsOk = context.Fields.Visualizers[3].InstanceCount > 0;
+                    CropVisualizer clumps = context.Fields.Visualizers[3];
+                    clumps.RefreshNow();
+
+                    // A sown cell must draw a real plant, not just a colored
+                    // texture: three clumps per cell at the ripe stage.
+                    cropClumpsOk = clumps.InstanceCount > 0
+                                   && clumps.InstanceCount >= clumps.VisibleCells * 3;
                 }
 
                 harvestedCells = field.Apply(
@@ -500,6 +527,7 @@ namespace Farm3D.Editor
             bool trailerSaleOk = false;
             bool grainFilledOk = false;
             bool grainClearedOk = false;
+            bool augerOk = false;
             bool moneyGainOk = false;
             int vehiclePlowed = 0;
             int vehicleSown = 0;
@@ -829,6 +857,63 @@ namespace Farm3D.Editor
                 // combine transfers liters into the trailer.
                 TrailerGrainVisual grainVisual = trailer.GetComponent<TrailerGrainVisual>();
                 grainFilledOk = grainVisual != null && grainVisual.IsVisible;
+
+                // The unloading auger has to swing out and pour while the tank
+                // empties: it used to be missing, so the transfer was invisible.
+                GrainAuger auger = harvester != null ? harvester.Auger : null;
+                if (auger != null)
+                {
+                    bool spoutOk = auger.TryGetSpout(out _);
+                    for (int i = 0; i < 20; i++)
+                    {
+                        auger.Tick(0.05f);
+                    }
+
+                    // Mid-animation: the tube is over the trailer, the stream
+                    // is visible and the tank transfer already happened.
+                    bool gotMidSpout = auger.TryGetSpout(out Vector3 spout);
+                    bool overTrailer = spoutOk
+                                       && gotMidSpout
+                                       && Mathf.Abs(spout.x - trailer.transform.position.x) < 1.6f
+                                       && Mathf.Abs(spout.z - trailer.transform.position.z) < 3.2f;
+                    augerOk = overTrailer
+                              && trailerLiters > 0.5f
+                              && auger.IsDeployed
+                              && auger.StreamParticleCount > 0
+                              && auger.Streaming;
+                    Debug.Log("FARM3D_AUGER mid spout=" + (gotMidSpout ? spout.ToString("0.00") : "<none>")
+                              + " local=" + (gotMidSpout ? combine.transform.InverseTransformPoint(spout).ToString("0.00") : "<none>")
+                              + " trailer=" + trailer.transform.position.ToString("0.00")
+                              + " over=" + overTrailer + " deployed=" + auger.IsDeployed
+                              + " streaming=" + auger.Streaming + " drops=" + auger.StreamParticleCount
+                              + " progress=" + auger.DeployProgress.ToString("0.00")
+                              + " yaw=" + auger.CurrentYaw.ToString("0.0"));
+
+                    for (int i = 0; i < 60; i++)
+                    {
+                        auger.Tick(0.05f);
+                    }
+
+                    // After the stream ends the tube folds back along the
+                    // left flank instead of staying over the trailer.
+                    bool foldedSpoutOk = auger.TryGetSpout(out Vector3 foldedSpout);
+                    Vector3 localSpout = combine.transform.InverseTransformPoint(foldedSpout);
+                    bool stowedOk = foldedSpoutOk
+                                    && localSpout.x < -1.2f
+                                    && localSpout.z < 0.5f;
+                    augerOk &= stowedOk && !auger.Streaming && !auger.IsDeployed;
+                    Debug.Log("FARM3D_AUGER folded spout="
+                              + (foldedSpoutOk ? foldedSpout.ToString("0.00") : "<none>")
+                              + " local=" + (foldedSpoutOk ? localSpout.ToString("0.00") : "<none>")
+                              + " stowed=" + stowedOk + " streaming=" + auger.Streaming
+                              + " deployed=" + auger.IsDeployed
+                              + " progress=" + auger.DeployProgress.ToString("0.00")
+                              + " yaw=" + auger.CurrentYaw.ToString("0.0"));
+                }
+                else
+                {
+                    augerOk = false;
+                }
 
                 vehicles.ExitVehicle();
 
@@ -1457,6 +1542,7 @@ namespace Farm3D.Editor
                                  && trailerSaleOk
                                  && grainFilledOk
                                  && grainClearedOk
+                                 && augerOk
                                  && !vehicles.IsDriving
                                  && context.Player.gameObject.activeSelf
                                  && !vehicles.PlayerSeated;
@@ -1989,7 +2075,7 @@ namespace Farm3D.Editor
                 }
             }
 
-            bool cropsOk = cropsReady && cropClumpsOk;
+            bool cropsOk = cropsReady && cropClumpsOk && cropVarietyOk;
             bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
@@ -2020,7 +2106,7 @@ namespace Farm3D.Editor
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
                   + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
-                  + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk}"
+                  + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
                   + $" env={environmentOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
@@ -2030,7 +2116,7 @@ namespace Farm3D.Editor
                   + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
-                  + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
                   + $" panels={panelsOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"

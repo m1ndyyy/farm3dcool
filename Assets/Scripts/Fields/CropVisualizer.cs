@@ -6,19 +6,28 @@ using UnityEngine.Rendering;
 namespace Farm3D.Fields
 {
     /// <summary>
-    /// Draws low-poly crop clumps over sown field cells with GPU instancing.
-    /// One batch per crop/stage keeps draw calls low even on the 600-cell fields.
+    /// Draws the plants growing over sown field cells with GPU instancing. One
+    /// batch per crop and growth stage keeps draw calls low even on the 600-cell
+    /// fields. Before this pass a sown field only changed the color of the
+    /// ground texture, so it read as an empty plot; now a real plant rises out
+    /// of every cell and grows with the stage.
     /// </summary>
     public sealed class CropVisualizer : MonoBehaviour
     {
         private const int MaxBatch = 1023;
 
-        private static readonly float[] StageScale = { 0f, 0.18f, 0.38f, 0.62f, 0.84f, 1f };
+        // Growth scale per stage. Stage 0 is a freshly sown sprout, stage 4 is
+        // the full height of the plant and matches FieldGrid.GrowthStages.
+        private static readonly float[] StageScale = { 0.10f, 0.30f, 0.55f, 0.78f, 1f };
+
+        // Clumps per 2 m cell. A single clump left visible gaps between plants,
+        // which is what made the field look empty.
+        private const int ClumpsPerCell = 3;
 
         private sealed class Group
         {
             public Mesh MeshAsset;
-            public Material[] Materials;
+            public Material Material;
             public readonly List<Matrix4x4> Matrices = new List<Matrix4x4>(128);
         }
 
@@ -26,18 +35,16 @@ namespace Farm3D.Fields
         private CropDatabase _crops;
         private bool _dirty;
 
-        private Mesh _wheatMesh;
-        private Material[] _wheatMaterials;
-        private Mesh _cornMesh;
-        private Material[] _cornMaterials;
-        private Material[] _barleyMaterials;
-        private Material[] _canolaMaterials;
-        private Material[] _grassMaterials;
+        private readonly Dictionary<CropShape, Mesh> _meshes = new Dictionary<CropShape, Mesh>();
+        private readonly Dictionary<string, Material> _materials = new Dictionary<string, Material>();
 
         private readonly Dictionary<string, Group> _groups = new Dictionary<string, Group>();
 
-        /// <summary>Number of clumps in the last rebuild; used by the smoke test.</summary>
+        /// <summary>Number of plants in the last rebuild; used by the smoke test.</summary>
         public int InstanceCount { get; private set; }
+
+        /// <summary>Number of sown cells that have something above ground.</summary>
+        public int VisibleCells { get; private set; }
 
         public static CropVisualizer Create(Transform parent, FieldGrid grid, CropDatabase crops)
         {
@@ -54,52 +61,59 @@ namespace Farm3D.Fields
             _grid = grid;
             _crops = crops;
 
-            EnsureAssets();
             _grid.Changed += MarkDirty;
             MarkDirty();
         }
 
-        private void EnsureAssets()
+        private Mesh GetMesh(CropShape shape)
         {
-            if (!ModelLibrary.TryGetRenderable("Models/Wheat", out _wheatMesh, out _wheatMaterials)
-                || !ModelLibrary.TryGetRenderable("Models/Corn", out _cornMesh, out _cornMaterials)
-                || _wheatMaterials == null
-                || _wheatMaterials.Length == 0
-                || _wheatMaterials[0] == null
-                || _cornMaterials == null
-                || _cornMaterials.Length == 0)
+            if (_meshes.TryGetValue(shape, out Mesh cached))
             {
-                Debug.LogWarning("Farm3D: crop models are missing; crop clumps are disabled.");
-                return;
+                return cached;
             }
 
-            EnableInstancing(_wheatMaterials);
-            EnableInstancing(_cornMaterials);
-
-            _barleyMaterials = new[] { CreateTint(_wheatMaterials[0], new Color(0.82f, 0.75f, 0.42f)) };
-            _canolaMaterials = new[] { CreateTint(_wheatMaterials[0], new Color(0.96f, 0.84f, 0.24f)) };
-            _grassMaterials = new[] { CreateTint(_wheatMaterials[0], new Color(0.36f, 0.62f, 0.24f)) };
+            Mesh mesh = CropMeshFactory.Build(shape);
+            _meshes[shape] = mesh;
+            return mesh;
         }
 
-        private static void EnableInstancing(Material[] materials)
+        /// <summary>
+        /// Material for one crop at one stage. The color comes from the crop
+        /// definition, so a young wheat field is green and a ripe one is gold,
+        /// and the instancing flag is set once.
+        /// </summary>
+        private Material GetMaterial(CropDefinition crop, int stage)
         {
-            for (int i = 0; i < materials.Length; i++)
+            string key = crop.Id + "|" + stage;
+            if (_materials.TryGetValue(key, out Material cached))
             {
-                if (materials[i] != null)
-                {
-                    materials[i].enableInstancing = true;
-                }
+                return cached;
             }
-        }
 
-        private static Material CreateTint(Material source, Color color)
-        {
-            var material = new Material(source)
+            Shader shader = Shader.Find("Standard");
+            if (shader == null)
             {
-                name = source.name + " Tint",
-                color = color,
+                shader = Shader.Find("Unlit/Color");
+            }
+
+            var material = new Material(shader)
+            {
+                name = "Crop " + key,
+                color = crop.GetStageColor(stage),
                 enableInstancing = true
             };
+
+            if (material.HasProperty("_Glossiness"))
+            {
+                material.SetFloat("_Glossiness", 0f);
+            }
+
+            if (material.HasProperty("_Metallic"))
+            {
+                material.SetFloat("_Metallic", 0f);
+            }
+
+            _materials[key] = material;
             return material;
         }
 
@@ -121,15 +135,22 @@ namespace Farm3D.Fields
 
         public void RefreshNow()
         {
+            _dirty = false;
             Rebuild();
+
+            // LateUpdate does not run for the manual batchmode snapshots, so
+            // submit the new instances here as well. In normal play this is a
+            // harmless extra submission before the next LateUpdate.
+            Draw();
         }
 
         private void Rebuild()
         {
             _groups.Clear();
             InstanceCount = 0;
+            VisibleCells = 0;
 
-            if (_grid == null || _crops == null || _wheatMesh == null)
+            if (_grid == null || _crops == null)
             {
                 return;
             }
@@ -139,7 +160,7 @@ namespace Farm3D.Fields
                 for (int x = 0; x < _grid.CellsX; x++)
                 {
                     FieldCell cell = _grid.GetCell(x, z);
-                    if (cell.Soil != SoilState.Sown || cell.GrowthStage <= 0)
+                    if (cell.Soil != SoilState.Sown)
                     {
                         continue;
                     }
@@ -150,84 +171,68 @@ namespace Farm3D.Fields
                         continue;
                     }
 
-                    GetStyle(crop.Id, out Mesh mesh, out Material[] materials);
-                    if (mesh == null || materials == null || materials.Length == 0)
+                    CropShape shape = CropMeshFactory.ShapeFor(crop.Id);
+                    Mesh mesh = GetMesh(shape);
+                    if (mesh == null)
                     {
                         continue;
                     }
 
-                    string key = crop.Id + "|" + cell.GrowthStage;
+                    int stage = Mathf.Clamp(cell.GrowthStage, 0, StageScale.Length - 1);
+                    Material material = GetMaterial(crop, stage);
+                    string key = crop.Id + "|" + shape + "|" + stage;
+
                     if (!_groups.TryGetValue(key, out Group group))
                     {
                         group = new Group
                         {
                             MeshAsset = mesh,
-                            Materials = materials
+                            Material = material
                         };
                         _groups.Add(key, group);
                     }
 
-                    Vector3 center = _grid.CellCenter(x, z);
                     float cellSize = _grid.CellSize;
-                    float jitterX = (Hash(x, z, 1) - 0.5f) * cellSize * 0.5f;
-                    float jitterZ = (Hash(x, z, 2) - 0.5f) * cellSize * 0.5f;
-                    float yaw = Hash(x, z, 3) * 360f;
 
-                    // One clump per sown cell, so a smaller grid must also draw
-                    // smaller clumps: otherwise the crop would overlap itself
-                    // and the field would turn into one solid wall of green.
-                    float cellScale = Mathf.Clamp(cellSize / 4f, 0.5f, 1.25f);
-                    float scale = StageScale[Mathf.Clamp(cell.GrowthStage, 0, 5)]
-                                  * (0.85f + Hash(x, z, 4) * 0.3f)
-                                  * cellScale;
+                    // One clump per cell would leave gaps on a 2 m grid, and one
+                    // oversized clump would look like a bush. Three small ones
+                    // read as a field of plants.
+                    float spread = cellSize * 0.32f;
 
-                    if (crop.Id == "corn")
+                    for (int i = 0; i < ClumpsPerCell; i++)
                     {
-                        scale *= 0.9f;
+                        float jitterX = (Hash(x, z, i * 3 + 1) - 0.5f) * spread;
+                        float jitterZ = (Hash(x, z, i * 3 + 2) - 0.5f) * spread;
+                        float yaw = Hash(x, z, i * 3 + 3) * 360f;
+                        float variation = 0.82f + Hash(x, z, i * 5 + 7) * 0.34f;
+
+                        float growth = StageScale[stage] * variation;
+                        float widthScale = Mathf.Lerp(0.4f, 1f, growth);
+
+                        Vector3 center = _grid.CellCenter(x, z);
+                        var position = new Vector3(
+                            center.x + jitterX,
+                            0.02f,
+                            center.z + jitterZ);
+
+                        // The mesh is already authored at the full height in
+                        // meters, so the stage only scales it: a sprout is a
+                        // thin, short copy of the ripe plant.
+                        Vector3 scale = new Vector3(widthScale, growth, widthScale);
+
+                        group.Matrices.Add(Matrix4x4.TRS(
+                            position,
+                            Quaternion.Euler(0f, yaw, 0f),
+                            scale));
                     }
 
-                    var position = new Vector3(center.x + jitterX, 0.02f, center.z + jitterZ);
-                    group.Matrices.Add(Matrix4x4.TRS(
-                        position,
-                        Quaternion.Euler(0f, yaw, 0f),
-                        Vector3.one * scale));
+                    VisibleCells++;
                 }
             }
 
             foreach (Group group in _groups.Values)
             {
                 InstanceCount += group.Matrices.Count;
-            }
-        }
-
-        private void GetStyle(string cropId, out Mesh mesh, out Material[] materials)
-        {
-            switch (cropId)
-            {
-                case "corn":
-                    mesh = _cornMesh;
-                    materials = _cornMaterials;
-                    return;
-
-                case "barley":
-                    mesh = _wheatMesh;
-                    materials = _barleyMaterials;
-                    return;
-
-                case "canola":
-                    mesh = _wheatMesh;
-                    materials = _canolaMaterials;
-                    return;
-
-                case "grass":
-                    mesh = _wheatMesh;
-                    materials = _grassMaterials;
-                    return;
-
-                default:
-                    mesh = _wheatMesh;
-                    materials = _wheatMaterials;
-                    return;
             }
         }
 
@@ -256,20 +261,16 @@ namespace Farm3D.Fields
                         group.Matrices.CopyTo(offset, matrices, 0, batch);
                     }
 
-                    for (int subMesh = 0; subMesh < group.MeshAsset.subMeshCount; subMesh++)
-                    {
-                        Material material = group.Materials[Mathf.Min(subMesh, group.Materials.Length - 1)];
-                        Graphics.DrawMeshInstanced(
-                            group.MeshAsset,
-                            subMesh,
-                            material,
-                            matrices,
-                            batch,
-                            null,
-                            ShadowCastingMode.Off,
-                            false,
-                            gameObject.layer);
-                    }
+                    Graphics.DrawMeshInstanced(
+                        group.MeshAsset,
+                        0,
+                        group.Material,
+                        matrices,
+                        batch,
+                        null,
+                        ShadowCastingMode.Off,
+                        false,
+                        gameObject.layer);
                 }
             }
         }
@@ -293,24 +294,18 @@ namespace Farm3D.Fields
                 _grid.Changed -= MarkDirty;
             }
 
-            DestroyTinted(_barleyMaterials);
-            DestroyTinted(_canolaMaterials);
-            DestroyTinted(_grassMaterials);
-            RuntimeUtility.Destroy(_wheatMesh);
-            RuntimeUtility.Destroy(_cornMesh);
-        }
-
-        private static void DestroyTinted(Material[] materials)
-        {
-            if (materials == null)
+            foreach (KeyValuePair<CropShape, Mesh> pair in _meshes)
             {
-                return;
+                RuntimeUtility.Destroy(pair.Value);
             }
 
-            for (int i = 0; i < materials.Length; i++)
+            foreach (KeyValuePair<string, Material> pair in _materials)
             {
-                RuntimeUtility.Destroy(materials[i]);
+                RuntimeUtility.Destroy(pair.Value);
             }
+
+            _meshes.Clear();
+            _materials.Clear();
         }
     }
 }

@@ -18,6 +18,7 @@ namespace Farm3D.Vehicles
         private FieldManager _fields;
         private HUD _hud;
         private Transform _header;
+        private GrainAuger _auger;
         private Vector3 _headerBasePosition;
         private readonly List<int> _changed = new List<int>(32);
         private float _lastToastTime;
@@ -149,6 +150,10 @@ namespace Farm3D.Vehicles
             float moved = Tank.TransferTo(trailer.Cargo);
             if (moved > 0f)
             {
+                // Swing the auger out towards the trailer and pour: the liters
+                // move instantly, the animation just makes the transfer read.
+                _auger?.BeginUnload(trailer.transform.position, moved);
+
                 _hud?.ShowToast(
                     "Выгружено в прицеп: "
                     + Format.Liters(moved)
@@ -164,6 +169,17 @@ namespace Farm3D.Vehicles
 
             return moved;
         }
+
+        /// <summary>
+        /// Registers the unloading auger that is animated on transfer. Built by
+        /// the vehicle manager after the model is known.
+        /// </summary>
+        public void SetAuger(GrainAuger auger)
+        {
+            _auger = auger;
+        }
+
+        public GrainAuger Auger => _auger;
 
         public string Describe()
         {

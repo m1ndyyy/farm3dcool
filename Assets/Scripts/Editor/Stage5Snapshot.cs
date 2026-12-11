@@ -2,6 +2,7 @@
 using System.IO;
 using Farm3D.Core;
 using Farm3D.Economy;
+using Farm3D.Fields;
 using Farm3D.UI;
 using Farm3D.Vehicles;
 using UnityEditor;
@@ -168,6 +169,87 @@ namespace Farm3D.Editor
                 CaptureHud(context, camera, renderTexture, "Screenshots/stage5_sale.png");
             }
 
+            // Stage 7 crop and unloading evidence: nine distinct plants in
+            // ripe strips, five growth stages of wheat, the auger pouring into
+            // the trailer and then stowed back along the combine.
+            PrepareCropShowcase(context.Fields);
+
+            FieldGrid varietyField = context.Fields != null
+                ? context.Fields.GetById("C")
+                : null;
+            if (varietyField != null)
+            {
+                Vector3 focus = varietyField.Center + Vector3.up * 0.8f;
+                Capture3DView(
+                    "Screenshots/stage7_crops.png",
+                    focus + new Vector3(0f, 26f, -46f),
+                    focus,
+                    22f);
+
+                Vector3 closeFocus = new Vector3(
+                    varietyField.Origin.x + 53.5f,
+                    1f,
+                    varietyField.Center.z);
+                Capture3DView(
+                    "Screenshots/stage7_crops_close.png",
+                    closeFocus + new Vector3(8f, 3.5f, -12f),
+                    closeFocus,
+                    5.5f);
+            }
+
+            FieldGrid stageField = context.Fields != null
+                ? context.Fields.GetById("D")
+                : null;
+            if (stageField != null)
+            {
+                Vector3 focus = stageField.Center + Vector3.up * 0.8f;
+                Capture3DView(
+                    "Screenshots/stage7_crop_stages.png",
+                    focus + new Vector3(0f, 10f, -26f),
+                    focus,
+                    16f);
+            }
+
+            VehicleController combine = context.Vehicles != null
+                ? context.Vehicles.Combine
+                : null;
+            CombineHarvester harvester = combine != null
+                ? combine.GetComponent<CombineHarvester>()
+                : null;
+            if (harvester != null
+                && harvester.Auger != null
+                && context.Vehicles.Trailer != null)
+            {
+                harvester.Tank.Add("wheat", Mathf.Min(3000f, harvester.Tank.FreeLiters));
+                context.Vehicles.PlaceTrailerNear(combine.transform.position);
+                harvester.UnloadTo(context.Vehicles.Trailer);
+                for (int i = 0; i < 20; i++)
+                {
+                    harvester.Auger.Tick(0.05f);
+                }
+
+                Vector3 focus = (combine.transform.position
+                                 + context.Vehicles.Trailer.transform.position) * 0.5f
+                                + Vector3.up * 1.3f;
+                Vector3 cameraOffset = new Vector3(0f, 5f, -13f);
+                Capture3DView(
+                    "Screenshots/stage7_auger.png",
+                    focus + cameraOffset,
+                    focus,
+                    5.5f);
+
+                for (int i = 0; i < 80; i++)
+                {
+                    harvester.Auger.Tick(0.05f);
+                }
+
+                Capture3DView(
+                    "Screenshots/stage7_auger_stowed.png",
+                    focus + cameraOffset,
+                    focus,
+                    5.5f);
+            }
+
             canvas.renderMode = previousMode;
             canvas.worldCamera = previousCamera;
             canvas.planeDistance = previousPlaneDistance;
@@ -197,6 +279,101 @@ namespace Farm3D.Editor
             }
 
             Debug.Log("FARM3D_STAGE5_SNAPSHOT_OK screen=" + Screen.width + "x" + Screen.height);
+        }
+
+        /// <summary>
+        /// Sows demonstration strips without running the whole economy: field
+        /// C gets one ripe column per crop, field D gets wheat columns at the
+        /// five growth stages. This makes the plant meshes and the stage
+        /// scaling visible in a single frame.
+        /// </summary>
+        private static void PrepareCropShowcase(FieldManager fields)
+        {
+            if (fields == null)
+            {
+                return;
+            }
+
+            FieldGrid varieties = fields.GetById("C");
+            if (varieties != null)
+            {
+                varieties.Apply(
+                    FieldOperation.Plow,
+                    varieties.CellsX / 2,
+                    varieties.CellsZ / 2,
+                    Mathf.Max(varieties.CellsX, varieties.CellsZ),
+                    null,
+                    out _);
+
+                string[] cropIds =
+                {
+                    "wheat", "barley", "oats", "canola", "corn",
+                    "sorghum", "sunflower", "soy", "beet"
+                };
+
+                for (int i = 0; i < cropIds.Length; i++)
+                {
+                    var center = new Vector3(
+                        varieties.Origin.x + 5.5f + i * 8.5f,
+                        0f,
+                        varieties.Center.z);
+                    varieties.ApplyFootprint(
+                        FieldOperation.Sow,
+                        center,
+                        Vector3.forward,
+                        7.5f,
+                        varieties.Depth,
+                        cropIds[i],
+                        out _);
+                }
+
+                varieties.Grow(240f);
+            }
+
+            FieldGrid stages = fields.GetById("D");
+            if (stages != null)
+            {
+                stages.Apply(
+                    FieldOperation.Plow,
+                    stages.CellsX / 2,
+                    stages.CellsZ / 2,
+                    Mathf.Max(stages.CellsX, stages.CellsZ),
+                    null,
+                    out _);
+
+                for (int i = 0; i < 5; i++)
+                {
+                    var center = new Vector3(
+                        stages.Origin.x + 5.5f + i * 12f,
+                        0f,
+                        stages.Center.z);
+                    stages.ApplyFootprint(
+                        FieldOperation.Sow,
+                        center,
+                        Vector3.forward,
+                        11f,
+                        stages.Depth,
+                        "wheat",
+                        out _);
+
+                    // Sow the next column after each 18 h tick: the first
+                    // column ends ripe and the last one is a fresh sprout.
+                    if (i < 4)
+                    {
+                        stages.Grow(18f);
+                    }
+                }
+            }
+
+            fields.RefreshVisuals();
+
+            if (fields.Visualizers.Count > 3)
+            {
+                Debug.Log("FARM3D_CROP_SHOWCASE varieties="
+                          + fields.Visualizers[2].InstanceCount
+                          + " stages=" + fields.Visualizers[3].InstanceCount
+                          + " visible=" + fields.Visualizers[3].VisibleCells);
+            }
         }
 
         private static void CapturePanel(

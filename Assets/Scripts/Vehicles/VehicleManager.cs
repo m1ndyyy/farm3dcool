@@ -49,6 +49,9 @@ namespace Farm3D.Vehicles
         private readonly List<TrailerController> _trailers = new List<TrailerController>(2);
         private readonly Dictionary<VehicleController, CombineHarvester> _harvesters =
             new Dictionary<VehicleController, CombineHarvester>();
+
+        // Visual of the model created by the most recent CreateVehicle call.
+        private GameObject _lastVisual;
         private readonly List<ImplementController> _implements = new List<ImplementController>(4);
         private readonly List<string> _implementIds = new List<string>(4);
         private int _implementIndex;
@@ -196,7 +199,7 @@ namespace Farm3D.Vehicles
             }
 
             _combines.Add(vehicle);
-            CreateHarvester(vehicle, definition.CapacityL);
+            CreateHarvester(vehicle, definition.CapacityL, _lastVisual);
             return vehicle;
         }
 
@@ -255,6 +258,9 @@ namespace Farm3D.Vehicles
             float yaw)
         {
             GameObject root = CreateModelRoot(name, definition.ModelPath, position, yaw, out GameObject visual);
+            // Remembered for the combine only: CreateHarvester needs the model
+            // bounds to hinge the unloading auger on the grain tank.
+            _lastVisual = visual;
             var vehicle = root.AddComponent<VehicleController>();
             vehicle.Initialize(
                 definition.DisplayName,
@@ -430,7 +436,7 @@ namespace Farm3D.Vehicles
             return new Vector3(9f + Mathf.Max(0, index) * 7f, 0f, -64f);
         }
 
-        private void CreateHarvester(VehicleController combine, float tankCapacityL)
+        private void CreateHarvester(VehicleController combine, float tankCapacityL, GameObject combineVisual)
         {
             if (combine == null)
             {
@@ -480,6 +486,11 @@ namespace Farm3D.Vehicles
                 _fields,
                 _hud,
                 tankCapacityL > 0f ? tankCapacityL : 5000f);
+
+            // The auger starts folded along the body and swings out on unload.
+            var auger = GrainAuger.Attach(combine, combineVisual);
+            harvester.SetAuger(auger);
+
             combine.Worker = harvester;
             _harvesters[combine] = harvester;
         }
