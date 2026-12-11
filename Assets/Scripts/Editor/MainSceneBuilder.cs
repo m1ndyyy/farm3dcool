@@ -858,8 +858,9 @@ namespace Farm3D.Editor
                 TrailerGrainVisual grainVisual = trailer.GetComponent<TrailerGrainVisual>();
                 grainFilledOk = grainVisual != null && grainVisual.IsVisible;
 
-                // The unloading auger has to swing out and pour while the tank
-                // empties: it used to be missing, so the transfer was invisible.
+                // The unloading auger has to slide out of the hull and pour
+                // while the tank empties: it used to be missing, so the
+                // transfer was invisible.
                 GrainAuger auger = harvester != null ? harvester.Auger : null;
                 if (auger != null)
                 {
@@ -869,8 +870,8 @@ namespace Farm3D.Editor
                         auger.Tick(0.05f);
                     }
 
-                    // Mid-animation: the tube is over the trailer, the stream
-                    // is visible and the tank transfer already happened.
+                    // Mid-animation: the tube slid out and is over the trailer,
+                    // the stream is visible and the tank transfer happened.
                     bool gotMidSpout = auger.TryGetSpout(out Vector3 spout);
                     bool overTrailer = spoutOk
                                        && gotMidSpout
@@ -886,29 +887,32 @@ namespace Farm3D.Editor
                               + " trailer=" + trailer.transform.position.ToString("0.00")
                               + " over=" + overTrailer + " deployed=" + auger.IsDeployed
                               + " streaming=" + auger.Streaming + " drops=" + auger.StreamParticleCount
-                              + " progress=" + auger.DeployProgress.ToString("0.00")
-                              + " yaw=" + auger.CurrentYaw.ToString("0.0"));
+                              + " progress=" + auger.DeployProgress.ToString("0.00"));
 
                     for (int i = 0; i < 60; i++)
                     {
                         auger.Tick(0.05f);
                     }
 
-                    // After the stream ends the tube folds back along the
-                    // left flank instead of staying over the trailer.
-                    bool foldedSpoutOk = auger.TryGetSpout(out Vector3 foldedSpout);
-                    Vector3 localSpout = combine.transform.InverseTransformPoint(foldedSpout);
-                    bool stowedOk = foldedSpoutOk
-                                    && localSpout.x < -1.2f
+                    // After the pour the tube swings back and slides into the
+                    // hull, so it must leave no visible arm along the flank.
+                    bool hiddenSpoutOk = auger.TryGetSpout(out Vector3 hiddenSpout);
+                    Vector3 localSpout = combine.transform.InverseTransformPoint(hiddenSpout);
+                    bool stowedOk = hiddenSpoutOk
+                                    && auger.IsHidden
+                                    && auger.SlideProgress <= 0.01f
+                                    && localSpout.x > -2.2f
+                                    && localSpout.x < 1.2f
                                     && localSpout.z < 0.5f;
                     augerOk &= stowedOk && !auger.Streaming && !auger.IsDeployed;
-                    Debug.Log("FARM3D_AUGER folded spout="
-                              + (foldedSpoutOk ? foldedSpout.ToString("0.00") : "<none>")
-                              + " local=" + (foldedSpoutOk ? localSpout.ToString("0.00") : "<none>")
-                              + " stowed=" + stowedOk + " streaming=" + auger.Streaming
+                    Debug.Log("FARM3D_AUGER hidden spout="
+                              + (hiddenSpoutOk ? hiddenSpout.ToString("0.00") : "<none>")
+                              + " local=" + (hiddenSpoutOk ? localSpout.ToString("0.00") : "<none>")
+                              + " stowed=" + stowedOk + " hidden=" + auger.IsHidden
+                              + " slide=" + auger.SlideProgress.ToString("0.00")
+                              + " streaming=" + auger.Streaming
                               + " deployed=" + auger.IsDeployed
-                              + " progress=" + auger.DeployProgress.ToString("0.00")
-                              + " yaw=" + auger.CurrentYaw.ToString("0.0"));
+                              + " progress=" + auger.DeployProgress.ToString("0.00"));
                 }
                 else
                 {
