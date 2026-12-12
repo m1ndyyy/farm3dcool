@@ -1,0 +1,661 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 23404)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 30788)
+VBCSCompiler prewarm took 8.23 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.10f1 (40e81493c67d) revision 4253716'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-12T14:17:27Z
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 57088)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-mary, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-12T14:17:27.8035893Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 57088, path: "C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              65e5177348c345ae8a977f3b6d31e03c
+  Correlation Id:          53281e0f7e1b34435d1551f03108dea5
+  External correlation Id: 5494274930907324839
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.14s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-12T14:17:27.9960367Z"
+[Licensing::Module] Connected to LicensingClient (PId: 57088, launch time: 0.04, total connection time: 0.23s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.28s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\kawwi\farm3dclod
+-executeMethod
+Farm3D.Editor.Stage5Snapshot.Capture
+-logFile
+C:\kawwi\farm3dclod\stage8_snapshot_log.txt
+Successfully changed project path to: C:\kawwi\farm3dclod
+C:/kawwi/farm3dclod
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [36664]  Target information:
+
+Player connection [36664]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1349229986 [EditorId] 1349229986 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [36664]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1349229986 [EditorId] 1349229986 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [36664] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [36664] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-48856" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/kawwi/farm3dclodUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.10f1 (40e81493c67d)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/kawwi/farm3dclod/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Vendor:   NVIDIA
+    VRAM:     11994 MB
+    Driver:   32.0.16.2101
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56856
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001273 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.572 seconds
+Domain Reload Profiling: 969ms
+	BeginReloadAssembly (101ms)
+		CreateAndSetChildDomain (18ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (43ms)
+	LoadAllAssembliesAndSetupDomain (236ms)
+		LoadAssemblies (82ms)
+		TypeCache.Refresh (160ms)
+			TypeCache.ScanAssembly (150ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (573ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (110ms)
+			ProcessInitializeOnLoadAttributes (106ms)
+			ProcessInitializeOnLoadMethodAttributes (215ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 43 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ide.rider@3.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+  Built-in packages:
+    com.unity.ugui@2.6.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ugui@e13c0366db78)
+    com.unity.modules.accessibility@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.test-framework@1.8.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.ext.nunit@2.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/kawwi/farm3dclod
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s130ms
+[256/287    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.11 seconds), 1 items updated, 287 evaluated
+AssetDatabase: script compilation time: 0.446978s
+Total cache size 21390968
+Total cache size after purge 21390968, took 00:00:00.0399687
+Begin MonoManager ReloadAssembly
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.423 seconds
+Domain Reload Profiling: 830ms
+	BeginReloadAssembly (182ms)
+		DisableScriptedObjects (15ms)
+		CreateAndSetChildDomain (57ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (29ms)
+	LoadAllAssembliesAndSetupDomain (176ms)
+		LoadAssemblies (147ms)
+		TypeCache.Refresh (15ms)
+			TypeCache.ScanAssembly (11ms)
+		AnalyzeDomain (8ms)
+			BuildScriptInfoCaches (6ms)
+	FinalizeReload (424ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (78ms)
+			ProcessInitializeOnLoadAttributes (64ms)
+			ProcessInitializeOnLoadMethodAttributes (46ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=d307765f06eb6ba458cc921ed99cb039): Total: 1.599 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=677 ms
+		Asset DB Callback time: managed=15 ms, native=7 ms
+		Scripting: domain reloads=1, domain reload time=429 ms, compile time=449 ms, other=19 ms
+		Project Asset Count: scripts=293, non-scripts=161
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 8.088ms
+	ApplyChangesToAssetFolders: 0.380ms
+	Scan: 136.441ms
+	Collect global state as custom dependencies: 8.473ms
+	CategorizeScriptCompilationAssets: 8.058ms
+	ProcessAssetsWithTransientArtifactChanges: 7.849ms
+	CategorizeAssets: 2.134ms
+	CompileScripts: 449.377ms
+	ImportOutOfDateAssets: 429.237ms (424.786ms without children)
+		UnloadImportedAssets: 1.491ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.062ms
+		ImportSchedulerStart: 2.896ms
+	PostProcessAllAssets: 15.092ms
+		MonoPostProcessAllAssets: 15.058ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.310ms
+			SyncVS.PostprocessSyncProject 2.534ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.604ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.596ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.190ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.148ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.110ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.051ms
+	UnloadStreamsBegin: 1.014ms
+	Untracked: 529.696ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 1.358ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Farm3D Low-Poly
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 968 unused Assets / (0.8 MB). Loaded Objects now: 1722.
+Memory consumption went from 235.6 MB to 234.8 MB.
+Total: 3.720800 ms (FindLiveObjects: 0.136300 ms CreateObjectMapping: 0.021500 ms MarkObjects: 3.214900 ms  DeleteObjects: 0.256100 ms)
+
+Opening scene 'Assets/Scenes/Main.unity'
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Main.unity'
+	Deserialize:            0.715 ms
+	Integration:            4.088 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.008 ms
+	Total Operation Time:   4.812 ms
+Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 1728.
+Memory consumption went from 234.8 MB to 234.8 MB.
+Total: 3.476500 ms (FindLiveObjects: 0.113200 ms CreateObjectMapping: 0.014400 ms MarkObjects: 3.239100 ms  DeleteObjects: 0.012200 ms)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:122)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:160)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Core/Game.cs line 160]
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:80)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_market.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:81)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_warehouse.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:127)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage8_saves.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:132)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_saves.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:133)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_map.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:134)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_time.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:135)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage6_finance.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:433)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:145)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_hud.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:449)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:150)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_drive.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:449)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:162)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_sales.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:168)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_mill.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:176)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_grain.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:189)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_sale.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:449)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:199)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_CROP_SHOWCASE varieties=3510 stages=1800 visible=600
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:PrepareCropShowcase (Farm3D.Fields.FieldManager) (at Assets/Scripts/Editor/Stage5Snapshot.cs:417)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:205)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 417)
+
+Worker ready: AssetImportWorkerHW0 0
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crops.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:213)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crops_close.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:223)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crop_stages.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:236)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger_extend.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:269)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:280)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger_stowed.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:469)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:524)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:291)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 469)
+
+FARM3D_STAGE5_SNAPSHOT_OK screen=640x480
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:326)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 326)
+
+Batchmode quit successfully invoked - shutting down!
+Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@e13c0366db78/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@e13c0366db78/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '1bc214eb9eb817ce89bcdbab8a98c422') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=e704c47028f32594e6badc94f21c2c5e StaticDependenciesID=fcbd55fb2441a15c58fe71a0e422c702 
+Asset Pipeline Refresh (id=32000a2c80407d643a5dafdb0481a3bb): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:345)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
+
+[Assets/Scripts/Core/Game.cs line 345]
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Shut down.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000005304, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000B074, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000005304, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 000000000000B074, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 4388
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

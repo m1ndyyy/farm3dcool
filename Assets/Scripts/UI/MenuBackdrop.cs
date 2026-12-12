@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Farm3D.UI
 {
@@ -120,15 +120,14 @@ namespace Farm3D.UI
                 color = Color.Lerp(HillFar, HillNear, haze);
             }
 
-            if (v < hillNear)
-            {
-                color = ShadeField(color, u, v, hillNear);
-                color = ShadeFence(color, u, v);
-                color = ShadeBarn(color, u, v);
-                color = ShadeSilo(color, u, v);
-                color = ShadeTrees(color, u, v);
-                color = ShadeTractor(color, u, v);
-            }
+            // The props draw themselves and check their own bounds, so they
+            // keep their full silhouette even where the hill line wobbles.
+            color = ShadeField(color, u, v, hillNear);
+            color = ShadeFence(color, u, v);
+            color = ShadeBarn(color, u, v);
+            color = ShadeSilo(color, u, v);
+            color = ShadeTrees(color, u, v);
+            color = ShadeTractor(color, u, v);
 
             // Soft vignette plus a gentle darkening toward the right edge,
             // where the menu card sits, so white text stays readable.
@@ -274,11 +273,11 @@ namespace Farm3D.UI
 
         private static Color ShadeBarn(Color color, float u, float v)
         {
-            const float left = 0.082f;
-            const float right = 0.205f;
-            const float baseY = 0.520f;
-            const float wallTop = 0.586f;
-            const float ridge = 0.640f;
+            const float left = 0.300f;
+            const float right = 0.400f;
+            const float baseY = 0.508f;
+            const float wallTop = 0.556f;
+            const float ridge = 0.594f;
 
             if (u < left || u > right || v < baseY || v > ridge)
             {
@@ -306,12 +305,12 @@ namespace Farm3D.UI
             color = Color.Lerp(color, body, 0.97f);
 
             // Lit window strip and a warm door.
-            if (v > 0.562f && v < 0.574f && offset < 0.6f)
+            if (v > 0.538f && v < 0.547f && offset < 0.6f)
             {
                 color = Color.Lerp(color, new Color(0.98f, 0.80f, 0.44f), 0.6f);
             }
 
-            if (u > center - 0.020f && u < center + 0.020f && v < 0.556f)
+            if (u > center - 0.012f && u < center + 0.012f && v < 0.533f)
             {
                 color = Color.Lerp(color, new Color(0.74f, 0.46f, 0.24f), 0.85f);
             }
@@ -321,11 +320,11 @@ namespace Farm3D.UI
 
         private static Color ShadeSilo(Color color, float u, float v)
         {
-            const float left = 0.222f;
-            const float right = 0.256f;
-            const float baseY = 0.520f;
-            const float topY = 0.618f;
-            const float dome = 0.020f;
+            const float left = 0.416f;
+            const float right = 0.442f;
+            const float baseY = 0.508f;
+            const float topY = 0.576f;
+            const float dome = 0.014f;
 
             if (u < left || u > right || v < baseY || v > topY + dome)
             {
@@ -396,8 +395,8 @@ namespace Farm3D.UI
         private static Color ShadeTractor(Color color, float u, float v)
         {
             const float cx = 0.640f;
-            const float cy = 0.430f;
-            const float scale = 0.040f;
+            const float cy = 0.330f;
+            const float scale = 0.038f;
 
             float dx = (u - cx) / scale;
             float dy = (v - cy) / scale;

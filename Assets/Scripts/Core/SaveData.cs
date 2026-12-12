@@ -15,6 +15,13 @@ namespace Farm3D.Core
         public int Slot;
         public string SavedAtUtc;
 
+        /// <summary>
+        /// Format version found in the file before migration. Not serialized,
+        /// so a round-trip write always stamps the current format.
+        /// </summary>
+        [NonSerialized]
+        public int SourceVersion = SaveSystem.CurrentVersion;
+
         public ClockSaveData Clock;
         public int Money;
         public MarketSaveData Market;
@@ -197,8 +204,27 @@ namespace Farm3D.Core
     public sealed class SaveSlotInfo
     {
         public bool Exists;
+        public int Slot;
         public string Summary = "пусто";
         public string SavedAt = string.Empty;
+        public string SavedAtUtc = string.Empty;
         public int Money;
+
+        /// <summary>Format written to disk (after migration for old files).</summary>
+        public int Version;
+
+        /// <summary>Format read from disk before migration.</summary>
+        public int SourceVersion;
+
+        public float StorageLiters;
+        public float SalesLiters;
+        public int Debt;
+        public int OwnedFields;
+
+        public bool IsLegacy => SourceVersion > 0 && SourceVersion < SaveSystem.CurrentVersion;
+
+        public string VersionLabel => IsLegacy
+            ? "v" + SourceVersion + " → v" + SaveSystem.CurrentVersion
+            : "v" + System.Math.Max(1, Version);
     }
 }

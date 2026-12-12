@@ -452,31 +452,41 @@ namespace Farm3D.Economy
 
         private void BuildWindmill()
         {
+            // One pivot at the tower base lets the whole mill face left while
+            // the tower stays planted in the same spot. The door and blades
+            // are local children, so a -90 degree yaw turns the front from
+            // +Z toward -X without moving the tower itself.
+            var body = new GameObject("Mill Body");
+            body.transform.SetParent(transform, false);
+            body.transform.localPosition = new Vector3(10f, 0f, 3f);
+            body.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+
             var tower = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             tower.name = "Mill Tower";
-            tower.transform.SetParent(transform, false);
-            tower.transform.localPosition = new Vector3(10f, 4f, 3f);
+            tower.transform.SetParent(body.transform, false);
+            tower.transform.localPosition = new Vector3(0f, 4f, 0f);
             tower.transform.localScale = new Vector3(3f, 4f, 3f);
             tower.GetComponent<Renderer>().sharedMaterial = Palette.Silo;
 
             var cap = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             cap.name = "Mill Cap";
-            cap.transform.SetParent(transform, false);
-            cap.transform.localPosition = new Vector3(10f, 8.15f, 3f);
+            cap.transform.SetParent(body.transform, false);
+            cap.transform.localPosition = new Vector3(0f, 8.15f, 0f);
             cap.transform.localScale = new Vector3(3.4f, 0.2f, 3.4f);
             cap.GetComponent<Renderer>().sharedMaterial = Palette.SiloRoof;
             RuntimeUtility.Destroy(cap.GetComponent<Collider>());
 
             CreateCube(
+                body.transform,
                 "Mill Door",
-                new Vector3(10f, 1.1f, 4.5f),
+                new Vector3(0f, 1.1f, 1.5f),
                 new Vector3(1.4f, 2.2f, 0.2f),
                 Palette.Wood,
                 false);
 
             var hub = new GameObject("Mill Blades");
-            hub.transform.SetParent(transform, false);
-            hub.transform.localPosition = new Vector3(10f, 7.1f, 4.7f);
+            hub.transform.SetParent(body.transform, false);
+            hub.transform.localPosition = new Vector3(0f, 7.1f, 1.7f);
             _millBlades = hub.transform;
 
             for (int i = 0; i < 4; i++)
@@ -506,9 +516,20 @@ namespace Farm3D.Economy
             Material material,
             bool collider)
         {
+            CreateCube(transform, name, localPosition, localScale, material, collider);
+        }
+
+        private static void CreateCube(
+            Transform parent,
+            string name,
+            Vector3 localPosition,
+            Vector3 localScale,
+            Material material,
+            bool collider)
+        {
             var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
             cube.name = name;
-            cube.transform.SetParent(transform, false);
+            cube.transform.SetParent(parent, false);
             cube.transform.localPosition = localPosition;
             cube.transform.localScale = localScale;
             cube.GetComponent<Renderer>().sharedMaterial = material;

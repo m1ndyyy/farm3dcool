@@ -1,30 +1,11 @@
 {
   "version": 3,
   "targets": {
-    ".NETStandard,Version=v2.1": {
-      "Farm3DCheck/1.0.0": {
-        "type": "project",
-        "framework": ".NETStandard,Version=v2.1",
-        "compile": {
-          "bin/placeholder/Farm3DCheck.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Farm3DCheck.dll": {}
-        }
-      }
-    }
+    ".NETStandard,Version=v2.1": {}
   },
-  "libraries": {
-    "Farm3DCheck/1.0.0": {
-      "type": "project",
-      "path": "Runtime.csproj",
-      "msbuildProject": "Runtime.csproj"
-    }
-  },
+  "libraries": {},
   "projectFileDependencyGroups": {
-    ".NETStandard,Version=v2.1": [
-      "Farm3DCheck >= 1.0.0"
-    ]
+    ".NETStandard,Version=v2.1": []
   },
   "packageFolders": {
     "C:\\Users\\mary\\.nuget\\packages\\": {}
@@ -32,9 +13,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Editor.csproj",
-      "projectName": "Farm3DCheckEditor",
-      "projectPath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Editor.csproj",
+      "projectUniqueName": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Runtime.csproj",
+      "projectName": "Farm3DCheck",
+      "projectPath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Runtime.csproj",
       "packagesPath": "C:\\Users\\mary\\.nuget\\packages\\",
       "outputPath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\obj\\",
       "projectStyle": "PackageReference",
@@ -50,11 +31,7 @@
       "frameworks": {
         "netstandard2.1": {
           "targetAlias": "netstandard2.1",
-          "projectReferences": {
-            "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Runtime.csproj": {
-              "projectPath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Runtime.csproj"
-            }
-          }
+          "projectReferences": {}
         }
       },
       "warningProperties": {

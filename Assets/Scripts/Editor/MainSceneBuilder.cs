@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 using Farm3D.Core;
 using Farm3D.Economy;
 using Farm3D.Fields;
@@ -320,10 +321,11 @@ namespace Farm3D.Editor
                                && Physics.CheckSphere(new Vector3(-20f, 0.65f, -58f), 0.5f);
 
             EnvironmentSystem environment = context != null ? context.Environment : null;
+            bool startDaylightOk = environment != null && environment.Daylight01 >= 0.7f;
             bool environmentOk = environment != null
                                  && environment.Sun != null
                                  && !string.IsNullOrEmpty(environment.WeatherName)
-                                 && environment.Daylight01 >= 0f
+                                 && startDaylightOk
                                  && context.Clock != null
                                  && Mathf.Abs(
                                      context.Clock.WeatherGrowthMultiplier
@@ -1616,6 +1618,11 @@ namespace Farm3D.Editor
             bool moneyGrantOk = false;
             bool savesOk = false;
             bool autosaveOk = false;
+            bool saveScreenOk = false;
+            bool migrationOk = false;
+            bool timedAutosaveOk = false;
+            bool saveInfoOk = false;
+            bool newestSaveOk = false;
             bool marketOk = false;
             bool onlineOk = false;
             bool ratingOk = false;
@@ -2007,6 +2014,73 @@ namespace Farm3D.Editor
                 savedMillSold = savedMill != null ? savedMill.GetSoldToday("wheat") : 0f;
                 savedStockCorn = context.Storage.GetLiters("corn");
 
+                // Stage 8: v1 predates land ownership, v2 predates the silo
+                // and the three sales points. Write raw legacy JSON so the
+                // migration sees genuinely missing sections, not empty DTOs
+                // produced by today's serializer.
+                bool migrationV1Ok;
+                bool migrationV2Ok;
+                try
+                {
+                    string legacyV1 =
+                        "{\"Version\":1,\"Money\":1500,"
+                        + "\"Clock\":{\"Year\":1,\"Month\":3,\"Day\":1,\"Hour\":9.5,\"TimeScale\":1},"
+                        + "\"Fields\":[{\"Id\":\"A\",\"Cells\":[]},{\"Id\":\"B\",\"Cells\":[]},"
+                        + "{\"Id\":\"C\",\"Cells\":[]},{\"Id\":\"D\",\"Cells\":[]}]}";
+                    File.WriteAllText(SaveSystem.SlotPath(1), legacyV1, new UTF8Encoding(false));
+
+                    SaveSlotInfo legacyInfo = SaveSystem.GetInfo(1);
+                    SaveData migratedV1 = SaveSystem.Read(1, out _);
+                    migrationV1Ok = migratedV1 != null
+                                    && migratedV1.Version == SaveSystem.CurrentVersion
+                                    && migratedV1.SourceVersion == 1
+                                    && migratedV1.OwnedFieldIds != null
+                                    && migratedV1.OwnedFieldIds.Count == 4
+                                    && migratedV1.Storage != null
+                                    && migratedV1.Storage.Entries != null
+                                    && migratedV1.Sales != null
+                                    && migratedV1.Sales.Points != null
+                                    && legacyInfo.Exists
+                                    && legacyInfo.SourceVersion == 1
+                                    && legacyInfo.IsLegacy;
+
+                    string legacyV2 =
+                        "{\"Version\":2,\"Money\":2500,"
+                        + "\"OwnedFieldIds\":[\"A\",\"B\"],"
+                        + "\"Fields\":[{\"Id\":\"A\",\"Cells\":[]},{\"Id\":\"B\",\"Cells\":[]}]}";
+                    File.WriteAllText(SaveSystem.SlotPath(2), legacyV2, new UTF8Encoding(false));
+
+                    SaveData migratedV2 = SaveSystem.Read(2, out _);
+                    migrationV2Ok = migratedV2 != null
+                                    && migratedV2.Version == SaveSystem.CurrentVersion
+                                    && migratedV2.SourceVersion == 2
+                                    && migratedV2.OwnedFieldIds != null
+                                    && migratedV2.OwnedFieldIds.Count == 2
+                                    && migratedV2.Storage != null
+                                    && migratedV2.Sales != null;
+
+                    SaveSystem.Delete(1);
+                    SaveSystem.Delete(2);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("Farm3D smoke: legacy save migration failed: " + exception);
+                    migrationV1Ok = false;
+                    migrationV2Ok = false;
+                }
+
+                migrationOk = migrationV1Ok && migrationV2Ok;
+
+                // The real-time autosave timer must write the autosave slot
+                // without waiting three minutes in the smoke test.
+                SaveSystem.Delete(SaveSystem.AutoSlot);
+                context.SaveManager.AutoSaveEnabled = true;
+                context.SaveManager.TickAutoSave(SaveManager.AutoSaveIntervalSeconds + 1f);
+                timedAutosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists;
+                autosaveOk = autosaveOk && timedAutosaveOk;
+
+                saveScreenOk = context.UI.Panels.SaveScreenReady;
+
                 SaveData snapshot = SaveSystem.Capture(context);
                 savedVehicleCount = snapshot != null && snapshot.Vehicles != null
                     ? snapshot.Vehicles.Vehicles.Count
@@ -2040,6 +2114,19 @@ namespace Farm3D.Editor
                 bool slotsOk = SaveSystem.GetInfo(1).Exists
                                && SaveSystem.GetInfo(2).Exists
                                && SaveSystem.GetInfo(3).Exists;
+
+                SaveSlotInfo slotInfo = SaveSystem.GetInfo(1);
+                saveInfoOk = slotInfo.Exists
+                             && slotInfo.Version == SaveSystem.CurrentVersion
+                             && slotInfo.SourceVersion == SaveSystem.CurrentVersion
+                             && Mathf.Abs(slotInfo.StorageLiters - savedStockCorn) < 0.5f
+                             && slotInfo.SalesLiters >= savedMillSold - 0.5f
+                             && slotInfo.Debt == savedDebt
+                             && slotInfo.OwnedFields >= 3
+                             && !string.IsNullOrEmpty(slotInfo.SavedAt);
+                int newestSlot = SaveSystem.FindNewestSlot();
+                newestSaveOk = newestSlot >= 0 && SaveSystem.GetInfo(newestSlot).Exists;
+
                 SaveData loadedData = SaveSystem.Read(1, out _);
                 bool readOk = loadedData != null
                               && loadedData.Version == SaveSystem.CurrentVersion
@@ -2101,8 +2188,11 @@ namespace Farm3D.Editor
                                 && SaveSystem.Delete(3)
                                 && !SaveSystem.GetInfo(1).Exists;
 
-                savesOk = captureOk && writeOk && slotsOk && readOk && loadOk && deleteOk;
+                savesOk = captureOk && writeOk && slotsOk && readOk && loadOk && deleteOk
+                          && saveScreenOk && migrationOk && timedAutosaveOk && saveInfoOk && newestSaveOk;
                 saveDetail = $"capture={captureOk} write={writeOk} slots={slotsOk} read={readOk} load={loadOk} delete={deleteOk}"
+                             + $" ui={saveScreenOk} migrate={migrationOk} timedAuto={timedAutosaveOk}"
+                             + $" info={saveInfoOk} newest={newestSaveOk}"
                              + $" stock={savedStockCorn:0} loadedStock={(context.Storage != null ? context.Storage.GetLiters("corn") : -1f):0}"
                              + $" mill={savedMillSold:0} loadedMill={(context.GetSalesPoint("mill") != null ? context.GetSalesPoint("mill").GetSoldToday("wheat") : -1f):0}";
 
@@ -2145,7 +2235,7 @@ namespace Farm3D.Editor
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
-                  + $" env={environmentOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
+                  + $" env={environmentOk} startLight={startDaylightOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
@@ -2156,7 +2246,7 @@ namespace Farm3D.Editor
                   + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
-                  + $" panels={panelsOk} cropScroll={cropScrollOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
+                  + $" panels={panelsOk} cropScroll={cropScrollOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} saveUi={saveScreenOk} migration={migrationOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed} saveDetail=[{saveDetail}]"
                   + $" houseHits={DescribeHits(new Vector3(-24f, 2.2f, -78f), 1.9f)}"
                   + $" siloHits={DescribeHits(new Vector3(18f, 5f, -90f), 1.5f)}"

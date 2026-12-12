@@ -110,7 +110,7 @@ namespace Farm3D.Editor
         private static void CaptureShopOffice()
         {
             var hiddenLabels = new List<GameObject>();
-            TextMeshPro[] labels = UnityEngine.Object.FindObjectsOfType<TextMeshPro>(true);
+            TextMeshPro[] labels = UnityEngine.Object.FindObjectsByType<TextMeshPro>(FindObjectsInactive.Include);
             for (int i = 0; i < labels.Length; i++)
             {
                 TextMeshPro label = labels[i];
@@ -309,7 +309,7 @@ namespace Farm3D.Editor
             // Billboard.LateUpdate does not run in edit mode/batchmode, so
             // orient every world label to the capture camera just like the
             // runtime component would. Otherwise signs read mirrored.
-            Billboard[] labels = UnityEngine.Object.FindObjectsOfType<Billboard>(true);
+            Billboard[] labels = UnityEngine.Object.FindObjectsByType<Billboard>(FindObjectsInactive.Include);
             float yaw = cameraGo.transform.eulerAngles.y;
             for (int i = 0; i < labels.Length; i++)
             {

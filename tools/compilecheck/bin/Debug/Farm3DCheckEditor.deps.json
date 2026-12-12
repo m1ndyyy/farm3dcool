@@ -9,8 +9,7 @@
     ".NETStandard,Version=v2.1/": {
       "Farm3DCheckEditor/1.0.0": {
         "dependencies": {
-          "Farm3DCheck": "1.0.0",
-          "Farm3DCheck.Reference": "0.0.0.0",
+          "Farm3DCheck": "0.0.0.0",
           "Unity.BuildService": "1.0.0.0",
           "Unity.Cecil": "0.10.0.0",
           "Unity.Cecil.Mdb": "0.10.0.0",
@@ -187,14 +186,7 @@
           "Farm3DCheckEditor.dll": {}
         }
       },
-      "Farm3DCheck/1.0.0": {
-        "runtime": {
-          "Farm3DCheck.dll": {
-            "fileVersion": "0.0.0.0"
-          }
-        }
-      },
-      "Farm3DCheck.Reference/0.0.0.0": {
+      "Farm3DCheck/0.0.0.0": {
         "runtime": {
           "Farm3DCheck.dll": {
             "assemblyVersion": "0.0.0.0",
@@ -1698,12 +1690,7 @@
       "serviceable": false,
       "sha512": ""
     },
-    "Farm3DCheck/1.0.0": {
-      "type": "project",
-      "serviceable": false,
-      "sha512": ""
-    },
-    "Farm3DCheck.Reference/0.0.0.0": {
+    "Farm3DCheck/0.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

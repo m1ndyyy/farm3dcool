@@ -199,7 +199,7 @@ namespace Farm3D.Core
             context.Storage?.Restore(data.Storage);
             RestoreSales(context, data.Sales);
             context.Vehicles?.Restore(data.Vehicles);
-            context.Environment?.RefreshNow();
+            context.Environment?.SnapLighting();
 
             if (context.Player != null
                 && (context.Vehicles == null || !context.Vehicles.PlayerSeated))

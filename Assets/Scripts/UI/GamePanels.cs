@@ -94,11 +94,19 @@ namespace Farm3D.UI
         private sealed class SaveRow
         {
             public int Slot;
+            public Image Background;
+            public TextMeshProUGUI Name;
+            public TextMeshProUGUI Version;
             public TextMeshProUGUI Summary;
+            public TextMeshProUGUI Details;
             public TextMeshProUGUI Date;
             public Button Save;
+            public TextMeshProUGUI SaveLabel;
             public Button Load;
             public Button Delete;
+            public TextMeshProUGUI DeleteLabel;
+            public Button Quick;
+            public TextMeshProUGUI QuickLabel;
         }
 
         private sealed class ServiceRow
@@ -163,7 +171,15 @@ namespace Farm3D.UI
         private readonly List<GameObject> _mapMarkers = new List<GameObject>();
         private RectTransform _savesPage;
         private TextMeshProUGUI _savesPath;
+        private TextMeshProUGUI _savesHeader;
+        private Button _autosaveToggle;
+        private TextMeshProUGUI _autosaveLabel;
+        private Button _autosaveNow;
         private readonly List<SaveRow> _saveRows = new List<SaveRow>();
+        private int _pendingSaveSlot = -1;
+        private int _pendingDeleteSlot = -1;
+        private float _pendingSaveUntil;
+        private float _pendingDeleteUntil;
         private RectTransform _ratingPage;
         private TextMeshProUGUI _ratingStatus;
         private TextMeshProUGUI _ratingFooter;
@@ -199,6 +215,16 @@ namespace Farm3D.UI
             _financeSummary != null ? _financeSummary.text : string.Empty;
         public bool MarketScrollReady => ScrollReady(_marketScroll);
         public bool WarehouseScrollReady => ScrollReady(_warehouseScroll);
+        public bool SaveScreenReady =>
+            _savesPage != null
+            && _savesPath != null
+            && _savesHeader != null
+            && _autosaveToggle != null
+            && _autosaveNow != null
+            && _saveRows.Count == 4
+            && _saveRows[0].Details != null
+            && _saveRows[0].Quick != null
+            && _saveRows[3].QuickLabel != null;
 
         public static GamePanels Create(Transform parent)
         {
@@ -2982,15 +3008,44 @@ namespace Farm3D.UI
         {
             _savesPage = CreatePage("Saves Page", GamePanel.Saves);
 
+            _savesHeader = CreateText(
+                _savesPage,
+                "Header",
+                string.Empty,
+                14f,
+                TextColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -2f),
+                new Vector2(980f, 24f));
+
+            _autosaveToggle = CreateButton(
+                _savesPage,
+                "Autosave Toggle",
+                "Авто: вкл",
+                new Vector2(1000f, -2f),
+                new Vector2(165f, 32f),
+                ToggleAutoSave);
+            _autosaveLabel = _autosaveToggle.GetComponentInChildren<TextMeshProUGUI>();
+            _autosaveLabel.fontSize = 14f;
+
+            _autosaveNow = CreateButton(
+                _savesPage,
+                "Autosave Now",
+                "Автосейв",
+                new Vector2(1175f, -2f),
+                new Vector2(145f, 32f),
+                SaveAutoNow);
+            _autosaveNow.GetComponentInChildren<TextMeshProUGUI>().fontSize = 14f;
+
             _savesPath = CreateText(
                 _savesPage,
                 "Path",
                 string.Empty,
-                14f,
+                12f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 0f),
-                new Vector2(1320f, 22f));
+                new Vector2(0f, -38f),
+                new Vector2(1320f, 18f));
 
             for (int i = 0; i < 4; i++)
             {
@@ -3003,63 +3058,96 @@ namespace Farm3D.UI
                     new Vector2(0f, 1f),
                     new Vector2(0f, 1f),
                     new Vector2(0f, 1f),
-                    new Vector2(0f, -38f - i * 142f),
-                    new Vector2(1320f, 126f),
+                    new Vector2(0f, -60f - i * 140f),
+                    new Vector2(1320f, 128f),
                     i % 2 == 0 ? RowColor : RowAltColor);
 
-                CreateText(
+                TextMeshProUGUI name = CreateText(
                     row,
                     "Name",
                     auto ? "Автосохранение" : "Слот " + slot,
-                    20f,
+                    19f,
                     AccentColor,
                     TextAlignmentOptions.TopLeft,
-                    new Vector2(16f, -10f),
-                    new Vector2(300f, 26f));
+                    new Vector2(16f, -8f),
+                    new Vector2(230f, 24f));
+
+                TextMeshProUGUI version = CreateText(
+                    row,
+                    "Version",
+                    string.Empty,
+                    12f,
+                    MutedColor,
+                    TextAlignmentOptions.TopLeft,
+                    new Vector2(250f, -11f),
+                    new Vector2(230f, 18f));
 
                 TextMeshProUGUI summary = CreateText(
                     row,
                     "Summary",
                     "пусто",
-                    16f,
+                    15f,
                     TextColor,
                     TextAlignmentOptions.TopLeft,
-                    new Vector2(16f, -42f),
-                    new Vector2(760f, 26f));
+                    new Vector2(16f, -34f),
+                    new Vector2(780f, 22f));
+
+                TextMeshProUGUI details = CreateText(
+                    row,
+                    "Details",
+                    string.Empty,
+                    13f,
+                    MutedColor,
+                    TextAlignmentOptions.TopLeft,
+                    new Vector2(16f, -56f),
+                    new Vector2(780f, 20f));
 
                 TextMeshProUGUI date = CreateText(
                     row,
                     "Date",
                     string.Empty,
-                    14f,
+                    12f,
                     MutedColor,
                     TextAlignmentOptions.TopLeft,
-                    new Vector2(16f, -74f),
-                    new Vector2(760f, 22f));
+                    new Vector2(16f, -78f),
+                    new Vector2(780f, 18f));
+
+                Button quick = CreateButton(
+                    row,
+                    "Quick",
+                    "Сделать быстрым",
+                    new Vector2(16f, -100f),
+                    new Vector2(165f, 22f),
+                    () => SelectQuickSlot(slot));
+                TextMeshProUGUI quickLabel = quick.GetComponentInChildren<TextMeshProUGUI>();
+                quickLabel.fontSize = 13f;
+                quick.gameObject.SetActive(!auto);
 
                 Button save = CreateButton(
                     row,
                     "Save",
                     auto ? "Записать" : "Сохранить",
-                    new Vector2(820f, -42f),
-                    new Vector2(150f, 42f),
+                    new Vector2(820f, -40f),
+                    new Vector2(150f, 38f),
                     () => SaveSlot(slot));
+                TextMeshProUGUI saveLabel = save.GetComponentInChildren<TextMeshProUGUI>();
 
                 Button load = CreateButton(
                     row,
                     "Load",
                     "Загрузить",
-                    new Vector2(982f, -42f),
-                    new Vector2(150f, 42f),
+                    new Vector2(982f, -40f),
+                    new Vector2(150f, 38f),
                     () => LoadSlot(slot));
 
                 Button delete = CreateButton(
                     row,
                     "Delete",
                     "Удалить",
-                    new Vector2(1144f, -42f),
-                    new Vector2(150f, 42f),
+                    new Vector2(1144f, -40f),
+                    new Vector2(150f, 38f),
                     () => DeleteSlot(slot));
+                TextMeshProUGUI deleteLabel = delete.GetComponentInChildren<TextMeshProUGUI>();
 
                 if (auto)
                 {
@@ -3069,13 +3157,31 @@ namespace Farm3D.UI
                 _saveRows.Add(new SaveRow
                 {
                     Slot = slot,
+                    Background = row.GetComponent<Image>(),
+                    Name = name,
+                    Version = version,
                     Summary = summary,
+                    Details = details,
                     Date = date,
                     Save = save,
+                    SaveLabel = saveLabel,
                     Load = load,
-                    Delete = delete
+                    Delete = delete,
+                    DeleteLabel = deleteLabel,
+                    Quick = quick,
+                    QuickLabel = quickLabel
                 });
             }
+
+            CreateText(
+                _savesPage,
+                "Hint",
+                "F5 — сохранить в быстрый слот · F9 — загрузить · автосейв пишется при смене дня, выходе и по таймеру.",
+                12f,
+                MutedColor,
+                TextAlignmentOptions.TopLeft,
+                new Vector2(0f, -618f),
+                new Vector2(1320f, 22f));
         }
 
         private void BuildRatingPage()
@@ -3153,9 +3259,22 @@ namespace Farm3D.UI
                 return;
             }
 
+            SaveSlotInfo info = SaveSystem.GetInfo(slot);
+            bool pending = _pendingSaveSlot == slot && Time.unscaledTime < _pendingSaveUntil;
+            if (info.Exists && !pending)
+            {
+                _pendingSaveSlot = slot;
+                _pendingSaveUntil = Time.unscaledTime + 4f;
+                _pendingDeleteSlot = -1;
+                RefreshSaves();
+                return;
+            }
+
+            _pendingSaveSlot = -1;
+            _pendingDeleteSlot = -1;
             if (slot == SaveSystem.AutoSlot)
             {
-                context.SaveManager.RequestAutoSave();
+                context.SaveManager.SaveAutoNow();
             }
             else
             {
@@ -3173,6 +3292,8 @@ namespace Farm3D.UI
                 return;
             }
 
+            _pendingSaveSlot = -1;
+            _pendingDeleteSlot = -1;
             if (context.SaveManager.Load(slot))
             {
                 RefreshAll();
@@ -3187,7 +3308,56 @@ namespace Farm3D.UI
                 return;
             }
 
+            bool pending = _pendingDeleteSlot == slot && Time.unscaledTime < _pendingDeleteUntil;
+            if (!pending)
+            {
+                _pendingDeleteSlot = slot;
+                _pendingDeleteUntil = Time.unscaledTime + 4f;
+                _pendingSaveSlot = -1;
+                RefreshSaves();
+                return;
+            }
+
+            _pendingDeleteSlot = -1;
+            _pendingSaveSlot = -1;
             SaveSystem.Delete(slot);
+            RefreshSaves();
+        }
+
+        private void SelectQuickSlot(int slot)
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.SaveManager == null)
+            {
+                return;
+            }
+
+            context.SaveManager.SelectSlot(slot);
+            RefreshSaves();
+        }
+
+        private void ToggleAutoSave()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.SaveManager == null)
+            {
+                return;
+            }
+
+            context.SaveManager.SetAutoSaveEnabled(!context.SaveManager.AutoSaveEnabled);
+            RefreshSaves();
+        }
+
+        private void SaveAutoNow()
+        {
+            GameContext context = Game.Context;
+            if (context == null || context.SaveManager == null)
+            {
+                return;
+            }
+
+            _pendingSaveSlot = -1;
+            context.SaveManager.SaveAutoNow();
             RefreshSaves();
         }
 
@@ -3231,21 +3401,99 @@ namespace Farm3D.UI
 
         private void RefreshSaves()
         {
+            GameContext context = Game.Context;
+            SaveManager manager = context != null ? context.SaveManager : null;
+
             if (_savesPath != null)
             {
                 _savesPath.text = "Папка сохранений: " + SaveSystem.RootDirectory;
+            }
+
+            if (_savesHeader != null)
+            {
+                _savesHeader.text = "Формат v" + SaveSystem.CurrentVersion
+                                   + " · автосейв: "
+                                   + (manager != null ? manager.AutoSaveStatusText : "недоступен")
+                                   + " · быстрый слот: "
+                                   + (manager != null ? manager.SelectedSlot : SaveSystem.FirstManualSlot);
+            }
+
+            if (_autosaveLabel != null)
+            {
+                _autosaveLabel.text = manager != null && manager.AutoSaveEnabled
+                    ? "Авто: вкл"
+                    : "Авто: выкл";
+            }
+
+            if (_autosaveToggle != null)
+            {
+                Image image = _autosaveToggle.targetGraphic as Image;
+                if (image != null)
+                {
+                    image.color = manager != null && manager.AutoSaveEnabled
+                        ? UITheme.Green
+                        : UITheme.PaperDeep;
+                }
+            }
+
+            if (_pendingSaveSlot >= 0 && Time.unscaledTime >= _pendingSaveUntil)
+            {
+                _pendingSaveSlot = -1;
+            }
+
+            if (_pendingDeleteSlot >= 0 && Time.unscaledTime >= _pendingDeleteUntil)
+            {
+                _pendingDeleteSlot = -1;
             }
 
             for (int i = 0; i < _saveRows.Count; i++)
             {
                 SaveRow row = _saveRows[i];
                 SaveSlotInfo info = SaveSystem.GetInfo(row.Slot);
+                bool quick = manager != null && row.Slot == manager.SelectedSlot;
+
+                if (row.Background != null)
+                {
+                    row.Background.color = quick
+                        ? UITheme.GreenDark
+                        : (row.Slot % 2 == 0 ? RowColor : RowAltColor);
+                }
+
+                row.Version.text = info.Exists ? "формат " + info.VersionLabel : "формат —";
+                row.Version.color = info.IsLegacy ? UITheme.OrangeLight : MutedColor;
+
                 row.Summary.text = info.Exists ? info.Summary : "пусто";
+                row.Details.text = info.Exists
+                    ? "Склад: " + Format.Liters(info.StorageLiters)
+                      + " · продажи сегодня: " + Format.Liters(info.SalesLiters)
+                      + " · долг: " + Format.Money(info.Debt)
+                      + " · земель: " + info.OwnedFields
+                    : "Склад: — · продажи сегодня: — · долг: —";
                 row.Date.text = info.Exists && !string.IsNullOrEmpty(info.SavedAt)
                     ? "Записано: " + info.SavedAt
+                      + (info.IsLegacy ? " · файл старого формата" : string.Empty)
                     : "Нет файла";
+
                 row.Load.interactable = info.Exists;
                 row.Delete.interactable = info.Exists && row.Slot != SaveSystem.AutoSlot;
+
+                bool savePending = _pendingSaveSlot == row.Slot
+                                   && Time.unscaledTime < _pendingSaveUntil;
+                row.SaveLabel.text = savePending
+                    ? "Точно?"
+                    : info.Exists
+                        ? "Перезаписать"
+                        : row.Slot == SaveSystem.AutoSlot ? "Записать" : "Сохранить";
+
+                bool deletePending = _pendingDeleteSlot == row.Slot
+                                     && Time.unscaledTime < _pendingDeleteUntil;
+                row.DeleteLabel.text = deletePending ? "Точно?" : "Удалить";
+
+                if (row.Quick != null)
+                {
+                    row.Quick.interactable = !quick;
+                    row.QuickLabel.text = quick ? "Быстрый слот" : "Сделать быстрым";
+                }
             }
         }
 
@@ -3463,6 +3711,8 @@ namespace Farm3D.UI
 
             _overlay.SetActive(false);
             _current = GamePanel.None;
+            _pendingSaveSlot = -1;
+            _pendingDeleteSlot = -1;
 
             GameContext context = Game.Context;
             if (context != null && context.UI != null && context.UI.Hud != null)

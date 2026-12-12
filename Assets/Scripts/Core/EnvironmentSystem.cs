@@ -94,7 +94,10 @@ namespace Farm3D.Core
             CacheGround(world);
 
             BuildWeatherEffects();
-            RefreshNow();
+            // New games start at 10:00; jump straight to that lighting instead
+            // of SmoothDamp-ing from the default night state for the first
+            // seconds. Loading a save calls SnapLighting for the same reason.
+            SnapLighting();
         }
 
         /// <summary>

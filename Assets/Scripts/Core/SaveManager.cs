@@ -11,10 +11,21 @@ namespace Farm3D.Core
     {
         private GameContext _context;
         private bool _subscribed;
+        private float _autoSaveTimer;
+
+        /// <summary>Real-time interval between background autosaves while playing.</summary>
+        public const float AutoSaveIntervalSeconds = 180f;
 
         public bool AutoSaveEnabled { get; set; } = true;
         public bool IsLoading { get; private set; }
         public int SelectedSlot { get; private set; } = SaveSystem.FirstManualSlot;
+
+        public float AutoSaveRemainingSeconds =>
+            Mathf.Max(0f, AutoSaveIntervalSeconds - _autoSaveTimer);
+
+        public string AutoSaveStatusText =>
+            (AutoSaveEnabled ? "вкл" : "выкл")
+            + " · каждые " + Mathf.RoundToInt(AutoSaveIntervalSeconds / 60f) + " мин";
 
         public static SaveManager Create(Transform parent, GameContext context)
         {
@@ -46,6 +57,42 @@ namespace Farm3D.Core
         public bool Save(int slot)
         {
             return SaveInternal(slot, false);
+        }
+
+        public void SetAutoSaveEnabled(bool enabled)
+        {
+            AutoSaveEnabled = enabled;
+            _autoSaveTimer = 0f;
+            ShowToast(enabled
+                ? "Автосохранение включено."
+                : "Автосохранение выключено.");
+        }
+
+        /// <summary>Manual "save autosave now" action, even when the timer is off.</summary>
+        public bool SaveAutoNow()
+        {
+            return SaveInternal(SaveSystem.AutoSlot, false);
+        }
+
+        /// <summary>
+        /// Advances the real-time autosave timer. Public so the batch smoke test
+        /// can prove the timer writes a slot without waiting three minutes.
+        /// </summary>
+        public void TickAutoSave(float deltaSeconds)
+        {
+            if (!AutoSaveEnabled || IsLoading)
+            {
+                return;
+            }
+
+            _autoSaveTimer += Mathf.Max(0f, deltaSeconds);
+            if (_autoSaveTimer < AutoSaveIntervalSeconds)
+            {
+                return;
+            }
+
+            _autoSaveTimer = 0f;
+            SaveInternal(SaveSystem.AutoSlot, true);
         }
 
         public bool Load(int slot)
@@ -84,6 +131,7 @@ namespace Farm3D.Core
                 return false;
             }
 
+            _autoSaveTimer = 0f;
             if (slot >= SaveSystem.FirstManualSlot)
             {
                 SelectedSlot = slot;
@@ -134,6 +182,7 @@ namespace Farm3D.Core
                 return false;
             }
 
+            _autoSaveTimer = 0f;
             if (slot >= SaveSystem.FirstManualSlot)
             {
                 SelectedSlot = slot;
@@ -152,6 +201,23 @@ namespace Farm3D.Core
         private void OnDay()
         {
             RequestAutoSave();
+        }
+
+        private void Update()
+        {
+            if (!AutoSaveEnabled || IsLoading || _context == null)
+            {
+                return;
+            }
+
+            // Panels and the main menu pause the clock; do not write while the
+            // player is reading a screen or the game is paused.
+            if (_context.Clock != null && _context.Clock.TimeScale <= 0f)
+            {
+                return;
+            }
+
+            TickAutoSave(Time.unscaledDeltaTime);
         }
 
         private void OnApplicationQuit()

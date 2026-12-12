@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Farm3D.Core;
 using TMPro;
 using UnityEngine;
@@ -16,11 +16,12 @@ namespace Farm3D.UI
         private const float CardWidth = 430f;
         private const float ButtonWidth = 374f;
         private const float ButtonHeight = 58f;
-        private const float ButtonStep = 70f;
+        private const float ButtonStep = 64f;
 
         private GameObject _overlay;
         private CanvasGroup _group;
         private Image _backdrop;
+        private static Sprite _photoBackdrop;
 
         private Button _continue;
         private TextMeshProUGUI _continueLabel;
@@ -73,9 +74,22 @@ namespace Farm3D.UI
 
             _group = GetComponent<CanvasGroup>();
 
-            _backdrop = UITheme.CreateImage(
+            Image overlay = UITheme.CreateImage(
                 transform,
                 "Backdrop",
+                Vector2.zero,
+                Vector2.one,
+                new Vector2(0.5f, 0.5f),
+                Vector2.zero,
+                Vector2.zero,
+                new Color(0.05f, 0.07f, 0.06f, 1f),
+                false,
+                false);
+            overlay.raycastTarget = true;
+
+            _backdrop = UITheme.CreateImage(
+                overlay.transform,
+                "Photo",
                 Vector2.zero,
                 Vector2.one,
                 new Vector2(0.5f, 0.5f),
@@ -84,17 +98,55 @@ namespace Farm3D.UI
                 Color.white,
                 false,
                 false);
-            _backdrop.sprite = MenuBackdrop.Get();
+            Sprite photo = LoadPhotoBackdrop();
+            _backdrop.sprite = photo != null ? photo : MenuBackdrop.Get();
             _backdrop.preserveAspect = false;
-            _backdrop.raycastTarget = true;
+            _backdrop.raycastTarget = false;
             _backdrop.rectTransform.offsetMin = Vector2.zero;
             _backdrop.rectTransform.offsetMax = Vector2.zero;
-            _overlay = _backdrop.gameObject;
+            if (photo != null)
+            {
+                // Cover the whole screen without stretching the screenshot:
+                // EnvelopeParent crops the excess instead of squashing pixels.
+                var fitter = _backdrop.gameObject.AddComponent<AspectRatioFitter>();
+                fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fitter.aspectRatio = photo.rect.width / photo.rect.height;
+            }
+
+            _overlay = overlay.gameObject;
 
             BuildBrand();
             BuildCard();
 
             _overlay.SetActive(false);
+        }
+
+        /// <summary>
+        /// Uses the player-provided farm screenshot as the title backdrop.
+        /// Falls back to the procedural sunset when the PNG is not imported.
+        /// </summary>
+        private static Sprite LoadPhotoBackdrop()
+        {
+            if (_photoBackdrop != null)
+            {
+                return _photoBackdrop;
+            }
+
+            Texture2D texture = Resources.Load<Texture2D>("UI/main_menu_photo");
+            if (texture == null)
+            {
+                return null;
+            }
+
+            _photoBackdrop = Sprite.Create(
+                texture,
+                new Rect(0f, 0f, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f),
+                100f,
+                0,
+                SpriteMeshType.FullRect);
+            _photoBackdrop.name = "Main Menu Photo";
+            return _photoBackdrop;
         }
 
         private void BuildBrand()
@@ -215,7 +267,7 @@ namespace Farm3D.UI
                 new Vector2(1f, 0.5f),
                 new Vector2(1f, 0.5f),
                 new Vector2(-72f, 0f),
-                new Vector2(CardWidth, 540f),
+                new Vector2(CardWidth, 500f),
                 new Color32(20, 27, 22, 236),
                 true,
                 true);
@@ -294,7 +346,9 @@ namespace Farm3D.UI
                 false,
                 new Vector2(28f, y),
                 QuitGame);
-            y -= 68f;
+
+            // Clear of the last button, which is 58 px tall.
+            y -= 74f;
 
             UITheme.CreateImage(
                 card.transform,
@@ -326,14 +380,14 @@ namespace Farm3D.UI
                 12f,
                 UITheme.InkSoft,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(28f, y - 16f),
+                new Vector2(28f, y - 18f),
                 new Vector2(ButtonWidth, 44f),
                 true);
 
             _version = CreateText(
                 card.transform,
                 "Version",
-                "v0.7 · Unity 6000.6",
+                "v0.8 · Unity 6000.6",
                 10.5f,
                 new Color(1f, 1f, 1f, 0.34f),
                 TextAlignmentOptions.BottomRight,
@@ -440,8 +494,9 @@ namespace Farm3D.UI
 
         private void RefreshState()
         {
-            SaveSlotInfo auto = SaveSystem.GetInfo(SaveSystem.AutoSlot);
-            bool hasSave = auto.Exists;
+            int newestSlot = SaveSystem.FindNewestSlot();
+            SaveSlotInfo newest = newestSlot >= 0 ? SaveSystem.GetInfo(newestSlot) : null;
+            bool hasSave = newest != null && newest.Exists;
 
             if (_continue != null)
             {
@@ -457,14 +512,18 @@ namespace Farm3D.UI
 
             if (_statusCaption != null)
             {
-                _statusCaption.text = hasSave ? "АВТОСОХРАНЕНИЕ" : "НОВАЯ ФЕРМА";
+                _statusCaption.text = hasSave
+                    ? (newestSlot == SaveSystem.AutoSlot
+                        ? "АВТОСОХРАНЕНИЕ"
+                        : "СЛОТ " + newestSlot + " · ПОСЛЕДНИЙ")
+                    : "НОВАЯ ФЕРМА";
                 _statusCaption.color = hasSave ? UITheme.OrangeLight : UITheme.GreenLight;
             }
 
             if (_status != null)
             {
                 _status.text = hasSave
-                    ? auto.Summary + "\n" + auto.SavedAt
+                    ? newest.Summary + "\n" + newest.SavedAt
                     : "Сохранений пока нет. Начните новую игру —\nпрогресс сохраняется автоматически.";
             }
         }
@@ -486,11 +545,12 @@ namespace Farm3D.UI
         private void ContinueGame()
         {
             GameContext context = Game.Context;
+            int newestSlot = SaveSystem.FindNewestSlot();
             if (context != null
                 && context.SaveManager != null
-                && SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists)
+                && newestSlot >= 0)
             {
-                context.SaveManager.Load(SaveSystem.AutoSlot);
+                context.SaveManager.Load(newestSlot);
             }
 
             Hide();

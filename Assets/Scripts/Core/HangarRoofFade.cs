@@ -79,7 +79,7 @@ namespace Farm3D.Core
         public static int AttachToScene()
         {
             int attached = 0;
-            Transform[] all = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None);
+            Transform[] all = Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude);
 
             for (int i = 0; i < all.Length; i++)
             {

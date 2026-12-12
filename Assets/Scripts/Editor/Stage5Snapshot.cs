@@ -40,18 +40,6 @@ namespace Farm3D.Editor
                 "farm3d_snapshot_" + Guid.NewGuid().ToString("N"));
             SaveSystem.RootOverride = saveRoot;
 
-            try
-            {
-                SaveData data = SaveSystem.Capture(context);
-                SaveSystem.Write(1, data, out _);
-                SaveSystem.Write(2, data, out _);
-                SaveSystem.Write(3, data, out _);
-            }
-            catch (Exception exception)
-            {
-                Debug.LogWarning("Stage 5 snapshot: could not seed save slots: " + exception.Message);
-            }
-
             Canvas canvas = context.UI.GetComponent<Canvas>();
             CanvasScaler scaler = context.UI.GetComponent<CanvasScaler>();
             RenderMode previousMode = canvas.renderMode;
@@ -105,9 +93,43 @@ namespace Farm3D.Editor
                         new CargoEntry("canola", 7200f)
                     }
                 });
+
+                // Stage 8 slot cards show the storage and daily-sales totals,
+                // so seed both blocks before the snapshot saves are written.
+                SellPoint mill = context.GetSalesPoint("mill");
+                if (mill != null)
+                {
+                    mill.RestoreSales(new SalesPointSaveData
+                    {
+                        Id = "mill",
+                        SoldToday = new System.Collections.Generic.List<CargoEntry>
+                        {
+                            new CargoEntry("wheat", 12500f)
+                        }
+                    });
+                }
+
+                SaveData saved = SaveSystem.Capture(context);
+                if (saved != null)
+                {
+                    SaveSystem.Write(SaveSystem.AutoSlot, saved, out _);
+
+                    saved.SavedAtUtc = DateTime.UtcNow.AddMinutes(-7).ToString("o");
+                    SaveSystem.Write(1, saved, out _);
+
+                    saved.SavedAtUtc = DateTime.UtcNow.AddMinutes(-41).ToString("o");
+                    SaveSystem.Write(2, saved, out _);
+
+                    saved.SavedAtUtc = DateTime.UtcNow.AddHours(-3).ToString("o");
+                    SaveSystem.Write(3, saved, out _);
+                }
+
                 CapturePanel(panels, GamePanel.Warehouse, camera, renderTexture, "Screenshots/stage7_warehouse.png");
             }
 
+            // Stage 8 save/load screen with four populated slots, storage and
+            // sales summaries, the quick-slot picker and the autosave controls.
+            CapturePanel(panels, GamePanel.Saves, camera, renderTexture, "Screenshots/stage8_saves.png");
             CapturePanel(panels, GamePanel.Saves, camera, renderTexture, "Screenshots/stage5_saves.png");
             CapturePanel(panels, GamePanel.Map, camera, renderTexture, "Screenshots/stage5_map.png");
             CapturePanel(panels, GamePanel.Calendar, camera, renderTexture, "Screenshots/stage5_time.png");
@@ -148,6 +170,14 @@ namespace Farm3D.Editor
                 new Vector3(0f, 62f, -168f),
                 new Vector3(0f, 0f, -108f),
                 36f);
+
+            // Windmill close-up: the door and blade face must point -X, i.e.
+            // left when the player walks from the farm toward the sales row.
+            Capture3DView(
+                "Screenshots/stage7_mill.png",
+                new Vector3(20f, 12f, -136f),
+                new Vector3(40f, 4.5f, -120f),
+                13f);
 
             // Grain-in-the-trailer view: half-full bed proves the cargo hold
             // drives the pile height, so the fill state is checked visually.

@@ -156,6 +156,7 @@ namespace Farm3D.Core
             {
                 Directory.CreateDirectory(RootDirectory);
                 data.Version = CurrentVersion;
+                data.SourceVersion = CurrentVersion;
                 data.Slot = slot;
                 if (string.IsNullOrEmpty(data.SavedAtUtc))
                 {
@@ -230,7 +231,7 @@ namespace Farm3D.Core
 
         public static SaveSlotInfo GetInfo(int slot)
         {
-            var info = new SaveSlotInfo();
+            var info = new SaveSlotInfo { Slot = slot };
             SaveData data = Read(slot, out _);
             if (data == null)
             {
@@ -239,6 +240,13 @@ namespace Farm3D.Core
 
             info.Exists = true;
             info.Money = data.Money;
+            info.Version = data.Version;
+            info.SourceVersion = data.SourceVersion > 0 ? data.SourceVersion : data.Version;
+            info.SavedAtUtc = data.SavedAtUtc ?? string.Empty;
+            info.StorageLiters = SumEntries(data.Storage != null ? data.Storage.Entries : null);
+            info.SalesLiters = SumSales(data.Sales);
+            info.Debt = data.Loan != null ? data.Loan.Debt : 0;
+            info.OwnedFields = data.OwnedFieldIds != null ? data.OwnedFieldIds.Count : 0;
 
             if (data.Clock != null)
             {
@@ -263,6 +271,78 @@ namespace Farm3D.Core
             }
 
             return info;
+        }
+
+        /// <summary>
+        /// Newest existing slot across autosave and the three manual slots.
+        /// Used by the main menu so Continue also finds a manual-only save.
+        /// </summary>
+        public static int FindNewestSlot()
+        {
+            int bestSlot = -1;
+            DateTime bestTime = DateTime.MinValue;
+
+            for (int slot = AutoSlot; slot <= LastManualSlot; slot++)
+            {
+                SaveSlotInfo info = GetInfo(slot);
+                if (!info.Exists)
+                {
+                    continue;
+                }
+
+                DateTime savedAt = DateTime.MinValue;
+                DateTime.TryParse(
+                    info.SavedAtUtc,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind,
+                    out savedAt);
+
+                if (bestSlot < 0 || savedAt > bestTime)
+                {
+                    bestSlot = slot;
+                    bestTime = savedAt;
+                }
+            }
+
+            return bestSlot;
+        }
+
+        private static float SumEntries(List<CargoEntry> entries)
+        {
+            float total = 0f;
+            if (entries == null)
+            {
+                return total;
+            }
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i] != null)
+                {
+                    total += entries[i].Liters;
+                }
+            }
+
+            return total;
+        }
+
+        private static float SumSales(SalesSaveData data)
+        {
+            float total = 0f;
+            if (data == null || data.Points == null)
+            {
+                return total;
+            }
+
+            for (int i = 0; i < data.Points.Count; i++)
+            {
+                if (data.Points[i] != null)
+                {
+                    total += SumEntries(data.Points[i].SoldToday);
+                }
+            }
+
+            return total;
         }
 
         public static bool Delete(int slot)
@@ -307,7 +387,7 @@ namespace Farm3D.Core
                     return null;
                 }
 
-                EnsureDefaults(data);
+                Migrate(data);
                 return data;
             }
             catch (Exception exception)
@@ -318,12 +398,10 @@ namespace Farm3D.Core
             }
         }
 
-        private static void EnsureDefaults(SaveData data)
+        private static void Migrate(SaveData data)
         {
-            if (data.Version <= 0)
-            {
-                data.Version = 1;
-            }
+            int sourceVersion = data.Version <= 0 ? 1 : data.Version;
+            data.SourceVersion = sourceVersion;
 
             data.Clock ??= new ClockSaveData();
             data.Market ??= new MarketSaveData();
@@ -358,6 +436,32 @@ namespace Farm3D.Core
                 data.Fields[i] ??= new FieldSaveData();
                 data.Fields[i].Cells ??= new List<FieldCell>();
             }
+
+            // Version 1 predates land ownership: every field visible in the
+            // save belonged to the player. Materialize that rule before the
+            // version number is raised, otherwise LandSystem treats the empty
+            // list as "no land owned".
+            if (sourceVersion < 2 && data.OwnedFieldIds.Count == 0)
+            {
+                for (int i = 0; i < data.Fields.Count; i++)
+                {
+                    FieldSaveData field = data.Fields[i];
+                    if (field != null && !string.IsNullOrEmpty(field.Id))
+                    {
+                        data.OwnedFieldIds.Add(field.Id);
+                    }
+                }
+
+                if (data.OwnedFieldIds.Count == 0)
+                {
+                    data.OwnedFieldIds.AddRange(new[] { "A", "B", "C", "D" });
+                }
+            }
+
+            // Version 2 predates the silo and the three sales points. The
+            // default empty sections above are the correct migration.
+            // Version 3 is current; nested collections are normalized here.
+            data.Version = CurrentVersion;
         }
 
         private static void TryDelete(string path)

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "uPMfVT3p0ew=",
+  "dgSpecHash": "egCsJzwNFXc=",
   "success": true,
-  "projectFilePath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Editor.csproj",
+  "projectFilePath": "C:\\kawwi\\farm3dclod\\tools\\compilecheck\\Runtime.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }
