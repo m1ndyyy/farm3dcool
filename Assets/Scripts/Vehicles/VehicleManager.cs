@@ -287,6 +287,8 @@ namespace Farm3D.Vehicles
             }
 
             vehicle.OnBlocked += message => _hud?.ShowToast(message);
+            vehicle.OnImpact += wear =>
+                _hud?.ShowToast("Удар! Износ +" + Format.Decimal(wear, 1) + "%");
             vehicle.OnFuelEmpty += () =>
                 _hud?.ShowToast("Топливо закончилось. Обслужите " + vehicle.DisplayName + " на СТО (X).");
             vehicle.OnPushed += mass =>

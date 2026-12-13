@@ -103,6 +103,7 @@ namespace Farm3D.UI
             public Button Save;
             public TextMeshProUGUI SaveLabel;
             public Button Load;
+            public TextMeshProUGUI LoadLabel;
             public Button Delete;
             public TextMeshProUGUI DeleteLabel;
             public Button Quick;
@@ -177,8 +178,10 @@ namespace Farm3D.UI
         private Button _autosaveNow;
         private readonly List<SaveRow> _saveRows = new List<SaveRow>();
         private int _pendingSaveSlot = -1;
+        private int _pendingLoadSlot = -1;
         private int _pendingDeleteSlot = -1;
         private float _pendingSaveUntil;
+        private float _pendingLoadUntil;
         private float _pendingDeleteUntil;
         private RectTransform _ratingPage;
         private TextMeshProUGUI _ratingStatus;
@@ -223,6 +226,7 @@ namespace Farm3D.UI
             && _autosaveNow != null
             && _saveRows.Count == 4
             && _saveRows[0].Details != null
+            && _saveRows[0].LoadLabel != null
             && _saveRows[0].Quick != null
             && _saveRows[3].QuickLabel != null;
 
@@ -3139,6 +3143,7 @@ namespace Farm3D.UI
                     new Vector2(982f, -40f),
                     new Vector2(150f, 38f),
                     () => LoadSlot(slot));
+                TextMeshProUGUI loadLabel = load.GetComponentInChildren<TextMeshProUGUI>();
 
                 Button delete = CreateButton(
                     row,
@@ -3166,6 +3171,7 @@ namespace Farm3D.UI
                     Save = save,
                     SaveLabel = saveLabel,
                     Load = load,
+                    LoadLabel = loadLabel,
                     Delete = delete,
                     DeleteLabel = deleteLabel,
                     Quick = quick,
@@ -3265,12 +3271,14 @@ namespace Farm3D.UI
             {
                 _pendingSaveSlot = slot;
                 _pendingSaveUntil = Time.unscaledTime + 4f;
+                _pendingLoadSlot = -1;
                 _pendingDeleteSlot = -1;
                 RefreshSaves();
                 return;
             }
 
             _pendingSaveSlot = -1;
+            _pendingLoadSlot = -1;
             _pendingDeleteSlot = -1;
             if (slot == SaveSystem.AutoSlot)
             {
@@ -3292,7 +3300,23 @@ namespace Farm3D.UI
                 return;
             }
 
+            // Loading discards the current session, so the first click arms
+            // the same four-second confirmation used by save and delete.
+            SaveSlotInfo info = SaveSystem.GetInfo(slot);
+            bool pending = _pendingLoadSlot == slot
+                           && Time.unscaledTime < _pendingLoadUntil;
+            if (info.Exists && !pending)
+            {
+                _pendingLoadSlot = slot;
+                _pendingLoadUntil = Time.unscaledTime + 4f;
+                _pendingSaveSlot = -1;
+                _pendingDeleteSlot = -1;
+                RefreshSaves();
+                return;
+            }
+
             _pendingSaveSlot = -1;
+            _pendingLoadSlot = -1;
             _pendingDeleteSlot = -1;
             if (context.SaveManager.Load(slot))
             {
@@ -3314,12 +3338,14 @@ namespace Farm3D.UI
                 _pendingDeleteSlot = slot;
                 _pendingDeleteUntil = Time.unscaledTime + 4f;
                 _pendingSaveSlot = -1;
+                _pendingLoadSlot = -1;
                 RefreshSaves();
                 return;
             }
 
             _pendingDeleteSlot = -1;
             _pendingSaveSlot = -1;
+            _pendingLoadSlot = -1;
             SaveSystem.Delete(slot);
             RefreshSaves();
         }
@@ -3333,6 +3359,9 @@ namespace Farm3D.UI
             }
 
             context.SaveManager.SelectSlot(slot);
+            _pendingLoadSlot = -1;
+            _pendingSaveSlot = -1;
+            _pendingDeleteSlot = -1;
             RefreshSaves();
         }
 
@@ -3357,6 +3386,8 @@ namespace Farm3D.UI
             }
 
             _pendingSaveSlot = -1;
+            _pendingLoadSlot = -1;
+            _pendingDeleteSlot = -1;
             context.SaveManager.SaveAutoNow();
             RefreshSaves();
         }
@@ -3441,6 +3472,11 @@ namespace Farm3D.UI
                 _pendingSaveSlot = -1;
             }
 
+            if (_pendingLoadSlot >= 0 && Time.unscaledTime >= _pendingLoadUntil)
+            {
+                _pendingLoadSlot = -1;
+            }
+
             if (_pendingDeleteSlot >= 0 && Time.unscaledTime >= _pendingDeleteUntil)
             {
                 _pendingDeleteSlot = -1;
@@ -3484,6 +3520,10 @@ namespace Farm3D.UI
                     : info.Exists
                         ? "Перезаписать"
                         : row.Slot == SaveSystem.AutoSlot ? "Записать" : "Сохранить";
+
+                bool loadPending = _pendingLoadSlot == row.Slot
+                                   && Time.unscaledTime < _pendingLoadUntil;
+                row.LoadLabel.text = loadPending ? "Точно?" : "Загрузить";
 
                 bool deletePending = _pendingDeleteSlot == row.Slot
                                      && Time.unscaledTime < _pendingDeleteUntil;
@@ -3712,6 +3752,7 @@ namespace Farm3D.UI
             _overlay.SetActive(false);
             _current = GamePanel.None;
             _pendingSaveSlot = -1;
+            _pendingLoadSlot = -1;
             _pendingDeleteSlot = -1;
 
             GameContext context = Game.Context;

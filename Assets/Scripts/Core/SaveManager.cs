@@ -23,9 +23,20 @@ namespace Farm3D.Core
         public float AutoSaveRemainingSeconds =>
             Mathf.Max(0f, AutoSaveIntervalSeconds - _autoSaveTimer);
 
-        public string AutoSaveStatusText =>
-            (AutoSaveEnabled ? "вкл" : "выкл")
-            + " · каждые " + Mathf.RoundToInt(AutoSaveIntervalSeconds / 60f) + " мин";
+        public string AutoSaveStatusText
+        {
+            get
+            {
+                if (!AutoSaveEnabled)
+                {
+                    return "выкл";
+                }
+
+                int seconds = Mathf.CeilToInt(AutoSaveRemainingSeconds);
+                return "вкл · запись через "
+                       + (seconds / 60) + ":" + (seconds % 60).ToString("00");
+            }
+        }
 
         public static SaveManager Create(Transform parent, GameContext context)
         {

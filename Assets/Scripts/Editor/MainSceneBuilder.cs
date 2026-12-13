@@ -549,6 +549,8 @@ namespace Farm3D.Editor
             bool chassisSweepOk = false;
             bool reverseClearanceOk = false;
             string reverseInfo = "<skipped>";
+            bool impactWearOk = false;
+            string impactWearInfo = "<skipped>";
             bool headlightsOk = false;
             bool baleHullsOk = false;
             bool serviceOk = false;
@@ -1479,6 +1481,9 @@ namespace Farm3D.Editor
                 reverseClearanceOk = ReversesIntoWallWithoutClipping(
                     vehicles, combine, out reverseInfo);
 
+                impactWearOk = ImpactWearOk(
+                    vehicles, tractor, vehicleField, out impactWearInfo);
+
                 headlightsOk = MachineLightsSwitchOk(tractor)
                                && MachineLightsSwitchOk(combine);
 
@@ -1592,7 +1597,7 @@ namespace Farm3D.Editor
                         && context.UI.Hud.DateText.Contains("марта")
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
-                        && context.UI.Hud.StageText.Contains("STAGE 7")
+                        && context.UI.Hud.StageText.Contains("STAGE 8")
                         && context.UI.Hud.ToastText.Contains("Продано")
                         && moneyGainOk
                         && context.UI.Hud.ClockText.Length > 0;
@@ -2076,7 +2081,8 @@ namespace Farm3D.Editor
                 SaveSystem.Delete(SaveSystem.AutoSlot);
                 context.SaveManager.AutoSaveEnabled = true;
                 context.SaveManager.TickAutoSave(SaveManager.AutoSaveIntervalSeconds + 1f);
-                timedAutosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists;
+                timedAutosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists
+                                  && context.SaveManager.AutoSaveStatusText.Contains("через");
                 autosaveOk = autosaveOk && timedAutosaveOk;
 
                 saveScreenOk = context.UI.Panels.SaveScreenReady;
@@ -2220,6 +2226,7 @@ namespace Farm3D.Editor
                       && siloOk
                       && implementCollisionOk
                       && chassisSweepOk && reverseClearanceOk
+                      && impactWearOk
                       && headlightsOk && baleHullsOk && hudDiagOk
                       && serviceStationOk
                       && ratingOk;
@@ -2241,7 +2248,7 @@ namespace Farm3D.Editor
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
                   + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
-                  + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
+                  + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} impact={impactWearOk} impactInfo=[{impactWearInfo}] lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
                   + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
@@ -2369,6 +2376,110 @@ namespace Farm3D.Editor
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Two crash probes: a low-speed bump must cost at most a couple of
+        /// percent, while a full-speed head-on hit must land near the 15% cap.
+        /// </summary>
+        private static bool ImpactWearOk(
+            VehicleManager vehicles,
+            VehicleController machine,
+            FieldGrid field,
+            out string info)
+        {
+            info = "<no machine>";
+            if (vehicles == null || machine == null || field == null)
+            {
+                return false;
+            }
+
+            Vector3 homePosition = machine.transform.position;
+            float homeYaw = machine.transform.eulerAngles.y;
+            float homeFuel = machine.FuelL;
+            float homeWear = machine.WearPercent;
+            // The field is kept free of trees and rocks, so it doubles as a
+            // clean crash lane for the smoke probes.
+            Vector3 runway = new Vector3(field.Center.x, 0f, field.Origin.z + 8f);
+            bool ok = false;
+
+            try
+            {
+                RunImpactProbe(vehicles, machine, runway, 1.1f, 40, out float lowWear, out float lowSpeed);
+                RunImpactProbe(vehicles, machine, runway, 30f, 80, out float highWear, out float highSpeed);
+
+                bool lowOk = lowWear > 0.05f && lowWear <= 2.5f && lowSpeed < 5f;
+                bool highOk = highWear >= 10f
+                              && highWear <= VehicleController.MaxImpactWearPercent + 0.01f
+                              && highSpeed >= 9f;
+                ok = lowOk && highOk;
+                info = $"low={lowWear:0.0}@{lowSpeed:0.0}"
+                       + $" high={highWear:0.0}@{highSpeed:0.0}";
+            }
+            finally
+            {
+                machine.SetDriverActive(false);
+                vehicles.TeleportVehicle(
+                    machine,
+                    new Vector3(homePosition.x, 0f, homePosition.z),
+                    homeYaw);
+                machine.RestoreState(homeFuel, homeWear);
+                Physics.SyncTransforms();
+            }
+
+            return ok;
+        }
+
+        private static void RunImpactProbe(
+            VehicleManager vehicles,
+            VehicleController machine,
+            Vector3 start,
+            float gap,
+            int maxFrames,
+            out float wear,
+            out float speed)
+        {
+            wear = 0f;
+            speed = 0f;
+            machine.SetDriverActive(false);
+            vehicles.TeleportVehicle(machine, start, 0f);
+            machine.RestoreState(machine.FuelL, 0f);
+            Physics.SyncTransforms();
+
+            BoxCollider hull = machine.GetComponent<BoxCollider>();
+            GameObject wall = null;
+            try
+            {
+                Bounds bounds = hull.bounds;
+                wall = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                wall.name = "Smoke Impact Wall";
+                wall.layer = 0;
+                wall.transform.position = new Vector3(
+                    bounds.center.x,
+                    1.2f,
+                    bounds.max.z + gap + 0.3f);
+                wall.transform.localScale = new Vector3(7f, 2.4f, 0.6f);
+                Physics.SyncTransforms();
+
+                for (int i = 0; i < maxFrames; i++)
+                {
+                    machine.Tick(0.1f, 1f, 0f);
+                    Physics.SyncTransforms();
+                    if (machine.LastImpactWear > 0f)
+                    {
+                        wear = machine.LastImpactWear;
+                        speed = machine.LastImpactSpeedMps;
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                if (wall != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(wall);
+                }
+            }
         }
 
         /// <summary>

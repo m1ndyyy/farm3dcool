@@ -218,7 +218,7 @@ namespace Farm3D.UI
 
             CreateBadge(
                 brand.transform,
-                "STAGE 7 · ТЕХНИКА И СКЛАДЫ",
+                "STAGE 8 · СОХРАНЕНИЯ",
                 new Vector2(2f, -258f));
         }
 
@@ -387,7 +387,7 @@ namespace Farm3D.UI
             _version = CreateText(
                 card.transform,
                 "Version",
-                "v0.8 · Unity 6000.6",
+                "v0.9 · Unity 6000.6",
                 10.5f,
                 new Color(1f, 1f, 1f, 0.34f),
                 TextAlignmentOptions.BottomRight,

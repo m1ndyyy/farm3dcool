@@ -29,6 +29,11 @@ namespace Farm3D.Vehicles
         public const int VehicleLayer = 9;
         public const int AttachmentLayer = 11;
 
+        /// <summary>Hardest single hit wear: a full-speed head-on crash.</summary>
+        public const float MaxImpactWearPercent = 15f;
+        private const float ImpactMinSpeedMps = 2f;
+        private const float ImpactCooldownSeconds = 1.2f;
+
         private float _maxForward = 11f;
         private float _maxReverse = 4.5f;
         private float _acceleration = 6.5f;
@@ -37,6 +42,7 @@ namespace Farm3D.Vehicles
         private float _speed;
         private float _yaw;
         private float _lastBlockedToast;
+        private float _impactCooldown;
         private bool _working;
         private Vector3 _bodyCenter = new Vector3(0f, 1f, 0f);
         private Vector3 _bodyHalfExtents = new Vector3(1.1f, 0.8f, 1.8f);
@@ -51,6 +57,9 @@ namespace Farm3D.Vehicles
         public float FuelCapacityL { get; private set; } = 200f;
         public float FuelL { get; private set; }
         public float WearPercent { get; private set; }
+        /// <summary>Wear added by the most recent crash, in percent.</summary>
+        public float LastImpactWear { get; private set; }
+        public float LastImpactSpeedMps { get; private set; }
         public float SpeedMps => _speed;
         public float SpeedKmh => Mathf.Abs(_speed) * 3.6f;
         public float SteerInput { get; private set; }
@@ -68,6 +77,7 @@ namespace Farm3D.Vehicles
         public event Action OnFuelEmpty;
         public event Action<float> OnPushed;
         public event Action<float> OnShoved;
+        public event Action<float> OnImpact;
 
         public void Initialize(
             string displayName,
@@ -165,6 +175,8 @@ namespace Farm3D.Vehicles
             {
                 return;
             }
+
+            _impactCooldown = Mathf.Max(0f, _impactCooldown - dt);
 
             bool hasFuel = FuelL > 0f;
             float power = hasFuel ? Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(WearPercent / 100f)) : 0f;
@@ -280,6 +292,9 @@ namespace Farm3D.Vehicles
                 LastPushMassKg = hit.collider.attachedRigidbody != null
                     ? hit.collider.attachedRigidbody.mass
                     : 0f;
+                // Hitting even a light bale at speed shakes the machine; the
+                // damage is deliberately milder than a solid wall.
+                ApplyImpactWear(hit, direction, 0.35f);
                 // The impact costs momentum and the vehicle only creeps into
                 // the prop for a moment, so it cannot visually pass through the
                 // crate while the crate is still accelerating away.
@@ -301,6 +316,7 @@ namespace Farm3D.Vehicles
                     out float shoveLoss))
             {
                 LastShovedMassKg = machine.MassKg;
+                ApplyImpactWear(hit, direction, 0.5f);
                 _speed *= Mathf.Clamp01(1f - shoveLoss - 0.18f);
                 OnShoved?.Invoke(LastShovedMassKg);
                 transform.position += direction * (step * 0.22f);
@@ -309,7 +325,9 @@ namespace Farm3D.Vehicles
 
             // Static obstacles: project the movement along the contact plane
             // so the vehicle slides along fences and buildings instead of
-            // sticking to them.
+            // sticking to them. The hit itself wears the machine before the
+            // slide step, but a glancing scrape does almost no damage.
+            float impactWear = ApplyImpactWear(hit, direction, 1f);
             Vector3 slide = Vector3.ProjectOnPlane(direction, hit.normal);
             slide.y = 0f;
             if (slide.sqrMagnitude > 0.0004f)
@@ -325,13 +343,53 @@ namespace Farm3D.Vehicles
                 }
             }
 
-            if (Time.unscaledTime - _lastBlockedToast > 2f)
+            if (impactWear <= 0.01f && Time.unscaledTime - _lastBlockedToast > 2f)
             {
                 _lastBlockedToast = Time.unscaledTime;
                 OnBlocked?.Invoke("Путь перекрыт.");
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Converts the speed of a fresh contact into wear. The curve is
+        /// intentionally forgiving: below 2 m/s nothing happens, a low-speed
+        /// bump costs at most a couple of percent, and only a full-speed,
+        /// head-on crash reaches the 15% cap.
+        /// </summary>
+        private float ApplyImpactWear(RaycastHit hit, Vector3 direction, float scale)
+        {
+            float speed = Mathf.Abs(_speed);
+            if (speed < ImpactMinSpeedMps || _impactCooldown > 0f)
+            {
+                return 0f;
+            }
+
+            float alignment = Mathf.Clamp01(-Vector3.Dot(hit.normal, direction));
+            if (alignment < 0.35f)
+            {
+                return 0f;
+            }
+
+            float speedFactor = Mathf.Clamp01(
+                (speed - ImpactMinSpeedMps)
+                / Mathf.Max(0.01f, _maxForward - ImpactMinSpeedMps));
+            float wear = MaxImpactWearPercent
+                         * Mathf.Pow(speedFactor, 1.5f)
+                         * Mathf.Lerp(0.55f, 1f, alignment)
+                         * Mathf.Clamp01(scale);
+            if (wear < 0.05f)
+            {
+                return 0f;
+            }
+
+            WearPercent = Mathf.Clamp(WearPercent + wear, 0f, 100f);
+            _impactCooldown = ImpactCooldownSeconds;
+            LastImpactWear = wear;
+            LastImpactSpeedMps = speed;
+            OnImpact?.Invoke(wear);
+            return wear;
         }
 
         private bool TryFindBlockingHit(
@@ -452,6 +510,7 @@ namespace Farm3D.Vehicles
         {
             _yaw = yaw;
             _speed = 0f;
+            _impactCooldown = 0f;
             transform.position = new Vector3(position.x, 0.05f, position.z);
             transform.rotation = Quaternion.Euler(0f, _yaw, 0f);
             GetComponent<MachineShove>()?.Stop();
@@ -472,6 +531,9 @@ namespace Farm3D.Vehicles
             FuelL = Mathf.Clamp(fuelL, 0f, FuelCapacityL);
             WearPercent = Mathf.Clamp(wearPercent, 0f, 100f);
             _speed = 0f;
+            _impactCooldown = 0f;
+            LastImpactWear = 0f;
+            LastImpactSpeedMps = 0f;
         }
 
         public int GetServiceCost(float fuelPricePerLiter, int repairCostPerPercent)

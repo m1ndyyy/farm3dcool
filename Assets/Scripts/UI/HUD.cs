@@ -290,7 +290,7 @@ namespace Farm3D.UI
             CreateIcon(
                 badge,
                 "Stage Icon",
-                FarmIcon.Tractor,
+                FarmIcon.Save,
                 new Vector2(12f, 0f),
                 18f,
                 new Vector2(0f, 0.5f));
@@ -298,7 +298,7 @@ namespace Farm3D.UI
             _stage = CreateStretchText(
                 badge,
                 "Stage Text",
-                "STAGE 7 · СИЛОС И СБЫТ",
+                "STAGE 8 · СОХРАНЕНИЯ",
                 12f,
                 UITheme.Cream,
                 TextAlignmentOptions.Center,
