@@ -311,6 +311,9 @@ namespace Farm3D.Vehicles
                 _lastPushToastAt = Time.unscaledTime;
                 _hud?.ShowToast("Сдвинул технику: " + Format.Number(Mathf.RoundToInt(mass)) + " кг.");
             };
+            // Every crash that costs wear also makes a noise; the sound service
+            // scales it by the damage so a scrape stays quiet.
+            vehicle.OnImpact += wear => (Game.Context?.Audio)?.PlayImpact(wear);
             return vehicle;
         }
 

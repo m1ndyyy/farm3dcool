@@ -1,0 +1,467 @@
+using Farm3D.Vehicles;
+using UnityEngine;
+
+namespace Farm3D.Core
+{
+    /// <summary>
+    /// Mixes the whole game sound in one place: engine, header, grain stream,
+    /// rain, wind and the interface taps. All clips come from AudioLibrary, so
+    /// no external file is needed.
+    /// </summary>
+    /// <remarks>
+    /// The system reads the active machine and the weather from the session
+    /// context on every frame instead of being driven from the vehicle code:
+    /// one listener for the whole farm keeps the mixing simple and there is
+    /// nothing to unregister when a machine is bought or sold.
+    /// </remarks>
+    public sealed class AudioSystem : MonoBehaviour
+    {
+        private const string MuteKey = "Farm3D.Muted";
+        private const string VolumeKey = "Farm3D.Volume";
+
+        private const float EngineIdleVolume = 0.16f;
+        private const float EngineMaxVolume = 0.42f;
+        private const float EngineIdlePitch = 0.72f;
+        private const float EngineMaxPitch = 1.35f;
+        private const float WorkVolume = 0.3f;
+        private const float PourVolume = 0.34f;
+        private const float RainMaxVolume = 0.24f;
+        private const float WindMaxVolume = 0.12f;
+        private const float ImpactVolume = 0.5f;
+
+        private AudioSource _engine;
+        private AudioSource _work;
+        private AudioSource _pour;
+        private AudioSource _weather;
+        private AudioSource _effects;
+
+        private AudioClip _engineLight;
+        private AudioClip _engineHeavy;
+        private AudioClip _harvest;
+        private AudioClip _pourClip;
+        private AudioClip _impact;
+        private AudioClip _click;
+        private AudioClip _confirm;
+        private AudioClip _error;
+        private AudioClip _sale;
+        private AudioClip _rain;
+        private AudioClip _wind;
+
+        private bool _muted;
+        private float _volume = 0.8f;
+        private float _engineTarget;
+        private float _workTarget;
+        private float _pourTarget;
+        private float _weatherTarget;
+        private AudioClip _weatherClip;
+        private AudioClip _engineClip;
+        private bool _heavyEngine;
+        private float _enginePitch = 1f;
+
+        /// <summary>True while every channel is silenced.</summary>
+        public bool Muted => _muted;
+
+        /// <summary>Master volume, 0..1.</summary>
+        public float MasterVolume => _volume;
+
+        /// <summary>True while a machine engine is audible.</summary>
+        public bool EngineAudible => _engine != null && _engine.isPlaying && _engine.volume > 0.01f;
+
+        /// <summary>Number of clips generated at startup; used by the smoke test.</summary>
+        public int ClipCount { get; private set; }
+
+        /// <summary>Name of the last one-shot played, for the smoke test.</summary>
+        public string LastOneShot { get; private set; } = "";
+
+        /// <summary>Total number of one-shots played since startup.</summary>
+        public int OneShotCount { get; private set; }
+
+        public static AudioSystem Create(Transform parent)
+        {
+            var go = new GameObject("Audio");
+            go.transform.SetParent(parent, false);
+
+            var system = go.AddComponent<AudioSystem>();
+            system.Initialize();
+            return system;
+        }
+
+        private void Initialize()
+        {
+            _muted = PlayerPrefs.GetInt(MuteKey, 0) == 1;
+            _volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 0.8f));
+
+            BuildClip(AudioLibrary.Sound.EngineLight, out _engineLight);
+            BuildClip(AudioLibrary.Sound.EngineHeavy, out _engineHeavy);
+            BuildClip(AudioLibrary.Sound.Harvest, out _harvest);
+            BuildClip(AudioLibrary.Sound.Pour, out _pourClip);
+            BuildClip(AudioLibrary.Sound.Impact, out _impact);
+            BuildClip(AudioLibrary.Sound.Click, out _click);
+            BuildClip(AudioLibrary.Sound.Confirm, out _confirm);
+            BuildClip(AudioLibrary.Sound.Error, out _error);
+            BuildClip(AudioLibrary.Sound.Sale, out _sale);
+            BuildClip(AudioLibrary.Sound.Rain, out _rain);
+            BuildClip(AudioLibrary.Sound.Wind, out _wind);
+
+            _engine = CreateSource("Engine", true);
+            _work = CreateSource("Work", true);
+            _pour = CreateSource("Pour", true);
+            _weather = CreateSource("Weather", true);
+            _effects = CreateSource("Effects", false);
+
+            ApplyVolume();
+        }
+
+        private void BuildClip(AudioLibrary.Sound sound, out AudioClip clip)
+        {
+            clip = null;
+
+            if (!Application.isPlaying && !Application.isBatchMode)
+            {
+                return;
+            }
+
+            try
+            {
+                clip = AudioLibrary.Create(sound);
+                if (clip != null)
+                {
+                    ClipCount++;
+                }
+            }
+            catch (System.Exception exception)
+            {
+                // A missing sound must never break the session.
+                Debug.LogWarning("Farm3D: sound " + sound + " failed: " + exception.Message);
+            }
+        }
+
+        private AudioSource CreateSource(string name, bool loop)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(transform, false);
+
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = loop;
+            source.volume = 0f;
+            source.spatialBlend = 0f;
+            source.bypassEffects = false;
+            source.dopplerLevel = 0f;
+            source.rolloffMode = AudioRolloffMode.Logarithmic;
+            return source;
+        }
+
+        private void Update()
+        {
+            Tick(Time.deltaTime);
+        }
+
+        /// <summary>
+        /// Advances the mix. Split out of Update so the batchmode smoke test can
+        /// step it without frames.
+        /// </summary>
+        public void Tick(float deltaTime)
+        {
+            float step = Mathf.Clamp(deltaTime, 0f, 0.25f);
+            GameContext context = Game.Context;
+
+            UpdateEngine(context, step);
+            UpdateWork(context, step);
+            UpdateWeather(context, step);
+        }
+
+        private void UpdateEngine(GameContext context, float step)
+        {
+            VehicleController active = context != null && context.Vehicles != null
+                ? context.Vehicles.ActiveVehicle
+                : null;
+
+            float targetVolume;
+            float targetPitch;
+            bool heavy = false;
+
+            if (active == null)
+            {
+                // Walking: a faint idle keeps the farm from feeling silent.
+                targetVolume = 0f;
+                targetPitch = 1f;
+            }
+            else
+            {
+                heavy = active.GetComponent<CombineHarvester>() != null;
+                float speedRatio = Mathf.Clamp01(
+                    Mathf.Abs(active.SpeedMps) / Mathf.Max(0.5f, active.MaxSpeedMps));
+
+                targetVolume = Mathf.Lerp(EngineIdleVolume, EngineMaxVolume, speedRatio);
+                targetPitch = Mathf.Lerp(EngineIdlePitch, EngineMaxPitch, speedRatio);
+            }
+
+            AudioClip wanted = heavy ? _engineHeavy : _engineLight;
+            if (wanted == null)
+            {
+                wanted = _engineLight;
+            }
+
+            _engineTarget = targetVolume;
+            _enginePitch = targetPitch;
+
+            if (_engine != null && wanted != null && _engineClip != wanted)
+            {
+                _engine.clip = wanted;
+                _engineClip = wanted;
+                if (!_muted && targetVolume > 0.001f && !_engine.isPlaying)
+                {
+                    _engine.Play();
+                }
+            }
+
+            EaseLoop(_engine, _engineTarget, step, targetPitch);
+        }
+
+        private void UpdateWork(GameContext context, float step)
+        {
+            bool harvesting = false;
+            bool pouring = false;
+
+            VehicleController active = context != null && context.Vehicles != null
+                ? context.Vehicles.ActiveVehicle
+                : null;
+
+            if (active != null)
+            {
+                CombineHarvester harvester = active.GetComponent<CombineHarvester>();
+                if (harvester != null)
+                {
+                    harvesting = harvester.IsWorking;
+                    GrainAuger auger = harvester.Auger;
+                    pouring = auger != null && auger.Streaming;
+                }
+            }
+
+            _workTarget = harvesting ? WorkVolume : 0f;
+            _pourTarget = pouring ? PourVolume : 0f;
+
+            if (_work != null && _harvest != null && _work.clip != _harvest)
+            {
+                _work.clip = _harvest;
+            }
+
+            if (_pour != null && _pourClip != null && _pour.clip != _pourClip)
+            {
+                _pour.clip = _pourClip;
+            }
+
+            EaseLoop(_work, _workTarget, step, 1f);
+            EaseLoop(_pour, _pourTarget, step, 1f);
+        }
+
+        private void UpdateWeather(GameContext context, float step)
+        {
+            FarmWeather weather = context != null && context.Environment != null
+                ? context.Environment.CurrentWeather
+                : FarmWeather.Clear;
+
+            AudioClip clip = weather == FarmWeather.Rain || weather == FarmWeather.Snow
+                ? _rain
+                : _wind;
+            float volume = clip == _rain
+                ? (weather == FarmWeather.Snow ? RainMaxVolume * 0.45f : RainMaxVolume)
+                : WindMaxVolume;
+
+            _weatherTarget = volume;
+            _weatherClip = clip;
+
+            if (_weather != null && clip != null && _weather.clip != clip)
+            {
+                _weather.clip = clip;
+                if (!_muted && volume > 0.001f && !_weather.isPlaying)
+                {
+                    _weather.Play();
+                }
+            }
+
+            EaseLoop(_weather, _weatherTarget, step, 1f);
+        }
+
+        /// <summary>
+        /// Moves a looping source towards its target volume and starts or stops
+        /// it once the target has fully faded out.
+        /// </summary>
+        private void EaseLoop(AudioSource source, float target, float step, float pitch)
+        {
+            if (source == null)
+            {
+                return;
+            }
+
+            float current = source.volume;
+            float next = Mathf.MoveTowards(current, target, step * 2.2f);
+            source.volume = _muted ? 0f : next;
+
+            if (!Mathf.Approximately(source.pitch, pitch))
+            {
+                source.pitch = pitch;
+            }
+
+            if (next > 0.002f)
+            {
+                if (!source.isPlaying)
+                {
+                    source.Play();
+                }
+            }
+            else if (source.isPlaying)
+            {
+                source.Stop();
+            }
+        }
+
+        public void PlayClick()
+        {
+            PlayOneShot(_click, "Click", 0.35f);
+        }
+
+        public void PlayConfirm()
+        {
+            PlayOneShot(_confirm, "Confirm", 0.5f);
+        }
+
+        public void PlayError()
+        {
+            PlayOneShot(_error, "Error", 0.5f);
+        }
+
+        public void PlaySale()
+        {
+            PlayOneShot(_sale, "Sale", 0.55f);
+        }
+
+        /// <summary>
+        /// Machine bump. The strength in percent of hull damage maps to both
+        /// volume and pitch, so a light scrape stays soft.
+        /// </summary>
+        public void PlayImpact(float wearPercent)
+        {
+            float strength = Mathf.Clamp01(wearPercent / 15f);
+            if (strength < 0.05f)
+            {
+                return;
+            }
+
+            PlayOneShot(_impact, "Impact", Mathf.Lerp(0.18f, ImpactVolume, strength));
+
+            if (_effects != null)
+            {
+                _effects.pitch = Mathf.Lerp(1.15f, 0.8f, strength);
+            }
+        }
+
+        private void PlayOneShot(AudioClip clip, string name, float volume)
+        {
+            LastOneShot = name;
+            OneShotCount++;
+
+            if (clip == null || _muted)
+            {
+                return;
+            }
+
+            _effects.PlayOneShot(clip, volume * Mathf.Clamp01(_volume));
+        }
+
+        public void SetMuted(bool muted)
+        {
+            _muted = muted;
+            PlayerPrefs.SetInt(MuteKey, muted ? 1 : 0);
+            PlayerPrefs.Save();
+
+            if (muted)
+            {
+                SilenceAll();
+            }
+            else
+            {
+                ResumeAll();
+            }
+        }
+
+        public void ToggleMuted()
+        {
+            SetMuted(!_muted);
+        }
+
+        public void SetMasterVolume(float volume)
+        {
+            _volume = Mathf.Clamp01(volume);
+            PlayerPrefs.SetFloat(VolumeKey, _volume);
+            PlayerPrefs.Save();
+            ApplyVolume();
+        }
+
+        private void ApplyVolume()
+        {
+            if (_effects != null)
+            {
+                _effects.volume = _muted ? 0f : _volume;
+            }
+        }
+
+        private void SilenceAll()
+        {
+            if (_engine != null)
+            {
+                _engine.Stop();
+            }
+
+            if (_work != null)
+            {
+                _work.Stop();
+            }
+
+            if (_pour != null)
+            {
+                _pour.Stop();
+            }
+
+            if (_weather != null)
+            {
+                _weather.Stop();
+            }
+
+            ApplyVolume();
+        }
+
+        private void ResumeAll()
+        {
+            ApplyVolume();
+
+            if (_engine != null && _engineClip != null && !_engine.isPlaying
+                && _engineTarget > 0.002f)
+            {
+                _engine.Play();
+            }
+
+            if (_weather != null && _weatherClip != null && !_weather.isPlaying
+                && _weatherTarget > 0.002f)
+            {
+                _weather.Play();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            RuntimeUtility.Destroy(_engineLight);
+            RuntimeUtility.Destroy(_engineHeavy);
+            RuntimeUtility.Destroy(_harvest);
+            RuntimeUtility.Destroy(_pourClip);
+            RuntimeUtility.Destroy(_impact);
+            RuntimeUtility.Destroy(_click);
+            RuntimeUtility.Destroy(_confirm);
+            RuntimeUtility.Destroy(_error);
+            RuntimeUtility.Destroy(_sale);
+            RuntimeUtility.Destroy(_rain);
+            RuntimeUtility.Destroy(_wind);
+        }
+    }
+}

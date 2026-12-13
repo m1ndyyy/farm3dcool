@@ -62,6 +62,9 @@ namespace Farm3D.Vehicles
         public float LastImpactSpeedMps { get; private set; }
         public float SpeedMps => _speed;
         public float SpeedKmh => Mathf.Abs(_speed) * 3.6f;
+
+        /// <summary>Top forward speed in m/s, used to scale engine sound pitch.</summary>
+        public float MaxSpeedMps => _maxForward;
         public float SteerInput { get; private set; }
         public bool IsMoving => Mathf.Abs(_speed) > 0.15f;
         public bool IsDriverActive { get; private set; }

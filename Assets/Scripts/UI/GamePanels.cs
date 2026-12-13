@@ -3629,6 +3629,16 @@ namespace Farm3D.UI
             {
                 SkipToMaturity();
             }
+            else if (Input.GetKeyDown(KeyCode.BackQuote))
+            {
+                // Mute lives on the tilde key: every letter is already taken by
+                // a panel, and a sound that cannot be silenced is a nuisance.
+                bool muted = context.Audio != null && !context.Audio.Muted;
+                context.Audio?.SetMuted(muted);
+                context.UI?.Hud?.ShowToast(muted
+                    ? "Звук выключен"
+                    : "Звук включён");
+            }
         }
 
         public void OpenShop()
@@ -3695,6 +3705,8 @@ namespace Farm3D.UI
                 return;
             }
 
+            context.Audio?.PlayClick();
+
             if (!IsOpen)
             {
                 _savedTimeScale = context.Clock != null ? context.Clock.TimeScale : 1f;
@@ -3756,6 +3768,8 @@ namespace Farm3D.UI
             _pendingDeleteSlot = -1;
 
             GameContext context = Game.Context;
+            context?.Audio?.PlayClick();
+
             if (context != null && context.UI != null && context.UI.Hud != null)
             {
                 context.UI.Hud.gameObject.SetActive(true);

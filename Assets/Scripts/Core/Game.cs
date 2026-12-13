@@ -162,6 +162,10 @@ namespace Farm3D.Core
                 context.World,
                 context.Clock,
                 context.Camera.Camera);
+
+            // Sound is created after the world so the first frame already has
+            // engine, weather and interface channels ready.
+            context.Audio = AudioSystem.Create(context.Root);
             context.Rating = new GameObject("Farm Rating").AddComponent<FarmRating>();
             context.Rating.Initialize(context.Clock, context.Wallet);
             context.SaveManager = SaveManager.Create(context.Root, context);

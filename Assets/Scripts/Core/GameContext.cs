@@ -36,6 +36,7 @@ namespace Farm3D.Core
         public FieldInteraction Interaction;
         public VehicleManager Vehicles;
         public EnvironmentSystem Environment;
+        public AudioSystem Audio;
         public OnlineMarketBridge Online;
         public FarmRating Rating;
         public Transform Root;
@@ -109,6 +110,7 @@ namespace Farm3D.Core
             Interaction = null;
             Vehicles = null;
             Environment = null;
+            Audio = null;
             Online = null;
             Rating = null;
             Fields = null;
