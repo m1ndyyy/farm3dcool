@@ -557,6 +557,8 @@ namespace Farm3D.Editor
             bool hitchOk = false;
             bool detachSpeedOk = false;
             string detachSpeedInfo = "<skipped>";
+            bool detachReverseOk = false;
+            string detachReverseInfo = "<skipped>";
             bool exitOk = false;
             bool gHitchOk = false;
             bool hitchFarOk = false;
@@ -1388,6 +1390,50 @@ namespace Farm3D.Editor
                                   + $" after={tractor.SpeedMps:0.0}";
                 Debug.Log("FARM3D_DETACH " + detachSpeedInfo);
 
+                // Detach while standing, reverse into the abandoned trailer and
+                // then pull forward again. The overlap guard must not expire
+                // while the boxes still touch, otherwise reversing wedges the
+                // tractor inside the hull and no direction can free it.
+                vehicles.DetachTrailer();
+                vehicles.TeleportVehicle(tractor, new Vector3(60f, 0f, 50f), 0f);
+                trailer.Teleport(new Vector3(60f, 0f, 46.5f), 0f);
+                vehicles.AttachTrailer();
+                for (int i = 0; i < 12; i++)
+                {
+                    trailer.FollowTick(0.1f);
+                }
+
+                // Reverse into the abandoned trailer until the chassis touches
+                // its hull, then pull forward at the real 60 fps. Creeping out
+                // of the overlap at 0.22 * step per frame used to look like a
+                // permanent stall; the guard must let the tractor drive clear.
+                Physics.SyncTransforms();
+                vehicles.DetachTrailer();
+                Physics.SyncTransforms();
+                Vector3 reverseStart = tractor.transform.position;
+                for (int i = 0; i < 8; i++)
+                {
+                    tractor.Tick(0.1f, -1f, 0f);
+                }
+
+                Vector3 reverseEnd = tractor.transform.position;
+                float reversed = Vector3.Distance(reverseStart, reverseEnd);
+                for (int i = 0; i < 180; i++)
+                {
+                    tractor.Tick(1f / 60f, 1f, 0f);
+                }
+
+                float forwardAfterReverse = Vector3.Distance(
+                    reverseEnd,
+                    tractor.transform.position);
+                detachReverseOk = reversed > 0.03f
+                                  && forwardAfterReverse > 5f
+                                  && Mathf.Abs(tractor.SpeedMps) > 4f;
+                detachReverseInfo = $"back={reversed:0.00}"
+                                    + $" fwd={forwardAfterReverse:0.0}"
+                                    + $" after={tractor.SpeedMps:0.0}";
+                Debug.Log("FARM3D_DETACH_REVERSE " + detachReverseInfo);
+
                 // Parked machines are kinematic, so a normal solver contact
                 // can never move them. This checks the dedicated ram shove.
                 MachineShove trailerShove = trailer.GetComponent<MachineShove>();
@@ -1671,6 +1717,7 @@ namespace Farm3D.Editor
                                  && trailerLiters > 0f
                                  && hitchOk
                                  && detachSpeedOk
+                                 && detachReverseOk
                                  && gHitchOk
                                  && wheelAnimOk
                                  && trailerWheelOk
@@ -2348,7 +2395,7 @@ namespace Farm3D.Editor
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
-                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} detach={detachSpeedOk}[{detachSpeedInfo}] gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
+                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} detach={detachSpeedOk}[{detachSpeedInfo}] detachRev={detachReverseOk}[{detachReverseInfo}] gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} impact={impactWearOk} impactInfo=[{impactWearInfo}] lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
                   + $" service={serviceOk} serviceStation={serviceStationOk} canopy=[{canopyDetail}] trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"

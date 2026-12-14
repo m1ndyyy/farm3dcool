@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Farm3D.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -7,12 +8,13 @@ namespace Farm3D.Vehicles
 {
     /// <summary>
     /// The unloading pipe of the combine. The FBX has only a thin yellow rail
-    /// where the auger belongs, so a visible low-poly tube is built at startup
-    /// and mounted on the left lip of the grain tank behind the cab. At rest it
-    /// lies back along the tank; unloading swings it 90 degrees out over the
-    /// trailer, pours a visible stream and folds it again. The transfer itself
-    /// stays instant (the player should not wait for liters), the animation
-    /// only sells it.
+    /// where the auger belongs, so that placeholder is cut out of the body
+    /// mesh at startup and replaced with one visible low-poly tube mounted on
+    /// the front-left lip of the grain tank behind the cab. At rest it lies
+    /// back along the left edge of the tank; unloading swings it 90 degrees
+    /// sideways to the left, pours a visible stream and folds it again. The
+    /// transfer itself stays instant (the player should not wait for liters),
+    /// the animation only sells it.
     /// </summary>
     public sealed class GrainAuger : MonoBehaviour
     {
@@ -43,6 +45,7 @@ namespace Farm3D.Vehicles
         private Mesh _pipeMesh;
         private Mesh _capMesh;
         private Mesh _hingeMesh;
+        private Mesh _bodyMesh;
 
         private Vector3 _pivotRestPosition;
         private float _outwardSign = -1f;
@@ -114,6 +117,11 @@ namespace Farm3D.Vehicles
 
             _outwardSign = -1f;
 
+            // The FBX carries a static yellow rail across the grain tank. It
+            // reads as a second, crooked auger next to the animated tube, so
+            // remove its triangles from the body copy before mounting ours.
+            RemoveModelAugerRail(visual);
+
             // The grain tank lip is at local (-1.15, 2.46) behind the cab. The
             // tube rests on it with just over half of its width overhanging the
             // left edge, like the folded auger in the reference photo.
@@ -125,6 +133,201 @@ namespace Farm3D.Vehicles
             BuildStream();
             DarkenHeaderReel();
             ApplyPose();
+        }
+
+        /// <summary>
+        /// Cuts the FBX placeholder tube out of the combine body mesh. The body
+        /// is one mesh with several material slots: the yellow rail is found as
+        /// the long, thin connected group along X high above the tank, and its
+        /// dark end cap is removed by proximity to the outer tip. Only a copy
+        /// of the mesh is edited, so the imported asset stays untouched.
+        /// </summary>
+        private void RemoveModelAugerRail(GameObject visual)
+        {
+            if (visual == null)
+            {
+                return;
+            }
+
+            MeshFilter filter = visual.GetComponentInChildren<MeshFilter>();
+            MeshRenderer renderer = filter != null ? filter.GetComponent<MeshRenderer>() : null;
+            Mesh source = filter != null ? filter.sharedMesh : null;
+            if (source == null || renderer == null || !source.isReadable)
+            {
+                return;
+            }
+
+            Material[] materials = renderer.sharedMaterials;
+            int yellow = -1;
+            for (int i = 0; i < materials.Length; i++)
+            {
+                Material material = materials[i];
+                if (material == null)
+                {
+                    continue;
+                }
+
+                if (material.name.IndexOf("Yellow", StringComparison.OrdinalIgnoreCase) >= 0
+                    || IsYellow(material))
+                {
+                    yellow = i;
+                    break;
+                }
+            }
+
+            if (yellow < 0)
+            {
+                return;
+            }
+
+            Vector3[] meshVertices = source.vertices;
+            var vertices = new Vector3[meshVertices.Length];
+            Matrix4x4 toVehicle = transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                vertices[i] = toVehicle.MultiplyPoint3x4(meshVertices[i]);
+            }
+
+            int[] triangles = source.GetTriangles(yellow);
+            if (triangles.Length < 36)
+            {
+                return;
+            }
+
+            // FBX splits vertices along hard edges, so connectivity has to be
+            // built by shared position instead of by vertex index.
+            var parent = new int[vertices.Length];
+            for (int i = 0; i < parent.Length; i++)
+            {
+                parent[i] = i;
+            }
+
+            var map = new Dictionary<long, int>();
+            var representative = new int[vertices.Length];
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                long key = PositionKey(vertices[i]);
+                if (!map.TryGetValue(key, out int rep))
+                {
+                    rep = i;
+                    map[key] = i;
+                }
+
+                representative[i] = rep;
+            }
+
+            for (int t = 0; t < triangles.Length; t += 3)
+            {
+                Union(parent, representative[triangles[t]], representative[triangles[t + 1]]);
+                Union(parent, representative[triangles[t]], representative[triangles[t + 2]]);
+            }
+
+            var groups = new Dictionary<int, List<int>>();
+            for (int t = 0; t < triangles.Length; t += 3)
+            {
+                int root = Find(parent, representative[triangles[t]]);
+                if (!groups.TryGetValue(root, out List<int> group))
+                {
+                    group = new List<int>();
+                    groups[root] = group;
+                }
+
+                group.Add(triangles[t]);
+                group.Add(triangles[t + 1]);
+                group.Add(triangles[t + 2]);
+            }
+
+            List<int> railTriangles = null;
+            Bounds railBounds = default;
+            float bestScore = 0f;
+            foreach (KeyValuePair<int, List<int>> pair in groups)
+            {
+                var bounds = new Bounds(vertices[pair.Value[0]], Vector3.zero);
+                for (int i = 0; i < pair.Value.Count; i++)
+                {
+                    bounds.Encapsulate(vertices[pair.Value[i]]);
+                }
+
+                float score = bounds.size.x
+                              / Mathf.Max(0.01f, Mathf.Max(bounds.size.y, bounds.size.z));
+                bool candidate = bounds.size.x > 1.6f
+                                 && bounds.size.y < 0.6f
+                                 && bounds.size.z < 0.6f
+                                 && bounds.center.y > 1.2f;
+                if (candidate && score > bestScore)
+                {
+                    bestScore = score;
+                    railTriangles = pair.Value;
+                    railBounds = bounds;
+                }
+            }
+
+            if (railTriangles == null)
+            {
+                return;
+            }
+
+            Mesh body = UnityEngine.Object.Instantiate(source);
+            body.name = source.name + " Without Auger";
+            var railVertexIndices = new HashSet<int>(railTriangles);
+            var kept = new List<int>(triangles.Length);
+            for (int t = 0; t < triangles.Length; t += 3)
+            {
+                if (!railVertexIndices.Contains(triangles[t])
+                    && !railVertexIndices.Contains(triangles[t + 1])
+                    && !railVertexIndices.Contains(triangles[t + 2]))
+                {
+                    kept.Add(triangles[t]);
+                    kept.Add(triangles[t + 1]);
+                    kept.Add(triangles[t + 2]);
+                }
+            }
+
+            body.SetTriangles(kept, yellow);
+
+            // The dark end cap sits in another material slot; drop every
+            // triangle around the outer tip of the rail as well.
+            Vector3 outerEnd = railBounds.center + Vector3.right * (railBounds.extents.x * _outwardSign);
+            const float capRadius = 0.42f;
+            for (int sub = 0; sub < body.subMeshCount; sub++)
+            {
+                if (sub == yellow)
+                {
+                    continue;
+                }
+
+                int[] subTriangles = source.GetTriangles(sub);
+                var keptSub = new List<int>(subTriangles.Length);
+                bool changed = false;
+                for (int t = 0; t < subTriangles.Length; t += 3)
+                {
+                    Vector3 centroid = (vertices[subTriangles[t]]
+                                        + vertices[subTriangles[t + 1]]
+                                        + vertices[subTriangles[t + 2]]) / 3f;
+                    if (Vector3.Distance(centroid, outerEnd) < capRadius)
+                    {
+                        changed = true;
+                        continue;
+                    }
+
+                    keptSub.Add(subTriangles[t]);
+                    keptSub.Add(subTriangles[t + 1]);
+                    keptSub.Add(subTriangles[t + 2]);
+                }
+
+                if (changed)
+                {
+                    body.SetTriangles(keptSub, sub);
+                }
+            }
+
+            body.RecalculateBounds();
+            filter.sharedMesh = body;
+            _bodyMesh = body;
+            Debug.Log("Farm3D: removed combine model auger rail"
+                      + " center=" + railBounds.center.ToString("0.00")
+                      + " size=" + railBounds.size.ToString("0.00")
+                      + " kept=" + kept.Count + "/" + triangles.Length);
         }
 
         /// <summary>
@@ -448,6 +651,48 @@ namespace Farm3D.Vehicles
             return true;
         }
 
+        private static bool IsYellow(Material material)
+        {
+            if (material == null || !material.HasProperty("_Color"))
+            {
+                return false;
+            }
+
+            Color color = material.color;
+            return color.r > 0.55f
+                   && color.g > 0.45f
+                   && color.b < 0.50f
+                   && color.r + color.g > 1.20f;
+        }
+
+        private static long PositionKey(Vector3 position)
+        {
+            return ((long)Mathf.RoundToInt(position.x * 1000f) & 0x1FFFFF) << 42
+                   | ((long)Mathf.RoundToInt(position.y * 1000f) & 0x1FFFFF) << 21
+                   | ((long)Mathf.RoundToInt(position.z * 1000f) & 0x1FFFFF);
+        }
+
+        private static int Find(int[] parent, int index)
+        {
+            while (parent[index] != index)
+            {
+                parent[index] = parent[parent[index]];
+                index = parent[index];
+            }
+
+            return index;
+        }
+
+        private static void Union(int[] parent, int a, int b)
+        {
+            int rootA = Find(parent, a);
+            int rootB = Find(parent, b);
+            if (rootA != rootB)
+            {
+                parent[rootB] = rootA;
+            }
+        }
+
         private static Material CreateMaterial(string name, Color color)
         {
             Shader shader = Shader.Find("Standard");
@@ -484,6 +729,7 @@ namespace Farm3D.Vehicles
             RuntimeUtility.Destroy(_pipeMesh);
             RuntimeUtility.Destroy(_capMesh);
             RuntimeUtility.Destroy(_hingeMesh);
+            RuntimeUtility.Destroy(_bodyMesh);
         }
     }
 }

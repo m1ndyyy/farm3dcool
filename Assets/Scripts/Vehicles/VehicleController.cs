@@ -48,15 +48,14 @@ namespace Farm3D.Vehicles
         private Vector3 _bodyHalfExtents = new Vector3(1.1f, 0.8f, 1.8f);
         private static readonly RaycastHit[] HitBuffer = new RaycastHit[32];
         private readonly List<BoxCollider> _sweepProbes = new List<BoxCollider>(3);
-        // A trailer or implement detached at speed is normally still inside
-        // the chassis box at the hitch. Each entry remembers where the machine
-        // was when it unhitched and how far it must travel to clear that hull,
-        // so the first forward sweep does not hit it at distance zero and stop
-        // the tractor dead. The guard ends as soon as the hulls are apart.
-        private const float DetachClearanceSkin = 0.35f;
+        // A trailer or implement detached at the hitch starts millimetres from
+        // the chassis and can be pushed into an overlap by reversing. While
+        // the boxes overlap the sweep ignores the detached hull so the machine
+        // can always drive clear of it; movement that would dig deeper into
+        // the hull is blocked instead. Entries are dropped after re-hitching
+        // or once the machine has driven well clear of the abandoned hull.
+        private const float DetachedGuardRangeM = 2.5f;
         private readonly List<BoxCollider> _detachedIgnores = new List<BoxCollider>(2);
-        private readonly List<Vector3> _detachedIgnoreAnchors = new List<Vector3>(2);
-        private readonly List<float> _detachedIgnoreClearances = new List<float>(2);
 
         public string DisplayName { get; private set; } = "Техника";
         /// <summary>Chassis box centre in vehicle space, used by the road sweep.</summary>
@@ -130,13 +129,7 @@ namespace Farm3D.Vehicles
             }
 
             // A re-hitched attachment is part of the rig again.
-            int ignore = _detachedIgnores.IndexOf(probe);
-            if (ignore >= 0)
-            {
-                _detachedIgnores.RemoveAt(ignore);
-                _detachedIgnoreAnchors.RemoveAt(ignore);
-                _detachedIgnoreClearances.RemoveAt(ignore);
-            }
+            _detachedIgnores.Remove(probe);
         }
 
         /// <summary>
@@ -162,49 +155,29 @@ namespace Farm3D.Vehicles
         }
 
         /// <summary>
-        /// Lets a just-detached trailer or implement overlap the tractor while
-        /// the machine drives clear of it. Without it the hitch hull is inside
-        /// the chassis box, so the first forward sweep hits it at distance zero
-        /// and stops the tractor dead. The guard uses the measured overlap, so
-        /// it ends exactly when the hulls are apart, even if the player waits
-        /// before driving off.
+        /// Marks a just-detached trailer or implement as removable. While its
+        /// hull overlaps the chassis the sweep ignores it so the tractor can
+        /// drive clear; stepping further into it is refused. Once the hulls no
+        /// longer overlap normal collision resumes, so it can still be hit or
+        /// shoved from outside.
         /// </summary>
         public void IgnoreSweepCollider(BoxCollider collider)
         {
-            if (collider == null)
+            if (collider == null || _detachedIgnores.Contains(collider))
             {
-                return;
-            }
-
-            float clearance = 0.25f;
-            BoxCollider chassis = GetComponent<BoxCollider>();
-            if (chassis != null)
-            {
-                clearance = Mathf.Max(
-                    clearance,
-                    ChassisOverlapDepth(chassis, collider) + DetachClearanceSkin);
-            }
-
-            int index = _detachedIgnores.IndexOf(collider);
-            if (index >= 0)
-            {
-                _detachedIgnoreAnchors[index] = transform.position;
-                _detachedIgnoreClearances[index] = clearance;
                 return;
             }
 
             _detachedIgnores.Add(collider);
-            _detachedIgnoreAnchors.Add(transform.position);
-            _detachedIgnoreClearances.Add(clearance);
         }
 
-        private static float ChassisOverlapDepth(
+        private static bool ChassisOverlaps(
             BoxCollider chassis,
             BoxCollider probe)
         {
             if (chassis == null || probe == null)
             {
-                return 0f;
+                return false;
             }
 
             return Physics.ComputePenetration(
@@ -215,9 +188,7 @@ namespace Farm3D.Vehicles
                 probe.transform.position,
                 probe.transform.rotation,
                 out _,
-                out float depth)
-                ? depth
-                : 0f;
+                out _);
         }
 
         /// <summary>
@@ -359,6 +330,11 @@ namespace Farm3D.Vehicles
             LastPushMassKg = 0f;
             LastShovedMassKg = 0f;
 
+            if (BlocksDetachedHull(direction))
+            {
+                return false;
+            }
+
             if (!TryFindBlockingHit(direction, step, out RaycastHit hit))
             {
                 transform.position += direction * step;
@@ -480,20 +456,79 @@ namespace Farm3D.Vehicles
 
         private void PruneDetachedIgnores()
         {
+            if (_detachedIgnores.Count == 0)
+            {
+                return;
+            }
+
+            BoxCollider chassis = GetComponent<BoxCollider>();
             for (int i = _detachedIgnores.Count - 1; i >= 0; i--)
             {
                 BoxCollider probe = _detachedIgnores[i];
-                Vector3 travel = transform.position - _detachedIgnoreAnchors[i];
-                travel.y = 0f;
-                if (probe == null
-                    || travel.sqrMagnitude
-                       > _detachedIgnoreClearances[i] * _detachedIgnoreClearances[i])
+                bool drop = probe == null || !probe.gameObject.activeInHierarchy;
+                if (!drop && chassis != null)
+                {
+                    Bounds hull = probe.bounds;
+                    Vector3 onHull = hull.ClosestPoint(chassis.bounds.center);
+                    Vector3 onChassis = chassis.bounds.ClosestPoint(onHull);
+                    drop = (onChassis - onHull).sqrMagnitude
+                           > DetachedGuardRangeM * DetachedGuardRangeM;
+                }
+
+                if (drop)
                 {
                     _detachedIgnores.RemoveAt(i);
-                    _detachedIgnoreAnchors.RemoveAt(i);
-                    _detachedIgnoreClearances.RemoveAt(i);
                 }
             }
+        }
+
+        /// <summary>
+        /// Refuses a step that would push the chassis deeper into a detached
+        /// hull it already overlaps. Driving away from the hull stays allowed
+        /// and is ignored by the sweep, so the machine can never wedge itself.
+        /// </summary>
+        private bool BlocksDetachedHull(Vector3 direction)
+        {
+            if (_detachedIgnores.Count == 0)
+            {
+                return false;
+            }
+
+            BoxCollider chassis = GetComponent<BoxCollider>();
+            if (chassis == null)
+            {
+                return false;
+            }
+
+            Quaternion orientation = Quaternion.Euler(0f, _yaw, 0f);
+            Vector3 origin = transform.position + orientation * _bodyCenter;
+            Vector3 flatDirection = direction;
+            flatDirection.y = 0f;
+            if (flatDirection.sqrMagnitude < 0.000001f)
+            {
+                return false;
+            }
+
+            flatDirection.Normalize();
+            for (int i = 0; i < _detachedIgnores.Count; i++)
+            {
+                BoxCollider probe = _detachedIgnores[i];
+                if (probe == null
+                    || !ChassisOverlaps(chassis, probe)
+                    || !IsBehind(probe))
+                {
+                    continue;
+                }
+
+                Vector3 toHull = probe.bounds.center - origin;
+                toHull.y = 0f;
+                if (Vector3.Dot(flatDirection, toHull) > 0.01f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private bool IsDetachedIgnore(Collider collider)
@@ -503,18 +538,36 @@ namespace Farm3D.Vehicles
                 return false;
             }
 
+            BoxCollider chassis = GetComponent<BoxCollider>();
+            if (chassis == null)
+            {
+                return false;
+            }
+
             Transform hit = collider.transform;
             for (int i = 0; i < _detachedIgnores.Count; i++)
             {
                 BoxCollider probe = _detachedIgnores[i];
                 if (probe != null
-                    && (collider == probe || hit.IsChildOf(probe.transform)))
+                    && (collider == probe || hit.IsChildOf(probe.transform))
+                    && IsBehind(probe)
+                    && ChassisOverlaps(chassis, probe))
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Detached attachments hang behind the tractor. A stale guard left on
+        /// a trailer that was later teleported to another spot must not hide it
+        /// from the sweep when it now sits in front of the machine.
+        /// </summary>
+        private bool IsBehind(BoxCollider probe)
+        {
+            return transform.InverseTransformPoint(probe.bounds.center).z < 0.25f;
         }
 
         private bool TryFindBlockingHit(
