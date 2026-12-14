@@ -594,6 +594,7 @@ namespace Farm3D.Economy
             if (totalLiters <= 0f)
             {
                 ShowToast(DisplayName + ": груз пуст. Сначала уберите урожай.");
+                Game.Context?.Audio?.PlayError();
                 LastSaleValue = 0;
                 LastSaleLiters = 0f;
                 return 0;
@@ -667,6 +668,7 @@ namespace Farm3D.Economy
             if (total > 0)
             {
                 ShowGainOnHud(total);
+                Game.Context?.Audio?.PlaySale();
             }
 
             string message = $"Продано на точке «{DisplayName}»: {summary} · +{Format.Money(total)}";

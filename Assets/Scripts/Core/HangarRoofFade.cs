@@ -49,7 +49,16 @@ namespace Farm3D.Core
         /// </summary>
         public void Configure(Renderer roof, Vector3 zoneCenter, Vector3 zoneSize)
         {
-            _roofs = roof != null ? new[] { roof } : null;
+            Configure(roof != null ? new[] { roof } : null, zoneCenter, zoneSize);
+        }
+
+        /// <summary>
+        /// Same as the single-renderer overload, for a canopy made of a roof
+        /// slab plus a trim beam. Both parts fade together.
+        /// </summary>
+        public void Configure(Renderer[] roofs, Vector3 zoneCenter, Vector3 zoneSize)
+        {
+            _roofs = roofs;
             _zoneCenter = zoneCenter;
             _zoneSize = zoneSize;
             CacheMaterials();

@@ -40,18 +40,21 @@ namespace Farm3D.Economy
             if (definition == null)
             {
                 _hud?.ShowToast("Такая техника не продаётся.");
+                _context?.Audio?.PlayError();
                 return false;
             }
 
             if (_wallet != null && !_wallet.CanAfford(definition.Price))
             {
                 _hud?.ShowToast("Недостаточно денег: нужно " + Format.Money(definition.Price));
+                _context?.Audio?.PlayError();
                 return false;
             }
 
             if (_vehicles == null)
             {
                 _hud?.ShowToast("Техника недоступна.");
+                _context?.Audio?.PlayError();
                 return false;
             }
 
@@ -60,12 +63,14 @@ namespace Farm3D.Economy
                 _hud?.ShowToast(string.IsNullOrEmpty(failureReason)
                     ? "Не удалось купить " + definition.DisplayName + "."
                     : failureReason);
+                _context?.Audio?.PlayError();
                 return false;
             }
 
             _wallet?.Spend(definition.Price);
             _context?.Finance?.Expense(FinanceCategory.Machinery, definition.Price);
             _hud?.ShowToast("Куплено: " + definition.DisplayName + " · -" + Format.Money(definition.Price));
+            _context?.Audio?.PlayConfirm();
             _context?.SaveManager?.RequestAutoSave();
             return true;
         }

@@ -1,0 +1,2404 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 32932)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 3180)
+VBCSCompiler prewarm took 8.39 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-14T05:40:00Z
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 18864)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-mary, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-14T05:40:00.4690849Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 18864, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+C:\kawwi\farm3dclod
+-executeMethod
+Farm3D.Editor.Stage5Snapshot.Capture
+-logFile
+C:\kawwi\farm3dclod\stage9_snapshot_log.txt
+Successfully changed project path to: C:\kawwi\farm3dclod
+C:/kawwi/farm3dclod
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [38616]  Target information:
+
+Player connection [38616]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 1940059855 [EditorId] 1940059855 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38616]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 1940059855 [EditorId] 1940059855 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [38616] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [38616] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              bd67c1dfd86543b79ca268f1d64d059d
+  Correlation Id:          f54a97049e63400b6a322f2bcd507d2d
+  External correlation Id: 7558734274277593923
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.03s, validation: 0.16s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-14T05:40:00.684508Z"
+[Licensing::Module] Connected to LicensingClient (PId: 18864, launch time: 0.04, total connection time: 0.25s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.29s
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+[Package Manager] Connected to IPC stream "Upm-468" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = C:/kawwi/farm3dclodUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/kawwi/farm3dclod/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Vendor:   NVIDIA
+    VRAM:     11994 MB
+    Driver:   32.0.16.2101
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56468
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001040 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.527 seconds
+Domain Reload Profiling: 945ms
+	BeginReloadAssembly (137ms)
+		CreateAndSetChildDomain (25ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (42ms)
+	LoadAllAssembliesAndSetupDomain (223ms)
+		LoadAssemblies (107ms)
+		TypeCache.Refresh (153ms)
+			TypeCache.ScanAssembly (143ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (528ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (92ms)
+			ProcessInitializeOnLoadAttributes (115ms)
+			ProcessInitializeOnLoadMethodAttributes (140ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 43 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ide.rider@3.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+  Built-in packages:
+    com.unity.ugui@2.6.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ugui@94a7352bff9c)
+    com.unity.modules.accessibility@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.test-framework@1.8.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.test-framework@2722643cd836)
+    com.unity.ext.nunit@2.1.0 (location: C:\kawwi\farm3dclod\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/kawwi/farm3dclod
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s136ms
+[255/286    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.12 seconds), 1 items updated, 286 evaluated
+AssetDatabase: script compilation time: 0.421289s
+Begin MonoManager ReloadAssembly
+Total cache size 21390968
+Total cache size after purge 21390968, took 00:00:00.0495295
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.335 seconds
+Domain Reload Profiling: 719ms
+	BeginReloadAssembly (174ms)
+		DisableScriptedObjects (21ms)
+		CreateAndSetChildDomain (47ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (27ms)
+	LoadAllAssembliesAndSetupDomain (164ms)
+		LoadAssemblies (140ms)
+		TypeCache.Refresh (15ms)
+			TypeCache.ScanAssembly (12ms)
+		AnalyzeDomain (8ms)
+			BuildScriptInfoCaches (6ms)
+	FinalizeReload (336ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (75ms)
+			ProcessInitializeOnLoadAttributes (60ms)
+			ProcessInitializeOnLoadMethodAttributes (42ms)
+			AfterProcessingInitializeOnLoad (4ms)
+		AwakeInstancesAfterBackupRestoration (17ms)
+Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=e6dfa7071bb0c3447938c1aeaf4c4da0): Total: 1.332 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=468 ms
+		Asset DB Callback time: managed=14 ms, native=6 ms
+		Scripting: domain reloads=1, domain reload time=407 ms, compile time=425 ms, other=9 ms
+		Project Asset Count: scripts=293, non-scripts=161
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 7.312ms
+	ApplyChangesToAssetFolders: 0.349ms
+	Scan: 36.141ms
+	Collect global state as custom dependencies: 5.116ms
+	CategorizeScriptCompilationAssets: 4.388ms
+	ProcessAssetsWithTransientArtifactChanges: 7.872ms
+	CategorizeAssets: 2.089ms
+	CompileScripts: 425.360ms
+	ImportOutOfDateAssets: 339.154ms (336.273ms without children)
+		UnloadImportedAssets: 0.053ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.052ms
+		ImportSchedulerStart: 2.774ms
+	PostProcessAllAssets: 14.713ms
+		MonoPostProcessAllAssets: 14.679ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.276ms
+			SyncVS.PostprocessSyncProject 2.455ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.594ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.523ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.182ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.144ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.108ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.051ms
+	UnloadStreamsBegin: 0.992ms
+	Untracked: 486.026ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 1.809ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Farm3D Low-Poly
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: o (111) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: s (115) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: b (98) to any virtual key
+GetVirtualKey: Could not map char: z (122) to any virtual key
+GetVirtualKey: Could not map char: y (121) to any virtual key
+GetVirtualKey: Could not map char: [ (91) to any virtual key
+GetVirtualKey: Could not map char: ] (93) to any virtual key
+GetVirtualKey: Could not map char: x (120) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: v (118) to any virtual key
+GetVirtualKey: Could not map char: V (86) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: d (100) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: i (105) to any virtual key
+GetVirtualKey: Could not map char: l (108) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: k (107) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: p (112) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: r (114) to any virtual key
+GetVirtualKey: Could not map char: P (80) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: n (110) to any virtual key
+GetVirtualKey: Could not map char: g (103) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: f (102) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: a (97) to any virtual key
+GetVirtualKey: Could not map char: c (99) to any virtual key
+GetVirtualKey: Could not map char: u (117) to any virtual key
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 974 unused Assets / (0.8 MB). Loaded Objects now: 1726.
+Memory consumption went from 235.6 MB to 234.8 MB.
+Total: 3.741300 ms (FindLiveObjects: 0.120300 ms CreateObjectMapping: 0.021700 ms MarkObjects: 3.262700 ms  DeleteObjects: 0.244900 ms)
+
+Opening scene 'Assets/Scenes/Main.unity'
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/Main.unity'
+	Deserialize:            0.839 ms
+	Integration:            4.043 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.010 ms
+	Total Operation Time:   4.892 ms
+Unloading 1 unused Assets / (2.2 KB). Loaded Objects now: 1732.
+Memory consumption went from 234.8 MB to 234.8 MB.
+Total: 3.379300 ms (FindLiveObjects: 0.109300 ms CreateObjectMapping: 0.014000 ms MarkObjects: 3.148300 ms  DeleteObjects: 0.012400 ms)
+
+FARM3D_VISUAL Combine Visual parent=Combine mesh=CombineBody (Wheels Split) mats=Dark Metal|Paint Green|Glass|Paint Yellow|Metal|Tire c=(-0.41, 0.50, 1.59) s=(4.40, 5.80, 3.17) lp=(0.00, 0.00, 0.00) ls=(1.00, 1.00, 1.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel 0 parent=Combine Visual mesh=CombineBody (Wheels Split) Wheel 0 mats=Tire c=(0.00, 0.00, 0.00) s=(0.55, 1.80, 1.80) lp=(-1.50, -1.00, 0.90) ls=(1.00, 1.00, 1.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 0 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 0 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 0 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 0 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel 1 parent=Combine Visual mesh=CombineBody (Wheels Split) Wheel 1 mats=Tire c=(0.00, 0.00, 0.00) s=(0.55, 1.80, 1.80) lp=(1.50, -1.00, 0.90) ls=(1.00, 1.00, 1.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 1 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 1 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 1 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 1 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.31, 0.00, 0.00) ls=(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel 2 parent=Combine Visual mesh=CombineBody (Wheels Split) Wheel 2 mats=Tire c=(0.00, 0.00, 0.00) s=(0.40, 1.10, 1.05) lp=(-1.20, 2.50, 0.55) ls=(1.00, 1.00, 1.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 2 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 2 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 2 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 2 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel 3 parent=Combine Visual mesh=CombineBody (Wheels Split) Wheel 3 mats=Tire c=(0.00, 0.00, 0.00) s=(0.40, 1.10, 1.05) lp=(1.20, 2.50, 0.55) ls=(1.00, 1.00, 1.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 3 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 3 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(-0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 3 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+FARM3D_VISUAL Wheel Spoke parent=Wheel 3 mesh=Cube mats=Paint Yellow c=(0.00, 0.00, 0.00) s=(1.00, 1.00, 1.00) lp=(0.22, 0.00, 0.00) ls=(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:137)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 137)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:156)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 156]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:156)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 156]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:156)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 156]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:156)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 156]
+
+FARM3D_NEAR Combine Header Visual type=MeshRenderer mesh=CombineHeader mat=Paint Yellow (Instance) b=(-8.00, 1.43, -66.87)/(6.16, 1.26, 1.96)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hub 004 type=MeshRenderer mesh=Tractor hub 004 mat=Kit gold b=(2.81, 0.39, -69.28)/(0.03, 0.32, 0.33)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.19, 0.95, -69.00)/(0.05, 1.35, 0.07)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor tyre 001 type=MeshRenderer mesh=Tractor tyre 001 mat=Kit black b=(1.32, 0.39, -69.28)/(0.24, 0.68, 0.68)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Seat pedestal 015 type=MeshRenderer mesh=Seat pedestal 015 mat=Kit metal b=(2.00, 0.88, -70.54)/(0.22, 0.23, 0.18)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.81, 0.95, -69.00)/(0.05, 1.35, 0.07)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Fender support 025 type=MeshRenderer mesh=Fender support 025 mat=Kit metal b=(1.55, 1.01, -70.65)/(0.19, 0.53, 0.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Steering spoke 023 type=MeshRenderer mesh=Steering spoke 023 mat=Kit metal b=(1.96, 1.20, -70.06)/(0.10, 0.15, 0.02)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Grille 014 type=MeshRenderer mesh=Grille 014 mat=Kit dark b=(2.00, 1.02, -68.86)/(0.63, 0.44, 0.04)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hitch support 028 type=MeshRenderer mesh=Tractor hitch support 028 mat=Kit metal b=(2.00, 0.48, -71.07)/(0.12, 0.24, 0.50)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Rear fender 024 type=MeshRenderer mesh=Rear fender 024 mat=Kit leaf b=(1.39, 1.29, -70.64)/(0.40, 0.09, 0.90)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-7.02, 0.60, -72.50)/(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Steering spoke 022 type=MeshRenderer mesh=Steering spoke 022 mat=Kit metal b=(1.96, 1.34, -70.06)/(0.10, 0.15, 0.02)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Fender support 027 type=MeshRenderer mesh=Fender support 027 mat=Kit metal b=(2.45, 1.01, -70.65)/(0.19, 0.53, 0.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Straw type=MeshRenderer mesh=Cylinder mat=Straw b=(-16.00, 0.60, -68.70)/(1.54, 1.20, 1.54)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.19, 0.95, -69.00)/(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Seat back 017 type=MeshRenderer mesh=Seat back 017 mat=Kit dark b=(2.00, 1.22, -70.78)/(0.47, 0.42, 0.09)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.81, 0.95, -69.00)/(0.05, 1.35, 0.07)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor tyre 006 type=MeshRenderer mesh=Tractor tyre 006 mat=Kit black b=(1.32, 0.63, -70.65)/(0.24, 1.16, 1.16)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel 3 type=MeshRenderer mesh=CombineBody (Wheels Split) Wheel 3 mat=Tire b=(-6.80, 0.60, -72.50)/(0.40, 1.05, 1.10)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Steering spoke 021 type=MeshRenderer mesh=Steering spoke 021 mat=Kit metal b=(2.08, 1.27, -70.06)/(0.17, 0.02, 0.02)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.81, 0.95, -69.00)/(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Rear fender 026 type=MeshRenderer mesh=Rear fender 026 mat=Kit leaf b=(2.61, 1.29, -70.64)/(0.40, 0.09, 0.90)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Sign Post type=MeshRenderer mesh=Cube mat=Dark b=(-5.00, 1.20, -80.00)/(0.25, 2.40, 0.25)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor tyre 003 type=MeshRenderer mesh=Tractor tyre 003 mat=Kit black b=(2.68, 0.39, -69.28)/(0.24, 0.68, 0.68)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel 1 type=MeshRenderer mesh=CombineBody (Wheels Split) Wheel 1 mat=Tire b=(-6.50, 0.95, -69.00)/(0.55, 1.80, 1.80)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Steering wheel 019 type=MeshRenderer mesh=Steering wheel 019 mat=Kit dark b=(2.00, 1.27, -70.06)/(0.39, 0.41, 0.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.58, 0.60, -72.50)/(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hitch pin 029 type=MeshRenderer mesh=Tractor hitch pin 029 mat=Kit metal b=(2.00, 0.50, -71.30)/(0.05, 0.22, 0.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hub 007 type=MeshRenderer mesh=Tractor hub 007 mat=Kit gold b=(1.19, 0.63, -70.65)/(0.04, 0.54, 0.57)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Engine hood 013 type=MeshRenderer mesh=Engine hood 013 mat=Kit leaf_light b=(2.00, 1.03, -69.40)/(0.80, 0.65, 1.05)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor tyre 008 type=MeshRenderer mesh=Tractor tyre 008 mat=Kit black b=(2.68, 0.63, -70.65)/(0.24, 1.16, 1.16)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel 2 type=MeshRenderer mesh=CombineBody (Wheels Split) Wheel 2 mat=Tire b=(-9.20, 0.60, -72.50)/(0.40, 1.05, 1.10)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Straw type=MeshRenderer mesh=Cylinder mat=Straw b=(-17.00, 0.60, -70.00)/(1.20, 1.20, 1.20)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Exhaust 018 type=MeshRenderer mesh=Exhaust 018 mat=Kit dark b=(2.23, 1.67, -69.38)/(0.09, 0.64, 0.09)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Combine Visual type=MeshRenderer mesh=CombineBody (Wheels Split) mat=Dark Metal b=(-8.41, 1.64, -70.50)/(4.40, 3.17, 5.80)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Operator seat 016 type=MeshRenderer mesh=Operator seat 016 mat=Kit dark b=(2.00, 1.04, -70.54)/(0.47, 0.11, 0.44)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.42, 0.60, -72.50)/(0.03, 0.82, 0.04)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.42, 0.60, -72.50)/(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-8.98, 0.60, -72.50)/(0.03, 0.82, 0.04)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Front axle bolster 011 type=MeshRenderer mesh=Front axle bolster 011 mat=Kit metal b=(2.00, 0.50, -69.28)/(0.55, 0.25, 0.28)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-7.02, 0.60, -72.50)/(0.03, 0.82, 0.04)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Label ФЕРМА · ×0.90 type=MeshRenderer mesh=TextMeshPro Mesh mat=Farm3D Cyrillic SDF Material b=(-5.00, 4.60, -80.00)/(0.00, 0.00, 0.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-8.98, 0.60, -72.50)/(0.03, 0.04, 0.82)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor axle 005 type=MeshRenderer mesh=Tractor axle 005 mat=Kit metal b=(2.00, 0.39, -69.28)/(1.44, 0.11, 0.11)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Straw type=MeshRenderer mesh=Cylinder mat=Straw b=(-15.00, 0.60, -70.60)/(1.67, 1.20, 1.67)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hub 009 type=MeshRenderer mesh=Tractor hub 009 mat=Kit gold b=(2.81, 0.63, -70.65)/(0.04, 0.54, 0.57)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel 0 type=MeshRenderer mesh=CombineBody (Wheels Split) Wheel 0 mat=Tire b=(-9.50, 0.95, -69.00)/(0.55, 1.80, 1.80)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Sign Board type=MeshRenderer mesh=Cube mat=Sell Pad b=(-5.00, 2.70, -80.00)/(4.60, 1.40, 0.18)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor axle 010 type=MeshRenderer mesh=Tractor axle 010 mat=Kit metal b=(2.00, 0.63, -70.65)/(1.44, 0.11, 0.11)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor hub 002 type=MeshRenderer mesh=Tractor hub 002 mat=Kit gold b=(1.19, 0.39, -69.28)/(0.03, 0.32, 0.33)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.19, 0.95, -69.00)/(0.05, 1.35, 0.07)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Tractor chassis 012 type=MeshRenderer mesh=Tractor chassis 012 mat=Kit leaf b=(2.00, 0.68, -70.00)/(0.85, 0.26, 2.10)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Steering column 020 type=MeshRenderer mesh=Steering column 020 mat=Kit metal b=(2.00, 1.27, -69.96)/(0.05, 0.05, 0.21)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-6.58, 0.60, -72.50)/(0.03, 0.82, 0.04)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.19, 0.95, -69.00)/(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Wheel Spoke type=MeshRenderer mesh=Cube mat=Paint Yellow b=(-9.81, 0.95, -69.00)/(0.05, 0.07, 1.35)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Farmer_Pants type=SkinnedMeshRenderer mesh=- mat=LightBlue b=(-0.10, 0.77, -74.90)/(0.55, 0.96, 0.66)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Farmer_Body type=SkinnedMeshRenderer mesh=- mat=Brown b=(0.00, 1.40, -74.91)/(0.77, 0.91, 0.48)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Farmer_Head type=SkinnedMeshRenderer mesh=- mat=Skin b=(0.00, 1.81, -74.85)/(0.36, 0.45, 0.41)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_NEAR Farmer_Feet type=SkinnedMeshRenderer mesh=- mat=Brown2 b=(-0.10, 0.29, -74.87)/(0.50, 0.28, 0.69)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:177)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 177)
+
+FARM3D_BOX sub=0 mat=Dark Metal color=RGBA(0.35, 0.37, 0.38, 1.00) tris=14 c=(-2.37, 2.45, -1.40) s=(0.16, 0.28, 0.32)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_BOX sub=1 mat=Paint Green color=RGBA(0.35, 0.57, 0.40, 1.00) tris=0 c=- s=-
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_BOX sub=2 mat=Glass color=RGBA(0.44, 0.62, 0.68, 1.00) tris=0 c=- s=-
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_BOX sub=3 mat=Paint Yellow color=RGBA(0.92, 0.80, 0.35, 1.00) tris=12 c=(-1.35, 2.45, -1.40) s=(2.20, 0.28, 0.28)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_BOX sub=4 mat=Metal color=RGBA(0.68, 0.69, 0.72, 1.00) tris=0 c=- s=-
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_BOX sub=5 mat=Tire color=RGBA(0.21, 0.21, 0.22, 1.00) tris=0 c=- s=-
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:376)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 376)
+
+FARM3D_PART sub=0 mat=Dark Metal c=(-2.45, 2.45, -1.40) s=(0.32, 0.28, 0.32) tris=28
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:436)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 436)
+
+FARM3D_PART sub=1 mat=Paint Green c=(0.00, 2.18, -1.55) s=(2.30, 0.55, 1.90) tris=12
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:436)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 436)
+
+FARM3D_PART sub=3 mat=Paint Yellow c=(-1.35, 2.45, -1.40) s=(2.20, 0.28, 0.28) tris=12
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:TryExtractPipe (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:436)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:188)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:105)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 436)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:122)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:160)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:30)
+
+[Assets/Scripts/Core/EnvironmentSystem.cs line 122]
+
+Worker ready: AssetImportWorkerHW0 0
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:80)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_market.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:81)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_warehouse.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:127)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage8_saves.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:132)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_saves.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:133)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_map.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:134)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_time.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:135)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage6_finance.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CapturePanel (Farm3D.UI.GamePanels,Farm3D.UI.GamePanel,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:434)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:145)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_hud.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:450)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:150)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_drive.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:450)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:162)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_sales.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:168)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_mill.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:176)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_grain.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:189)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage5_sale.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:CaptureHud (Farm3D.Core.GameContext,UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:450)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:199)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_CROP_SHOWCASE varieties=3510 stages=1800 visible=600
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:PrepareCropShowcase (Farm3D.Fields.FieldManager) (at Assets/Scripts/Editor/Stage5Snapshot.cs:418)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:205)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 418)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crops.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:213)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crops_close.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:223)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_crop_stages.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:236)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger_extend.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:270)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:281)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT Screenshots/stage7_auger_stowed.png
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture (UnityEngine.Camera,UnityEngine.RenderTexture,string) (at Assets/Scripts/Editor/Stage5Snapshot.cs:470)
+Farm3D.Editor.Stage5Snapshot:Capture3DView (string,UnityEngine.Vector3,UnityEngine.Vector3,single) (at Assets/Scripts/Editor/Stage5Snapshot.cs:525)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:292)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 470)
+
+FARM3D_STAGE5_SNAPSHOT_OK screen=640x480
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.Stage5Snapshot:Capture () (at Assets/Scripts/Editor/Stage5Snapshot.cs:327)
+
+(Filename: Assets/Scripts/Editor/Stage5Snapshot.cs Line: 327)
+
+Batchmode quit successfully invoked - shutting down!
+Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
+
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '1bc214eb9eb817ce89bcdbab8a98c422') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=e704c47028f32594e6badc94f21c2c5e StaticDependenciesID=fcbd55fb2441a15c58fe71a0e422c702 
+Asset Pipeline Refresh (id=94f149d91b828f04e8bc0c04943b1ec9): Total: 0.031 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:349)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
+
+[Assets/Scripts/Core/Game.cs line 349]
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Shut down.
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000007B00, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000007B00, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 4388
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

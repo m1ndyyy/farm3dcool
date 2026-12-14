@@ -91,6 +91,7 @@
     <Compile Include="Assets\Scripts\Economy\Wallet.cs" />
     <Compile Include="Assets\Scripts\Core\PhysicsMaterials.cs" />
     <Compile Include="Assets\Scripts\Core\PreviewWorld.cs" />
+    <Compile Include="Assets\Scripts\Core\AudioLibrary.cs" />
     <Compile Include="Assets\Scripts\Core\Game.cs" />
     <Compile Include="Assets\Scripts\UI\MainMenu.cs" />
     <Compile Include="Assets\Scripts\Economy\ShopSystem.cs" />
@@ -132,6 +133,7 @@
     <Compile Include="Assets\Scripts\Fields\FieldView.cs" />
     <Compile Include="Assets\Scripts\Economy\CargoHold.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldGrid.cs" />
+    <Compile Include="Assets\Scripts\Core\AudioSystem.cs" />
     <Compile Include="Assets\Scripts\Vehicles\GrainAuger.cs" />
     <Compile Include="Assets\Scripts\Core\SaveData.cs" />
     <Compile Include="Assets\Scripts\Core\WorldBounds.cs" />

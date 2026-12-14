@@ -257,7 +257,8 @@ namespace Farm3D.Editor
                 Vector3 focus = (combine.transform.position
                                  + context.Vehicles.Trailer.transform.position) * 0.5f
                                 + Vector3.up * 1.3f;
-                Vector3 cameraOffset = new Vector3(0f, 5f, -13f);
+                Vector3 cameraOffset = Quaternion.Euler(0f, 45f, 0f)
+                                       * new Vector3(0f, 5f, -13f);
 
                 // Partway through the lateral slide: the yellow pipe is coming
                 // out of the hull instead of hanging along the flank.
@@ -270,7 +271,7 @@ namespace Farm3D.Editor
                     "Screenshots/stage7_auger_extend.png",
                     focus + cameraOffset,
                     focus,
-                    5.5f);
+                    6.5f);
 
                 for (int i = 0; i < 14; i++)
                 {
@@ -281,7 +282,7 @@ namespace Farm3D.Editor
                     "Screenshots/stage7_auger.png",
                     focus + cameraOffset,
                     focus,
-                    5.5f);
+                    6.5f);
 
                 for (int i = 0; i < 80; i++)
                 {
@@ -292,7 +293,7 @@ namespace Farm3D.Editor
                     "Screenshots/stage7_auger_stowed.png",
                     focus + cameraOffset,
                     focus,
-                    5.5f);
+                    6.5f);
             }
 
             canvas.renderMode = previousMode;

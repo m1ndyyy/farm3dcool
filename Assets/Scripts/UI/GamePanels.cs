@@ -1942,7 +1942,15 @@ namespace Farm3D.UI
                 return;
             }
 
-            context.Land.TryBuy(row.FieldId);
+            if (context.Land.TryBuy(row.FieldId))
+            {
+                context.Audio?.PlayConfirm();
+            }
+            else
+            {
+                context.Audio?.PlayError();
+            }
+
             RefreshFinance();
         }
 
@@ -4167,6 +4175,8 @@ namespace Farm3D.UI
             colors.disabledColor = new Color(0.72f, 0.72f, 0.68f, 0.55f);
             colors.colorMultiplier = 1f;
             button.colors = colors;
+
+            button.onClick.AddListener(() => Game.Context?.Audio?.PlayClick());
 
             if (onClick != null)
             {

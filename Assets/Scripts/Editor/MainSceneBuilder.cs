@@ -109,6 +109,27 @@ namespace Farm3D.Editor
             bool runtimeOk = Application.targetFrameRate == -1
                              && QualitySettings.vSyncCount == 0;
 
+            // Sound bank and loop health: the engine tail must stay as loud as
+            // the middle of the clip, otherwise the loop audibly drops out.
+            if (context != null && context.Audio != null)
+            {
+                // Advance the mix once so the music source gets a chance to
+                // start before the diagnostic is read.
+                context.Audio.Tick(0.2f);
+            }
+
+            bool audioOk = context != null
+                           && context.Audio != null
+                           && context.Audio.ClipCount >= 14
+                           && context.Audio.EngineTailRatio > 0.5f
+                           && context.Audio.EngineMinRatio > 0.35f
+                           && context.Audio.HasMusic;
+            string audioDetail = context != null && context.Audio != null
+                ? $"clips={context.Audio.ClipCount} tail={context.Audio.EngineTailRatio:0.00}"
+                  + $" min={context.Audio.EngineMinRatio:0.00} music={context.Audio.HasMusic}"
+                : "clips=0 tail=0";
+            string canopyDetail = "skip";
+
             bool landOk = false;
             bool loanOk = false;
             bool financeOk = false;
@@ -534,6 +555,8 @@ namespace Farm3D.Editor
             bool standPoseOk = false;
             bool combineSeatOk = false;
             bool hitchOk = false;
+            bool detachSpeedOk = false;
+            string detachSpeedInfo = "<skipped>";
             bool exitOk = false;
             bool gHitchOk = false;
             bool hitchFarOk = false;
@@ -880,7 +903,13 @@ namespace Farm3D.Editor
                 combineHarvested = harvester != null ? harvester.Tank.TotalLiters : 0f;
                 combineFuelAfterWork = combine.FuelL;
 
-                vehicles.PlaceTrailerNear(combine.transform.position);
+                // The auger is mounted on the top-left flank and swings 90
+                // degrees out over the left side, so the unloading trailer is
+                // parked four metres to the left with the spout over the bed.
+                Vector3 unloadSpot = combine.transform.position
+                                     - combine.transform.right * 4.0f;
+                trailer.Teleport(unloadSpot, combine.transform.eulerAngles.y);
+                Physics.SyncTransforms();
                 vehicles.UnloadCombine();
                 trailerLiters = trailer.Cargo.TotalLiters;
 
@@ -889,8 +918,8 @@ namespace Farm3D.Editor
                 TrailerGrainVisual grainVisual = trailer.GetComponent<TrailerGrainVisual>();
                 grainFilledOk = grainVisual != null && grainVisual.IsVisible;
 
-                // The unloading auger has to slide out of the hull and pour
-                // while the tank empties: it used to be missing, so the
+                // The unloading auger has to swing out of its folded pose and
+                // pour while the tank empties: it used to be missing, so the
                 // transfer was invisible.
                 GrainAuger auger = harvester != null ? harvester.Auger : null;
                 if (auger != null)
@@ -901,8 +930,9 @@ namespace Farm3D.Editor
                         auger.Tick(0.05f);
                     }
 
-                    // Mid-animation: the tube slid out and is over the trailer,
-                    // the stream is visible and the tank transfer happened.
+                    // Mid-animation: the tube swung out to the side and is
+                    // over the trailer, the stream is visible and the tank
+                    // transfer happened.
                     bool gotMidSpout = auger.TryGetSpout(out Vector3 spout);
                     bool overTrailer = spoutOk
                                        && gotMidSpout
@@ -911,12 +941,16 @@ namespace Farm3D.Editor
                     augerOk = overTrailer
                               && trailerLiters > 0.5f
                               && auger.IsDeployed
+                              && auger.PipeVisible
+                              && Mathf.Abs(auger.SwingAngle) <= 2f
                               && auger.StreamParticleCount > 0
                               && auger.Streaming;
                     Debug.Log("FARM3D_AUGER mid spout=" + (gotMidSpout ? spout.ToString("0.00") : "<none>")
                               + " local=" + (gotMidSpout ? combine.transform.InverseTransformPoint(spout).ToString("0.00") : "<none>")
                               + " trailer=" + trailer.transform.position.ToString("0.00")
                               + " over=" + overTrailer + " deployed=" + auger.IsDeployed
+                              + " visible=" + auger.PipeVisible
+                              + " angle=" + auger.SwingAngle.ToString("0.0")
                               + " streaming=" + auger.Streaming + " drops=" + auger.StreamParticleCount
                               + " progress=" + auger.DeployProgress.ToString("0.00"));
 
@@ -925,22 +959,29 @@ namespace Farm3D.Editor
                         auger.Tick(0.05f);
                     }
 
-                    // After the pour the tube swings back and slides into the
-                    // hull, so it must leave no visible arm along the flank.
+                    // After the pour the tube swings back to the left edge of
+                    // the grain tank behind the cab, so its spout must sit on
+                    // the rear-left half of the hull instead of hanging over
+                    // the header, the cab or open air.
                     bool hiddenSpoutOk = auger.TryGetSpout(out Vector3 hiddenSpout);
                     Vector3 localSpout = combine.transform.InverseTransformPoint(hiddenSpout);
                     bool stowedOk = hiddenSpoutOk
                                     && auger.IsHidden
+                                    && auger.PipeVisible
                                     && auger.SlideProgress <= 0.01f
-                                    && localSpout.x > -2.2f
-                                    && localSpout.x < 1.2f
-                                    && localSpout.z < 0.5f;
+                                    && Mathf.Abs(auger.SwingAngle + 90f) <= 1f
+                                    && localSpout.x < -0.6f
+                                    && localSpout.x > -1.8f
+                                    && localSpout.z < -1.6f
+                                    && localSpout.z > -3.4f;
                     augerOk &= stowedOk && !auger.Streaming && !auger.IsDeployed;
                     Debug.Log("FARM3D_AUGER hidden spout="
                               + (hiddenSpoutOk ? hiddenSpout.ToString("0.00") : "<none>")
                               + " local=" + (hiddenSpoutOk ? localSpout.ToString("0.00") : "<none>")
                               + " stowed=" + stowedOk + " hidden=" + auger.IsHidden
-                              + " slide=" + auger.SlideProgress.ToString("0.00")
+                              + " visible=" + auger.PipeVisible
+                              + " angle=" + auger.SwingAngle.ToString("0.0")
+                              + " swing=" + auger.SlideProgress.ToString("0.00")
                               + " streaming=" + auger.Streaming
                               + " deployed=" + auger.IsDeployed
                               + " progress=" + auger.DeployProgress.ToString("0.00"));
@@ -1306,7 +1347,46 @@ namespace Farm3D.Editor
                           && Mathf.Abs(Mathf.DeltaAngle(
                               trailerYawBefore,
                               trailer.transform.eulerAngles.y)) < 10f;
+
+                // G while rolling must release the trailer without treating
+                // its hull, still touching the rear, as a wall. Before the
+                // geometric overlap guard the first sweep stopped the tractor
+                // dead. The rig is rebuilt at a clean spot first: dragging an
+                // attached trailer across the map would be read as a sweep
+                // collision and pull the tractor back.
                 vehicles.DetachTrailer();
+                vehicles.TeleportVehicle(tractor, new Vector3(60f, 0f, 50f), 0f);
+                trailer.Teleport(new Vector3(60f, 0f, 46.5f), 0f);
+                vehicles.AttachTrailer();
+                for (int i = 0; i < 12; i++)
+                {
+                    trailer.FollowTick(0.1f);
+                }
+
+                for (int i = 0; i < 24; i++)
+                {
+                    tractor.Tick(0.1f, 1f, 0f);
+                    trailer.FollowTick(0.1f);
+                }
+
+                float speedBeforeDetach = Mathf.Abs(tractor.SpeedMps);
+                Vector3 positionBeforeDetach = tractor.transform.position;
+                vehicles.DetachTrailer();
+                for (int i = 0; i < 12; i++)
+                {
+                    tractor.Tick(0.1f, 1f, 0f);
+                }
+
+                float movedAfterDetach = Vector3.Distance(
+                    tractor.transform.position,
+                    positionBeforeDetach);
+                detachSpeedOk = speedBeforeDetach > 3f
+                                && movedAfterDetach > 1.5f
+                                && Mathf.Abs(tractor.SpeedMps) > 1f;
+                detachSpeedInfo = $"speed={speedBeforeDetach:0.0}"
+                                  + $" moved={movedAfterDetach:0.0}"
+                                  + $" after={tractor.SpeedMps:0.0}";
+                Debug.Log("FARM3D_DETACH " + detachSpeedInfo);
 
                 // Parked machines are kinematic, so a normal solver contact
                 // can never move them. This checks the dedicated ram shove.
@@ -1496,6 +1576,8 @@ namespace Farm3D.Editor
                             && combine.FuelL >= combine.FuelCapacityL - 0.01f
                             && combine.WearPercent <= 0.01f
                             && context.Wallet.Money <= moneyBeforeService;
+                bool serviceSoundOk = context.Audio != null
+                                      && context.Audio.LastOneShot == "Service";
 
                 int moneyBeforeStation = context.Wallet.Money;
                 combine.RestoreState(combine.FuelCapacityL * 0.5f, 25f);
@@ -1509,8 +1591,22 @@ namespace Farm3D.Editor
                 // that the zone exposes it to the service panel.
                 bool stationListsCombine = false;
                 bool stationRangeOk = false;
+                bool canopyFadeOk = false;
                 if (context.ServiceStation != null)
                 {
+                    HangarRoofFade canopy = context.ServiceStation.CanopyFade;
+                    if (canopy != null)
+                    {
+                        Vector3 canopyFocus = context.ServiceStation.transform.position;
+                        canopy.Tick(30f, canopyFocus);
+                        bool canopyHidden = canopy.IsHidden
+                                            && canopy.Alpha <= HangarRoofFade.HiddenAlpha + 0.01f;
+                        canopy.Tick(30f, canopyFocus + new Vector3(0f, 0f, 40f));
+                        bool canopyRestored = !canopy.IsHidden && canopy.Alpha > 0.99f;
+                        canopyFadeOk = canopyHidden && canopyRestored;
+                        canopyDetail = $"hidden={canopyHidden} restored={canopyRestored} alpha={canopy.Alpha:0.00}";
+                    }
+
                     Vector3 probePosition = combine.transform.position;
                     Quaternion probeRotation = combine.transform.rotation;
                     combine.transform.position = context.ServiceStation.transform.position;
@@ -1539,6 +1635,8 @@ namespace Farm3D.Editor
                                    && stationListsCombine
                                    && stationRefuelOk
                                    && stationRepairOk
+                                   && serviceSoundOk
+                                   && canopyFadeOk
                                    && context.Wallet.Money < moneyBeforeStation;
 
                 vehicles.PlaceTrailerNear(context.SellPoint.transform.position);
@@ -1546,7 +1644,9 @@ namespace Farm3D.Editor
                 vehicleSale = context.SellPoint.SellAll();
                 trailerSaleOk = vehicleSale > 0
                                 && trailer.Cargo.TotalLiters <= 0.01f
-                                && context.Wallet.Money == moneyBeforeSale + vehicleSale;
+                                && context.Wallet.Money == moneyBeforeSale + vehicleSale
+                                && context.Audio != null
+                                && context.Audio.LastOneShot == "Sale";
 
                 // After the sale the bed must be visibly empty again and the
                 // "+N руб." flash has to be showing next to the wallet line.
@@ -1570,6 +1670,7 @@ namespace Farm3D.Editor
                                  && combineHarvested > 0f
                                  && trailerLiters > 0f
                                  && hitchOk
+                                 && detachSpeedOk
                                  && gHitchOk
                                  && wheelAnimOk
                                  && trailerWheelOk
@@ -2212,7 +2313,7 @@ namespace Farm3D.Editor
             bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
-            bool ok = systemsOk && runtimeOk && fieldsOk && cycleOk && hudOk && fontOk
+            bool ok = systemsOk && runtimeOk && audioOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && shopAreaOk && hangarRoofOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
@@ -2247,10 +2348,11 @@ namespace Farm3D.Editor
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
-                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
+                  + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} detach={detachSpeedOk}[{detachSpeedInfo}] gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} impact={impactWearOk} impactInfo=[{impactWearInfo}] lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
-                  + $" service={serviceOk} serviceStation={serviceStationOk} trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" service={serviceOk} serviceStation={serviceStationOk} canopy=[{canopyDetail}] trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" audio={audioOk}[{audioDetail}]"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
                   + $" panels={panelsOk} cropScroll={cropScrollOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} saveUi={saveScreenOk} migration={migrationOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"

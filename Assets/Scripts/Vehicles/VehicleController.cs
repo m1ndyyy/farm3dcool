@@ -48,6 +48,15 @@ namespace Farm3D.Vehicles
         private Vector3 _bodyHalfExtents = new Vector3(1.1f, 0.8f, 1.8f);
         private static readonly RaycastHit[] HitBuffer = new RaycastHit[32];
         private readonly List<BoxCollider> _sweepProbes = new List<BoxCollider>(3);
+        // A trailer or implement detached at speed is normally still inside
+        // the chassis box at the hitch. Each entry remembers where the machine
+        // was when it unhitched and how far it must travel to clear that hull,
+        // so the first forward sweep does not hit it at distance zero and stop
+        // the tractor dead. The guard ends as soon as the hulls are apart.
+        private const float DetachClearanceSkin = 0.35f;
+        private readonly List<BoxCollider> _detachedIgnores = new List<BoxCollider>(2);
+        private readonly List<Vector3> _detachedIgnoreAnchors = new List<Vector3>(2);
+        private readonly List<float> _detachedIgnoreClearances = new List<float>(2);
 
         public string DisplayName { get; private set; } = "Техника";
         /// <summary>Chassis box centre in vehicle space, used by the road sweep.</summary>
@@ -110,9 +119,23 @@ namespace Farm3D.Vehicles
         /// </summary>
         public void RegisterSweepProbe(BoxCollider probe)
         {
-            if (probe != null && !_sweepProbes.Contains(probe))
+            if (probe == null)
+            {
+                return;
+            }
+
+            if (!_sweepProbes.Contains(probe))
             {
                 _sweepProbes.Add(probe);
+            }
+
+            // A re-hitched attachment is part of the rig again.
+            int ignore = _detachedIgnores.IndexOf(probe);
+            if (ignore >= 0)
+            {
+                _detachedIgnores.RemoveAt(ignore);
+                _detachedIgnoreAnchors.RemoveAt(ignore);
+                _detachedIgnoreClearances.RemoveAt(ignore);
             }
         }
 
@@ -136,6 +159,65 @@ namespace Farm3D.Vehicles
             {
                 _sweepProbes.Remove(probe);
             }
+        }
+
+        /// <summary>
+        /// Lets a just-detached trailer or implement overlap the tractor while
+        /// the machine drives clear of it. Without it the hitch hull is inside
+        /// the chassis box, so the first forward sweep hits it at distance zero
+        /// and stops the tractor dead. The guard uses the measured overlap, so
+        /// it ends exactly when the hulls are apart, even if the player waits
+        /// before driving off.
+        /// </summary>
+        public void IgnoreSweepCollider(BoxCollider collider)
+        {
+            if (collider == null)
+            {
+                return;
+            }
+
+            float clearance = 0.25f;
+            BoxCollider chassis = GetComponent<BoxCollider>();
+            if (chassis != null)
+            {
+                clearance = Mathf.Max(
+                    clearance,
+                    ChassisOverlapDepth(chassis, collider) + DetachClearanceSkin);
+            }
+
+            int index = _detachedIgnores.IndexOf(collider);
+            if (index >= 0)
+            {
+                _detachedIgnoreAnchors[index] = transform.position;
+                _detachedIgnoreClearances[index] = clearance;
+                return;
+            }
+
+            _detachedIgnores.Add(collider);
+            _detachedIgnoreAnchors.Add(transform.position);
+            _detachedIgnoreClearances.Add(clearance);
+        }
+
+        private static float ChassisOverlapDepth(
+            BoxCollider chassis,
+            BoxCollider probe)
+        {
+            if (chassis == null || probe == null)
+            {
+                return 0f;
+            }
+
+            return Physics.ComputePenetration(
+                chassis,
+                chassis.transform.position,
+                chassis.transform.rotation,
+                probe,
+                probe.transform.position,
+                probe.transform.rotation,
+                out _,
+                out float depth)
+                ? depth
+                : 0f;
         }
 
         /// <summary>
@@ -180,6 +262,7 @@ namespace Farm3D.Vehicles
             }
 
             _impactCooldown = Mathf.Max(0f, _impactCooldown - dt);
+            PruneDetachedIgnores();
 
             bool hasFuel = FuelL > 0f;
             float power = hasFuel ? Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(WearPercent / 100f)) : 0f;
@@ -395,6 +478,45 @@ namespace Farm3D.Vehicles
             return wear;
         }
 
+        private void PruneDetachedIgnores()
+        {
+            for (int i = _detachedIgnores.Count - 1; i >= 0; i--)
+            {
+                BoxCollider probe = _detachedIgnores[i];
+                Vector3 travel = transform.position - _detachedIgnoreAnchors[i];
+                travel.y = 0f;
+                if (probe == null
+                    || travel.sqrMagnitude
+                       > _detachedIgnoreClearances[i] * _detachedIgnoreClearances[i])
+                {
+                    _detachedIgnores.RemoveAt(i);
+                    _detachedIgnoreAnchors.RemoveAt(i);
+                    _detachedIgnoreClearances.RemoveAt(i);
+                }
+            }
+        }
+
+        private bool IsDetachedIgnore(Collider collider)
+        {
+            if (collider == null || _detachedIgnores.Count == 0)
+            {
+                return false;
+            }
+
+            Transform hit = collider.transform;
+            for (int i = 0; i < _detachedIgnores.Count; i++)
+            {
+                BoxCollider probe = _detachedIgnores[i];
+                if (probe != null
+                    && (collider == probe || hit.IsChildOf(probe.transform)))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private bool TryFindBlockingHit(
             Vector3 direction,
             float distance,
@@ -419,7 +541,7 @@ namespace Farm3D.Vehicles
             for (int i = 0; i < count; i++)
             {
                 Collider hit = HitBuffer[i].collider;
-                if (hit == null)
+                if (hit == null || IsDetachedIgnore(hit))
                 {
                     continue;
                 }
@@ -472,7 +594,7 @@ namespace Farm3D.Vehicles
                 for (int i = 0; i < probeCount; i++)
                 {
                     Collider hit = HitBuffer[i].collider;
-                    if (hit == null)
+                    if (hit == null || IsDetachedIgnore(hit))
                     {
                         continue;
                     }

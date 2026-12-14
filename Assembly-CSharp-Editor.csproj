@@ -70,9 +70,11 @@
     <Compile Include="Assets\Scripts\Editor\Stage4Probe.cs" />
     <Compile Include="Assets\Scripts\Editor\FarmerControllerBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\WeatherSnapshot.cs" />
+    <Compile Include="Assets\Scripts\Editor\CombineProbe.cs" />
     <Compile Include="Assets\Scripts\Editor\MainSceneBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\ShopSnapshot.cs" />
     <Compile Include="Assets\Scripts\Editor\Stage5Snapshot.cs" />
+    <Compile Include="Assets\Scripts\Editor\CombineSnapshot.cs" />
     <Compile Include="Assets\Scripts\Editor\MenuSnapshot.cs" />
     <Compile Include="Assets\Scripts\Editor\ModelImportPostprocessor.cs" />
     <Compile Include="Assets\Scripts\Editor\Stage4Snapshot.cs" />

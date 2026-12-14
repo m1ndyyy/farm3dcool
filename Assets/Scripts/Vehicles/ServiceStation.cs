@@ -15,7 +15,6 @@ namespace Farm3D.Vehicles
     public sealed class ServiceStation : MonoBehaviour
     {
         public const float ServiceRadius = 9f;
-        private const float CanopyCutawayRadius = 6.6f;
 
         private static readonly Color SignColor = new Color(0.96f, 0.72f, 0.22f);
 
@@ -27,6 +26,12 @@ namespace Farm3D.Vehicles
 
         public float Radius => ServiceRadius;
         public bool PlayerInRange { get; private set; }
+
+        /// <summary>
+        /// Smooth roof fade shared with the hangars. The smoke test drives it
+        /// directly to prove the canopy turns transparent instead of popping.
+        /// </summary>
+        public HangarRoofFade CanopyFade { get; private set; }
 
         /// <summary>
         /// Motorised machines currently standing inside the station zone.
@@ -72,35 +77,6 @@ namespace Farm3D.Vehicles
             return delta.sqrMagnitude;
         }
 
-        /// <summary>
-        /// The solid canopy would hide the follow camera target once the player
-        /// or a machine drives underneath it, so the roof is cut away while
-        /// someone is on the pad. The open frame and sign stay visible.
-        /// </summary>
-        private void UpdateCanopyCutaway()
-        {
-            bool hide = FlatDistanceSquared(_player.transform.position)
-                        <= CanopyCutawayRadius * CanopyCutawayRadius;
-
-            if (!hide && _context != null && _context.Vehicles != null)
-            {
-                VehicleController active = _context.Vehicles.ActiveVehicle;
-                hide = active != null
-                       && FlatDistanceSquared(active.transform.position)
-                       <= CanopyCutawayRadius * CanopyCutawayRadius;
-            }
-
-            if (_canopyRoof != null && _canopyRoof.activeSelf == hide)
-            {
-                _canopyRoof.SetActive(!hide);
-            }
-
-            if (_canopyTrim != null && _canopyTrim.activeSelf == hide)
-            {
-                _canopyTrim.SetActive(!hide);
-            }
-        }
-
         private void Update()
         {
             if (_player == null)
@@ -111,7 +87,6 @@ namespace Farm3D.Vehicles
             Vector3 delta = _player.transform.position - transform.position;
             delta.y = 0f;
             PlayerInRange = delta.sqrMagnitude <= ServiceRadius * ServiceRadius;
-            UpdateCanopyCutaway();
 
             if (_context == null || _context.Vehicles == null)
             {
@@ -202,6 +177,10 @@ namespace Farm3D.Vehicles
         {
             var root = transform;
 
+            // Added before the canopy exists so Awake has nothing to cache;
+            // Configure below supplies both roof parts and the fade volume.
+            CanopyFade = gameObject.AddComponent<HangarRoofFade>();
+
             GameObject pad = CreateCube(
                 root,
                 "Service Pad",
@@ -225,6 +204,18 @@ namespace Farm3D.Vehicles
             CreateCube(root, "Post Back R", new Vector3(5.2f, 2.2f, 3.7f), new Vector3(0.3f, 4.4f, 0.3f), Quaternion.identity, Palette.Dark, true);
             _canopyRoof = CreateCube(root, "Canopy Roof", new Vector3(0f, 4.55f, 0f), new Vector3(11.7f, 0.3f, 8.8f), Quaternion.identity, Palette.SiloRoof, false);
             _canopyTrim = CreateCube(root, "Canopy Trim", new Vector3(0f, 4.32f, -4.3f), new Vector3(11.2f, 0.16f, 0.18f), Quaternion.identity, Palette.PlayerAccent, false);
+
+            // The canopy fades like a hangar roof instead of disappearing in
+            // one frame. Both the slab and the trim beam share the fade.
+            CanopyFade.Configure(
+                new[]
+                {
+                    _canopyRoof.GetComponent<Renderer>(),
+                    _canopyTrim.GetComponent<Renderer>()
+                },
+                new Vector3(0f, 4.4f, 0f),
+                new Vector3(11.7f, 5.2f, 8.8f));
+
             CreateCube(root, "Back Wall", new Vector3(0f, 1.15f, 4.15f), new Vector3(11.2f, 2.3f, 0.28f), Quaternion.identity, Palette.Wood, true);
 
             // Fuel pump and hose.

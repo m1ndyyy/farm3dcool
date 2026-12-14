@@ -1,12 +1,10 @@
-[2026-12-12T14:17:36.483Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.10f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 14168 --ipc-path Unity-Upm-14168 -l 2 --log-file C:\\kawwi\\farm3dclod/Logs/upm.log
-[2026-12-12T14:17:36.485Z][INFO] Detected environment variables:
-  NO_PROXY=127.0.0.1,localhost,::1
-[2026-12-12T14:17:36.518Z][INFO] IPC server started (IPC path=Unity-Upm-14168).
-[2026-12-12T14:17:36.519Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-14168.
-[2026-12-12T14:17:37.622Z][INFO] project:list-packages <-- Request received
+[2026-12-14T05:58:36.876Z][INFO] Command-line: 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.10f1\\Editor\\Data\\Resources\\PackageManager\\Server\\UnityPackageManager.exe' server -s 34604 --ipc-path Unity-Upm-34604 -l 2 --log-file C\:/kawwi/farm3dclod/Logs/upm.log
+[2026-12-14T05:58:36.904Z][INFO] IPC server started (IPC path=Unity-Upm-34604).
+[2026-12-14T05:58:36.904Z][INFO] Hint: To connect to this UPM instance, launch Unity with the command-line parameter -upmIpcPath Upm-34604.
+[2026-12-14T05:58:37.938Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-12T14:17:37.716Z][INFO] project:list-packages --> 200 (94 ms)
-[2026-12-12T14:17:39.131Z][INFO] project:list-packages <-- Request received
+[2026-12-14T05:58:38.018Z][INFO] project:list-packages --> 200 (80 ms)
+[2026-12-14T05:58:40.436Z][INFO] project:list-packages <-- Request received
 params: {}
-[2026-12-12T14:17:39.175Z][INFO] project:list-packages --> 200 (44 ms)
-[2026-12-12T14:17:42.626Z][INFO] Shutting down UnityPackageManager.exe: parent process [14168] is no longer running.
+[2026-12-14T05:58:40.477Z][INFO] project:list-packages --> 200 (41 ms)
+[2026-12-14T05:58:45.011Z][INFO] Shutting down UnityPackageManager.exe: parent process [34604] is no longer running.

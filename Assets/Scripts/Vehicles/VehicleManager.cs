@@ -1253,6 +1253,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Бак уже полный.");
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1263,6 +1264,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Недостаточно денег на заправку: " + Format.Money(cost));
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1273,6 +1275,7 @@ namespace Farm3D.Vehicles
             if (notify)
             {
                 _hud?.ShowToast("Заправка " + vehicle.DisplayName + ": -" + Format.Money(cost));
+                _context?.Audio?.PlayService();
             }
 
             return true;
@@ -1292,6 +1295,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Ремонт не требуется.");
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1302,6 +1306,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Недостаточно денег на ремонт: " + Format.Money(cost));
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1312,6 +1317,7 @@ namespace Farm3D.Vehicles
             if (notify)
             {
                 _hud?.ShowToast("Ремонт " + vehicle.DisplayName + ": -" + Format.Money(cost));
+                _context?.Audio?.PlayService();
             }
 
             return true;
@@ -1330,6 +1336,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Техника в порядке.");
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1343,6 +1350,7 @@ namespace Farm3D.Vehicles
                 if (notify)
                 {
                     _hud?.ShowToast("Недостаточно денег на обслуживание: " + Format.Money(cost));
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -1355,6 +1363,7 @@ namespace Farm3D.Vehicles
             if (notify)
             {
                 _hud?.ShowToast("Обслуживание " + vehicle.DisplayName + ": -" + Format.Money(cost));
+                _context?.Audio?.PlayService();
             }
 
             return true;
@@ -1427,6 +1436,7 @@ namespace Farm3D.Vehicles
             if (_active == null || !_tractors.Contains(_active))
             {
                 _hud?.ShowToast("Сцепка доступна с трактора.");
+                _context?.Audio?.PlayError();
                 return;
             }
 
@@ -1463,6 +1473,7 @@ namespace Farm3D.Vehicles
                     : "До сцепки "
                       + Mathf.RoundToInt(nearest)
                       + " м — подъедьте задом вплотную.");
+                _context?.Audio?.PlayError();
                 return false;
             }
 
@@ -1499,6 +1510,7 @@ namespace Farm3D.Vehicles
             if (notify)
             {
                 _hud?.ShowToast("Сцеплено орудие: " + implement.WorkLabel + ". G — отцепить.");
+                _context?.Audio?.PlayConfirm();
             }
         }
 
@@ -1517,6 +1529,7 @@ namespace Farm3D.Vehicles
             if (notify)
             {
                 _hud?.ShowToast("Прицеп сцеплен. G — отцепить, P — продать у точки сбыта.");
+                _context?.Audio?.PlayConfirm();
             }
         }
 
@@ -1555,6 +1568,7 @@ namespace Farm3D.Vehicles
             if (detached && notify)
             {
                 _hud?.ShowToast("Сцепка снята. G — сцепить снова.");
+                _context?.Audio?.PlayConfirm();
             }
         }
 
@@ -1604,6 +1618,7 @@ namespace Farm3D.Vehicles
             if (point == null)
             {
                 _hud?.ShowToast("Подъедьте к точке продажи: ферма, элеватор или мельница.");
+                _context?.Audio?.PlayError();
                 return;
             }
 

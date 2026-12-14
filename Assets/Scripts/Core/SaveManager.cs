@@ -117,6 +117,7 @@ namespace Farm3D.Core
             if (data == null)
             {
                 ShowToast(string.IsNullOrEmpty(error) ? "Слот пуст." : "Не удалось загрузить: " + error);
+                _context?.Audio?.PlayError();
                 return false;
             }
 
@@ -139,6 +140,7 @@ namespace Farm3D.Core
             if (!loaded)
             {
                 ShowToast("Не удалось загрузить сохранение.");
+                _context?.Audio?.PlayError();
                 return false;
             }
 
@@ -151,6 +153,7 @@ namespace Farm3D.Core
             ShowToast(slot == SaveSystem.AutoSlot
                 ? "Автосохранение загружено."
                 : "Загружен слот " + slot + ".");
+            _context?.Audio?.PlayConfirm();
             return true;
         }
 
@@ -188,6 +191,7 @@ namespace Farm3D.Core
                 if (!silent)
                 {
                     ShowToast("Не удалось сохранить: " + error);
+                    _context?.Audio?.PlayError();
                 }
 
                 return false;
@@ -204,6 +208,7 @@ namespace Farm3D.Core
                 ShowToast(slot == SaveSystem.AutoSlot
                     ? "Автосохранение записано."
                     : "Сохранено в слот " + slot + ".");
+                _context?.Audio?.PlayConfirm();
             }
 
             return true;

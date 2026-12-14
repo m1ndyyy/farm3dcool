@@ -1,4 +1,4 @@
-using Farm3D.Vehicles;
+﻿using Farm3D.Vehicles;
 using UnityEngine;
 
 namespace Farm3D.Core
@@ -19,26 +19,32 @@ namespace Farm3D.Core
         private const string MuteKey = "Farm3D.Muted";
         private const string VolumeKey = "Farm3D.Volume";
 
-        private const float EngineIdleVolume = 0.16f;
-        private const float EngineMaxVolume = 0.42f;
+        private const float EngineIdleVolume = 0.09f;
+        private const float EngineMaxVolume = 0.22f;
         private const float EngineIdlePitch = 0.72f;
         private const float EngineMaxPitch = 1.35f;
         private const float WorkVolume = 0.3f;
+        private const float FieldWorkVolume = 0.22f;
         private const float PourVolume = 0.34f;
         private const float RainMaxVolume = 0.24f;
         private const float WindMaxVolume = 0.12f;
+        private const float MusicVolume = 0.14f;
         private const float ImpactVolume = 0.5f;
 
         private AudioSource _engine;
         private AudioSource _work;
+        private AudioSource _fieldWork;
         private AudioSource _pour;
         private AudioSource _weather;
+        private AudioSource _music;
         private AudioSource _effects;
 
         private AudioClip _engineLight;
         private AudioClip _engineHeavy;
         private AudioClip _harvest;
+        private AudioClip _fieldWorkClip;
         private AudioClip _pourClip;
+        private AudioClip _serviceClip;
         private AudioClip _impact;
         private AudioClip _click;
         private AudioClip _confirm;
@@ -46,17 +52,20 @@ namespace Farm3D.Core
         private AudioClip _sale;
         private AudioClip _rain;
         private AudioClip _wind;
+        private AudioClip _musicClip;
 
         private bool _muted;
         private float _volume = 0.8f;
         private float _engineTarget;
         private float _workTarget;
+        private float _fieldWorkTarget;
         private float _pourTarget;
         private float _weatherTarget;
         private AudioClip _weatherClip;
         private AudioClip _engineClip;
         private bool _heavyEngine;
         private float _enginePitch = 1f;
+        private float _lastClickTime = -1f;
 
         /// <summary>True while every channel is silenced.</summary>
         public bool Muted => _muted;
@@ -69,6 +78,27 @@ namespace Farm3D.Core
 
         /// <summary>Number of clips generated at startup; used by the smoke test.</summary>
         public int ClipCount { get; private set; }
+
+        /// <summary>
+        /// Level of the last tenth of the engine loop compared with its middle.
+        /// A loop that fades out before the seam reports a value near zero; a
+        /// healthy seamless loop stays close to one. Used by the smoke test.
+        /// </summary>
+        public float EngineTailRatio { get; private set; } = 1f;
+
+        /// <summary>
+        /// Quietest short window of the engine loop compared with its average.
+        /// A loop with a silent gap or a fade-out reports a low value; a
+        /// continuous periodic engine stays well above one third.
+        /// </summary>
+        public float EngineMinRatio { get; private set; } = 1f;
+
+        /// <summary>True when the background music clip was generated.</summary>
+        public bool HasMusic => _musicClip != null;
+
+        /// <summary>True while the music source is actually audible.</summary>
+        public bool MusicAudible =>
+            _music != null && _music.isPlaying && _music.volume > 0.001f;
 
         /// <summary>Name of the last one-shot played, for the smoke test.</summary>
         public string LastOneShot { get; private set; } = "";
@@ -94,7 +124,9 @@ namespace Farm3D.Core
             BuildClip(AudioLibrary.Sound.EngineLight, out _engineLight);
             BuildClip(AudioLibrary.Sound.EngineHeavy, out _engineHeavy);
             BuildClip(AudioLibrary.Sound.Harvest, out _harvest);
+            BuildClip(AudioLibrary.Sound.FieldWork, out _fieldWorkClip);
             BuildClip(AudioLibrary.Sound.Pour, out _pourClip);
+            BuildClip(AudioLibrary.Sound.Service, out _serviceClip);
             BuildClip(AudioLibrary.Sound.Impact, out _impact);
             BuildClip(AudioLibrary.Sound.Click, out _click);
             BuildClip(AudioLibrary.Sound.Confirm, out _confirm);
@@ -102,13 +134,18 @@ namespace Farm3D.Core
             BuildClip(AudioLibrary.Sound.Sale, out _sale);
             BuildClip(AudioLibrary.Sound.Rain, out _rain);
             BuildClip(AudioLibrary.Sound.Wind, out _wind);
+            BuildClip(AudioLibrary.Sound.Music, out _musicClip);
 
             _engine = CreateSource("Engine", true);
             _work = CreateSource("Work", true);
+            _fieldWork = CreateSource("Field Work", true);
             _pour = CreateSource("Pour", true);
             _weather = CreateSource("Weather", true);
+            _music = CreateSource("Music", true);
             _effects = CreateSource("Effects", false);
 
+            EngineTailRatio = LoopTailRatio(_engineLight);
+            EngineMinRatio = LoopMinRatio(_engineLight);
             ApplyVolume();
         }
 
@@ -134,6 +171,84 @@ namespace Farm3D.Core
                 // A missing sound must never break the session.
                 Debug.LogWarning("Farm3D: sound " + sound + " failed: " + exception.Message);
             }
+        }
+
+        /// <summary>
+        /// Compares the loudness of the loop tail with its middle. This is a
+        /// cheap guard against a crossfade that accidentally fades the clip to
+        /// silence before the seam, which is audible as a periodic dropout.
+        /// </summary>
+        private static float LoopTailRatio(AudioClip clip)
+        {
+            if (clip == null || clip.samples < 1024)
+            {
+                return 0f;
+            }
+
+            var data = new float[clip.samples];
+            if (!clip.GetData(data, 0))
+            {
+                return 0f;
+            }
+
+            int window = Mathf.Clamp(clip.samples / 10, 256, clip.samples / 2);
+            float tail = Rms(data, clip.samples - window, window);
+            float middle = Rms(data, clip.samples / 2 - window / 2, window);
+            return middle > 0.0001f ? tail / middle : 0f;
+        }
+
+        /// <summary>
+        /// Scans the whole engine loop for its quietest short window. The old
+        /// fading loop dipped to almost zero once per cycle; the periodic loop
+        /// only follows the intended slow wobble.
+        /// </summary>
+        private static float LoopMinRatio(AudioClip clip)
+        {
+            if (clip == null || clip.samples < 4096)
+            {
+                return 0f;
+            }
+
+            var data = new float[clip.samples];
+            if (!clip.GetData(data, 0))
+            {
+                return 0f;
+            }
+
+            float average = Rms(data, 0, clip.samples);
+            if (average < 0.0001f)
+            {
+                return 0f;
+            }
+
+            int window = Mathf.Clamp(clip.samples / 20, 1024, clip.samples / 4);
+            int hop = Mathf.Max(1, window / 2);
+            float quietest = float.MaxValue;
+            for (int start = 0; start + window <= clip.samples; start += hop)
+            {
+                quietest = Mathf.Min(quietest, Rms(data, start, window));
+            }
+
+            return quietest < float.MaxValue ? quietest / average : 0f;
+        }
+
+        private static float Rms(float[] data, int start, int count)
+        {
+            start = Mathf.Clamp(start, 0, data.Length);
+            count = Mathf.Clamp(count, 0, data.Length - start);
+            if (count <= 0)
+            {
+                return 0f;
+            }
+
+            double sum = 0.0;
+            for (int i = 0; i < count; i++)
+            {
+                float sample = data[start + i];
+                sum += sample * sample;
+            }
+
+            return Mathf.Sqrt((float)(sum / count));
         }
 
         private AudioSource CreateSource(string name, bool loop)
@@ -169,6 +284,7 @@ namespace Farm3D.Core
             UpdateEngine(context, step);
             UpdateWork(context, step);
             UpdateWeather(context, step);
+            UpdateMusic(step);
         }
 
         private void UpdateEngine(GameContext context, float step)
@@ -210,7 +326,10 @@ namespace Farm3D.Core
             {
                 _engine.clip = wanted;
                 _engineClip = wanted;
-                if (!_muted && targetVolume > 0.001f && !_engine.isPlaying)
+
+                // Assigning a clip can stop an already playing source, so the
+                // new engine sound is always started explicitly.
+                if (!_muted && targetVolume > 0.001f)
                 {
                     _engine.Play();
                 }
@@ -222,6 +341,7 @@ namespace Farm3D.Core
         private void UpdateWork(GameContext context, float step)
         {
             bool harvesting = false;
+            bool fieldWork = false;
             bool pouring = false;
 
             VehicleController active = context != null && context.Vehicles != null
@@ -231,20 +351,37 @@ namespace Farm3D.Core
             if (active != null)
             {
                 CombineHarvester harvester = active.GetComponent<CombineHarvester>();
+                if (harvester == null)
+                {
+                    harvester = active.Worker as CombineHarvester;
+                }
+
                 if (harvester != null)
                 {
                     harvesting = harvester.IsWorking;
                     GrainAuger auger = harvester.Auger;
                     pouring = auger != null && auger.Streaming;
                 }
+                else if (active.Worker != null)
+                {
+                    // Plough, seeder and spreader share one soil-work loop.
+                    fieldWork = active.Worker.IsWorking;
+                }
             }
 
             _workTarget = harvesting ? WorkVolume : 0f;
+            _fieldWorkTarget = fieldWork ? FieldWorkVolume : 0f;
             _pourTarget = pouring ? PourVolume : 0f;
 
             if (_work != null && _harvest != null && _work.clip != _harvest)
             {
                 _work.clip = _harvest;
+            }
+
+            if (_fieldWork != null && _fieldWorkClip != null
+                && _fieldWork.clip != _fieldWorkClip)
+            {
+                _fieldWork.clip = _fieldWorkClip;
             }
 
             if (_pour != null && _pourClip != null && _pour.clip != _pourClip)
@@ -253,6 +390,7 @@ namespace Farm3D.Core
             }
 
             EaseLoop(_work, _workTarget, step, 1f);
+            EaseLoop(_fieldWork, _fieldWorkTarget, step, 1f);
             EaseLoop(_pour, _pourTarget, step, 1f);
         }
 
@@ -284,6 +422,25 @@ namespace Farm3D.Core
             EaseLoop(_weather, _weatherTarget, step, 1f);
         }
 
+        private void UpdateMusic(float step)
+        {
+            if (_music == null)
+            {
+                return;
+            }
+
+            if (_musicClip != null && _music.clip != _musicClip)
+            {
+                _music.clip = _musicClip;
+                if (!_muted)
+                {
+                    _music.Play();
+                }
+            }
+
+            EaseLoop(_music, _musicClip != null ? MusicVolume : 0f, step, 1f);
+        }
+
         /// <summary>
         /// Moves a looping source towards its target volume and starts or stops
         /// it once the target has fully faded out.
@@ -296,8 +453,12 @@ namespace Farm3D.Core
             }
 
             float current = source.volume;
-            float next = Mathf.MoveTowards(current, target, step * 2.2f);
-            source.volume = _muted ? 0f : next;
+            // Master volume applies to every channel, not just one-shots.
+            // Ease the effective volume directly so repeated frames do not
+            // multiply the master scale a second time.
+            float effective = _muted ? 0f : target * _volume;
+            float next = Mathf.MoveTowards(current, effective, step * 2.2f);
+            source.volume = next;
 
             if (!Mathf.Approximately(source.pitch, pitch))
             {
@@ -319,6 +480,15 @@ namespace Farm3D.Core
 
         public void PlayClick()
         {
+            // A tab button opens a panel through both its own click sound and
+            // Panel.Show, so identical taps in one instant collapse to one.
+            float now = Time.unscaledTime;
+            if (now - _lastClickTime < 0.05f)
+            {
+                return;
+            }
+
+            _lastClickTime = now;
             PlayOneShot(_click, "Click", 0.35f);
         }
 
@@ -335,6 +505,12 @@ namespace Farm3D.Core
         public void PlaySale()
         {
             PlayOneShot(_sale, "Sale", 0.55f);
+        }
+
+        /// <summary>Wrench clicks and an air release after a successful service.</summary>
+        public void PlayService()
+        {
+            PlayOneShot(_serviceClip, "Service", 0.55f);
         }
 
         /// <summary>
@@ -419,6 +595,11 @@ namespace Farm3D.Core
                 _work.Stop();
             }
 
+            if (_fieldWork != null)
+            {
+                _fieldWork.Stop();
+            }
+
             if (_pour != null)
             {
                 _pour.Stop();
@@ -427,6 +608,11 @@ namespace Farm3D.Core
             if (_weather != null)
             {
                 _weather.Stop();
+            }
+
+            if (_music != null)
+            {
+                _music.Stop();
             }
 
             ApplyVolume();
@@ -442,10 +628,22 @@ namespace Farm3D.Core
                 _engine.Play();
             }
 
+            if (_fieldWork != null && _fieldWorkClip != null && !_fieldWork.isPlaying
+                && _fieldWorkTarget > 0.002f)
+            {
+                _fieldWork.Play();
+            }
+
             if (_weather != null && _weatherClip != null && !_weather.isPlaying
                 && _weatherTarget > 0.002f)
             {
                 _weather.Play();
+            }
+
+            if (_music != null && _musicClip != null && !_music.isPlaying
+                && MusicVolume > 0.002f)
+            {
+                _music.Play();
             }
         }
 
@@ -454,7 +652,9 @@ namespace Farm3D.Core
             RuntimeUtility.Destroy(_engineLight);
             RuntimeUtility.Destroy(_engineHeavy);
             RuntimeUtility.Destroy(_harvest);
+            RuntimeUtility.Destroy(_fieldWorkClip);
             RuntimeUtility.Destroy(_pourClip);
+            RuntimeUtility.Destroy(_serviceClip);
             RuntimeUtility.Destroy(_impact);
             RuntimeUtility.Destroy(_click);
             RuntimeUtility.Destroy(_confirm);
@@ -462,6 +662,7 @@ namespace Farm3D.Core
             RuntimeUtility.Destroy(_sale);
             RuntimeUtility.Destroy(_rain);
             RuntimeUtility.Destroy(_wind);
+            RuntimeUtility.Destroy(_musicClip);
         }
     }
 }

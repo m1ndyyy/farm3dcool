@@ -181,7 +181,9 @@ namespace Farm3D.Vehicles
                 return;
             }
 
-            Tractor?.UnregisterSweepProbe(_hull);
+            VehicleController tractor = Tractor;
+            tractor?.UnregisterSweepProbe(_hull);
+            tractor?.IgnoreSweepCollider(_hull);
             IsAttached = false;
             Tractor = null;
             _yawVelocity = 0f;
