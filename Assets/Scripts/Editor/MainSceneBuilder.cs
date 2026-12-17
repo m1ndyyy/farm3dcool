@@ -756,6 +756,7 @@ namespace Farm3D.Editor
             bool serviceStationOk = false;
             bool trailerSaleOk = false;
             bool grainFilledOk = false;
+            bool grainFloorOk = false;
             bool grainClearedOk = false;
             bool augerOk = false;
             bool moneyGainOk = false;
@@ -764,6 +765,7 @@ namespace Farm3D.Editor
             int vehicleSale = 0;
             float combineHarvested = 0f;
             float trailerLiters = 0f;
+            float grainFloorY = 0f;
             float combineFuelAfterWork = 0f;
 
             if (context != null && context.Vehicles != null && vehicleField != null)
@@ -1093,6 +1095,12 @@ namespace Farm3D.Editor
                 // combine transfers liters into the trailer.
                 TrailerGrainVisual grainVisual = trailer.GetComponent<TrailerGrainVisual>();
                 grainFilledOk = grainVisual != null && grainVisual.IsVisible;
+                grainFloorY = grainVisual != null ? grainVisual.FloorY : 0f;
+                // The pile must start on the bed floor (about 0.96 m in this
+                // trailer), not on the chassis below it.
+                grainFloorOk = grainFilledOk
+                               && grainFloorY > 0.80f
+                               && grainFloorY < 1.30f;
 
                 // The unloading auger has to swing out of its folded pose and
                 // pour while the tank empties: it used to be missing, so the
@@ -1901,6 +1909,7 @@ namespace Farm3D.Editor
                                  && serviceOk
                                  && trailerSaleOk
                                  && grainFilledOk
+                                 && grainFloorOk
                                  && grainClearedOk
                                  && augerOk
                                  && !vehicles.IsDriving
@@ -2575,7 +2584,7 @@ namespace Farm3D.Editor
                   + $" trailer={trailerLiters:0} vSale={vehicleSale} hitch={hitchOk} detach={detachSpeedOk}[{detachSpeedInfo}] detachRev={detachReverseOk}[{detachReverseInfo}] gHitch={gHitchOk} gHitchFar={hitchFarOk} gDock={hitchDockOk} wheels={wheelAnimOk} trailerWheels={trailerWheelOk} attachCollide={attachmentCollisionOk} implementCollide={implementCollisionOk} shove={machineShoveOk} push={pushOk}"
                   + $" sweep={chassisSweepOk} reverse={reverseClearanceOk} impact={impactWearOk} impactInfo=[{impactWearInfo}] lights={headlightsOk} bales={baleHullsOk} diag={hudDiagOk} revInfo={reverseInfo} trailerSwing={trailerSwingOk} trailerMesh={trailerMeshOk}"
                   + $" bodyBox={(context.Vehicles != null && context.Vehicles.Combine != null ? context.Vehicles.Combine.BodyHalfExtents.ToString() : "<none>")}"
-                  + $" service={serviceOk} serviceStation={serviceStationOk} canopy=[{canopyDetail}] trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
+                  + $" service={serviceOk} serviceStation={serviceStationOk} canopy=[{canopyDetail}] trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} grainFloor={grainFloorOk}[y={grainFloorY:0.00}] auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" audio={audioOk}[{audioDetail}]"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"

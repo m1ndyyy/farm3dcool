@@ -6,11 +6,11 @@ namespace Farm3D.Vehicles
 {
     /// <summary>
     /// Grows a straw-coloured grain block inside the trailer bed as the cargo
-    /// hold fills up. The bed is measured from the model mesh vertices: the
-    /// top ring of the side walls defines the interior footprint and the floor
-    /// is the lowest geometry above the axle line, so wheels and the drawbar
-    /// never skew the box. Subscribing to the cargo hold keeps loading,
-    /// selling and save restores in sync.
+    /// hold fills up. The bed is measured from the model mesh: the top ring of
+    /// the side walls defines the interior footprint and the floor is the top
+    /// of the largest horizontal slab below the walls, so the pile starts on
+    /// the bed floor instead of on the chassis underneath it. Subscribing to
+    /// the cargo hold keeps loading, selling and save restores in sync.
     /// </summary>
     public sealed class TrailerGrainVisual : MonoBehaviour
     {
@@ -25,6 +25,15 @@ namespace Farm3D.Vehicles
         private CargoHold _cargo;
 
         public bool IsVisible => _grain != null && _grain.gameObject.activeSelf;
+
+        /// <summary>Bottom of the grain pile in trailer space, metres.</summary>
+        public float FloorY => _floorCenter.y;
+
+        /// <summary>Top of the usable bed in trailer space, metres.</summary>
+        public float BedTopY => _floorCenter.y + _bedSize.y;
+
+        /// <summary>Centre of the usable bed in trailer space, metres.</summary>
+        public Vector3 BedCenter => _floorCenter + new Vector3(0f, _bedSize.y * 0.5f, 0f);
 
         public static TrailerGrainVisual Attach(TrailerController trailer, GameObject model)
         {
@@ -44,8 +53,11 @@ namespace Farm3D.Vehicles
 
             // Collect every mesh vertex of the model in trailer space. The
             // low-poly machine models keep their shape in corner vertices, so
-            // bands of them describe the bed well enough.
+            // bands of them describe the bed well enough. The meshes and their
+            // matrices are kept for the floor-face pass below.
             var vertices = new System.Collections.Generic.List<Vector3>(512);
+            var meshes = new System.Collections.Generic.List<Mesh>(8);
+            var matrices = new System.Collections.Generic.List<Matrix4x4>(8);
             foreach (MeshFilter filter in model.GetComponentsInChildren<MeshFilter>(true))
             {
                 if (filter.sharedMesh == null)
@@ -53,6 +65,8 @@ namespace Farm3D.Vehicles
                     continue;
                 }
 
+                meshes.Add(filter.sharedMesh);
+                matrices.Add(filter.transform.localToWorldMatrix);
                 foreach (Vector3 v in filter.sharedMesh.vertices)
                 {
                     vertices.Add(filter.transform.TransformPoint(v));
@@ -66,6 +80,8 @@ namespace Farm3D.Vehicles
                     continue;
                 }
 
+                meshes.Add(skinned.sharedMesh);
+                matrices.Add(skinned.transform.localToWorldMatrix);
                 foreach (Vector3 v in skinned.sharedMesh.vertices)
                 {
                     vertices.Add(skinned.transform.TransformPoint(v));
@@ -123,28 +139,105 @@ namespace Farm3D.Vehicles
                 return;
             }
 
-            // Bed floor: the lowest wall-level geometry between the axle line
-            // and the middle of the walls (the drawbar sits outside the ring).
-            float floor = float.PositiveInfinity;
-            for (int i = 0; i < vertices.Count; i++)
+            // Bed floor: the top of the largest horizontal slab below the
+            // side walls. Trailers have several stacked horizontal faces
+            // (chassis top, floor underside, floor top); picking the lowest
+            // vertex found the chassis and the grain started under the bed.
+            // Sum horizontal face area per 2 cm band and take the highest
+            // band that is at least half as large as the biggest one: that
+            // is the top of the bed floor, not its underside.
+            bool floorFound = false;
+            float floor = 0f;
+            float bestArea = 0f;
+            var areaByBand = new System.Collections.Generic.Dictionary<int, float>(32);
+            for (int m = 0; m < meshes.Count; m++)
             {
-                Vector3 v = vertices[i];
-                if (v.y <= maxY * 0.2f
-                    || v.y >= maxY * 0.55f
-                    || v.x < ringMin.x
-                    || v.x > ringMax.x
-                    || v.z < ringMin.z
-                    || v.z > ringMax.z)
+                Mesh mesh = meshes[m];
+                Matrix4x4 matrix = transform.worldToLocalMatrix * matrices[m];
+                Vector3[] meshVertices = mesh.vertices;
+                int[] triangles = mesh.triangles;
+                for (int t = 0; t + 2 < triangles.Length; t += 3)
                 {
-                    continue;
-                }
+                    Vector3 a = matrix.MultiplyPoint3x4(meshVertices[triangles[t]]);
+                    Vector3 b = matrix.MultiplyPoint3x4(meshVertices[triangles[t + 1]]);
+                    Vector3 c = matrix.MultiplyPoint3x4(meshVertices[triangles[t + 2]]);
+                    Vector3 cross = Vector3.Cross(b - a, c - a);
+                    float area = cross.magnitude * 0.5f;
+                    if (area < 0.0001f)
+                    {
+                        continue;
+                    }
 
-                floor = Mathf.Min(floor, v.y);
+                    Vector3 normal = cross / (area * 2f);
+                    if (Mathf.Abs(normal.y) < 0.7f)
+                    {
+                        continue;
+                    }
+
+                    Vector3 center = (a + b + c) / 3f;
+                    if (center.x < ringMin.x
+                        || center.x > ringMax.x
+                        || center.z < ringMin.z
+                        || center.z > ringMax.z
+                        || center.y < maxY * 0.15f
+                        || center.y > maxY * 0.70f)
+                    {
+                        continue;
+                    }
+
+                    int band = Mathf.RoundToInt(center.y / 0.02f);
+                    areaByBand.TryGetValue(band, out float bandArea);
+                    bandArea += area;
+                    areaByBand[band] = bandArea;
+                    bestArea = Mathf.Max(bestArea, bandArea);
+                }
             }
 
-            if (float.IsPositiveInfinity(floor))
+            if (bestArea > 0.01f)
             {
-                floor = maxY * 0.3f;
+                float threshold = bestArea * 0.5f;
+                int bestBand = int.MinValue;
+                foreach (System.Collections.Generic.KeyValuePair<int, float> pair in areaByBand)
+                {
+                    if (pair.Value >= threshold && pair.Key > bestBand)
+                    {
+                        bestBand = pair.Key;
+                    }
+                }
+
+                if (bestBand != int.MinValue)
+                {
+                    floor = bestBand * 0.02f;
+                    floorFound = true;
+                }
+            }
+
+            if (!floorFound)
+            {
+                // Fallback for models without a readable floor slab: the
+                // lowest wall-level geometry between the axle line and the
+                // middle of the walls (the drawbar sits outside the ring).
+                floor = float.PositiveInfinity;
+                for (int i = 0; i < vertices.Count; i++)
+                {
+                    Vector3 v = vertices[i];
+                    if (v.y <= maxY * 0.2f
+                        || v.y >= maxY * 0.55f
+                        || v.x < ringMin.x
+                        || v.x > ringMax.x
+                        || v.z < ringMin.z
+                        || v.z > ringMax.z)
+                    {
+                        continue;
+                    }
+
+                    floor = Mathf.Min(floor, v.y);
+                }
+
+                if (float.IsPositiveInfinity(floor))
+                {
+                    floor = maxY * 0.3f;
+                }
             }
 
             float bottom = floor + FloorLift;

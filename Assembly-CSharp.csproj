@@ -80,7 +80,10 @@
     <Compile Include="Assets\Scripts\Player\PlayerFactory.cs" />
     <Compile Include="Assets\Scripts\Fields\FieldCell.cs" />
     <Compile Include="Assets\Scripts\Vehicles\TrailerGrainVisual.cs" />
+    <Compile Include="Assets\Scripts\Core\BuildingOcclusionFade.cs" />
+    <Compile Include="Assets\Scripts\Core\LowPolyMeshBuilder.cs" />
     <Compile Include="Assets\Scripts\Core\GameClockRunner.cs" />
+    <Compile Include="Assets\Scripts\Core\LowPolyProps.cs" />
     <Compile Include="Assets\Scripts\Economy\LandSystem.cs" />
     <Compile Include="Assets\Scripts\Core\ModelLibrary.cs" />
     <Compile Include="Assets\Scripts\Economy\FinanceSystem.cs" />
@@ -101,6 +104,7 @@
     <Compile Include="Assets\Scripts\UI\UITheme.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerVisual.cs" />
     <Compile Include="Assets\Scripts\UI\MenuBackdrop.cs" />
+    <Compile Include="Assets\Scripts\Core\FadeMaterial.cs" />
     <Compile Include="Assets\Scripts\Core\CameraRig.cs" />
     <Compile Include="Assets\Scripts\Fields\CropMeshFactory.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyMesh.cs" />
@@ -113,6 +117,7 @@
     <Compile Include="Assets\Scripts\Player\PlayerController.cs" />
     <Compile Include="Assets\Scripts\Vehicles\VehicleLights.cs" />
     <Compile Include="Assets\Scripts\Vehicles\ImplementController.cs" />
+    <Compile Include="Assets\Scripts\Core\MeshBatchBuilder.cs" />
     <Compile Include="Assets\Scripts\UI\FarmIcons.cs" />
     <Compile Include="Assets\Scripts\Core\GameClock.cs" />
     <Compile Include="Assets\Scripts\Core\MachineCatalog.cs" />

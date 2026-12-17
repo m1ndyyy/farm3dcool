@@ -184,11 +184,21 @@ namespace Farm3D.Editor
             TrailerController trailer = context.Vehicles != null ? context.Vehicles.Trailer : null;
             if (trailer != null && trailer.Cargo != null)
             {
+                // The yard parking spot sits under the service station
+                // canopy, so move the trailer to the open access road for
+                // this close-up evidence shot.
+                trailer.Teleport(new Vector3(0f, 0f, -40f), 0f);
                 trailer.Cargo.Add("wheat", trailer.Cargo.CapacityL * 0.5f);
-                Vector3 focus = trailer.transform.position + new Vector3(0f, 0.9f, -1.2f);
+                // Focus on the actual bed centre and shoot from the west so
+                // the service station canopy at +X never hides the pile.
+                Vector3 focus = trailer.Grain != null
+                    ? trailer.transform.TransformPoint(trailer.Grain.BedCenter)
+                    : trailer.transform.position
+                      + trailer.transform.forward * 3f
+                      + Vector3.up * 0.9f;
                 Capture3DView(
                     "Screenshots/stage5_grain.png",
-                    focus + new Vector3(6.5f, 7f, 6.5f),
+                    focus + new Vector3(-6.5f, 7f, 6.5f),
                     focus,
                     4.2f);
 

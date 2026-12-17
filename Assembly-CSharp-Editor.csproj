@@ -73,6 +73,7 @@
     <Compile Include="Assets\Scripts\Editor\CombineProbe.cs" />
     <Compile Include="Assets\Scripts\Editor\MainSceneBuilder.cs" />
     <Compile Include="Assets\Scripts\Editor\ShopSnapshot.cs" />
+    <Compile Include="Assets\Scripts\Editor\OptimizationProbe.cs" />
     <Compile Include="Assets\Scripts\Editor\Stage5Snapshot.cs" />
     <Compile Include="Assets\Scripts\Editor\CombineSnapshot.cs" />
     <Compile Include="Assets\Scripts\Editor\MenuSnapshot.cs" />

@@ -468,6 +468,7 @@
 "Assets/Scripts/Editor/MenuBackdropSnapshot.cs"
 "Assets/Scripts/Editor/MenuSnapshot.cs"
 "Assets/Scripts/Editor/ModelImportPostprocessor.cs"
+"Assets/Scripts/Editor/OptimizationProbe.cs"
 "Assets/Scripts/Editor/PreviewWorldEditor.cs"
 "Assets/Scripts/Editor/ShopSnapshot.cs"
 "Assets/Scripts/Editor/Stage3Probe.cs"
