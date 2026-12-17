@@ -234,6 +234,23 @@ namespace Farm3D.Editor
             Transform nature = context != null && context.World != null
                 ? context.World.Find("Nature")
                 : null;
+            Transform natureBatches = nature != null ? nature.Find("Batches") : null;
+            int natureBatchCount = natureBatches != null
+                ? natureBatches.GetComponentsInChildren<MeshRenderer>().Length
+                : 0;
+            int natureRendererCount = nature != null
+                ? nature.GetComponentsInChildren<Renderer>().Length
+                : 0;
+            // Before batching the nature layer had 684 separate renderers
+            // (70 trees x 4 parts, 34 rocks, 50 bushes x 2 and 90 grass x 3).
+            bool natureBatchesOk = natureBatches != null
+                                   && natureBatchCount > 0
+                                   && natureBatchCount < 400
+                                   && natureRendererCount == natureBatchCount;
+            bool meshInstancingOk = Palette.Wood.enableInstancing
+                                    && Palette.LeafA.enableInstancing
+                                    && Palette.LeafB.enableInstancing
+                                    && Palette.Rock.enableInstancing;
 
             Transform farmSilo = farmstead != null ? farmstead.Find("Farm Silo") : null;
             Transform farmSign = farmstead != null ? farmstead.Find("Farm Sign") : null;
@@ -570,6 +587,8 @@ namespace Farm3D.Editor
 
             bool cycleOk = false;
             bool cropClumpsOk = false;
+            bool cropOptimizationOk = false;
+            string cropOptimizationDetail = "<skipped>";
             int earned = 0;
             float harvestedLiters = 0f;
             int plowed = 0;
@@ -611,6 +630,68 @@ namespace Farm3D.Editor
                     // texture: three clumps per cell at the ripe stage.
                     cropClumpsOk = clumps.InstanceCount > 0
                                    && clumps.InstanceCount >= clumps.VisibleCells * 3;
+
+                    // Chunks must cache their draw arrays, cull against a
+                    // camera and switch to one clump per cell when zoomed out.
+                    bool cropLastDrawOk = clumps.LastDraw.Chunks == clumps.ChunkCount
+                                          && clumps.LastDraw.VisibleChunks == clumps.ChunkCount
+                                          && clumps.LastDraw.CulledChunks == 0
+                                          && clumps.LastDraw.DrawCalls == clumps.ChunkCount
+                                          && clumps.LastDraw.Instances == clumps.InstanceCount
+                                          && clumps.LastDraw.FarChunks == 0;
+                    bool cropLayoutOk = clumps.ChunkCount > 1
+                                        && clumps.InstanceCount == clumps.VisibleCells * 3
+                                        && clumps.FarInstanceCount == clumps.VisibleCells;
+
+                    var probeGo = new GameObject("Crop Optimization Probe");
+                    probeGo.hideFlags = HideFlags.HideAndDontSave;
+                    var probeCamera = probeGo.AddComponent<Camera>();
+                    probeCamera.enabled = false;
+                    probeCamera.orthographic = true;
+                    probeCamera.aspect = 1f;
+                    probeCamera.nearClipPlane = 0.1f;
+                    probeCamera.farClipPlane = 200f;
+                    probeCamera.orthographicSize = 5f;
+                    probeCamera.transform.position = field.Origin
+                                                    + new Vector3(16f, 30f, 16f);
+                    probeCamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                    CropVisualizer.VisibilityStats nearStats =
+                        clumps.MeasureForCamera(probeCamera);
+
+                    probeCamera.orthographicSize = 20f;
+                    probeCamera.transform.position = field.Center
+                                                    + new Vector3(0f, 30f, 0f);
+                    CropVisualizer.VisibilityStats farStats =
+                        clumps.MeasureForCamera(probeCamera);
+                    UnityEngine.Object.DestroyImmediate(probeGo);
+
+                    bool cropCullingOk = nearStats.VisibleChunks == 1
+                                         && nearStats.CulledChunks == clumps.ChunkCount - 1
+                                         && !nearStats.FarLod
+                                         && nearStats.NearChunks == 1
+                                         && nearStats.FarChunks == 0
+                                         && nearStats.Instances > 0;
+                    bool cropFarLodOk = farStats.FarLod
+                                        && farStats.FarChunks == farStats.VisibleChunks
+                                        && farStats.NearChunks == 0
+                                        && farStats.Instances > 0
+                                        && farStats.Instances <= clumps.FarInstanceCount
+                                        && farStats.Instances < clumps.InstanceCount;
+
+                    cropOptimizationOk = cropLastDrawOk
+                                         && cropLayoutOk
+                                         && cropCullingOk
+                                         && cropFarLodOk;
+                    cropOptimizationDetail = $"chunks={clumps.ChunkCount}"
+                                             + $" cells={clumps.VisibleCells}"
+                                             + $" inst={clumps.InstanceCount}"
+                                             + $" farInst={clumps.FarInstanceCount}"
+                                             + $" culled={nearStats.CulledChunks}"
+                                             + $" nearVis={nearStats.VisibleChunks}"
+                                             + $" nearInst={nearStats.Instances}"
+                                             + $" farVis={farStats.VisibleChunks}"
+                                             + $" farDraw={farStats.Instances}"
+                                             + $" farLod={farStats.FarLod}";
                 }
 
                 harvestedCells = field.Apply(
@@ -2450,12 +2531,14 @@ namespace Farm3D.Editor
             }
 
             bool cropsOk = cropsReady && cropClumpsOk && cropVarietyOk;
+            bool optimizationOk = cropOptimizationOk && natureBatchesOk && meshInstancingOk;
             bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && audioOk && fieldsOk && cycleOk && hudOk && fontOk
                       && modelsOk && farmsteadOk && propModelsOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
+                      && optimizationOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
                       && boundaryOk && massOk && themeOk && iconsOk
@@ -2482,6 +2565,7 @@ namespace Farm3D.Editor
                   + $" models={modelsOk} farmstead={farmsteadOk} propModels={propModelsOk}[{propModelsDetail}] shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
+                  + $" optimization={optimizationOk}[natureBatches={natureBatchCount}/{natureRendererCount} instancing={meshInstancingOk} crop={cropOptimizationDetail}]"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
                   + $" env={environmentOk} startLight={startDaylightOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
                   + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"

@@ -236,7 +236,9 @@ namespace Farm3D.Vehicles
             PruneDetachedIgnores();
 
             bool hasFuel = FuelL > 0f;
-            float power = hasFuel ? Mathf.Lerp(1f, 0.55f, Mathf.Clamp01(WearPercent / 100f)) : 0f;
+            // Worn machinery loses half its power by 100% wear: top forward
+            // and reverse speed drop to half, so it drives about twice as slow.
+            float power = hasFuel ? Mathf.Lerp(1f, 0.5f, Mathf.Clamp01(WearPercent / 100f)) : 0f;
             throttle = Mathf.Clamp(throttle, -1f, 1f);
             steer = Mathf.Clamp(steer, -1f, 1f);
             SteerInput = steer;

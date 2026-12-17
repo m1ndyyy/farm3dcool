@@ -52,7 +52,8 @@ namespace Farm3D.Core
             var material = new Material(shader)
             {
                 name = name,
-                color = color
+                color = color,
+                enableInstancing = true
             };
 
             if (material.HasProperty("_Glossiness"))
