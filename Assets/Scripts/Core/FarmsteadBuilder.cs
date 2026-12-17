@@ -4,7 +4,8 @@ namespace Farm3D.Core
 {
     /// <summary>
     /// Stage 3 farmstead: low-poly house, open barn, silo, fence, gate sign
-    /// and a few hay bales. Buildings use static mesh colliders.
+    /// and a few hay bales. Buildings and the fence use static colliders;
+    /// the fence, sign and bales are custom low-poly prop meshes.
     /// </summary>
     public static class FarmsteadBuilder
     {
@@ -111,39 +112,21 @@ namespace Farm3D.Core
             Vector3 direction = delta / length;
             Quaternion rotation = Quaternion.LookRotation(direction, Vector3.up);
             int posts = Mathf.Max(1, Mathf.RoundToInt(length / 4f));
-
-            for (int i = 0; i <= posts; i++)
-            {
-                float t = i / (float)posts;
-                Vector3 position = Vector3.Lerp(start, end, t);
-                CreateCube(
-                    parent,
-                    "Fence Post",
-                    position + Vector3.up * 0.65f,
-                    new Vector3(0.18f, 1.3f, 0.18f),
-                    Quaternion.identity,
-                    Palette.Wood,
-                    true);
-            }
-
             Vector3 center = (start + end) * 0.5f;
-            CreateCube(
-                parent,
-                "Fence Rail Low",
-                center + Vector3.up * 0.45f,
-                new Vector3(0.12f, 0.12f, length),
-                rotation,
-                Palette.Wood,
-                true);
 
-            CreateCube(
+            // One merged low-poly mesh per run replaces every post and rail
+            // cube; a single box collider matches the solid fence line.
+            GameObject segment = LowPolyProps.SpawnVisual(
                 parent,
-                "Fence Rail High",
-                center + Vector3.up * 0.95f,
-                new Vector3(0.12f, 0.12f, length),
-                rotation,
-                Palette.Wood,
-                true);
+                "Fence Segment",
+                LowPolyProps.GetFenceSegment(length, posts),
+                Palette.Wood);
+            segment.transform.localPosition = center;
+            segment.transform.localRotation = rotation;
+
+            var collider = segment.AddComponent<BoxCollider>();
+            collider.center = new Vector3(0f, 0.65f, 0f);
+            collider.size = new Vector3(0.22f, 1.3f, length);
         }
 
         private static void BuildGateSign(Transform root)
@@ -152,32 +135,15 @@ namespace Farm3D.Core
             sign.SetParent(root, false);
             sign.position = new Vector3(-7.5f, 0f, -55f);
 
-            CreateCube(
+            LowPolyProps.SpawnVisual(
                 sign,
-                "Sign Post L",
-                new Vector3(-2.1f, 1.3f, 0f),
-                new Vector3(0.2f, 2.6f, 0.2f),
-                Quaternion.identity,
+                "Sign Model",
+                LowPolyProps.GetFarmSign(),
                 Palette.Wood,
-                true);
-
-            CreateCube(
-                sign,
-                "Sign Post R",
-                new Vector3(2.1f, 1.3f, 0f),
-                new Vector3(0.2f, 2.6f, 0.2f),
-                Quaternion.identity,
-                Palette.Wood,
-                true);
-
-            CreateCube(
-                sign,
-                "Sign Board",
-                new Vector3(0f, 2.9f, 0f),
-                new Vector3(4.8f, 1.3f, 0.2f),
-                Quaternion.identity,
-                Palette.SellPad,
-                true);
+                Palette.SellPad);
+            AddBoxCollider(sign, new Vector3(-2.05f, 1.775f, -0.05f), new Vector3(0.2f, 3.55f, 0.2f));
+            AddBoxCollider(sign, new Vector3(2.05f, 1.775f, -0.05f), new Vector3(0.2f, 3.55f, 0.2f));
+            AddBoxCollider(sign, new Vector3(0f, 2.9f, 0f), new Vector3(4.8f, 1.3f, 0.24f));
 
             WorldLabel.Create(
                 sign,
@@ -211,14 +177,17 @@ namespace Farm3D.Core
 
             // Keep the root at a uniform scale: a convex MeshCollider baked
             // from a non-uniformly scaled primitive is unreliable in Unity 6.
-            // The visible drum is a child, while the collider mesh below is
-            // generated at the real 1.2 m diameter and 1.2 m length.
-            var straw = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            straw.name = "Straw";
-            straw.transform.SetParent(bale.transform, false);
-            straw.transform.localScale = new Vector3(1.2f, 0.6f, 1.2f);
-            straw.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
-            RuntimeUtility.Destroy(straw.GetComponent<Collider>());
+            // The visible low-poly bale is a unit-scale child, while the
+            // collider mesh below is generated at the real 1.2 m diameter and
+            // 1.2 m length.
+            GameObject straw = LowPolyProps.SpawnVisual(
+                bale.transform,
+                "Straw",
+                LowPolyProps.GetHayBale(),
+                Palette.Straw,
+                Palette.Wood);
+            straw.transform.localPosition = Vector3.zero;
+            straw.transform.localRotation = Quaternion.identity;
 
             // The bale is a barrel lying on its side, so it gets the barrel's
             // shape: a convex collider built from a low-poly cylinder. A box
@@ -241,27 +210,11 @@ namespace Farm3D.Core
             MassBody.Attach(bale, 28f, true, true);
         }
 
-        private static void CreateCube(
-            Transform parent,
-            string name,
-            Vector3 position,
-            Vector3 scale,
-            Quaternion rotation,
-            Material material,
-            bool collider)
+        private static void AddBoxCollider(Transform parent, Vector3 center, Vector3 size)
         {
-            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            cube.name = name;
-            cube.transform.SetParent(parent, false);
-            cube.transform.localPosition = position;
-            cube.transform.localRotation = rotation;
-            cube.transform.localScale = scale;
-            cube.GetComponent<Renderer>().sharedMaterial = material;
-
-            if (!collider)
-            {
-                RuntimeUtility.Destroy(cube.GetComponent<Collider>());
-            }
+            var collider = parent.gameObject.AddComponent<BoxCollider>();
+            collider.center = center;
+            collider.size = size;
         }
     }
 }

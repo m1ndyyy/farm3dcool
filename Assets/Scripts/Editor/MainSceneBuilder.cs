@@ -245,6 +245,68 @@ namespace Farm3D.Editor
                                && farmSign != null
                                && farmstead.Find("Hay Bales") != null;
 
+            // Fence, gate sign and hay bales must use the custom low-poly prop
+            // meshes (one merged mesh per fence run) rather than raw cubes and
+            // cylinders from CreatePrimitive.
+            Transform farmFence = farmstead != null ? farmstead.Find("Fence") : null;
+            Transform farmHayBales = farmstead != null ? farmstead.Find("Hay Bales") : null;
+            Transform farmSignModel = farmSign != null ? farmSign.Find("Sign Model") : null;
+            bool propModelsOk = false;
+            string propModelsDetail = "<none>";
+            if (farmFence != null && farmHayBales != null && farmSignModel != null)
+            {
+                int fenceSegments = 0;
+                bool fenceMeshes = true;
+                Renderer[] fenceRenderers = farmFence.GetComponentsInChildren<Renderer>();
+                for (int i = 0; i < fenceRenderers.Length; i++)
+                {
+                    MeshFilter filter = fenceRenderers[i] != null
+                        ? fenceRenderers[i].GetComponent<MeshFilter>()
+                        : null;
+                    if (filter == null
+                        || filter.sharedMesh == null
+                        || filter.sharedMesh.name != "Fence Segment"
+                        || fenceRenderers[i].transform.parent != farmFence
+                        || fenceRenderers[i].GetComponent<BoxCollider>() == null)
+                    {
+                        fenceMeshes = false;
+                        continue;
+                    }
+
+                    fenceSegments++;
+                }
+
+                MeshFilter signFilter = farmSignModel.GetComponent<MeshFilter>();
+                MeshRenderer signRenderer = farmSignModel.GetComponent<MeshRenderer>();
+                bool signOk = signFilter != null
+                              && signFilter.sharedMesh != null
+                              && signFilter.sharedMesh.name == "Farm Sign"
+                              && signRenderer != null
+                              && signRenderer.sharedMaterials.Length == 2;
+
+                int baleMeshes = 0;
+                for (int i = 0; i < farmHayBales.childCount; i++)
+                {
+                    Transform straw = farmHayBales.GetChild(i).Find("Straw");
+                    MeshFilter baleFilter = straw != null ? straw.GetComponent<MeshFilter>() : null;
+                    if (baleFilter != null
+                        && baleFilter.sharedMesh != null
+                        && baleFilter.sharedMesh.name == "Hay Bale"
+                        && baleFilter.sharedMesh.subMeshCount == 2)
+                    {
+                        baleMeshes++;
+                    }
+                }
+
+                propModelsOk = fenceMeshes
+                               && fenceSegments >= 6
+                               && fenceSegments == farmFence.childCount
+                               && signOk
+                               && farmHayBales.childCount == 3
+                               && baleMeshes == 3;
+                propModelsDetail = $"fence={fenceSegments} sign={signOk} bales={baleMeshes}";
+            }
+
             Transform shopArea = context != null && context.World != null
                 ? context.World.Find("Machinery Shop")
                 : null;
@@ -2392,7 +2454,7 @@ namespace Farm3D.Editor
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && audioOk && fieldsOk && cycleOk && hudOk && fontOk
-                      && modelsOk && farmsteadOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
+                      && modelsOk && farmsteadOk && propModelsOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
@@ -2417,7 +2479,7 @@ namespace Farm3D.Editor
                 ? $"money={context.Wallet.Money} earned={earned} liters={harvestedLiters:0}"
                   + $" target={Application.targetFrameRate} vSync={QualitySettings.vSyncCount}"
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
-                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
+                  + $" models={modelsOk} farmstead={farmsteadOk} propModels={propModelsOk}[{propModelsDetail}] shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
