@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Farm3D.Core
 {
@@ -93,7 +92,9 @@ namespace Farm3D.Core
             for (int i = 0; i < all.Length; i++)
             {
                 Transform candidate = all[i];
-                if (candidate == null || candidate.GetComponent<HangarRoofFade>() != null)
+                if (candidate == null
+                    || candidate.GetComponent<HangarRoofFade>() != null
+                    || candidate.GetComponent<BuildingOcclusionFade>() != null)
                 {
                     continue;
                 }
@@ -272,25 +273,7 @@ namespace Farm3D.Core
         /// </summary>
         private static Material CreateFadedMaterial(Material source)
         {
-            var material = new Material(source)
-            {
-                name = source.name + " (Faded)"
-            };
-
-            material.SetOverrideTag("RenderType", "Transparent");
-            material.SetFloat("_Mode", 3f);
-            material.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
-            material.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
-            material.SetInt("_ZWrite", 0);
-            material.DisableKeyword("_ALPHATEST_ON");
-            material.EnableKeyword("_ALPHABLEND_ON");
-            material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
-            material.renderQueue = (int)RenderQueue.Transparent;
-
-            Color color = material.color;
-            color.a = 1f;
-            material.color = color;
-            return material;
+            return FadeMaterial.Create(source);
         }
 
         private void Apply()

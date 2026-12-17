@@ -439,6 +439,7 @@ namespace Farm3D.Economy
             if (silo != null)
             {
                 silo.name = name;
+                BuildingOcclusionFade.AttachTo(silo);
                 return;
             }
 
@@ -448,6 +449,7 @@ namespace Farm3D.Economy
             fallback.transform.localPosition = localPosition + Vector3.up * (height * 0.5f);
             fallback.transform.localScale = new Vector3(4f, height * 0.5f, 4f);
             fallback.GetComponent<Renderer>().sharedMaterial = Palette.Silo;
+            BuildingOcclusionFade.AttachTo(fallback);
         }
 
         private void BuildWindmill()
@@ -507,6 +509,7 @@ namespace Farm3D.Economy
             axle.transform.localScale = new Vector3(0.55f, 0.55f, 0.55f);
             axle.GetComponent<Renderer>().sharedMaterial = Palette.Dark;
             RuntimeUtility.Destroy(axle.GetComponent<Collider>());
+            BuildingOcclusionFade.AttachTo(body);
         }
 
         private void CreateCube(

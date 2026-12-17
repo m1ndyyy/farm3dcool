@@ -314,6 +314,37 @@ namespace Farm3D.Editor
                 }
             }
 
+            // Solid buildings fade while they cover the camera ray to the
+            // focus and restore their original materials afterwards.
+            bool buildingFadeOk = false;
+            string buildingFadeDetail = "<none>";
+            BuildingOcclusionFade officeFade = shopOffice != null
+                ? shopOffice.GetComponent<BuildingOcclusionFade>()
+                : null;
+            if (officeFade != null && officeFade.Targets != null && officeFade.Targets.Length > 0)
+            {
+                Bounds officeBounds = officeFade.WorldBounds;
+                Vector3 officeFocus = officeBounds.center
+                                      + new Vector3(0f, 0f, officeBounds.extents.z + 5f);
+                Vector3 officeCamera = officeBounds.center
+                                       - new Vector3(0f, 0f, officeBounds.extents.z + 15f);
+                officeFade.Tick(30f, officeCamera, officeFocus);
+                bool officeHidden = officeFade.IsHidden
+                                    && officeFade.Alpha <= officeFade.HiddenAlpha + 0.01f;
+
+                Vector3 clearFocus = officeBounds.center
+                                     - new Vector3(0f, 0f, officeBounds.extents.z + 5f);
+                Vector3 clearCamera = clearFocus - new Vector3(0f, 0f, 20f);
+                officeFade.Tick(30f, clearCamera, clearFocus);
+                bool officeRestored = !officeFade.IsHidden && officeFade.Alpha > 0.99f;
+                bool labelsIntact = Array.TrueForAll(
+                    officeFade.Targets,
+                    renderer => renderer != null && renderer.GetComponent<TMP_Text>() == null);
+                buildingFadeOk = officeHidden && officeRestored && labelsIntact
+                                 && officeFade.Targets.Length >= 3;
+                buildingFadeDetail = $"officeTargets={officeFade.Targets.Length} hidden={officeHidden} restored={officeRestored} labels={labelsIntact} alpha={officeFade.Alpha:0.00}";
+            }
+
             TextMeshPro farmLabel = farmSign != null
                 ? farmSign.GetComponentInChildren<TextMeshPro>()
                 : null;
@@ -2361,7 +2392,7 @@ namespace Farm3D.Editor
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && audioOk && fieldsOk && cycleOk && hudOk && fontOk
-                      && modelsOk && farmsteadOk && shopAreaOk && hangarRoofOk && labelsOk && collisionOk && farmerOk
+                      && modelsOk && farmsteadOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
                       && environmentOk && weatherScheduleOk && seasonGroundOk && precipitationOk
@@ -2386,7 +2417,7 @@ namespace Farm3D.Editor
                 ? $"money={context.Wallet.Money} earned={earned} liters={harvestedLiters:0}"
                   + $" target={Application.targetFrameRate} vSync={QualitySettings.vSyncCount}"
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
-                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] labels={labelsOk} colliders={worldColliders}"
+                  + $" models={modelsOk} farmstead={farmsteadOk} shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"

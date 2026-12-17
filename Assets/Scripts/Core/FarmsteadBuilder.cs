@@ -34,6 +34,7 @@ namespace Farm3D.Core
             {
                 house.name = "Farm House";
                 MassBody.Attach(house, 48000f, false, false);
+                BuildingOcclusionFade.AttachTo(house);
             }
 
             GameObject barn = ModelLibrary.Spawn(
@@ -47,6 +48,7 @@ namespace Farm3D.Core
             {
                 barn.name = "Open Barn";
                 MassBody.Attach(barn, 26000f, false, false);
+                BuildingOcclusionFade.AttachTo(barn);
             }
 
             GameObject silo = ModelLibrary.Spawn(
@@ -60,6 +62,7 @@ namespace Farm3D.Core
             {
                 silo.name = "Farm Silo";
                 MassBody.Attach(silo, 32000f, false, false);
+                BuildingOcclusionFade.AttachTo(silo);
             }
         }
 

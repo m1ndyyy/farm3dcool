@@ -223,6 +223,9 @@ namespace Farm3D.Core
                 new Vector3(0f, 5.5f, -4.7f),
                 new Color(0.95f, 0.78f, 0.24f),
                 5.2f);
+
+            // The office becomes see-through while it covers the camera focus.
+            BuildingOcclusionFade.AttachTo(office.gameObject);
         }
 
         private static void BuildEntrance(Transform root)
