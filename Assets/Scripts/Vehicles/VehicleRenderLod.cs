@@ -11,6 +11,7 @@ namespace Farm3D.Vehicles
     /// only changes Renderer.enabled and shadow modes, never transforms or
     /// colliders, so driving physics, wheel rigs and smoke checks are intact.
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public sealed class VehicleRenderLod : MonoBehaviour
     {
         public struct LodStats
@@ -24,13 +25,11 @@ namespace Farm3D.Vehicles
 
         public float MaxDetailDistance = 95f;
         public float MaxShadowDistance = 65f;
-        public float RefreshInterval = 0.2f;
 
         private Renderer[] _renderers;
         private bool[] _details;
         private ShadowCastingMode[] _originalShadows;
         private int _detailCount;
-        private float _timer;
 
         public LodStats LastStats { get; private set; }
 
@@ -72,13 +71,6 @@ namespace Farm3D.Vehicles
                 return;
             }
 
-            _timer -= Time.unscaledDeltaTime;
-            if (_timer > 0f)
-            {
-                return;
-            }
-
-            _timer = Mathf.Max(0.05f, RefreshInterval);
             LastStats = MeasureForCamera(Camera.main);
         }
 

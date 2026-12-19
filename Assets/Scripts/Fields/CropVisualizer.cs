@@ -8,11 +8,17 @@ namespace Farm3D.Fields
 {
     /// <summary>
     /// Draws the plants growing over sown field cells with GPU instancing.
-    /// Instances are grouped by crop, shape/stage and 16x16-cell chunks.
-    /// Each chunk caches its matrices and bounds, so drawing allocates nothing
-    /// per frame, skips chunks outside the camera frustum, and drops to one
-    /// clump per cell when the camera is zoomed far out.
+    /// Every cell holds two or three dense clusters of plants with varied
+    /// height, width, lean and two colour tones, so a sown field reads as a
+    /// thick patchy crop instead of a few isolated hairs. Cluster centres are
+    /// scattered inside the cell with deterministic spacing instead of sitting
+    /// on a regular grid. Instances are grouped by crop, shape/stage/colour
+    /// variant and 16x16-cell chunks. Each chunk caches its matrices and
+    /// bounds, so drawing allocates nothing per frame, skips chunks outside
+    /// the camera frustum, and drops to one enlarged clump per cluster when
+    /// the camera is zoomed far out.
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public sealed class CropVisualizer : MonoBehaviour
     {
         private const int MaxBatch = 1023;
@@ -21,18 +27,35 @@ namespace Farm3D.Fields
         // the full height of the plant and matches FieldGrid.GrowthStages.
         private static readonly float[] StageScale = { 0.10f, 0.30f, 0.55f, 0.78f, 1f };
 
-        // Clumps per 2 m cell. A single clump left visible gaps between plants,
-        // which is what made the field look empty.
-        private const int ClumpsPerCell = 3;
+        // Two colour tones per crop and stage: base and a lightly sun-bleached
+        // variant. Cells choose a tone in soft patches instead of pure noise,
+        // which gives the field a natural uneven look.
+        public const int ColorVariants = 2;
 
-        // Chunks are measured in cells so one chunk never exceeds MaxBatch
-        // instances even if the cell size is changed in the config.
+        // Each cell holds 2-3 clusters of 3-4 clumps: 6..12 clumps per cell.
+        public const int MinClustersPerCell = 2;
+        public const int MaxClustersPerCell = 3;
+        private const int MinPlantsPerCluster = 3;
+        private const int MaxPlantsPerCluster = 4;
+        public const int MinClumpsPerCell = MinClustersPerCell * MinPlantsPerCluster;
+        public const int MaxClumpsPerCell = MaxClustersPerCell * MaxPlantsPerCluster;
+
+        // Cluster centres scatter inside this central fraction of the cell and
+        // keep at least this fraction of a cell apart, so tufts form organic
+        // clumps that can still meet across the cell border.
+        private const float ClusterSpread = 0.68f;
+        private const float ClusterSpacing = 0.30f;
+
+        // Chunks are measured in cells so one chunk stays a compact spatial
+        // block; a dense chunk may still exceed MaxBatch and is split into
+        // several draw entries with the same bounds.
         private const int ChunkCells = 16;
 
-        // At or beyond this orthographic size (zoomed out) a chunk switches
-        // from three clumps per cell to one. The field is tiny on screen there,
-        // so the reduced density is not noticeable but vertex work drops 3x.
-        private const float FarLodZoom = 17f;
+        // At or beyond this orthographic size (zoomed far out) a chunk switches
+        // to one slightly enlarged clump per cluster. The field is small on
+        // screen there, so the lighter layout keeps the silhouette and patch
+        // rhythm of the dense crop while vertex work drops by roughly 3x.
+        private const float FarLodZoom = 19f;
 
         private sealed class Chunk
         {
@@ -49,7 +72,7 @@ namespace Farm3D.Fields
         {
             public Mesh MeshAsset;
             public Material Material;
-            public readonly List<Matrix4x4> Near = new List<Matrix4x4>(64);
+            public readonly List<Matrix4x4> Near = new List<Matrix4x4>(128);
             public readonly List<Matrix4x4> Far = new List<Matrix4x4>(32);
             public Bounds Bounds;
             public bool HasBounds;
@@ -59,16 +82,19 @@ namespace Farm3D.Fields
         {
             private readonly string _cropId;
             private readonly int _stage;
+            private readonly int _variant;
 
-            public MaterialKey(string cropId, int stage)
+            public MaterialKey(string cropId, int stage, int variant)
             {
                 _cropId = cropId;
                 _stage = stage;
+                _variant = variant;
             }
 
             public bool Equals(MaterialKey other)
             {
                 return _stage == other._stage
+                       && _variant == other._variant
                        && string.Equals(_cropId, other._cropId, StringComparison.Ordinal);
             }
 
@@ -81,7 +107,10 @@ namespace Farm3D.Fields
             {
                 unchecked
                 {
-                    return ((_cropId != null ? _cropId.GetHashCode() : 0) * 397) ^ _stage;
+                    int hash = (_cropId != null ? _cropId.GetHashCode() : 0) * 397;
+                    hash ^= _stage;
+                    hash = hash * 397 ^ _variant;
+                    return hash;
                 }
             }
         }
@@ -153,6 +182,7 @@ namespace Farm3D.Fields
         private readonly List<ChunkBuilder> _builderList = new List<ChunkBuilder>();
         private readonly List<Chunk> _chunks = new List<Chunk>();
         private readonly Plane[] _planes = new Plane[6];
+        private readonly Vector2[] _clusterOffsets = new Vector2[MaxClustersPerCell];
 
         /// <summary>Number of plants in the last rebuild; used by the smoke test.</summary>
         public int InstanceCount { get; private set; }
@@ -162,6 +192,9 @@ namespace Farm3D.Fields
 
         /// <summary>Number of sown cells that have something above ground.</summary>
         public int VisibleCells { get; private set; }
+
+        /// <summary>Distinct colour tones present in the last rebuild.</summary>
+        public int ColorVariantCount { get; private set; }
 
         /// <summary>Number of spatial draw chunks built for the current field.</summary>
         public int ChunkCount => _chunks.Count;
@@ -201,13 +234,14 @@ namespace Farm3D.Fields
         }
 
         /// <summary>
-        /// Material for one crop at one stage. The color comes from the crop
-        /// definition, so a young wheat field is green and a ripe one is gold,
+        /// Material for one crop at one stage and colour tone. The colour
+        /// comes from the crop definition, so a young wheat field is green and
+        /// a ripe one is gold; the second tone is a warmer, lighter sibling
         /// and the instancing flag is set once.
         /// </summary>
-        private Material GetMaterial(CropDefinition crop, int stage)
+        private Material GetMaterial(CropDefinition crop, int stage, int variant)
         {
-            var key = new MaterialKey(crop.Id, stage);
+            var key = new MaterialKey(crop.Id, stage, variant);
             if (_materials.TryGetValue(key, out Material cached))
             {
                 return cached;
@@ -219,10 +253,16 @@ namespace Farm3D.Fields
                 shader = Shader.Find("Unlit/Color");
             }
 
+            Color color = crop.GetStageColor(stage);
+            if (variant > 0)
+            {
+                color = VaryColor(color, variant);
+            }
+
             var material = new Material(shader)
             {
-                name = "Crop " + crop.Id + "|" + stage,
-                color = crop.GetStageColor(stage),
+                name = "Crop " + crop.Id + "|" + stage + "|" + variant,
+                color = color,
                 enableInstancing = true
             };
 
@@ -238,6 +278,17 @@ namespace Farm3D.Fields
 
             _materials[key] = material;
             return material;
+        }
+
+        private static Color VaryColor(Color baseColor, int variant)
+        {
+            float shift = variant == 1 ? 0.65f : 0.45f;
+            Color warm = new Color(
+                Mathf.Min(1f, baseColor.r * 1.16f + 0.03f),
+                Mathf.Min(1f, baseColor.g * 1.10f + 0.02f),
+                Mathf.Min(1f, baseColor.b * 0.84f),
+                baseColor.a);
+            return Color.Lerp(baseColor, warm, shift);
         }
 
         private void MarkDirty()
@@ -289,14 +340,21 @@ namespace Farm3D.Fields
             InstanceCount = 0;
             FarInstanceCount = 0;
             VisibleCells = 0;
+            ColorVariantCount = 0;
 
             if (_grid == null || _crops == null)
             {
                 return;
             }
 
+            bool hasVariant0 = false;
+            bool hasVariant1 = false;
             float cellSize = _grid.CellSize;
-            float spread = cellSize * 0.32f;
+            float halfCell = cellSize * 0.5f;
+            float clusterLimit = halfCell * ClusterSpread;
+            float maxPlantOffset = Mathf.Max(0f, halfCell - 0.08f);
+            float clusterSpacing = cellSize * ClusterSpacing;
+            float minClusterDistanceSq = clusterSpacing * clusterSpacing;
 
             for (int z = 0; z < _grid.CellsZ; z++)
             {
@@ -322,11 +380,25 @@ namespace Farm3D.Fields
                     }
 
                     int stage = Mathf.Clamp(cell.GrowthStage, 0, StageScale.Length - 1);
-                    Material material = GetMaterial(crop, stage);
+
+                    // Soft patches of two tones: coarse blocks decide most of
+                    // the tone, a small per-cell term breaks up the pattern.
+                    float toneNoise = Hash(x / 2, z / 2, 43) * 0.65f + Hash(x, z, 41) * 0.35f;
+                    int variant = ColorVariants > 1 && toneNoise > 0.5f ? 1 : 0;
+                    if (variant == 1)
+                    {
+                        hasVariant1 = true;
+                    }
+                    else
+                    {
+                        hasVariant0 = true;
+                    }
+
+                    Material material = GetMaterial(crop, stage, variant);
+
                     int chunkX = x / ChunkCells;
                     int chunkZ = z / ChunkCells;
                     var key = new ChunkKey(material, mesh, chunkX, chunkZ);
-
                     if (!_chunkBuilders.TryGetValue(key, out ChunkBuilder builder))
                     {
                         builder = new ChunkBuilder
@@ -341,49 +413,147 @@ namespace Farm3D.Fields
                     Bounds localBounds = mesh.bounds;
                     Vector3 center = _grid.CellCenter(x, z);
 
-                    // One clump per cell would leave gaps on a 2 m grid, and one
-                    // oversized clump would look like a bush. Three small ones
-                    // read as a field of plants.
-                    for (int i = 0; i < ClumpsPerCell; i++)
+                    // Soft density patches: neighbouring cells tend to be
+                    // together lush or a little thinner, with per-cell noise
+                    // so the pattern never reads as a grid.
+                    float densityPatch = Hash(x / 2, z / 2, 37) * 0.55f
+                                         + Hash(x, z, 31) * 0.45f;
+                    int clusterCount = densityPatch > 0.46f
+                        ? MaxClustersPerCell
+                        : MinClustersPerCell;
+                    float plantPatch = Hash(x / 2, z / 2, 39) * 0.35f;
+
+                    for (int cluster = 0; cluster < clusterCount; cluster++)
                     {
-                        float jitterX = (Hash(x, z, i * 3 + 1) - 0.5f) * spread;
-                        float jitterZ = (Hash(x, z, i * 3 + 2) - 0.5f) * spread;
-                        float yaw = Hash(x, z, i * 3 + 3) * 360f;
-                        float variation = 0.82f + Hash(x, z, i * 5 + 7) * 0.34f;
-
-                        float growth = StageScale[stage] * variation;
-                        float widthScale = Mathf.Lerp(0.4f, 1f, growth);
-
-                        var position = new Vector3(
-                            center.x + jitterX,
-                            0.02f,
-                            center.z + jitterZ);
-
-                        // The mesh is already authored at the full height in
-                        // meters, so the stage only scales it: a sprout is a
-                        // thin, short copy of the ripe plant.
-                        var matrix = Matrix4x4.TRS(
-                            position,
-                            Quaternion.Euler(0f, yaw, 0f),
-                            new Vector3(widthScale, growth, widthScale));
-
-                        builder.Near.Add(matrix);
-                        if (i == 0)
+                        // Scatter each cluster centre inside the cell. Later
+                        // clusters try four candidates and keep the
+                        // best-spaced one (the first that clears the spacing
+                        // threshold), so nothing forms a regular diagonal.
+                        Vector2 chosen = Vector2.zero;
+                        float bestSeparation = -1f;
+                        int attempts = cluster == 0 ? 1 : 4;
+                        int baseSalt = 100 + cluster * 29;
+                        for (int attempt = 0; attempt < attempts; attempt++)
                         {
-                            builder.Far.Add(matrix);
+                            int salt = baseSalt + attempt * 5;
+                            float candidateX = (Hash(x, z, salt) * 2f - 1f) * clusterLimit;
+                            float candidateZ = (Hash(x, z, salt + 1) * 2f - 1f) * clusterLimit;
+                            float nearestSq = float.MaxValue;
+                            for (int other = 0; other < cluster; other++)
+                            {
+                                float dx = candidateX - _clusterOffsets[other].x;
+                                float dz = candidateZ - _clusterOffsets[other].y;
+                                float distSq = dx * dx + dz * dz;
+                                if (distSq < nearestSq)
+                                {
+                                    nearestSq = distSq;
+                                }
+                            }
+
+                            if (nearestSq > bestSeparation)
+                            {
+                                bestSeparation = nearestSq;
+                                chosen = new Vector2(candidateX, candidateZ);
+                            }
+
+                            if (nearestSq >= minClusterDistanceSq)
+                            {
+                                break;
+                            }
                         }
 
-                        Encapsulate(
-                            ref builder.Bounds,
-                            ref builder.HasBounds,
-                            localBounds,
-                            matrix);
+                        _clusterOffsets[cluster] = chosen;
+                        float clusterX = chosen.x;
+                        float clusterZ = chosen.y;
+                        float clusterBoost = 0.92f
+                                             + Hash(x, z, cluster * 19 + 11) * 0.16f;
+
+                        float clusterPlantNoise = Hash(x, z, cluster * 11 + 5);
+                        float plantMix = plantPatch + clusterPlantNoise * 0.65f;
+                        int plantsPerCluster = MinPlantsPerCluster
+                                               + (plantMix > 0.56f ? 1 : 0);
+                        if (plantsPerCluster > MaxPlantsPerCluster)
+                        {
+                            plantsPerCluster = MaxPlantsPerCluster;
+                        }
+
+                        for (int plant = 0; plant < plantsPerCluster; plant++)
+                        {
+                            int salt = (cluster * 17 + plant) * 13;
+                            // Golden-angle step spreads the plants of a
+                            // cluster evenly around its centre while random
+                            // radii, yaw and scale keep every tuft unique.
+                            float angle = plant * 2.399963f
+                                          + Hash(x, z, salt + 1) * Mathf.PI * 2f;
+                            float radius = cellSize * (0.045f
+                                + Hash(x, z, salt + 2) * 0.065f);
+                            float offsetX = Mathf.Clamp(
+                                clusterX + Mathf.Cos(angle) * radius,
+                                -maxPlantOffset,
+                                maxPlantOffset);
+                            float offsetZ = Mathf.Clamp(
+                                clusterZ + Mathf.Sin(angle) * radius,
+                                -maxPlantOffset,
+                                maxPlantOffset);
+
+                            float yaw = Hash(x, z, salt + 3) * 360f;
+                            float tiltX = (Hash(x, z, salt + 4) - 0.5f) * 14f;
+                            float tiltZ = (Hash(x, z, salt + 5) - 0.5f) * 14f;
+                            float variation = (0.76f + Hash(x, z, salt + 6) * 0.48f)
+                                              * clusterBoost;
+                            float growth = StageScale[stage] * variation;
+                            float widthScale = Mathf.Lerp(0.55f, 1.12f, growth)
+                                               * (0.86f + Hash(x, z, salt + 7) * 0.30f);
+
+                            var position = new Vector3(
+                                center.x + offsetX,
+                                0.02f,
+                                center.z + offsetZ);
+
+                            // The mesh is already authored at the full height
+                            // in meters, so the stage only scales it: a sprout
+                            // is a thin, short copy of the ripe plant.
+                            Quaternion rotation = Quaternion.Euler(tiltX, yaw, tiltZ);
+                            Vector3 scale = new Vector3(widthScale, growth, widthScale);
+                            Matrix4x4 matrix = Matrix4x4.TRS(position, rotation, scale);
+
+                            builder.Near.Add(matrix);
+                            Encapsulate(
+                                ref builder.Bounds,
+                                ref builder.HasBounds,
+                                localBounds,
+                                matrix);
+
+                            if (plant == 0)
+                            {
+                                // Far LOD: one larger plant per cluster
+                                // keeps its position, colour and patch
+                                // rhythm while cutting instances ~3x. The
+                                // extra width fills the cluster footprint, so
+                                // zooming out thins the field gently instead
+                                // of making it look bald.
+                                Matrix4x4 farMatrix = Matrix4x4.TRS(
+                                    position,
+                                    rotation,
+                                    new Vector3(
+                                        widthScale * 1.30f,
+                                        growth * 1.12f,
+                                        widthScale * 1.30f));
+                                builder.Far.Add(farMatrix);
+                                Encapsulate(
+                                    ref builder.Bounds,
+                                    ref builder.HasBounds,
+                                    localBounds,
+                                    farMatrix);
+                            }
+                        }
                     }
 
                     VisibleCells++;
                 }
             }
 
+            ColorVariantCount = (hasVariant0 ? 1 : 0) + (hasVariant1 ? 1 : 0);
             for (int i = 0; i < _builderList.Count; i++)
             {
                 ChunkBuilder builder = _builderList[i];
@@ -392,28 +562,43 @@ namespace Farm3D.Fields
                     continue;
                 }
 
-                if (builder.Near.Count > MaxBatch)
-                {
-                    Debug.LogError("CropVisualizer: chunk exceeds MaxBatch on field " + _grid.Id);
-                }
+                AddChunkBatches(builder);
+            }
 
+            _chunkBuilders.Clear();
+            _builderList.Clear();
+        }
+
+        private void AddChunkBatches(ChunkBuilder builder)
+        {
+            int nearCount = builder.Near.Count;
+            int batchCount = (nearCount + MaxBatch - 1) / MaxBatch;
+            Matrix4x4[] farMatrices = builder.Far.Count > 0
+                ? builder.Far.ToArray()
+                : Array.Empty<Matrix4x4>();
+
+            for (int batch = 0; batch < batchCount; batch++)
+            {
+                int start = batch * MaxBatch;
+                int count = Mathf.Min(MaxBatch, nearCount - start);
+                var nearMatrices = new Matrix4x4[count];
+                builder.Near.CopyTo(start, nearMatrices, 0, count);
+
+                int farCount = batch == 0 ? farMatrices.Length : 0;
                 _chunks.Add(new Chunk
                 {
                     MeshAsset = builder.MeshAsset,
                     Material = builder.Material,
                     Bounds = builder.Bounds,
-                    NearMatrices = builder.Near.ToArray(),
-                    FarMatrices = builder.Far.ToArray(),
-                    NearCount = builder.Near.Count,
-                    FarCount = builder.Far.Count
+                    NearMatrices = nearMatrices,
+                    FarMatrices = farCount > 0 ? farMatrices : Array.Empty<Matrix4x4>(),
+                    NearCount = count,
+                    FarCount = farCount
                 });
 
-                InstanceCount += builder.Near.Count;
-                FarInstanceCount += builder.Far.Count;
+                InstanceCount += count;
+                FarInstanceCount += farCount;
             }
-
-            _chunkBuilders.Clear();
-            _builderList.Clear();
         }
 
         private VisibilityStats Submit(Camera view, bool draw)
@@ -465,9 +650,9 @@ namespace Farm3D.Fields
 
                 if (draw)
                 {
-                    // ChunkCells caps each chunk below MaxBatch, so one call
-                    // per visible chunk is always enough. Cached arrays mean
-                    // zero managed allocations in the per-frame path.
+                    // Every entry is capped at MaxBatch, so one call per
+                    // visible entry is always enough. Cached arrays mean zero
+                    // managed allocations in the per-frame path.
                     Graphics.DrawMeshInstanced(
                         chunk.MeshAsset,
                         0,

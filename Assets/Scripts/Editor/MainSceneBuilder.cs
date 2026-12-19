@@ -766,13 +766,18 @@ namespace Farm3D.Editor
                     CropVisualizer clumps = context.Fields.Visualizers[3];
                     clumps.RefreshNow();
 
-                    // A sown cell must draw a real plant, not just a colored
-                    // texture: three clumps per cell at the ripe stage.
+                    // A sown cell must draw a dense clump of plants, not just
+                    // one or two hairs: 2-3 clusters of 3-4 clumps per cell at
+                    // the ripe stage.
                     cropClumpsOk = clumps.InstanceCount > 0
-                                   && clumps.InstanceCount >= clumps.VisibleCells * 3;
+                                   && clumps.InstanceCount
+                                      >= clumps.VisibleCells * CropVisualizer.MinClumpsPerCell
+                                   && clumps.InstanceCount
+                                      <= clumps.VisibleCells * CropVisualizer.MaxClumpsPerCell;
 
                     // Chunks must cache their draw arrays, cull against a
-                    // camera and switch to one clump per cell when zoomed out.
+                    // camera, keep both colour tones, and switch to one enlarged
+                    // clump per cluster when zoomed far out.
                     bool cropLastDrawOk = clumps.LastDraw.Chunks == clumps.ChunkCount
                                           && clumps.LastDraw.VisibleChunks == clumps.ChunkCount
                                           && clumps.LastDraw.CulledChunks == 0
@@ -780,8 +785,15 @@ namespace Farm3D.Editor
                                           && clumps.LastDraw.Instances == clumps.InstanceCount
                                           && clumps.LastDraw.FarChunks == 0;
                     bool cropLayoutOk = clumps.ChunkCount > 1
-                                        && clumps.InstanceCount == clumps.VisibleCells * 3
-                                        && clumps.FarInstanceCount == clumps.VisibleCells;
+                                        && clumps.InstanceCount
+                                           >= clumps.VisibleCells * CropVisualizer.MinClumpsPerCell
+                                        && clumps.InstanceCount
+                                           <= clumps.VisibleCells * CropVisualizer.MaxClumpsPerCell
+                                        && clumps.ColorVariantCount >= 2
+                                        && clumps.FarInstanceCount
+                                           >= clumps.VisibleCells * CropVisualizer.MinClustersPerCell
+                                        && clumps.FarInstanceCount
+                                           <= clumps.VisibleCells * CropVisualizer.MaxClustersPerCell;
 
                     var probeGo = new GameObject("Crop Optimization Probe");
                     probeGo.hideFlags = HideFlags.HideAndDontSave;
@@ -805,10 +817,12 @@ namespace Farm3D.Editor
                         clumps.MeasureForCamera(probeCamera);
                     UnityEngine.Object.DestroyImmediate(probeGo);
 
-                    bool cropCullingOk = nearStats.VisibleChunks == 1
-                                         && nearStats.CulledChunks == clumps.ChunkCount - 1
+                    bool cropCullingOk = nearStats.VisibleChunks >= 1
+                                         && nearStats.VisibleChunks < clumps.ChunkCount
+                                         && nearStats.CulledChunks
+                                            == clumps.ChunkCount - nearStats.VisibleChunks
                                          && !nearStats.FarLod
-                                         && nearStats.NearChunks == 1
+                                         && nearStats.NearChunks == nearStats.VisibleChunks
                                          && nearStats.FarChunks == 0
                                          && nearStats.Instances > 0;
                     bool cropFarLodOk = farStats.FarLod
