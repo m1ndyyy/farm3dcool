@@ -35,8 +35,11 @@ namespace Farm3D.UI
         private bool _paused;
         private float _fade = 1f;
         private bool _fading;
+        private bool _interfaceHidden;
 
         public bool IsOpen => _overlay != null && _overlay.activeSelf;
+        public bool InterfaceHidden => _interfaceHidden;
+        public float CanvasAlpha => _group != null ? _group.alpha : 1f;
 
         /// <summary>True when the generated artwork is attached.</summary>
         public bool BackdropReady => _backdrop != null && _backdrop.sprite != null;
@@ -218,7 +221,7 @@ namespace Farm3D.UI
 
             CreateBadge(
                 brand.transform,
-                "STAGE 8 · СОХРАНЕНИЯ",
+                "STAGE 9 · ПОЛИРОВКА",
                 new Vector2(2f, -258f));
         }
 
@@ -387,7 +390,7 @@ namespace Farm3D.UI
             _version = CreateText(
                 card.transform,
                 "Version",
-                "v0.9 · Unity 6000.6",
+                "v1.0 · Unity 6000.6",
                 10.5f,
                 new Color(1f, 1f, 1f, 0.34f),
                 TextAlignmentOptions.BottomRight,
@@ -480,6 +483,16 @@ namespace Farm3D.UI
             }
         }
 
+        /// <summary>
+        /// F4 visibility for the main menu. Fade-in still advances normally in
+        /// the background while hidden, so restoring returns the current fade.
+        /// </summary>
+        public void SetInterfaceHidden(bool hidden)
+        {
+            _interfaceHidden = hidden;
+            ApplyFade();
+        }
+
         private void ApplyFade()
         {
             if (_group == null)
@@ -487,9 +500,9 @@ namespace Farm3D.UI
                 return;
             }
 
-            _group.alpha = _fade;
-            _group.blocksRaycasts = _fade > 0.4f;
-            _group.interactable = _fade > 0.4f;
+            _group.alpha = _interfaceHidden ? 0f : _fade;
+            _group.blocksRaycasts = !_interfaceHidden && _fade > 0.4f;
+            _group.interactable = !_interfaceHidden && _fade > 0.4f;
         }
 
         private void RefreshState()

@@ -305,8 +305,12 @@ namespace Farm3D.Vehicles
 
                 FuelL = Mathf.Max(0f, FuelL - load * dt);
 
-                float distanceWear = Mathf.Abs(_speed) * dt * 0.006f;
-                float workWear = _working ? dt * 0.045f : 0f;
+                // Stage 9 balance: a full plough/sow/fertilise/harvest cycle
+                // used to wear the tractor by ~74% and the combine by ~19%.
+                // Halving-and-more the rates keeps 100% wear (half speed) a
+                // gradual state (~25% per hectare) and repair near 600 руб./ha.
+                float distanceWear = Mathf.Abs(_speed) * dt * 0.002f;
+                float workWear = _working ? dt * 0.015f : 0f;
                 WearPercent = Mathf.Clamp(WearPercent + distanceWear + workWear, 0f, 100f);
 
                 if (FuelL <= 0f)

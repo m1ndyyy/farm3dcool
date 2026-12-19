@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Farm3D.Core;
 using Farm3D.UI;
 using UnityEngine;
@@ -46,44 +46,47 @@ namespace Farm3D.Economy
 
         private void BuildVisuals()
         {
-            var apron = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            apron.name = "Storage Apron";
-            apron.transform.SetParent(transform, false);
+            GameObject apron = LowPolyProps.SpawnModel(
+                transform,
+                "Storage Apron",
+                LowPolyProps.GetCylinder("Storage Apron", 11f, 0.024f, 16),
+                Palette.Concrete,
+                false,
+                false);
             apron.transform.localPosition = new Vector3(0f, 0.035f, 0f);
-            apron.transform.localScale = new Vector3(11f, 0.012f, 11f);
-            var apronRenderer = apron.GetComponent<Renderer>();
-            apronRenderer.sharedMaterial = Palette.Concrete;
-            apronRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(apron.GetComponent<Collider>());
 
-            var heap = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            heap.name = "Grain Heap";
-            heap.transform.SetParent(transform, false);
+            GameObject heap = LowPolyProps.SpawnModel(
+                transform,
+                "Grain Heap",
+                LowPolyProps.GetSphere("Grain Heap", 1f),
+                Palette.Straw,
+                false);
             heap.transform.localPosition = new Vector3(2.6f, 0.28f, 1.6f);
             heap.transform.localScale = new Vector3(2.3f, 0.5f, 2.3f);
-            heap.GetComponent<Renderer>().sharedMaterial = Palette.Straw;
-            RuntimeUtility.Destroy(heap.GetComponent<Collider>());
 
-            var intake = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            intake.name = "Intake Hopper";
-            intake.transform.SetParent(transform, false);
+            GameObject intake = LowPolyProps.SpawnModel(
+                transform,
+                "Intake Hopper",
+                LowPolyProps.GetBox("Intake Hopper", new Vector3(1.4f, 1.2f, 1.4f), 0.05f),
+                Palette.Concrete,
+                true);
             intake.transform.localPosition = new Vector3(1.2f, 0.7f, 2.4f);
-            intake.transform.localScale = new Vector3(1.4f, 1.2f, 1.4f);
-            intake.GetComponent<Renderer>().sharedMaterial = Palette.Concrete;
 
-            var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            post.name = "Storage Sign Post";
-            post.transform.SetParent(transform, false);
+            GameObject post = LowPolyProps.SpawnModel(
+                transform,
+                "Storage Sign Post",
+                LowPolyProps.GetBox("Storage Sign Post", new Vector3(0.22f, 2.4f, 0.22f), 0.02f),
+                Palette.Dark,
+                false);
             post.transform.localPosition = new Vector3(-4.2f, 1.2f, 3.6f);
-            post.transform.localScale = new Vector3(0.22f, 2.4f, 0.22f);
-            post.GetComponent<Renderer>().sharedMaterial = Palette.Dark;
 
-            var board = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            board.name = "Storage Sign Board";
-            board.transform.SetParent(transform, false);
+            GameObject board = LowPolyProps.SpawnModel(
+                transform,
+                "Storage Sign Board",
+                LowPolyProps.GetBox("Storage Sign Board", new Vector3(3.4f, 1.3f, 0.16f), 0.025f),
+                Palette.Concrete,
+                false);
             board.transform.localPosition = new Vector3(-4.2f, 2.7f, 3.6f);
-            board.transform.localScale = new Vector3(3.4f, 1.3f, 0.16f);
-            board.GetComponent<Renderer>().sharedMaterial = Palette.Concrete;
 
             WorldLabel.Create(
                 transform,

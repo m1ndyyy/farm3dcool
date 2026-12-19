@@ -1,6 +1,6 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 40644)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 44396)
-VBCSCompiler prewarm took 7.72 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 37312)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 48272)
+VBCSCompiler prewarm took 8.55 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
@@ -8,11 +8,30 @@ BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
 [Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
-Date: 2026-12-17T22:30:47Z
-[Licensing::Module] Successfully launched the LicensingClient (PId: 45884)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-17T22:30:48.0329563Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 45884, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+Date: 2026-12-19T03:57:09Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 1840)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-19T03:57:09.268386Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 1840, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              59d972edf9d5446f9bd6ee5f10ad8992
+  Correlation Id:          ab24faee13eca10cbddd4701dbda0a13
+  External correlation Id: 3451255304007905700
+  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.21s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-19T03:57:09.5249202Z"
+[Licensing::Module] Connected to LicensingClient (PId: 1840, launch time: 0.04, total connection time: 0.30s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 10170896072857-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.34s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
@@ -57,37 +76,18 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size=2097152"
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
-Player connection [38412]  Target information:
+Player connection [26560]  Target information:
 
-Player connection [38412]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 578007218 [EditorId] 578007218 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [26560]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 2702901479 [EditorId] 2702901479 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [38412]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 578007218 [EditorId] 578007218 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [26560]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 2702901479 [EditorId] 2702901479 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [38412] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [38412] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [26560] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [26560] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.19.0+4cc3dda
-  Session Id:              c4b54362ea744840baaf102770a571a0
-  Correlation Id:          d5da75155ca5ee84914fd3d7fa8896ed
-  External correlation Id: 4901280569659447504
-  Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.23s, handshake: 0.06s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-17T22:30:48.3213352Z"
-[Licensing::Module] Connected to LicensingClient (PId: 45884, launch time: 0.04, total connection time: 0.33s)
-[Licensing::Module] Error: Access token is unavailable; failed to update
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] License group:
-  Id: 10170896072857-UnityPersXXXX
-  Product: Unity Personal
-  Type: Assigned
-  Expiration: Unlimited
-[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
-[Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.37s
-[Package Manager] Connected to IPC stream "Upm-37212" after 0.2 seconds.
+[Package Manager] Connected to IPC stream "Upm-47940" after 0.1 seconds.
 [Licensing::Client] Successfully resolved entitlement details
 Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Tools/Unity.DataStore.exe 
@@ -114,34 +114,35 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56212
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56940
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001100 seconds.
+Registered in 0.001721 seconds.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.543 seconds
-Domain Reload Profiling: 904ms
-	BeginReloadAssembly (83ms)
-	RebuildCommonClasses (3ms)
-	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (42ms)
-	LoadAllAssembliesAndSetupDomain (220ms)
-		LoadAssemblies (79ms)
-		TypeCache.Refresh (151ms)
-			TypeCache.ScanAssembly (141ms)
+- Finished resetting the current domain, in  0.633 seconds
+Domain Reload Profiling: 1056ms
+	BeginReloadAssembly (113ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (4ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (49ms)
+	LoadAllAssembliesAndSetupDomain (241ms)
+		LoadAssemblies (93ms)
+		TypeCache.Refresh (166ms)
+			TypeCache.ScanAssembly (155ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (545ms)
+	FinalizeReload (634ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (88ms)
-			ProcessInitializeOnLoadAttributes (94ms)
-			ProcessInitializeOnLoadMethodAttributes (161ms)
+			BeforeProcessingInitializeOnLoad (81ms)
+			ProcessInitializeOnLoadAttributes (69ms)
+			ProcessInitializeOnLoadMethodAttributes (290ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
 [Package Manager] Restoring resolved packages state from cache
@@ -196,87 +197,86 @@ Application.AssetDatabase Initial Refresh Start
 [Package Manager] Done registering packages in 0.01 seconds
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 4 Duration: 0s137ms
+ExitCode: 4 Duration: 0s141ms
 Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
 [255/286    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
 *** Tundra requires additional run (0.12 seconds), 1 items updated, 254 evaluated
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\DotNetSdk\dotnet.exe "C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 0 Duration: 0s352ms
+ExitCode: 0 Duration: 0s240ms
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
-ExitCode: 0 Duration: 0s127ms
+ExitCode: 0 Duration: 0s109ms
 Finished compiling graph: 289 nodes, 2852 flattened edges (2630 ToBuild, 24 ToUse), maximum node priority 167
 [255/286    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-*** Tundra build success (0.11 seconds), 1 items updated, 286 evaluated
-AssetDatabase: script compilation time: 0.928168s
+*** Tundra build success (0.09 seconds), 1 items updated, 286 evaluated
+AssetDatabase: script compilation time: 0.835124s
 Begin MonoManager ReloadAssembly
 Total cache size 21390968
-Total cache size after purge 21390968, took 00:00:00.0437892
+Total cache size after purge 21390968, took 00:00:00.0501267
 Native extension for WindowsStandalone target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.341 seconds
-Domain Reload Profiling: 736ms
-	BeginReloadAssembly (185ms)
-		DisableScriptedObjects (17ms)
-		CreateAndSetChildDomain (26ms)
+- Finished resetting the current domain, in  0.352 seconds
+Domain Reload Profiling: 742ms
+	BeginReloadAssembly (171ms)
+		DisableScriptedObjects (19ms)
+		CreateAndSetChildDomain (43ms)
 	RebuildCommonClasses (6ms)
 	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (27ms)
-	LoadAllAssembliesAndSetupDomain (165ms)
-		LoadAssemblies (173ms)
+	initialDomainReloadingComplete (28ms)
+	LoadAllAssembliesAndSetupDomain (173ms)
+		LoadAssemblies (152ms)
 		TypeCache.Refresh (16ms)
 			TypeCache.ScanAssembly (12ms)
 		AnalyzeDomain (8ms)
 			BuildScriptInfoCaches (6ms)
-	FinalizeReload (342ms)
+	FinalizeReload (353ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (75ms)
-			ProcessInitializeOnLoadAttributes (67ms)
-			ProcessInitializeOnLoadMethodAttributes (42ms)
-			AfterProcessingInitializeOnLoad (4ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (78ms)
+			ProcessInitializeOnLoadMethodAttributes (39ms)
+			AfterProcessingInitializeOnLoad (5ms)
 		AwakeInstancesAfterBackupRestoration (16ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=8beea1d2d616be24da4426e103a03dbb): Total: 1.829 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=daf46941d9f51a2479610159a7dd45b3): Total: 1.762 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=443 ms
-		Asset DB Callback time: managed=18 ms, native=11 ms
-		Scripting: domain reloads=1, domain reload time=415 ms, compile time=931 ms, other=9 ms
-		Project Asset Count: scripts=294, non-scripts=162
+		Asset DB Process Time: managed=0 ms, native=482 ms
+		Asset DB Callback time: managed=14 ms, native=7 ms
+		Scripting: domain reloads=1, domain reload time=410 ms, compile time=837 ms, other=9 ms
+		Project Asset Count: scripts=294, non-scripts=163
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 12.258ms
-	ApplyChangesToAssetFolders: 0.385ms
-	Scan: 20.920ms
-	Collect global state as custom dependencies: 5.056ms
-	CategorizeScriptCompilationAssets: 4.385ms
-	ProcessAssetsWithTransientArtifactChanges: 7.731ms
-	CategorizeAssets: 2.019ms
-	CompileScripts: 930.573ms
-	ImportOutOfDateAssets: 344.848ms (342.033ms without children)
-		UnloadImportedAssets: 0.055ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.051ms
-		ImportSchedulerStart: 2.706ms
-	PostProcessAllAssets: 18.094ms
-		MonoPostProcessAllAssets: 18.061ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.474ms
-			SyncVS.PostprocessSyncProject 2.386ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.797ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.524ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.184ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.143ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.109ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.054ms
-	UnloadStreamsBegin: 1.005ms
-	Untracked: 478.741ms
+	InvokePackagesCallback: 8.650ms
+	ApplyChangesToAssetFolders: 0.408ms
+	Scan: 25.681ms
+	Collect global state as custom dependencies: 6.988ms
+	CategorizeScriptCompilationAssets: 5.296ms
+	ProcessAssetsWithTransientArtifactChanges: 8.845ms
+	CategorizeAssets: 2.288ms
+	CompileScripts: 837.472ms
+	ImportOutOfDateAssets: 356.747ms (353.600ms without children)
+		UnloadImportedAssets: 0.058ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.054ms
+		ImportSchedulerStart: 3.033ms
+	PostProcessAllAssets: 14.367ms
+		MonoPostProcessAllAssets: 14.334ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.139ms
+			SyncVS.PostprocessSyncProject 2.401ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.575ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.509ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.180ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.137ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.114ms
+	UnloadStreamsBegin: 1.076ms
+	Untracked: 491.358ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.242ms
+Scanning for USB devices : 1.394ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
@@ -333,10 +333,10 @@ UnityEngine.Debug:Log (object)
 Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -353,10 +353,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -373,10 +373,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -393,10 +393,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -413,10 +413,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -442,40 +442,40 @@ UnityEditor.EditorApplication:Internal_RestoreLastOpenedScenes ()
 [Assets/Scripts/Core/EnvironmentSystem.cs line 122]
 
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            0.649 ms
-	Integration:            411.573 ms
+	Deserialize:            1.556 ms
+	Integration:            449.292 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.010 ms
-	Total Operation Time:   412.233 ms
-Unloading 989 unused Assets / (0.9 MB). Loaded Objects now: 8735.
-Memory consumption went from 277.6 MB to 276.7 MB.
-Total: 5.329300 ms (FindLiveObjects: 0.405700 ms CreateObjectMapping: 0.061700 ms MarkObjects: 4.428000 ms  DeleteObjects: 0.279900 ms)
+	Thread Wait Time:       0.012 ms
+	Total Operation Time:   450.861 ms
+Unloading 991 unused Assets / (1.0 MB). Loaded Objects now: 8805.
+Memory consumption went from 276.7 MB to 275.8 MB.
+Total: 5.474700 ms (FindLiveObjects: 0.468500 ms CreateObjectMapping: 0.062400 ms MarkObjects: 4.404600 ms  DeleteObjects: 0.290900 ms)
 
 [LAYOUT] About to load UserSettings\Layouts\default-6000.dwlt, keepMainWindow=False
 [LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
 [LAYOUT] About to save layout C:/Users/mary/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
 [MODES] ModeService[default].InitializeCurrentMode
 [MODES] ModeService[default].RaiseModeChanged(default, default)
+Worker ready: AssetImportWorkerHW0 0
 This project uses Input Manager, which is marked for deprecation. To manage input in your project, use the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System package</a> instead.
 <RI> Initializing input.
 <RI> Input initialized.
-[Project] Loading completed in 4.855 seconds
-	Project init time: 				3.577 seconds
+[Project] Loading completed in 5.226 seconds
+	Project init time: 				3.875 seconds
 		Template init time: 		0.000 seconds
-		Package Manager init time: 		0.171 seconds
-		Asset Database init time: 		0.105 seconds
-		Global illumination init time: 	0.002 seconds
-		Assemblies load time: 			0.938 seconds
+		Package Manager init time: 		0.092 seconds
+		Asset Database init time: 		0.172 seconds
+		Global illumination init time: 	0.008 seconds
+		Assemblies load time: 			1.090 seconds
 		Unity extensions init time: 	0.003 seconds
-		Asset Database refresh time: 	1.829 seconds
-	Scene opening time: 			1.062 seconds
-##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797546652794,"processId":37212,"projectLoad":4.8553297,"projectInit":3.5769405,"templateInit":0.0,"packageManagerInit":0.1712413,"assetDatabaseInit":0.1049934,"globalIlluminationInit":0.002054,"assembliesLoad":0.9382329,"unityExtensionsInit":0.0029464,"assetDatabaseRefresh":1.8291052,"sceneOpening":1.0616126}
-##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797546652794,"processId":37212,"editorVersion":"6000.6.12f1 (ab2f669eaf9f)","branch":"6000.6/respin/6000.6.12f1-9a7125b7478e","buildType":"Release","platform":"Windows"}
-Worker ready: AssetImportWorkerHW0 0
+		Asset Database refresh time: 	1.762 seconds
+	Scene opening time: 			1.098 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1797652634397,"processId":47940,"projectLoad":5.2256582,"projectInit":3.8750078,"templateInit":0.0,"packageManagerInit":0.0920386,"assetDatabaseInit":0.1720547,"globalIlluminationInit":0.0078549,"assembliesLoad":1.0895364,"unityExtensionsInit":0.003065,"assetDatabaseRefresh":1.7622062,"sceneOpening":1.0978949}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1797652634397,"processId":47940,"editorVersion":"6000.6.12f1 (ab2f669eaf9f)","branch":"6000.6/respin/6000.6.12f1-9a7125b7478e","buildType":"Release","platform":"Windows"}
+Asset Pipeline Refresh (id=de1dbc5e9584276448536c218ce9fa1b): Total: 0.027 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
 Start Indexing on Editor startup
 [Indexing] Starting Initial Indexing for Assets
-Asset Pipeline Refresh (id=1866956bd39d265429f8882de9fa73cb): Total: 0.015 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
-Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.024s, timestamps: [5.399 - 5.423]
+Created GICache directory at C:/Users/mary/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.033s, timestamps: [5.892 - 5.925]
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Client] Successfully resolved entitlement details
 Reloading assemblies for play mode.
@@ -493,10 +493,10 @@ UnityEngine.Debug:Log (object)
 Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -511,10 +511,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -529,10 +529,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -547,10 +547,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -565,10 +565,10 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
 Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
@@ -592,88 +592,87 @@ Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  1.197 seconds
-Domain Reload Profiling: 1701ms
-	BeginReloadAssembly (370ms)
-		DisableScriptedObjects (59ms)
-		CreateAndSetChildDomain (203ms)
-	RebuildCommonClasses (6ms)
+- Finished resetting the current domain, in  1.213 seconds
+Domain Reload Profiling: 1704ms
+	BeginReloadAssembly (359ms)
+		DisableScriptedObjects (54ms)
+		CreateAndSetChildDomain (196ms)
+	RebuildCommonClasses (7ms)
 	RebuildNativeTypeToScriptingClass (11ms)
-	initialDomainReloadingComplete (29ms)
-	LoadAllAssembliesAndSetupDomain (86ms)
-		LoadAssemblies (70ms)
+	initialDomainReloadingComplete (27ms)
+	LoadAllAssembliesAndSetupDomain (85ms)
+		LoadAssemblies (72ms)
 		TypeCache.Refresh (3ms)
 		AnalyzeDomain (2ms)
-	FinalizeReload (1198ms)
+	FinalizeReload (1214ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (72ms)
+			BeforeProcessingInitializeOnLoad (71ms)
 			ProcessInitializeOnLoadAttributes (54ms)
-			ProcessInitializeOnLoadMethodAttributes (66ms)
+			ProcessInitializeOnLoadMethodAttributes (78ms)
 			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (771ms)
+		AwakeInstancesAfterBackupRestoration (777ms)
 No restricted APIs configured; Validation skipped.
 Checking 2 assemblies for restricted APIs found 0 usage(s) in 2 ms
 
-Asset Pipeline Refresh (id=15929e433912ee34f81866140b5ee573): Total: 1.892 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+Asset Pipeline Refresh (id=9e219577786afa24a91e2dc0fa4125ef): Total: 1.896 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=1237 ms
+		Asset DB Process Time: managed=0 ms, native=1254 ms
 		Asset DB Callback time: managed=106 ms, native=24 ms
-		Scripting: domain reloads=1, domain reload time=522 ms, compile time=2 ms, other=0 ms
-		Project Asset Count: scripts=294, non-scripts=162
+		Scripting: domain reloads=1, domain reload time=508 ms, compile time=2 ms, other=0 ms
+		Project Asset Count: scripts=294, non-scripts=163
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 0.926ms
-	ApplyChangesToAssetFolders: 0.117ms
-	Collect global state as custom dependencies: 0.462ms
-	ProcessAssetsWithTransientArtifactChanges: 16.903ms
-	CategorizeAssets: 1.552ms
-	CompileScripts: 1.654ms
-	ImportOutOfDateAssets: 1199.607ms (1198.232ms without children)
-		CollectScriptTypesHashes: 0.165ms
-		ReloadNativeAssets: 0.149ms
-		UnloadImportedAssets: 0.960ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.052ms
-		ImportSchedulerStart: 0.213ms
-	PostProcessAllAssets: 127.712ms
-		PostProcessCallbackCreateDeferredMaterials 1.504ms
-		AssemblyValidation.PostprocessAllAssets 1.057ms
-		ShaderAssetModifiedCallback 0.733ms
-		RaytracingShaderImportPostprocess 0.549ms
-		ComputeShaderImportPostprocess 0.514ms
-		SpeedTreeImporter.PostprocessAllAssets 0.481ms
-		LocalizationDatabase.AssetDatabasePostprocessCallback 0.250ms
-		BlockShaderImporter.PostprocessAllAssets 0.240ms
-		MonoPostProcessAllAssets: 104.651ms
-			SyncVS.PostprocessSyncProject 79.263ms
-			AssetPostprocessor.OnPostprocessAllAssets 4.509ms
-			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.707ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.488ms
-			AssetChangedListener.OnPostprocessAllAssets 2.100ms
-			TextAssetPostProcessor.OnPostprocessAllAssets 1.874ms
-			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.855ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.829ms
-			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.313ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.236ms
-			AudioMixerPostprocessor.OnPostprocessAllAssets 0.189ms
-			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.188ms
+	InvokePackagesCallback: 0.968ms
+	ApplyChangesToAssetFolders: 0.112ms
+	Collect global state as custom dependencies: 0.455ms
+	ProcessAssetsWithTransientArtifactChanges: 17.654ms
+	CategorizeAssets: 1.471ms
+	CompileScripts: 1.620ms
+	ImportOutOfDateAssets: 1215.827ms (1214.428ms without children)
+		CollectScriptTypesHashes: 0.158ms
+		ReloadNativeAssets: 0.162ms
+		UnloadImportedAssets: 0.967ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.056ms
+		ImportSchedulerStart: 0.212ms
+	PostProcessAllAssets: 128.454ms
+		PostProcessCallbackCreateDeferredMaterials 1.497ms
+		AssemblyValidation.PostprocessAllAssets 1.096ms
+		ShaderAssetModifiedCallback 0.730ms
+		RaytracingShaderImportPostprocess 0.561ms
+		ComputeShaderImportPostprocess 0.512ms
+		SpeedTreeImporter.PostprocessAllAssets 0.454ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.252ms
+		BlockShaderImporter.PostprocessAllAssets 0.233ms
+		MonoPostProcessAllAssets: 104.915ms
+			SyncVS.PostprocessSyncProject 79.602ms
+			AssetPostprocessor.OnPostprocessAllAssets 4.590ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.678ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.445ms
+			AssetChangedListener.OnPostprocessAllAssets 2.018ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.784ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.880ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.819ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.315ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.192ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.191ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.184ms
 			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.180ms
-			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.144ms
-			SpeedTreePostProcessor.OnPostprocessAllAssets 0.144ms
-			AssetEvents.OnPostprocessAllAssets 0.128ms
-			ThemePostprocessor.OnPostprocessAllAssets 0.113ms
-			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.103ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.094ms
-			ConfigAssetsTracker.OnPostprocessAllAssets 0.088ms
-			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.081ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.056ms
-			AudioContainerPostProcessor.OnPostprocessAllAssets 0.051ms
-	PostAssetChangesProfiler: 2.283ms
-	UnloadStreamsBegin: 0.841ms
-	GenerateScriptTypeHashes: 0.301ms
-	GenerateScriptTypeSerializationHashes: 0.595ms
-	Untracked: 537.906ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 0.175ms
+			AssetEvents.OnPostprocessAllAssets 0.131ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.126ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.113ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.098ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.098ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.084ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.081ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.057ms
+	PostAssetChangesProfiler: 2.234ms
+	UnloadStreamsBegin: 0.857ms
+	GenerateScriptTypeHashes: 0.305ms
+	GenerateScriptTypeSerializationHashes: 0.619ms
+	Untracked: 523.966ms
 
 Some objects were not cleaned up when closing the scene. (Did you spawn new GameObjects from OnDestroy?)
 The following scene GameObjects were found:
@@ -688,21 +687,21 @@ UnityEngine.Debug:Log (object)
 Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
 Farm3D.Core.Bootstrap:Awake () (at Assets/Scripts/Core/Bootstrap.cs:16)
 
 (Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 327)
 
 Loaded scene 'Temp/__Backupscenes/0.backup'
-	Deserialize:            0.474 ms
-	Integration:            1091.319 ms
+	Deserialize:            0.475 ms
+	Integration:            1098.502 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.013 ms
-	Total Operation Time:   1091.808 ms
+	Thread Wait Time:       0.009 ms
+	Total Operation Time:   1098.987 ms
 Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
 [Licensing::Client] Successfully resolved entitlement details
 Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
@@ -809,394 +808,318 @@ UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr
 (Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
 
 Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Farm3D: removed combine model auger rail center=(-1.35, 2.45, -1.40) size=(2.20, 0.28, 0.28) kept=252/288
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
 
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 327)
 
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:122)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:160)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Core.PreviewWorld:OnEnable () (at Assets/Scripts/Core/PreviewWorld.cs:23)
+
+[Assets/Scripts/Core/EnvironmentSystem.cs line 122]
+
+MissingReferenceException: The object of type 'UnityEngine.Material' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.GetFirstPropertyNameIdByAttribute (UnityEngine.Rendering.ShaderPropertyFlags attributeFlag) [0x00006] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.set_color (UnityEngine.Color value) [0x00000] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at Farm3D.Core.EnvironmentSystem.ApplySeasonColors () [0x0014d] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:416 
+  at Farm3D.Core.EnvironmentSystem.ApplyLighting () [0x0046a] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:378 
+  at Farm3D.Core.EnvironmentSystem.Tick (System.Single deltaTime) [0x0000f] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:203 
+  at Farm3D.Core.EnvironmentSystem.SnapLighting () [0x00007] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:152 
+  at Farm3D.Core.EnvironmentSystem.Initialize (UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x00044] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:100 
+  at Farm3D.Core.EnvironmentSystem.Create (UnityEngine.Transform parent, UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x0001c] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:85 
+  at Farm3D.Core.Game.Create () [0x00385] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:160 
+  at Farm3D.Core.Game.BuildEditorPreview (System.Boolean force) [0x00058] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:306 
+  at Farm3D.Core.PreviewWorld.OnEnable () [0x00014] in C:\kawwi\farm3dclod\Assets\Scripts\Core\PreviewWorld.cs:23 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: Assets/Scripts/Core/EnvironmentSystem.cs Line: 416)
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.318 ms
+	Integration:            107.462 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.010 ms
+	Total Operation Time:   107.791 ms
+Unloading 867 unused Assets / (17.5 MB). Loaded Objects now: 8954.
+Memory consumption went from 475.7 MB to 458.2 MB.
+Total: 10.361900 ms (FindLiveObjects: 0.451600 ms CreateObjectMapping: 0.048200 ms MarkObjects: 7.797500 ms  DeleteObjects: 1.913100 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Farm3D: removed combine model auger rail center=(-1.35, 2.45, -1.40) size=(2.20, 0.28, 0.28) kept=252/288
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.Debug:Log (object)
+Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
 
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
+(Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 327)
 
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterialArray ()
+UnityEngine.Renderer:get_materials ()
+Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
+Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
+Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Vehicles/GrainAuger.cs line 415]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material ()
+Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scripts/Core/EnvironmentSystem.cs:122)
+Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
+Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
+Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:160)
+Farm3D.Core.Game:BuildEditorPreview (bool) (at Assets/Scripts/Core/Game.cs:306)
+Farm3D.Editor.PreviewWorldEditor/<>c:<OnPlayModeChanged>b__2_0 () (at Assets/Scripts/Editor/PreviewWorldEditor.cs:41)
+UnityEditor.EditorApplication:Internal_CallDelayFunctions ()
+
+[Assets/Scripts/Core/EnvironmentSystem.cs line 122]
+
+MissingReferenceException: The object of type 'UnityEngine.Material' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x00065] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.GetFirstPropertyNameIdByAttribute (UnityEngine.Rendering.ShaderPropertyFlags attributeFlag) [0x00006] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at UnityEngine.Material.set_color (UnityEngine.Color value) [0x00000] in <ca5ac0d920a5497ba85764de84e79aa1>:0 
+  at Farm3D.Core.EnvironmentSystem.ApplySeasonColors () [0x0014d] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:416 
+  at Farm3D.Core.EnvironmentSystem.ApplyLighting () [0x0046a] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:378 
+  at Farm3D.Core.EnvironmentSystem.Tick (System.Single deltaTime) [0x0000f] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:203 
+  at Farm3D.Core.EnvironmentSystem.SnapLighting () [0x00007] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:152 
+  at Farm3D.Core.EnvironmentSystem.Initialize (UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x00044] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:100 
+  at Farm3D.Core.EnvironmentSystem.Create (UnityEngine.Transform parent, UnityEngine.Transform world, Farm3D.Core.GameClock clock, UnityEngine.Camera camera) [0x0001c] in C:\kawwi\farm3dclod\Assets\Scripts\Core\EnvironmentSystem.cs:85 
+  at Farm3D.Core.Game.Create () [0x00385] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:160 
+  at Farm3D.Core.Game.BuildEditorPreview (System.Boolean force) [0x00058] in C:\kawwi\farm3dclod\Assets\Scripts\Core\Game.cs:306 
+  at Farm3D.Editor.PreviewWorldEditor+<>c.<OnPlayModeChanged>b__2_0 () [0x00029] in C:\kawwi\farm3dclod\Assets\Scripts\Editor\PreviewWorldEditor.cs:41 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x00029] in <f55519412ee942b8895d185c6d279cf0>:0 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: Assets/Scripts/Core/EnvironmentSystem.cs Line: 416)
+
+MonoPathRemapper: Attempts to remap: 10750; Successful remaps: 5568
+Serialized file version minimum: 23, current 23
+[LAYOUT] About to save layout C:\kawwi\farm3dclod\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/mary/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
+(Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
 
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
+Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '1bc214eb9eb817ce89bcdbab8a98c422') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=e704c47028f32594e6badc94f21c2c5e StaticDependenciesID=fcbd55fb2441a15c58fe71a0e422c702 
+Asset Pipeline Refresh (id=785b48dd5fa159648b404a8084c2c403): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Assertion failed on expression: 'go.IsActive()'
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+UnityEngine.GameObject:Find (string)
+Farm3D.Core.Game:DestroyEditorPreview () (at Assets/Scripts/Core/Game.cs:349)
+Farm3D.Core.PreviewWorld:OnDisable () (at Assets/Scripts/Core/PreviewWorld.cs:31)
 
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
+[Assets/Scripts/Core/Game.cs line 349]
 
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=ac6a725528595b249bd83edd291b69b9): Total: 0.003 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=6d19b7e03c7bb824da5f9c6e28ada555): Total: 0.001 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=7a8f9705de2a0ff48a4305e6c1ecf2ca): Total: 0.001 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=cdcf698ad18bc9940b9a942d3793a747): Total: 0.002 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=5ef6c62248411af4cbca71540999452b): Total: 0.001 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Asset Pipeline Refresh (id=91e12de293066f44b9a52bd7b6785cdd): Total: 0.001 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Farm3D online bridge: Online bridge offline: HTTP 0: Cannot connect to destination host
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:LogWarning (object)
-Farm3D.Integration.OnlineMarketBridge:LogThrottled (string) (at Assets/Scripts/Integration/OnlineMarketBridge.cs:460)
-Farm3D.Integration.OnlineMarketBridge:SetOffline () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:449)
-Farm3D.Integration.OnlineMarketBridge/<SyncOnce>d__44:MoveNext () (at Assets/Scripts/Integration/OnlineMarketBridge.cs:259)
-UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
-
-(Filename: Assets/Scripts/Integration/OnlineMarketBridge.cs Line: 460)
-
-Curl error 7: Failed to connect to 127.0.0.1:8765 after 0 ms: Could not connect to server
-Asset Pipeline Refresh (id=153e91ca902fcf143884e6a044dcfeb2): Total: 0.001 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797652706578,"processId":47940,"allocatedMemory":12260225,"memoryLabels":[{"Default":180553},{"Permanent":15516},{"NewDelete":71785},{"Thread":4174824},{"Manager":38429},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":851597},{"Material":132},{"GfxDevice":55968},{"Animation":2192},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":33088},{"Input":42840},{"JobScheduler":264},{"TextLib":42838},{"Mono":48},{"ScriptingNativeRuntime":1259880},{"BaseObject":99024},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":7389},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":939194},{"StaticString":3808},{"Utility":2676634},{"Curl":48},{"PoolAlloc":2168},{"AI":80},{"TypeTree":14869},{"ScriptManager":19032},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":7056},{"CloudService":7728},{"WebRequest":5615},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":1625},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":275705},{"EditorUtility":208799},{"VersionControl":8},{"Undo":931},{"AssetDatabase":685542},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":32546},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":258},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3600},{"Windowing":456},{"Licensing":12900},{"AssetReference":32},{"IPCStream":32}]}

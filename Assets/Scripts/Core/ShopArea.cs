@@ -359,15 +359,14 @@ namespace Farm3D.Core
             Vector3 localScale,
             Material material)
         {
-            var pad = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            pad.name = name;
-            pad.transform.SetParent(parent, false);
+            GameObject pad = LowPolyProps.SpawnModel(
+                parent,
+                name,
+                LowPolyProps.GetBox(name, localScale),
+                material,
+                false,
+                false);
             pad.transform.localPosition = localPosition;
-            pad.transform.localScale = localScale;
-            Renderer renderer = pad.GetComponent<Renderer>();
-            renderer.sharedMaterial = material;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(pad.GetComponent<Collider>());
         }
 
         private static void CreateCube(
@@ -378,17 +377,13 @@ namespace Farm3D.Core
             Material material,
             bool collider)
         {
-            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            cube.name = name;
-            cube.transform.SetParent(parent, false);
+            GameObject cube = LowPolyProps.SpawnModel(
+                parent,
+                name,
+                LowPolyProps.GetBox(name, localScale, 0.025f),
+                material,
+                collider);
             cube.transform.localPosition = localPosition;
-            cube.transform.localScale = localScale;
-            cube.GetComponent<Renderer>().sharedMaterial = material;
-
-            if (!collider)
-            {
-                RuntimeUtility.Destroy(cube.GetComponent<Collider>());
-            }
         }
 
         /// <summary>

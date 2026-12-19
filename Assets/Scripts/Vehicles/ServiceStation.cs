@@ -274,27 +274,16 @@ namespace Farm3D.Vehicles
             Material material,
             bool collider)
         {
-            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            cube.name = name;
-            cube.transform.SetParent(parent, false);
+            GameObject cube = LowPolyProps.SpawnModel(
+                parent,
+                name,
+                LowPolyProps.GetBox(name, scale, 0.025f),
+                material,
+                collider,
+                true,
+                collider ? PhysicsMaterials.Ground : null);
             cube.transform.localPosition = position;
             cube.transform.localRotation = rotation;
-            cube.transform.localScale = scale;
-            cube.GetComponent<Renderer>().sharedMaterial = material;
-
-            if (collider)
-            {
-                Collider box = cube.GetComponent<Collider>();
-                if (box != null)
-                {
-                    box.sharedMaterial = PhysicsMaterials.Ground;
-                }
-            }
-            else
-            {
-                RuntimeUtility.Destroy(cube.GetComponent<Collider>());
-            }
-
             return cube;
         }
 
@@ -306,26 +295,24 @@ namespace Farm3D.Vehicles
             Material material,
             bool collider)
         {
-            var cylinder = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            cylinder.name = name;
-            cylinder.transform.SetParent(parent, false);
+            // Unity's primitive cylinder is two units tall with a diameter of
+            // one, so the old local scale maps to diameter=scale.x and
+            // height=scale.y*2.
+            float diameter = scale.x;
+            float height = scale.y * 2f;
+            Mesh mesh = name.IndexOf("Barrel", System.StringComparison.OrdinalIgnoreCase) >= 0
+                ? LowPolyProps.GetBarrel(name, diameter, height, 12)
+                : LowPolyProps.GetCylinder(name, diameter, height, 12);
+            GameObject cylinder = LowPolyProps.SpawnModel(
+                parent,
+                name,
+                mesh,
+                material,
+                collider,
+                true,
+                collider ? PhysicsMaterials.Ground : null,
+                true);
             cylinder.transform.localPosition = position;
-            cylinder.transform.localScale = scale;
-            cylinder.GetComponent<Renderer>().sharedMaterial = material;
-
-            if (collider)
-            {
-                Collider capsule = cylinder.GetComponent<Collider>();
-                if (capsule != null)
-                {
-                    capsule.sharedMaterial = PhysicsMaterials.Ground;
-                }
-            }
-            else
-            {
-                RuntimeUtility.Destroy(cylinder.GetComponent<Collider>());
-            }
-
             return cylinder;
         }
     }

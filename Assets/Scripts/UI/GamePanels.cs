@@ -166,6 +166,8 @@ namespace Farm3D.UI
         private string _calendarNote = "Время идёт плавно: 1 игровой час = 2 реальные минуты.";
         private RectTransform _helpPage;
         private TextMeshProUGUI _helpText;
+        private CanvasGroup _interfaceGroup;
+        private bool _interfaceHidden;
         private RectTransform _mapPage;
         private RectTransform _mapArea;
         private TextMeshProUGUI _mapLegend;
@@ -208,6 +210,9 @@ namespace Farm3D.UI
 
         public bool IsOpen => _overlay != null && _overlay.activeSelf;
         public GamePanel Current => _current;
+        public bool InterfaceHidden => _interfaceHidden;
+        public float CanvasAlpha => _interfaceGroup != null ? _interfaceGroup.alpha : 1f;
+        public string HelpText => _helpText != null ? _helpText.text : string.Empty;
         public string EnvironmentStatusText =>
             _environmentStatus != null ? _environmentStatus.text : string.Empty;
         public bool EnvironmentControlsReady =>
@@ -236,6 +241,7 @@ namespace Farm3D.UI
                 "Game Panels",
                 typeof(RectTransform),
                 typeof(Canvas),
+                typeof(CanvasGroup),
                 typeof(GraphicRaycaster),
                 typeof(GamePanels));
             go.transform.SetParent(parent, false);
@@ -257,6 +263,12 @@ namespace Farm3D.UI
             root.offsetMin = Vector2.zero;
             root.offsetMax = Vector2.zero;
 
+            _interfaceGroup = GetComponent<CanvasGroup>();
+            if (_interfaceGroup == null)
+            {
+                _interfaceGroup = gameObject.AddComponent<CanvasGroup>();
+            }
+
             BuildOverlay();
             BuildShopPage();
             BuildMarketPage();
@@ -271,6 +283,35 @@ namespace Farm3D.UI
             UpdateTabs();
 
             _overlay.SetActive(false);
+            ApplyInterfaceVisibility();
+        }
+
+        /// <summary>
+        /// F4 visibility for the panel layer. The overlay, current page and
+        /// pause state stay untouched; only the canvas group is faded out so
+        /// restoring brings the same page back.
+        /// </summary>
+        public void SetInterfaceHidden(bool hidden)
+        {
+            _interfaceHidden = hidden;
+            ApplyInterfaceVisibility();
+        }
+
+        private void ApplyInterfaceVisibility()
+        {
+            if (_interfaceGroup == null)
+            {
+                _interfaceGroup = GetComponent<CanvasGroup>();
+            }
+
+            if (_interfaceGroup == null)
+            {
+                return;
+            }
+
+            _interfaceGroup.alpha = _interfaceHidden ? 0f : 1f;
+            _interfaceGroup.interactable = !_interfaceHidden;
+            _interfaceGroup.blocksRaycasts = !_interfaceHidden;
         }
 
         private void BuildOverlay()
@@ -711,7 +752,7 @@ namespace Farm3D.UI
             CreateText(
                 _servicePage,
                 "Note",
-                "Дизель 35 руб./л · ремонт 20 руб. за 1% износа. Заправка считает только недостающие литры, техника должна стоять в жёлтой зоне СТО.",
+                "Дизель 6 руб./л · ремонт 20 руб. за 1% износа. Заправка считает только недостающие литры, техника должна стоять в жёлтой зоне СТО.",
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -2769,7 +2810,8 @@ namespace Farm3D.UI
             builder.AppendLine("Рейтинг ферм показывает ботов, которые зарабатывают деньги, и баланс игрока; первое место по балансу — лучшее хозяйство.");
             builder.AppendLine("F1 — помощь, F3 — сохранения, F5 — быстрое сохранение, F9 — быстрая загрузка.");
             builder.AppendLine("F2 — счётчик FPS и отладочная статистика: по умолчанию скрыт, нажмите ещё раз, чтобы убрать.");
-            builder.AppendLine("H — скрыть или вернуть интерфейс: верхняя панель и спидометр остаются на экране.");
+            builder.AppendLine("H — скрыть или вернуть часть интерфейса: верхняя панель и спидометр остаются на экране.");
+            builder.AppendLine("F4 — полностью скрыть или вернуть весь интерфейс, включая верхнюю панель и спидометр.");
             builder.AppendLine("Esc — закрыть панель или открыть сохранения.");
             builder.AppendLine();
             builder.AppendLine("<b><color=#E0A050>СОВЕТЫ</color></b>");

@@ -82,6 +82,7 @@
     <Compile Include="Assets\Scripts\Vehicles\TrailerGrainVisual.cs" />
     <Compile Include="Assets\Scripts\Core\BuildingOcclusionFade.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyMeshBuilder.cs" />
+    <Compile Include="Assets\Scripts\Vehicles\VehicleRenderLod.cs" />
     <Compile Include="Assets\Scripts\Core\GameClockRunner.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyProps.cs" />
     <Compile Include="Assets\Scripts\Economy\LandSystem.cs" />
@@ -129,6 +130,7 @@
     <Compile Include="Assets\Scripts\Integration\OnlineMarketBridge.cs" />
     <Compile Include="Assets\Scripts\Core\PushUtility.cs" />
     <Compile Include="Assets\Scripts\Core\SaveManager.cs" />
+    <Compile Include="Assets\Scripts\Core\NatureRenderCuller.cs" />
     <Compile Include="Assets\Scripts\Core\GameContext.cs" />
     <Compile Include="Assets\Scripts\Vehicles\CombineHarvester.cs" />
     <Compile Include="Assets\Scripts\Vehicles\MachineCollision.cs" />

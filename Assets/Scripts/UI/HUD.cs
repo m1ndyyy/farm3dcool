@@ -12,9 +12,10 @@ namespace Farm3D.UI
     /// <summary>
     /// Dark dashboard HUD: compact farm status, context action, on-foot tool
     /// card and a graphite vehicle dashboard with a live speedometer, fuel and
-    /// wear. All values are read from the live game systems. The H key hides
-    /// the busy overlay (context, tool card, hints, toast) while the top bar
-    /// and the speedometer stay on screen.
+    /// wear. All values are read from the live game systems. H hides the busy
+    /// overlay (context, tool card, hints, toast) while the top bar and the
+    /// speedometer stay on screen; F4 hides the entire interface through
+    /// UIManager so open panels and the main menu are covered too.
     /// </summary>
     public sealed class HUD : MonoBehaviour
     {
@@ -41,7 +42,9 @@ namespace Farm3D.UI
         private GameObject _toastPanel;
         private RectTransform _overlayRoot;
         private TextMeshProUGUI _ghostHint;
+        private CanvasGroup _canvasGroup;
         private bool _uiHidden;
+        private bool _allHidden;
         private float _refreshTimer;
         private float _toastTimer;
         private float _gainTimer;
@@ -72,6 +75,9 @@ namespace Farm3D.UI
         public string HintText => _hint != null ? _hint.text : string.Empty;
         public string StageText => _stage != null ? _stage.text : string.Empty;
         public string MoneyText => _money != null ? _money.text : string.Empty;
+        public bool OverlayHidden => _uiHidden;
+        public bool AllHidden => _allHidden;
+        public float CanvasAlpha => _canvasGroup != null ? _canvasGroup.alpha : 1f;
 
         /// <summary>
         /// Visible "+N руб." sale flash, empty while nothing is shown.
@@ -101,6 +107,11 @@ namespace Farm3D.UI
             root.anchorMax = Vector2.one;
             root.offsetMin = Vector2.zero;
             root.offsetMax = Vector2.zero;
+            _canvasGroup = gameObject.GetComponent<CanvasGroup>();
+            if (_canvasGroup == null)
+            {
+                _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+            }
 
             // Always visible: the top bar and the vehicle speedometer card.
             BuildStatusCard();
@@ -298,7 +309,7 @@ namespace Farm3D.UI
             _stage = CreateStretchText(
                 badge,
                 "Stage Text",
-                "STAGE 8 · СОХРАНЕНИЯ",
+                "STAGE 9 · ПОЛИРОВКА",
                 12f,
                 UITheme.Cream,
                 TextAlignmentOptions.Center,
@@ -383,7 +394,7 @@ namespace Farm3D.UI
             _hint = CreateBottomText(
                 card,
                 "Hint Text",
-                "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\n1–4 — инструмент · X — сервис · F1 — помощь · H — интерфейс",
+                "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\n1–4 — инструмент · X — сервис · F1 — помощь · H — часть UI · F4 — весь UI",
                 11f,
                 UITheme.InkSoft,
                 new Vector2(16f, 12f),
@@ -720,6 +731,45 @@ namespace Farm3D.UI
             }
         }
 
+        /// <summary>
+        /// F4 global hide: the HUD root stays active, its CanvasGroup becomes
+        /// transparent and non-interactive. The H overlay state is left alone
+        /// so restoring F4 returns the exact previous layout.
+        /// </summary>
+        public void SetAllHidden(bool hidden)
+        {
+            _allHidden = hidden;
+            if (_canvasGroup == null)
+            {
+                _canvasGroup = gameObject.GetComponent<CanvasGroup>();
+                if (_canvasGroup == null)
+                {
+                    _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+                }
+            }
+
+            _canvasGroup.alpha = hidden ? 0f : 1f;
+            _canvasGroup.interactable = !hidden;
+            _canvasGroup.blocksRaycasts = !hidden;
+        }
+
+        /// <summary>
+        /// Compatibility wrapper: the whole-interface toggle is owned by
+        /// UIManager so it also reaches an open panel or the main menu while
+        /// this HUD object is inactive.
+        /// </summary>
+        public void ToggleAll()
+        {
+            UIManager ui = Game.Context != null ? Game.Context.UI : null;
+            if (ui != null)
+            {
+                ui.ToggleAll();
+                return;
+            }
+
+            SetAllHidden(!_allHidden);
+        }
+
         private void Update()
         {
             if (Game.Context == null)
@@ -903,7 +953,7 @@ namespace Farm3D.UI
                 VehicleController vehicle = context.Vehicles.ActiveVehicle;
                 _tool.text = vehicle != null ? vehicle.DisplayName : "Техника";
                 _hint.text = "W/S — газ и тормоз · A/D — руль · G — сцепить · F — выйти\n"
-                             + "Space — работа · V — культура · P — продать · O — финансы · H — интерфейс";
+                             + "Space — работа · V — культура · P — продать · O — финансы · H — часть UI · F4 — весь UI";
                 RefreshDashboard(context, vehicle);
                 return;
             }
@@ -912,7 +962,7 @@ namespace Farm3D.UI
                 ? context.Interaction.ToolShortText
                 : "—";
             _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · I — склад\n"
-                         + "1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — интерфейс";
+                         + "1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — часть UI · F4 — весь UI";
         }
 
         private void RefreshDashboard(GameContext context, VehicleController vehicle)

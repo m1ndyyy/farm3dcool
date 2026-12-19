@@ -1,29 +1,29 @@
-VBCSCompilerPreWarmer: watching VBCSCompiler (PID 47324)
-VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 47256)
-VBCSCompiler prewarm took 9.93 ms
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 17544)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 43720)
+VBCSCompiler prewarm took 12.19 ms
 [Licensing::Module] Trying to connect to existing licensing client channel...
 Built from '6000.6/respin/6000.6.12f1-9a7125b7478e' branch; Version is '6000.6.12f1 (ab2f669eaf9f) revision 11218790'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
 OS: 'Windows 11  (10.0.26100) Professional' Language: 'ru' Physical Memory: 32609 MB
 BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
 System  architecture: x64
 Process architecture: x64
-Date: 2026-12-17T22:24:54Z
-[Licensing::IpcConnector] Channel LicenseClient-mary doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 43436)
+Date: 2026-12-18T18:42:43Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 32516)
 Starting IPC server.
 Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-mary, press Ctrl-C to exit.
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-17T22:24:54.129607Z"
-[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 43436, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary" at "2026-12-18T18:42:43.8637953Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 32516, path: "C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
 [Licensing::Module] LicensingClient has failed validation; ignoring
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.19.0+4cc3dda
-  Session Id:              92204c7853c74bacb0e52d4db196c337
-  Correlation Id:          c5b23df11834a51d4ca3100982f8f76d
-  External correlation Id: 4739660034611112740
+  Session Id:              dd332877f9c84f4daf03b310adff160b
+  Correlation Id:          e29754d02eb787250ce2ed747f7e6c2b
+  External correlation Id: 677366394911647881
   Machine Id:              0Oc+ItfAePdbdWDW99Z3lTHeD08=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.10s, handshake: 0.05s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-17T22:24:54.2731734Z"
-[Licensing::Module] Connected to LicensingClient (PId: 43436, launch time: 0.04, total connection time: 0.18s)
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mary" (connect: 0.04s, validation: 0.10s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mary-notifications" at "2026-12-18T18:42:44.0007335Z"
+[Licensing::Module] Connected to LicensingClient (PId: 32516, launch time: 0.00, total connection time: 0.18s)
 [Licensing::Module] Error: Access token is unavailable; failed to update
 [Licensing::Client] Successfully resolved entitlement details
 [Licensing::Module] License group:
@@ -33,7 +33,7 @@ Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-mary, press Ctrl-
   Expiration: Unlimited
 [Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
 [Licensing::Client] Successfully resolved entitlement details
-[Licensing::Module] Licensing Background thread has ended after 0.23s
+[Licensing::Module] Licensing Background thread has ended after 0.18s
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Unity.exe
@@ -85,17 +85,20 @@ C:/kawwi/farm3dclod
     "memorysetup-job-temp-allocator-block-size-background=1048576"
     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
 Logging is directed to a specific file, skipping project log.
-Player connection [44668]  Target information:
+Player connection [34808]  Target information:
 
-Player connection [44668]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 3113199176 [EditorId] 3113199176 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [34808]  * "[IP] 26.187.174.214 [Port] 55504 [Flags] 2 [Guid] 616412089 [EditorId] 616412089 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [44668]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 3113199176 [EditorId] 3113199176 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+Player connection [34808]  * "[IP] 192.168.0.11 [Port] 55504 [Flags] 2 [Guid] 616412089 [EditorId] 616412089 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-7NM3K4J) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
 
-Player connection [44668] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [44668] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [34808] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [34808] Host joined alternative multi-casting on [225.0.0.222:34997]...
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-41588" after 0.2 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
 Initialising UDS system complete:
   - System type: Client
   - Resource namespace: 7c39ef44a5b4e8b706d529ca8b4342eb
@@ -104,9 +107,6 @@ Initialising UDS system complete:
   - Command buffer size: 8192
   - Hashmap size: 4194304
   - Service connected: false
-[Package Manager] Connected to IPC stream "Upm-48004" after 0.2 seconds.
-[Licensing::Client] Successfully resolved entitlement details
-Library Redirect Path: Library/
 Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Tools/Unity.DataStore.exe 
 Unity Data Store artifact dir = Library/DataStore, working dir = C:/kawwi/farm3dclodUnity Data Store running and initialised
 [Physics::Module] Selected backend (deferred post-plugins).
@@ -131,35 +131,35 @@ Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/Manage
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
 Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56004
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56588
 CodeReloadManager initialized
 ImportWorker Server TCP listen port: 0
 AcceleratorClientConnectionCallback - disconnected - :0
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.001072 seconds.
+Registered in 0.001086 seconds.
 Native extension for WindowsStandalone target not found
 Package Manager log level set to [2]
 ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.525 seconds
-Domain Reload Profiling: 910ms
-	BeginReloadAssembly (105ms)
-		CreateAndSetChildDomain (23ms)
+- Finished resetting the current domain, in  0.534 seconds
+Domain Reload Profiling: 954ms
+	BeginReloadAssembly (132ms)
+		CreateAndSetChildDomain (18ms)
 	RebuildCommonClasses (3ms)
 	RebuildNativeTypeToScriptingClass (12ms)
-	initialDomainReloadingComplete (42ms)
-	LoadAllAssembliesAndSetupDomain (222ms)
-		LoadAssemblies (80ms)
-		TypeCache.Refresh (153ms)
-			TypeCache.ScanAssembly (143ms)
+	initialDomainReloadingComplete (43ms)
+	LoadAllAssembliesAndSetupDomain (228ms)
+		LoadAssemblies (109ms)
+		TypeCache.Refresh (158ms)
+			TypeCache.ScanAssembly (148ms)
 		AnalyzeDomain (0ms)
-	FinalizeReload (526ms)
+	FinalizeReload (535ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (80ms)
-			ProcessInitializeOnLoadAttributes (110ms)
-			ProcessInitializeOnLoadMethodAttributes (155ms)
+			BeforeProcessingInitializeOnLoad (92ms)
+			ProcessInitializeOnLoadAttributes (116ms)
+			ProcessInitializeOnLoadMethodAttributes (145ms)
 [Licensing::Client] Successfully resolved entitlement details
 Application.AssetDatabase Initial Refresh Start
 [Package Manager] Restoring resolved packages state from cache
@@ -215,77 +215,77 @@ Application.AssetDatabase Initial Refresh Start
 Starting: C:\Program Files\Unity\Hub\Editor\6000.6.12f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
 WorkingDir: C:/kawwi/farm3dclod
 DisplayProgressbar: Compiling Scripts
-ExitCode: 0 Duration: 0s139ms
+ExitCode: 0 Duration: 0s152ms
 [255/286    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
-*** Tundra build success (0.12 seconds), 1 items updated, 286 evaluated
-AssetDatabase: script compilation time: 0.422777s
-Begin MonoManager ReloadAssembly
+*** Tundra build success (0.13 seconds), 1 items updated, 286 evaluated
+AssetDatabase: script compilation time: 0.499380s
 Total cache size 21390968
-Total cache size after purge 21390968, took 00:00:00.0406730
+Total cache size after purge 21390968, took 00:00:00.0240852
+Begin MonoManager ReloadAssembly
 Native extension for WindowsStandalone target not found
 ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
 Scripting: successfully reloaded assembly
-- Finished resetting the current domain, in  0.336 seconds
-Domain Reload Profiling: 718ms
-	BeginReloadAssembly (168ms)
-		DisableScriptedObjects (19ms)
-		CreateAndSetChildDomain (41ms)
+- Finished resetting the current domain, in  0.347 seconds
+Domain Reload Profiling: 797ms
+	BeginReloadAssembly (178ms)
+		DisableScriptedObjects (17ms)
+		CreateAndSetChildDomain (50ms)
 	RebuildCommonClasses (7ms)
-	RebuildNativeTypeToScriptingClass (11ms)
+	RebuildNativeTypeToScriptingClass (12ms)
 	initialDomainReloadingComplete (28ms)
-	LoadAllAssembliesAndSetupDomain (166ms)
-		LoadAssemblies (142ms)
-		TypeCache.Refresh (16ms)
-			TypeCache.ScanAssembly (12ms)
-		AnalyzeDomain (8ms)
-			BuildScriptInfoCaches (6ms)
-	FinalizeReload (337ms)
+	LoadAllAssembliesAndSetupDomain (225ms)
+		LoadAssemblies (152ms)
+		TypeCache.Refresh (17ms)
+			TypeCache.ScanAssembly (13ms)
+		AnalyzeDomain (14ms)
+			BuildScriptInfoCaches (11ms)
+	FinalizeReload (348ms)
 		SetupLoadedEditorAssemblies (0ms)
-			BeforeProcessingInitializeOnLoad (75ms)
-			ProcessInitializeOnLoadAttributes (61ms)
-			ProcessInitializeOnLoadMethodAttributes (39ms)
-			AfterProcessingInitializeOnLoad (4ms)
-		AwakeInstancesAfterBackupRestoration (17ms)
+			BeforeProcessingInitializeOnLoad (76ms)
+			ProcessInitializeOnLoadAttributes (63ms)
+			ProcessInitializeOnLoadMethodAttributes (43ms)
+			AfterProcessingInitializeOnLoad (5ms)
+		AwakeInstancesAfterBackupRestoration (19ms)
 Starting new worker id: 0 with log in C:/kawwi/farm3dclod/Logs/AssetImportWorkerHW0.log
 
-Asset Pipeline Refresh (id=a2fd97c1b16a7524b9517f2fe7ce183b): Total: 1.306 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=a185e2e49008b3a4897092e2147228d1): Total: 1.497 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	(Values over 0.05ms)
 	Summary:
 		Imports: total=0 (actual=0, local cache=0, cache server=0)
-		Asset DB Process Time: managed=0 ms, native=442 ms
-		Asset DB Callback time: managed=14 ms, native=10 ms
-		Scripting: domain reloads=1, domain reload time=403 ms, compile time=425 ms, other=9 ms
-		Project Asset Count: scripts=294, non-scripts=162
+		Asset DB Process Time: managed=0 ms, native=461 ms
+		Asset DB Callback time: managed=20 ms, native=11 ms
+		Scripting: domain reloads=1, domain reload time=490 ms, compile time=504 ms, other=9 ms
+		Project Asset Count: scripts=294, non-scripts=163
 		Asset File Changes: new=0, changed=0, moved=0, deleted=0
 		Scan Filter Count: 0
-	InvokePackagesCallback: 11.536ms
-	ApplyChangesToAssetFolders: 0.329ms
-	Scan: 20.232ms
-	Collect global state as custom dependencies: 5.057ms
-	CategorizeScriptCompilationAssets: 4.372ms
-	ProcessAssetsWithTransientArtifactChanges: 8.158ms
-	CategorizeAssets: 2.110ms
-	CompileScripts: 425.273ms
-	ImportOutOfDateAssets: 340.848ms (337.694ms without children)
-		UnloadImportedAssets: 0.057ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.054ms
-		ImportSchedulerStart: 3.040ms
-	PostProcessAllAssets: 14.686ms
-		MonoPostProcessAllAssets: 14.650ms
-			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.215ms
-			SyncVS.PostprocessSyncProject 2.463ms
-			EditModeScopePostprocessor.OnPostprocessAllAssets 0.598ms
-			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.522ms
-			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.184ms
-			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.144ms
+	InvokePackagesCallback: 12.160ms
+	ApplyChangesToAssetFolders: 0.417ms
+	Scan: 22.719ms
+	Collect global state as custom dependencies: 5.258ms
+	CategorizeScriptCompilationAssets: 4.363ms
+	ProcessAssetsWithTransientArtifactChanges: 15.776ms
+	CategorizeAssets: 3.000ms
+	CompileScripts: 504.387ms
+	ImportOutOfDateAssets: 351.981ms (349.011ms without children)
+		UnloadImportedAssets: 0.054ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.052ms
+		ImportSchedulerStart: 2.862ms
+	PostProcessAllAssets: 20.134ms
+		MonoPostProcessAllAssets: 20.099ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 6.179ms
+			SyncVS.PostprocessSyncProject 2.537ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.901ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.536ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.189ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.150ms
 			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.114ms
-			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.054ms
-	UnloadStreamsBegin: 1.001ms
-	Untracked: 468.937ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.056ms
+	UnloadStreamsBegin: 1.042ms
+	Untracked: 551.721ms
 
 Application.AssetDatabase Initial Refresh End
 Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
-Scanning for USB devices : 1.369ms
+Scanning for USB devices : 2.083ms
 Initializing Unity extensions:
 [MODES] ModeService[none].Initialize
 [MODES] ModeService[none].LoadModes
@@ -331,21 +331,21 @@ GetVirtualKey: Could not map char: a (97) to any virtual key
 GetVirtualKey: Could not map char: c (99) to any virtual key
 GetVirtualKey: Could not map char: u (117) to any virtual key
 Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 982 unused Assets / (0.8 MB). Loaded Objects now: 1734.
-Memory consumption went from 235.8 MB to 235.0 MB.
-Total: 3.771500 ms (FindLiveObjects: 0.123500 ms CreateObjectMapping: 0.023400 ms MarkObjects: 3.284600 ms  DeleteObjects: 0.249600 ms)
+Unloading 984 unused Assets / (0.7 MB). Loaded Objects now: 1736.
+Memory consumption went from 235.3 MB to 234.6 MB.
+Total: 4.091300 ms (FindLiveObjects: 0.231700 ms CreateObjectMapping: 0.034800 ms MarkObjects: 3.448500 ms  DeleteObjects: 0.264200 ms)
 
 Opening scene 'Assets/Scenes/Main.unity'
 Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
 Loaded scene 'Assets/Scenes/Main.unity'
-	Deserialize:            0.935 ms
-	Integration:            3.995 ms
+	Deserialize:            0.922 ms
+	Integration:            4.342 ms
 	Integration of assets:  0.001 ms
-	Thread Wait Time:       0.011 ms
-	Total Operation Time:   4.942 ms
-Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 1740.
-Memory consumption went from 235.7 MB to 235.7 MB.
-Total: 3.534100 ms (FindLiveObjects: 0.111400 ms CreateObjectMapping: 0.013100 ms MarkObjects: 3.301100 ms  DeleteObjects: 0.012300 ms)
+	Thread Wait Time:       0.013 ms
+	Total Operation Time:   5.279 ms
+Unloading 1 unused Assets / (2.8 KB). Loaded Objects now: 1742.
+Memory consumption went from 236.1 MB to 236.1 MB.
+Total: 3.451800 ms (FindLiveObjects: 0.125500 ms CreateObjectMapping: 0.016500 ms MarkObjects: 3.194900 ms  DeleteObjects: 0.011800 ms)
 
 Farm3D: removed combine model auger rail center=(-1.35, 2.45, -1.40) size=(2.20, 0.28, 0.28) kept=252/288
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -357,12 +357,12 @@ UnityEngine.Debug:Log (object)
 Farm3D.Vehicles.GrainAuger:RemoveModelAugerRail (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:327)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:123)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 (Filename: Assets/Scripts/Vehicles/GrainAuger.cs Line: 327)
 
@@ -374,12 +374,12 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 [Assets/Scripts/Vehicles/GrainAuger.cs line 415]
 
@@ -391,12 +391,12 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 [Assets/Scripts/Vehicles/GrainAuger.cs line 415]
 
@@ -408,12 +408,12 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 [Assets/Scripts/Vehicles/GrainAuger.cs line 415]
 
@@ -425,12 +425,12 @@ UnityEngine.Renderer:get_materials ()
 Farm3D.Vehicles.GrainAuger:DarkenHeaderReel () (at Assets/Scripts/Vehicles/GrainAuger.cs:415)
 Farm3D.Vehicles.GrainAuger:Build (UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:134)
 Farm3D.Vehicles.GrainAuger:Attach (Farm3D.Vehicles.VehicleController,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/GrainAuger.cs:108)
-Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:496)
-Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:202)
-Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:145)
-Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:115)
+Farm3D.Vehicles.VehicleManager:CreateHarvester (Farm3D.Vehicles.VehicleController,single,UnityEngine.GameObject) (at Assets/Scripts/Vehicles/VehicleManager.cs:502)
+Farm3D.Vehicles.VehicleManager:CreateCombine (Farm3D.Core.MachineDefinition,UnityEngine.Vector3,single) (at Assets/Scripts/Vehicles/VehicleManager.cs:205)
+Farm3D.Vehicles.VehicleManager:Build (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:148)
+Farm3D.Vehicles.VehicleManager:Create (Farm3D.Core.GameContext) (at Assets/Scripts/Vehicles/VehicleManager.cs:118)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:156)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 [Assets/Scripts/Vehicles/GrainAuger.cs line 415]
 
@@ -443,7 +443,7 @@ Farm3D.Core.EnvironmentSystem:CacheGround (UnityEngine.Transform) (at Assets/Scr
 Farm3D.Core.EnvironmentSystem:Initialize (UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:94)
 Farm3D.Core.EnvironmentSystem:Create (UnityEngine.Transform,UnityEngine.Transform,Farm3D.Core.GameClock,UnityEngine.Camera) (at Assets/Scripts/Core/EnvironmentSystem.cs:85)
 Farm3D.Core.Game:Create () (at Assets/Scripts/Core/Game.cs:160)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:70)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:71)
 
 [Assets/Scripts/Core/EnvironmentSystem.cs line 122]
 
@@ -455,10 +455,10 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:679)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:712)
+Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:686)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:852)
 
-(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 679)
+(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 686)
 
 FARM3D_PUSH moved=3,93 hand=1,37 mass=28 crate=(0.01, 0.60, 8.93) tractor=(0.00, 0.05, 6.93)
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -467,9 +467,9 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:949)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1390)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 949)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1390)
 
 FARM3D_SEAT seated=True hipDelta=0,000 seatY=1,10 hipsY=1,20 animator=False
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -478,9 +478,9 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:997)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1438)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 997)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1438)
 
 FARM3D_SEAT stand=True animator=True
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -489,9 +489,9 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1043)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1484)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1043)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1484)
 
 FARM3D_SEAT combine=True seatY=2,10 hipsY=2,20
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -500,55 +500,11 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1068)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1509)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1068)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1509)
 
-FARM3D_AUGER mid spout=(-73.40, 2.49, 27.70) local=(-3.40, 2.44, -0.55) trailer=(-74.00, 0.05, 28.25) over=True deployed=True visible=True angle=0,0 streaming=True drops=16 progress=1,00
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1132)
-
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1132)
-
-FARM3D_AUGER hidden spout=(-71.15, 2.49, 25.45) local=(-1.15, 2.44, -2.80) stowed=True hidden=True visible=True angle=-90,0 swing=0,00 streaming=False deployed=False progress=0,00
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1162)
-
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1162)
-
-FARM3D_MESH drive=True clear0=True pen=False gap0=1,27 gap=0,22 moved=1,05 shallow=True recovered=True push=0,10 hull=(2.54, 1.63, 5.38)
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1413)
-
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1413)
-
-FARM3D_CONTACT trailerPush=4,05 trailerBlock=True trailerMesh=True headerPush=5,02 headerBlock=True hull=(2.54, 1.63, 5.38) header=(6.12, 1.14, 1.92)
-UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
-UnityEngine.StackTraceUtility:ExtractStackTrace ()
-UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
-UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
-UnityEngine.Logger:Log (UnityEngine.LogType,object)
-UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1492)
-
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1492)
-
-FARM3D_DETACH speed=10,5 moved=12,6 after=10,5
+FARM3D_AUGER mid spout=(-73.40, 2.49, 27.77) local=(-3.40, 2.44, -0.55) trailer=(-74.00, 0.05, 28.32) over=True deployed=True visible=True angle=0,0 streaming=True drops=16 progress=1,00
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
@@ -559,16 +515,60 @@ Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneB
 
 (Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1573)
 
-FARM3D_DETACH_REVERSE back=0,06 fwd=23,7 after=10,5
+FARM3D_AUGER hidden spout=(-71.15, 2.49, 25.52) local=(-1.15, 2.44, -2.80) stowed=True hidden=True visible=True angle=-90,0 swing=0,00 streaming=False deployed=False progress=0,00
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1617)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1603)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1617)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1603)
+
+FARM3D_MESH drive=True clear0=True pen=False gap0=1,27 gap=0,22 moved=1,05 shallow=True recovered=True push=0,10 hull=(2.54, 1.63, 5.38)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1854)
+
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1854)
+
+FARM3D_CONTACT trailerPush=4,05 trailerBlock=True trailerMesh=True headerPush=5,02 headerBlock=True hull=(2.54, 1.63, 5.38) header=(6.12, 1.14, 1.92)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1933)
+
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1933)
+
+FARM3D_DETACH speed=10,6 moved=12,7 after=10,6
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2014)
+
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 2014)
+
+FARM3D_DETACH_REVERSE back=0,06 fwd=23,8 after=10,6
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2058)
+
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 2058)
 
 FARM3D_SHOVE moved=0,08 mass=3200 tractor=(60.00, 0.05, 51.01) trailer=(60.00, 0.05, 56.58)
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -577,9 +577,9 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1647)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2088)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 1647)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 2088)
 
 Farm3D: Продано на точке «Ферма»: Пшеница 185 л · 174 руб. · +174 руб.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -588,10 +588,10 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:679)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:1872)
+Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:686)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2313)
 
-(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 679)
+(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 686)
 
 Farm3D: Продано на точке «Мельница»: Пшеница 100 л · 110 руб. · +110 руб.
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
@@ -600,22 +600,22 @@ UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOpt
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:679)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2062)
+Farm3D.Economy.SellPoint:SellAll () (at Assets/Scripts/Economy/SellPoint.cs:686)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2624)
 
-(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 679)
+(Filename: Assets/Scripts/Economy/SellPoint.cs Line: 686)
 
-FARM3D_SMOKE_OK font=Farm3D Cyrillic SDF money=18530 earned=2621 liters=3097 target=-1 vSync=0 plowed=600 sown=600 fert=1200 harvested=600 models=True farmstead=True propModels=True[fence=6 sign=True bales=3] shopArea=True hangarRoof=True roofDetail=[solid=True hidden=True restored=True alpha=1,00] buildingFade=True[officeTargets=9 hidden=True restored=True labels=True alpha=1,00] labels=True colliders=160 farmer=True avatar=True crops=4 clumps=True types=True optimization=True[natureBatches=176/176 instancing=True crop=chunks=4 cells=600 inst=1800 farInst=600 culled=3 nearVis=1 nearInst=768 farVis=4 farDraw=600 farLod=True] nature=True systems=True runtime=True fields=True env=True startLight=True weather=True ground=True precip=True clock=True boundary=True mass=True props=3 theme=True icons=True cycle=True hud=True font=True collision=True vehicles=True vehicleCycle=True exit=True seat=True stand=True combineSeat=True vPlowed=56 vSown=56 vHarvest=185 trailer=185 vSale=174 hitch=True detach=True[speed=10,5 moved=12,6 after=10,5] detachRev=True[back=0,06 fwd=23,7 after=10,5] gHitch=True gHitchFar=True gDock=True wheels=True trailerWheels=True attachCollide=True implementCollide=True shove=True push=True sweep=True reverse=True impact=True impactInfo=[low=0,9@3,5 high=15,0@11,5] lights=True bales=True diag=True revInfo=stop=True clear=True moved=True z=103,4 spd=0,00 gap=0,1 fuel=257 near=Combine trailerSwing=True trailerMesh=True bodyBox=(2.18, 1.30, 2.88) service=True serviceStation=True canopy=[hidden=True restored=True alpha=1,00] trailerSale=True grain=True/True grainFloor=True[y=0,98] auger=True gain=True vFuel=259,1 audio=True[clips=14 tail=0,94 min=0,89 music=True] shop=True owned=1->2 hangarBlock=True hangarSpawn=True hangar=[occupied=True released=True exit=True rejected=True clear=True] land=True loan=True debt=53356 finance=True panels=True cropScroll=True menu=True calendar=True envPanel=True grant=True saves=True autosave=True saveUi=True migration=True market=True online=True silo=True stock=4321 millSold=777 saveVehicles=3 savedMoney=18530 savedPlowed=0 saveDetail=[capture=True write=True slots=True read=True load=True delete=True ui=True migrate=True timedAuto=True info=True newest=True stock=4321 loadedStock=4321 mill=777 loadedMill=777] houseHits=Farm House siloHits=Farm Silo fenceHits=Fence Segment silo=pos=(18.08, 0.05, -90.09) cols=1 MeshCollider:Center: (18.00, 4.53, -90.00), Extents: (1.83, 4.53, 1.75) hint=WASD — идти · Shift — бег · F — техника · B — магазин · I — склад
-1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — интерфейс
+FARM3D_SMOKE_OK font=Farm3D Cyrillic SDF money=24147 earned=2621 liters=3097 target=-1 vSync=0 plowed=600 sown=600 fert=1200 harvested=600 models=True farmstead=True propModels=True[fence=6 sign=True bales=3] propMesh=True[props=33 tankCapsule=True towerCapsule=True millFade=True] landSignModel=True shopArea=True hangarRoof=True roofDetail=[solid=True hidden=True restored=True alpha=1,00] buildingFade=True[officeTargets=9 hidden=True restored=True labels=True alpha=1,00] labels=True colliders=160 farmer=True avatar=True crops=4 clumps=True types=True optimization=True[natureBatches=176/176 instancing=True crop=chunks=4 cells=600 inst=1800 farInst=600 culled=3 nearVis=1 nearInst=768 farVis=4 farDraw=600 farLod=True natureCull=[renderers=176 far=0/176 partial=48/128 restored=176/176] vehicleLod=[attached=True combine=True details=8/29 near=True mid=True far=130/21 state=True restored=True]] nature=True systems=True runtime=True fields=True env=True startLight=True weather=True ground=True precip=True clock=True boundary=True mass=True props=3 theme=True icons=True cycle=True hud=True uiF4=True[help=True hint=True h=True/True f4=True/True wrapper=True/True keepH=True/True] uiF4Panel=True uiF4Menu=True font=True collision=True vehicles=True vehicleCycle=True exit=True seat=True stand=True combineSeat=True vPlowed=56 vSown=56 vHarvest=185 trailer=185 vSale=174 hitch=True detach=True[speed=10,6 moved=12,7 after=10,6] detachRev=True[back=0,06 fwd=23,8 after=10,6] gHitch=True gHitchFar=True gDock=True wheels=True trailerWheels=True attachCollide=True implementCollide=True shove=True push=True sweep=True reverse=True impact=True impactInfo=[low=0,9@3,5 high=15,0@11,5] lights=True bales=True diag=True revInfo=stop=True clear=True moved=True z=103,4 spd=0,00 gap=0,1 fuel=257 near=Combine trailerSwing=True trailerMesh=True bodyBox=(2.18, 1.30, 2.88) service=True serviceStation=True canopy=[hidden=True restored=True alpha=1,00] trailerSale=True grain=True/True grainFloor=True[y=0,98] auger=True gain=True vFuel=259,1 audio=True[clips=14 tail=0,94 min=0,89 music=True] shop=True owned=1->2 hangarBlock=True hangarSpawn=True hangar=[occupied=True released=True exit=True rejected=True clear=True] land=True loan=True debt=53356 finance=True panels=True cropScroll=True menu=True calendar=True envPanel=True grant=True saves=True autosave=True saveUi=True migration=True market=True online=True silo=True stock=4321 millSold=777 saveVehicles=3 savedMoney=24147 savedPlowed=0 saveDetail=[capture=True write=True slots=True read=True load=True delete=True ui=True migrate=True timedAuto=True info=True newest=True stock=4321 loadedStock=4321 mill=777 loadedMill=777] houseHits=Farm House siloHits=Farm Silo fenceHits=Fence Segment silo=pos=(18.08, 0.05, -90.09) cols=1 MeshCollider:Center: (18.00, 4.53, -90.00), Extents: (1.83, 4.53, 1.75) hint=WASD — идти · Shift — бег · F — техника · B — магазин · I — склад
+1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — часть UI · F4 — весь UI
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
 UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
 UnityEngine.Logger:Log (UnityEngine.LogType,object)
 UnityEngine.Debug:Log (object)
-Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:2599)
+Farm3D.Editor.MainSceneBuilder:SmokeTest () (at Assets/Scripts/Editor/MainSceneBuilder.cs:3219)
 
-(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 2599)
+(Filename: Assets/Scripts/Editor/MainSceneBuilder.cs Line: 3219)
 
 Batchmode quit successfully invoked - shutting down!
 Clearing [Farm3D Cyrillic SDF] dynamic font asset data.
@@ -631,10 +631,10 @@ UnityEditor.EditorApplication:Internal_EditorApplicationQuit ()
 (Filename: ./Library/PackageCache/com.unity.ugui@94a7352bff9c/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
 
 Importing 'GUID: 00000000000000008000000000000000 - Path: ProjectSettings/DynamicsManager.asset' with importer (LibraryAssetImporter)
-Imported 'GUID: 00000000000000008000000000000000' -> (Import Result ID: '89ed20419a903dd7c6549113056597e2') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=f4e5ea74158efa9a7415a6abc5cfeedf DependenciesID=dfadcd3a1b80dc1108fbbb314b9587f2 StaticDependenciesID=0d20f4793008a0f1472f8111cd7daef2 
+Imported 'GUID: 00000000000000008000000000000000' -> (Import Result ID: '89ed20419a903dd7c6549113056597e2') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=f4e5ea74158efa9a7415a6abc5cfeedf DependenciesID=dfadcd3a1b80dc1108fbbb314b9587f2 StaticDependenciesID=0d20f4793008a0f1472f8111cd7daef2 
 Importing 'GUID: 4ba006644d1aed54ba58752b87e53466 - Path: Assets/Resources/Fonts/Farm3D Cyrillic SDF.asset' with importer (NativeFormatImporter)
 Imported 'GUID: 4ba006644d1aed54ba58752b87e53466' -> (Import Result ID: '1bc214eb9eb817ce89bcdbab8a98c422') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=5855c31d5157c88a0ca192773cef0eef DependenciesID=e704c47028f32594e6badc94f21c2c5e StaticDependenciesID=fcbd55fb2441a15c58fe71a0e422c702 
-Asset Pipeline Refresh (id=09c72a77d87596c4cb213e0ee8a6e600): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=2c2ffe40854389d4a8eba45cf367a953): Total: 0.042 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Assertion failed on expression: 'go.IsActive()'
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace ()
@@ -651,17 +651,17 @@ Input Polling Thread exited.
 Input System module state changed to: Shutdown.
 [Licensing::IpcConnector] LicenseClient-mary-notifications channel disconnected successfully.
 [Licensing::IpcConnector] LicenseClient-mary channel disconnected successfully.
-Lingering sessions upon destruction of worker manager
 Shut down.
+Lingering sessions upon destruction of worker manager
 Unity Data Store service was successfully shut down
 UDS shutting down local client system
 Shut down UDS service system complete
 AcceleratorClientConnectionCallback - disconnected - :0
 Cleanup mono
 CodeReloadManager destroyed
-abort_threads: Failed aborting id: 000000000000AF34, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 000000000000AC8C, mono_thread_manage will ignore it
 
-abort_threads: Failed aborting id: 000000000000AF34, mono_thread_manage will ignore it
+abort_threads: Failed aborting id: 000000000000AC8C, mono_thread_manage will ignore it
 
 debugger-agent: Unable to listen on 4392
 Exiting batchmode successfully now!

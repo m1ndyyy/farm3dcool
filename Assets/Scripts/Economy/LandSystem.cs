@@ -310,23 +310,22 @@ namespace Farm3D.Economy
                 0f,
                 center.z - field.Depth * 0.5f - 2f);
 
-            GameObject post = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            post.name = "Post";
-            post.transform.SetParent(sign.transform, false);
+            GameObject post = LowPolyProps.SpawnModel(
+                sign.transform,
+                "Post",
+                LowPolyProps.GetBox("Sale Sign Post", new Vector3(0.22f, 2.3f, 0.22f), 0.02f),
+                Palette.Wood,
+                false);
             post.transform.localPosition = new Vector3(0f, 1.15f, 0f);
-            post.transform.localScale = new Vector3(0.22f, 2.3f, 0.22f);
-            post.GetComponent<Renderer>().sharedMaterial = Palette.Wood;
-            RuntimeUtility.Destroy(post.GetComponent<Collider>());
 
-            GameObject board = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            board.name = "Board";
-            board.transform.SetParent(sign.transform, false);
+            GameObject board = LowPolyProps.SpawnModel(
+                sign.transform,
+                "Board",
+                LowPolyProps.GetBox("Sale Sign Board", new Vector3(5.2f, 1.5f, 0.18f), 0.025f),
+                Palette.SellPad,
+                false,
+                false);
             board.transform.localPosition = new Vector3(0f, 2.55f, 0f);
-            board.transform.localScale = new Vector3(5.2f, 1.5f, 0.18f);
-            var boardRenderer = board.GetComponent<Renderer>();
-            boardRenderer.sharedMaterial = Palette.SellPad;
-            boardRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(board.GetComponent<Collider>());
 
             WorldLabel.Create(
                 sign.transform,

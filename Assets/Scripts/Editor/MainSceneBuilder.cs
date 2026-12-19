@@ -12,6 +12,7 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 namespace Farm3D.Editor
@@ -133,6 +134,7 @@ namespace Farm3D.Editor
             bool landOk = false;
             bool loanOk = false;
             bool financeOk = false;
+            bool landSignModelOk = false;
             if (context != null
                 && context.Wallet != null
                 && context.Clock != null
@@ -148,8 +150,16 @@ namespace Farm3D.Editor
                 int dPrice = plotD != null ? plotD.Price : 0;
                 bool cForSale = plotC != null && !plotC.IsOwned;
                 bool dForSale = plotD != null && !plotD.IsOwned;
-                bool saleSignsBefore = context.Root.Find("Land For Sale C") != null
-                                       && context.Root.Find("Land For Sale D") != null;
+                Transform saleSignC = context.Root.Find("Land For Sale C");
+                Transform saleSignD = context.Root.Find("Land For Sale D");
+                bool saleSignsBefore = saleSignC != null && saleSignD != null;
+                // Stage 9: the sale sign post/board are cached low-poly meshes;
+                // the board keeps shadows off like the old primitive cube.
+                landSignModelOk = saleSignsBefore
+                                  && IsLowPolyProp(saleSignC.Find("Post"), null, true, null, "Sale Sign Post")
+                                  && IsLowPolyProp(saleSignC.Find("Board"), null, false, null, "Sale Sign Board")
+                                  && IsLowPolyProp(saleSignD.Find("Post"), null, true, null, "Sale Sign Post")
+                                  && IsLowPolyProp(saleSignD.Find("Board"), null, false, null, "Sale Sign Board");
 
                 int moneyBeforeLoan = context.Wallet.Money;
                 bool borrowed = context.Loan.Borrow(50000);
@@ -322,6 +332,136 @@ namespace Farm3D.Editor
                                && farmHayBales.childCount == 3
                                && baleMeshes == 3;
                 propModelsDetail = $"fence={fenceSegments} sign={signOk} bales={baleMeshes}";
+            }
+
+            // Stage 9: roads, pads, signs, barrels, the service station, the
+            // farm storage, the shop and the sales points are cached low-poly
+            // prop meshes with the same collider shape/material and shadow
+            // flags their primitives had. Every prop has one MeshRenderer.
+            bool propMeshOk = false;
+            string propMeshDetail = "<none>";
+            if (context != null && context.World != null && context.Root != null)
+            {
+                var propFailures = new List<string>();
+                int propChecks = 0;
+                void ExpectModelProp(
+                    string label,
+                    Transform target,
+                    System.Type colliderType,
+                    bool castShadows,
+                    PhysicsMaterial colliderMaterial = null,
+                    string expectedMesh = null)
+                {
+                    propChecks++;
+                    if (!IsLowPolyProp(
+                            target,
+                            colliderType,
+                            castShadows,
+                            colliderMaterial,
+                            expectedMesh))
+                    {
+                        propFailures.Add(label);
+                    }
+                }
+
+                Transform worldRoot = context.World;
+                Transform serviceRoot = context.Root.Find("Service Station");
+                Transform storageRoot = context.Root.Find("Farm Storage");
+                Transform farmSale = context.Root.Find("Sale Point Ферма");
+                Transform elevatorSale = context.Root.Find("Sale Point Элеватор");
+                Transform millSale = context.Root.Find("Sale Point Мельница");
+                Transform shopRoot = worldRoot.Find("Machinery Shop");
+                Transform officeRoot = shopRoot != null ? shopRoot.Find("Shop Office") : null;
+                Transform entranceRoot = shopRoot != null ? shopRoot.Find("Shop Entrance") : null;
+                Transform hangarRoot = shopRoot != null ? shopRoot.Find("Hangar 1") : null;
+                Transform millBody = millSale != null ? millSale.Find("Mill Body") : null;
+
+                // WorldBuilder roads and yard slabs: shadows off, no colliders.
+                ExpectModelProp("road", worldRoot.Find("Road"), null, false);
+                ExpectModelProp("driveway", worldRoot.Find("Driveway"), null, false);
+                ExpectModelProp("yard", worldRoot.Find("Yard"), null, false);
+
+                // ShopArea pads, office walls and hangar structure.
+                ExpectModelProp("shopRoad", shopRoot != null ? shopRoot.Find("Shop Access Road") : null, null, false);
+                ExpectModelProp("shopApron", shopRoot != null ? shopRoot.Find("Shop Apron") : null, null, false);
+                ExpectModelProp("hangarApron", shopRoot != null ? shopRoot.Find("Hangar Apron") : null, null, false);
+                ExpectModelProp("officeFloor", officeRoot != null ? officeRoot.Find("Office Floor") : null, null, false);
+                ExpectModelProp("officeWall", officeRoot != null ? officeRoot.Find("Office Back Wall") : null, typeof(BoxCollider), true);
+                ExpectModelProp("counterTop", officeRoot != null ? officeRoot.Find("Counter Top") : null, null, true);
+                ExpectModelProp("entranceBeam", entranceRoot != null ? entranceRoot.Find("Entrance Beam") : null, typeof(BoxCollider), true);
+                ExpectModelProp("hangarPad", hangarRoot != null ? hangarRoot.Find("Hangar Pad") : null, null, false);
+                ExpectModelProp("hangarRoof", hangarRoot != null ? hangarRoot.Find("Roof") : null, typeof(BoxCollider), true);
+
+                // Service station: the rounded diesel tank keeps a capsule
+                // collider with the ground physics material; the pad keeps
+                // shadows off and the barrels are mesh-backed without colliders.
+                ExpectModelProp("servicePad", serviceRoot != null ? serviceRoot.Find("Service Pad") : null, null, false);
+                ExpectModelProp("servicePost", serviceRoot != null ? serviceRoot.Find("Post Front L") : null, typeof(BoxCollider), true, PhysicsMaterials.Ground);
+                ExpectModelProp("oilBarrel", serviceRoot != null ? serviceRoot.Find("Oil Barrel A") : null, null, true);
+                ExpectModelProp("dieselTank", serviceRoot != null ? serviceRoot.Find("Diesel Tank") : null, typeof(CapsuleCollider), true, PhysicsMaterials.Ground);
+                ExpectModelProp("dieselCap", serviceRoot != null ? serviceRoot.Find("Diesel Tank Cap") : null, null, true);
+
+                // Farm storage: apron shadow off, hopper keeps a BoxCollider with
+                // the default physics material like the old primitive cube.
+                ExpectModelProp("storageApron", storageRoot != null ? storageRoot.Find("Storage Apron") : null, null, false);
+                ExpectModelProp("grainHeap", storageRoot != null ? storageRoot.Find("Grain Heap") : null, null, true);
+                ExpectModelProp("storageHopper", storageRoot != null ? storageRoot.Find("Intake Hopper") : null, typeof(BoxCollider), true);
+                ExpectModelProp("storagePost", storageRoot != null ? storageRoot.Find("Storage Sign Post") : null, null, true);
+                ExpectModelProp("storageBoard", storageRoot != null ? storageRoot.Find("Storage Sign Board") : null, null, true);
+
+                // Sales points: pads shadow off, signs mesh-backed, the elevator
+                // intake box and the mill tower keep their colliders, the mill
+                // blades/axle stay separate decorative meshes and the whole
+                // mill body still carries BuildingOcclusionFade.
+                ExpectModelProp("farmPad", farmSale != null ? farmSale.Find("Sale Pad") : null, null, false);
+                ExpectModelProp("farmSignPost", farmSale != null ? farmSale.Find("Sign Post") : null, null, true, null, "Sale Point Sign Post");
+                ExpectModelProp("farmSignBoard", farmSale != null ? farmSale.Find("Sign Board") : null, null, true, null, "Sale Point Sign Board");
+                ExpectModelProp("elevatorPad", elevatorSale != null ? elevatorSale.Find("Sale Pad") : null, null, false);
+                ExpectModelProp("elevatorHopper", elevatorSale != null ? elevatorSale.Find("Intake Hopper") : null, null, true);
+                ExpectModelProp("millPad", millSale != null ? millSale.Find("Sale Pad") : null, null, false);
+                ExpectModelProp("millTower", millBody != null ? millBody.Find("Mill Tower") : null, typeof(CapsuleCollider), true);
+                ExpectModelProp("millCap", millBody != null ? millBody.Find("Mill Cap") : null, null, true);
+                ExpectModelProp("millDoor", millBody != null ? millBody.Find("Mill Door") : null, null, true);
+                ExpectModelProp("millBlades", millBody != null ? millBody.Find("Mill Blades/Mill Blade 0") : null, null, true, null, "Mill Blade");
+                ExpectModelProp("millAxle", millBody != null ? millBody.Find("Mill Blades/Mill Axle") : null, null, true);
+
+                // Capsule colliders must match the old primitive cylinder volume.
+                CapsuleCollider tankCapsule = serviceRoot != null && serviceRoot.Find("Diesel Tank") != null
+                    ? serviceRoot.Find("Diesel Tank").GetComponent<CapsuleCollider>()
+                    : null;
+                bool tankShapeOk = tankCapsule != null
+                                   && tankCapsule.direction == 1
+                                   && Mathf.Abs(tankCapsule.radius - 1.15f) < 0.01f
+                                   && Mathf.Abs(tankCapsule.height - 2.5f) < 0.01f
+                                   && Mathf.Abs(tankCapsule.center.y) < 0.01f;
+                CapsuleCollider towerCapsule = millBody != null && millBody.Find("Mill Tower") != null
+                    ? millBody.Find("Mill Tower").GetComponent<CapsuleCollider>()
+                    : null;
+                bool towerShapeOk = towerCapsule != null
+                                    && towerCapsule.direction == 1
+                                    && Mathf.Abs(towerCapsule.radius - 1.5f) < 0.01f
+                                    && Mathf.Abs(towerCapsule.height - 8f) < 0.01f;
+                bool millFadeOk = millBody != null
+                                  && millBody.GetComponent<BuildingOcclusionFade>() != null;
+                if (!tankShapeOk)
+                {
+                    propFailures.Add("tankShape");
+                }
+
+                if (!towerShapeOk)
+                {
+                    propFailures.Add("towerShape");
+                }
+
+                if (!millFadeOk)
+                {
+                    propFailures.Add("millFade");
+                }
+
+                propMeshOk = propFailures.Count == 0;
+                propMeshDetail = propMeshOk
+                    ? $"props={propChecks} tankCapsule={tankShapeOk} towerCapsule={towerShapeOk} millFade={millFadeOk}"
+                    : "failed=" + string.Join(",", propFailures);
             }
 
             Transform shopArea = context != null && context.World != null
@@ -721,6 +861,307 @@ namespace Farm3D.Editor
                           && earned > 0
                           && after == before + earned
                           && context.Cargo.TotalLiters <= 0.01f;
+            }
+
+            // Stage 9: the batched nature chunks are culled per camera by
+            // toggling Renderer.enabled only. A disabled probe camera lets the
+            // smoke test measure distance and frustum culling deterministically.
+            bool natureCullOk = false;
+            string natureCullDetail = "<skipped>";
+            NatureRenderCuller natureCuller = nature != null
+                ? nature.GetComponent<NatureRenderCuller>()
+                : null;
+            if (natureCuller != null && natureBatches != null)
+            {
+                int batchChildren = natureBatches.childCount;
+                NatureRenderCuller.CullStats restoredStats = natureCuller.MeasureForCamera(null);
+                bool setupOk = natureCuller.RendererCount == natureRendererCount
+                               && natureRendererCount == natureBatchCount
+                               && restoredStats.Total == natureRendererCount
+                               && restoredStats.Visible == natureRendererCount
+                               && restoredStats.Culled == 0;
+
+                var natureProbeGo = new GameObject("Nature Cull Probe");
+                natureProbeGo.hideFlags = HideFlags.HideAndDontSave;
+                var natureProbe = natureProbeGo.AddComponent<Camera>();
+                natureProbe.enabled = false;
+                natureProbe.orthographic = true;
+                natureProbe.aspect = 1f;
+                natureProbe.nearClipPlane = 0.1f;
+                natureProbe.farClipPlane = 200f;
+                natureProbe.orthographicSize = 80f;
+
+                natureProbe.transform.position = new Vector3(1000f, 100f, 1000f);
+                natureProbe.transform.rotation = Quaternion.identity;
+                NatureRenderCuller.CullStats farStats = natureCuller.MeasureForCamera(natureProbe);
+                bool farOk = farStats.Total == natureRendererCount
+                             && farStats.Visible == 0
+                             && farStats.DistanceCulled == natureRendererCount
+                             && farStats.Culled == natureRendererCount;
+
+                // A top-down camera over the map centre: some chunks are in
+                // view, the rest are rejected by the frustum while every
+                // renderer stays well inside the 210 m distance limit.
+                natureProbe.transform.position = new Vector3(0f, 80f, 0f);
+                natureProbe.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                NatureRenderCuller.CullStats partialStats = natureCuller.MeasureForCamera(natureProbe);
+                Renderer[] natureRenderers = nature.GetComponentsInChildren<Renderer>();
+                int activeRenderers = 0;
+                for (int i = 0; i < natureRenderers.Length; i++)
+                {
+                    if (natureRenderers[i] != null && natureRenderers[i].enabled)
+                    {
+                        activeRenderers++;
+                    }
+                }
+
+                bool partialOk = partialStats.Total == natureRendererCount
+                                 && partialStats.Visible > 0
+                                 && partialStats.Visible < natureRendererCount
+                                 && partialStats.FrustumCulled > 0
+                                 && partialStats.Visible + partialStats.Culled == natureRendererCount
+                                 && activeRenderers == partialStats.Visible
+                                 && nature.GetComponentsInChildren<Renderer>(true).Length
+                                    == natureRendererCount
+                                 && nature.gameObject.activeInHierarchy
+                                 && natureBatches.gameObject.activeSelf
+                                 && natureBatches.childCount == batchChildren;
+
+                UnityEngine.Object.DestroyImmediate(natureProbeGo);
+                NatureRenderCuller.CullStats restoreStats = natureCuller.MeasureForCamera(null);
+                Renderer[] restoredRenderers = nature.GetComponentsInChildren<Renderer>(true);
+                int restoredEnabled = 0;
+                for (int i = 0; i < restoredRenderers.Length; i++)
+                {
+                    if (restoredRenderers[i] != null && restoredRenderers[i].enabled)
+                    {
+                        restoredEnabled++;
+                    }
+                }
+
+                natureCuller.SetAllVisible();
+                bool restoreOk = restoreStats.Total == natureRendererCount
+                                 && restoreStats.Visible == natureRendererCount
+                                 && restoreStats.Culled == 0
+                                 && restoredRenderers.Length == natureRendererCount
+                                 && restoredEnabled == natureRendererCount
+                                 && natureBatches.childCount == batchChildren;
+                natureCullOk = setupOk && farOk && partialOk && restoreOk;
+                natureCullDetail = $"renderers={natureRendererCount}"
+                                   + $" far={farStats.Visible}/{farStats.DistanceCulled}"
+                                   + $" partial={partialStats.Visible}/{partialStats.FrustumCulled}"
+                                   + $" restored={restoredEnabled}/{restoredRenderers.Length}";
+            }
+
+            // Stage 9: vehicle distance LOD toggles wheel/lamp detail renderers
+            // and shadow casting while preserving transforms and colliders.
+            bool vehicleLodOk = false;
+            string vehicleLodDetail = "<skipped>";
+            if (context != null && context.Vehicles != null)
+            {
+                VehicleManager lodVehicles = context.Vehicles;
+                VehicleController lodTractor = lodVehicles.Tractor;
+                VehicleController lodCombine = lodVehicles.Combine;
+                TrailerController lodTrailer = lodVehicles.Trailer;
+                VehicleRenderLod tractorLod = lodTractor != null
+                    ? lodTractor.GetComponent<VehicleRenderLod>()
+                    : null;
+                VehicleRenderLod combineLod = lodCombine != null
+                    ? lodCombine.GetComponent<VehicleRenderLod>()
+                    : null;
+                if (lodTractor != null
+                    && lodCombine != null
+                    && lodTrailer != null
+                    && tractorLod != null
+                    && combineLod != null)
+                {
+                    bool allAttached = lodTrailer.GetComponent<VehicleRenderLod>() != null;
+                    for (int i = 0; i < lodVehicles.Tractors.Count; i++)
+                    {
+                        if (lodVehicles.Tractors[i] == null
+                            || lodVehicles.Tractors[i].GetComponent<VehicleRenderLod>() == null)
+                        {
+                            allAttached = false;
+                        }
+                    }
+
+                    for (int i = 0; i < lodVehicles.Combines.Count; i++)
+                    {
+                        if (lodVehicles.Combines[i] == null
+                            || lodVehicles.Combines[i].GetComponent<VehicleRenderLod>() == null)
+                        {
+                            allAttached = false;
+                        }
+                    }
+
+                    for (int i = 0; i < lodVehicles.Trailers.Count; i++)
+                    {
+                        if (lodVehicles.Trailers[i] == null
+                            || lodVehicles.Trailers[i].GetComponent<VehicleRenderLod>() == null)
+                        {
+                            allAttached = false;
+                        }
+                    }
+
+                    for (int i = 0; i < lodVehicles.Implements.Count; i++)
+                    {
+                        if (lodVehicles.Implements[i] == null
+                            || lodVehicles.Implements[i].GetComponent<VehicleRenderLod>() == null)
+                        {
+                            allAttached = false;
+                        }
+                    }
+
+                    // The header and the auger are created after the vehicle
+                    // itself; the refreshed cache must cover the finished combine.
+                    VehicleRenderLod.LodStats combineStats = combineLod.MeasureForCamera(null);
+                    bool combineCacheOk = combineStats.Renderers
+                                              == lodCombine.GetComponentsInChildren<Renderer>(true).Length
+                                          && combineStats.Details > 0;
+
+                    tractorLod.RefreshCache();
+                    VehicleRenderLod.LodStats cacheStats = tractorLod.MeasureForCamera(null);
+                    Renderer[] lodRenderers = lodTractor.GetComponentsInChildren<Renderer>(true);
+                    bool cacheOk = cacheStats.Renderers == lodRenderers.Length
+                                   && cacheStats.Details > 0
+                                   && cacheStats.Details < cacheStats.Renderers;
+                    var lodShadows = new ShadowCastingMode[lodRenderers.Length];
+                    for (int i = 0; i < lodRenderers.Length; i++)
+                    {
+                        lodShadows[i] = lodRenderers[i] != null
+                            ? lodRenderers[i].shadowCastingMode
+                            : ShadowCastingMode.Off;
+                    }
+
+                    int lodColliderCount = lodTractor.GetComponentsInChildren<Collider>(true).Length;
+                    Vector3 lodHome = lodTractor.transform.position;
+                    Quaternion lodHomeRotation = lodTractor.transform.rotation;
+
+                    var lodProbeGo = new GameObject("Vehicle LOD Probe");
+                    lodProbeGo.hideFlags = HideFlags.HideAndDontSave;
+                    var lodProbeCamera = lodProbeGo.AddComponent<Camera>();
+                    lodProbeCamera.enabled = false;
+                    lodProbeCamera.orthographic = true;
+
+                    lodProbeCamera.transform.position = lodHome + new Vector3(0f, 25f, 0f);
+                    lodProbeCamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                    VehicleRenderLod.LodStats nearStats = tractorLod.MeasureForCamera(lodProbeCamera);
+                    int nearEnabled = 0;
+                    bool nearShadowsOk = true;
+                    for (int i = 0; i < lodRenderers.Length; i++)
+                    {
+                        if (lodRenderers[i] != null && lodRenderers[i].enabled)
+                        {
+                            nearEnabled++;
+                        }
+
+                        if (lodRenderers[i] != null
+                            && lodRenderers[i].shadowCastingMode != lodShadows[i])
+                        {
+                            nearShadowsOk = false;
+                        }
+                    }
+
+                    bool nearOk = nearStats.Distance <= tractorLod.MaxShadowDistance
+                                  && nearStats.DetailsVisible
+                                  && nearStats.ShadowsCast
+                                  && nearEnabled == lodRenderers.Length
+                                  && nearShadowsOk;
+
+                    lodProbeCamera.transform.position = lodHome + new Vector3(0f, 0f, 80f);
+                    VehicleRenderLod.LodStats midStats = tractorLod.MeasureForCamera(lodProbeCamera);
+                    int midEnabled = 0;
+                    bool midShadowsOff = true;
+                    for (int i = 0; i < lodRenderers.Length; i++)
+                    {
+                        if (lodRenderers[i] != null && lodRenderers[i].enabled)
+                        {
+                            midEnabled++;
+                        }
+
+                        if (lodRenderers[i] != null
+                            && lodRenderers[i].shadowCastingMode != ShadowCastingMode.Off)
+                        {
+                            midShadowsOff = false;
+                        }
+                    }
+
+                    bool midOk = midStats.Distance > tractorLod.MaxShadowDistance
+                                 && midStats.Distance <= tractorLod.MaxDetailDistance
+                                 && midStats.DetailsVisible
+                                 && !midStats.ShadowsCast
+                                 && midEnabled == lodRenderers.Length
+                                 && midShadowsOff;
+
+                    lodProbeCamera.transform.position = lodHome + new Vector3(0f, 0f, 130f);
+                    VehicleRenderLod.LodStats farStats = tractorLod.MeasureForCamera(lodProbeCamera);
+                    int farEnabled = 0;
+                    bool farShadowsOff = true;
+                    for (int i = 0; i < lodRenderers.Length; i++)
+                    {
+                        if (lodRenderers[i] != null && lodRenderers[i].enabled)
+                        {
+                            farEnabled++;
+                        }
+
+                        if (lodRenderers[i] != null
+                            && lodRenderers[i].shadowCastingMode != ShadowCastingMode.Off)
+                        {
+                            farShadowsOff = false;
+                        }
+                    }
+
+                    int lodBodyCount = farStats.Renderers - farStats.Details;
+                    bool farOk = farStats.Distance > tractorLod.MaxDetailDistance
+                                 && !farStats.DetailsVisible
+                                 && !farStats.ShadowsCast
+                                 && lodBodyCount > 0
+                                 && farEnabled == lodBodyCount
+                                 && farShadowsOff;
+                    bool stateKept = lodTractor.transform.position == lodHome
+                                     && lodTractor.transform.rotation == lodHomeRotation
+                                     && lodTractor.GetComponentsInChildren<Collider>(true).Length
+                                        == lodColliderCount
+                                     && lodTractor.GetComponentsInChildren<Renderer>(true).Length
+                                        == lodRenderers.Length;
+
+                    tractorLod.Restore();
+                    int restoreEnabled = 0;
+                    bool restoreShadowsOk = true;
+                    for (int i = 0; i < lodRenderers.Length; i++)
+                    {
+                        if (lodRenderers[i] != null && lodRenderers[i].enabled)
+                        {
+                            restoreEnabled++;
+                        }
+
+                        if (lodRenderers[i] != null
+                            && lodRenderers[i].shadowCastingMode != lodShadows[i])
+                        {
+                            restoreShadowsOk = false;
+                        }
+                    }
+
+                    VehicleRenderLod.LodStats nullStats = tractorLod.MeasureForCamera(null);
+                    bool restoreOk = restoreEnabled == lodRenderers.Length
+                                     && restoreShadowsOk
+                                     && nullStats.DetailsVisible
+                                     && nullStats.ShadowsCast;
+                    UnityEngine.Object.DestroyImmediate(lodProbeGo);
+
+                    vehicleLodOk = allAttached
+                                   && combineCacheOk
+                                   && cacheOk
+                                   && nearOk
+                                   && midOk
+                                   && farOk
+                                   && stateKept
+                                   && restoreOk;
+                    vehicleLodDetail = $"attached={allAttached} combine={combineCacheOk}"
+                                       + $" details={cacheStats.Details}/{cacheStats.Renderers}"
+                                       + $" near={nearOk} mid={midOk} far={farStats.Distance:0}/{lodBodyCount}"
+                                       + $" state={stateKept} restored={restoreOk}";
+                }
             }
 
             bool vehiclesOk = false;
@@ -1919,6 +2360,8 @@ namespace Farm3D.Editor
 
             bool hudOk = false;
             bool hudDiagOk = false;
+            bool uiF4Ok = false;
+            string uiF4Detail = "<none>";
             if (context != null && context.UI != null && context.UI.Hud != null && context.Wallet != null)
             {
                 context.UI.Hud.RefreshNow();
@@ -1928,7 +2371,7 @@ namespace Farm3D.Editor
                         && context.UI.Hud.DateText.Contains("марта")
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
-                        && context.UI.Hud.StageText.Contains("STAGE 8")
+                        && context.UI.Hud.StageText.Contains("STAGE 9")
                         && context.UI.Hud.ToastText.Contains("Продано")
                         && moneyGainOk
                         && context.UI.Hud.ClockText.Length > 0;
@@ -1940,6 +2383,123 @@ namespace Farm3D.Editor
                 hudDiagOk = hudDiagOk && context.UI.Hud.DiagnosticsVisible;
                 context.UI.Hud.ToggleDiagnostics();
                 hudDiagOk = hudDiagOk && !context.UI.Hud.DiagnosticsVisible;
+
+                // Stage 9: H keeps toggling only the busy HUD overlay, while F4
+                // hides/restores HUD, panels and menu together via UIManager
+                // without deactivating roots or closing anything.
+                UIManager ui = context.UI;
+                HUD hud = ui.Hud;
+                GamePanels hudPanels = ui.Panels;
+                MainMenu hudMenu = ui.Menu;
+                CanvasGroup hudGroup = hud.GetComponent<CanvasGroup>();
+                CanvasGroup panelsGroup = hudPanels != null
+                    ? hudPanels.GetComponent<CanvasGroup>()
+                    : null;
+                CanvasGroup menuGroup = hudMenu != null
+                    ? hudMenu.GetComponent<CanvasGroup>()
+                    : null;
+                bool hudWasVisible = hud.gameObject.activeSelf;
+                bool overlayStart = hud.OverlayHidden;
+                bool hudHelpOk = hudPanels != null
+                                 && hudPanels.HelpText.Contains("F4")
+                                 && hudPanels.HelpText.Contains("H —")
+                                 && hudPanels.HelpText.Contains("часть интерфейса")
+                                 && hudPanels.HelpText.Contains("весь интерфейс");
+                bool hudHintOk = hud.HintText.Contains("F4")
+                                 && hud.HintText.Contains("H —");
+
+                hud.ToggleOverlay();
+                bool partialHidden = hud.OverlayHidden
+                                     && !hud.AllHidden
+                                     && !ui.AllHidden
+                                     && hud.gameObject.activeSelf
+                                     && ui.HudAlpha > 0.999f;
+                hud.ToggleOverlay();
+                bool partialRestored = !hud.OverlayHidden
+                                       && !hud.AllHidden
+                                       && !ui.AllHidden
+                                       && hud.gameObject.activeSelf;
+
+                ui.ToggleAll();
+                bool allHidden = ui.AllHidden
+                                 && hud.AllHidden
+                                 && hudPanels != null
+                                 && hudPanels.InterfaceHidden
+                                 && hudMenu != null
+                                 && hudMenu.InterfaceHidden
+                                 && ui.HudAlpha <= 0.001f
+                                 && ui.PanelsAlpha <= 0.001f
+                                 && ui.MenuAlpha <= 0.001f
+                                 && hud.gameObject.activeSelf
+                                 && hudGroup != null
+                                 && !hudGroup.interactable
+                                 && !hudGroup.blocksRaycasts
+                                 && panelsGroup != null
+                                 && !panelsGroup.interactable
+                                 && !panelsGroup.blocksRaycasts
+                                 && menuGroup != null
+                                 && !menuGroup.interactable
+                                 && !menuGroup.blocksRaycasts;
+
+                ui.ToggleAll();
+                bool allRestored = !ui.AllHidden
+                                   && !hud.AllHidden
+                                   && hudPanels != null
+                                   && !hudPanels.InterfaceHidden
+                                   && hudMenu != null
+                                   && !hudMenu.InterfaceHidden
+                                   && ui.HudAlpha > 0.999f
+                                   && ui.PanelsAlpha > 0.999f
+                                   && ui.MenuAlpha > 0.999f
+                                   && hud.gameObject.activeSelf
+                                   && hudGroup != null
+                                   && hudGroup.interactable
+                                   && hudGroup.blocksRaycasts
+                                   && panelsGroup != null
+                                   && panelsGroup.interactable
+                                   && panelsGroup.blocksRaycasts
+                                   && menuGroup != null
+                                   && menuGroup.interactable
+                                   && menuGroup.blocksRaycasts;
+
+                hud.ToggleAll();
+                bool wrapperHidden = ui.AllHidden
+                                     && hud.AllHidden
+                                     && ui.HudAlpha <= 0.001f;
+                hud.ToggleAll();
+                bool wrapperRestored = !ui.AllHidden
+                                       && !hud.AllHidden
+                                       && ui.HudAlpha > 0.999f;
+
+                // The H overlay state must survive an F4 round trip.
+                hud.ToggleOverlay();
+                bool overlayWasHidden = hud.OverlayHidden;
+                ui.ToggleAll();
+                bool overlayKeptHidden = hud.OverlayHidden && hud.AllHidden;
+                ui.ToggleAll();
+                bool overlayStillHidden = hud.OverlayHidden && !hud.AllHidden;
+                hud.ToggleOverlay();
+                bool overlayBack = !hud.OverlayHidden;
+
+                uiF4Ok = hudWasVisible
+                         && !overlayStart
+                         && hudHelpOk
+                         && hudHintOk
+                         && partialHidden
+                         && partialRestored
+                         && allHidden
+                         && allRestored
+                         && wrapperHidden
+                         && wrapperRestored
+                         && overlayWasHidden
+                         && overlayKeptHidden
+                         && overlayStillHidden
+                         && overlayBack;
+                uiF4Detail = $"help={hudHelpOk} hint={hudHintOk}"
+                             + $" h={partialHidden}/{partialRestored}"
+                             + $" f4={allHidden}/{allRestored}"
+                             + $" wrapper={wrapperHidden}/{wrapperRestored}"
+                             + $" keepH={overlayKeptHidden}/{overlayStillHidden}";
             }
 
             bool shopOk = false;
@@ -1949,6 +2509,8 @@ namespace Farm3D.Editor
             bool panelsOk = false;
             bool cropScrollOk = false;
             bool menuOk = false;
+            bool uiF4PanelModalOk = false;
+            bool uiF4MenuModalOk = false;
             bool calendarOk = false;
             bool environmentPanelOk = false;
             bool moneyGrantOk = false;
@@ -2091,6 +2653,35 @@ namespace Farm3D.Editor
                 bool shopOpen = panels.IsOpen
                                 && panels.Current == GamePanel.Shop
                                 && UIManager.IsModalOpen;
+
+                // F4 while a panel is open hides the whole UI but must keep
+                // that panel open on the same page, and restore it afterwards.
+                context.UI.SetAllHidden(true);
+                bool shopHiddenOk = context.UI.AllHidden
+                                    && panels.IsOpen
+                                    && panels.Current == GamePanel.Shop
+                                    && panels.InterfaceHidden
+                                    && panels.CanvasAlpha <= 0.001f
+                                    && context.UI.HudAlpha <= 0.001f
+                                    && context.UI.MenuAlpha <= 0.001f
+                                    && context.UI.Hud != null
+                                    && context.UI.Hud.AllHidden
+                                    && UIManager.IsModalOpen
+                                    && !context.UI.Hud.gameObject.activeSelf;
+                context.UI.SetAllHidden(false);
+                bool shopRestoredOk = !context.UI.AllHidden
+                                      && panels.IsOpen
+                                      && panels.Current == GamePanel.Shop
+                                      && !panels.InterfaceHidden
+                                      && panels.CanvasAlpha > 0.999f
+                                      && context.UI.HudAlpha > 0.999f
+                                      && context.UI.MenuAlpha > 0.999f
+                                      && context.UI.Hud != null
+                                      && !context.UI.Hud.AllHidden
+                                      && UIManager.IsModalOpen
+                                      && !context.UI.Hud.gameObject.activeSelf;
+                uiF4PanelModalOk = shopHiddenOk && shopRestoredOk;
+
                 panels.OpenMarket();
                 bool marketOpen = panels.Current == GamePanel.Market;
                 bool marketScrollOk = panels.MarketScrollReady;
@@ -2165,6 +2756,33 @@ namespace Farm3D.Editor
                     menu.Show();
                     bool menuShown = menu.IsOpen && UIManager.IsModalOpen;
                     bool menuArtOk = menu.BackdropReady && menu.ButtonCount >= 5;
+
+                    // F4 over the main menu hides the menu without closing it
+                    // and restores the batch-mode fade (alpha 1) afterwards.
+                    context.UI.SetAllHidden(true);
+                    bool menuHiddenOk = context.UI.AllHidden
+                                        && menu.IsOpen
+                                        && menu.InterfaceHidden
+                                        && menu.CanvasAlpha <= 0.001f
+                                        && context.UI.MenuAlpha <= 0.001f
+                                        && context.UI.HudAlpha <= 0.001f
+                                        && context.UI.PanelsAlpha <= 0.001f
+                                        && UIManager.IsModalOpen
+                                        && context.UI.Hud != null
+                                        && !context.UI.Hud.gameObject.activeSelf;
+                    context.UI.SetAllHidden(false);
+                    bool menuRestoredOk = !context.UI.AllHidden
+                                          && menu.IsOpen
+                                          && !menu.InterfaceHidden
+                                          && menu.CanvasAlpha > 0.999f
+                                          && context.UI.MenuAlpha > 0.999f
+                                          && context.UI.HudAlpha > 0.999f
+                                          && context.UI.PanelsAlpha > 0.999f
+                                          && UIManager.IsModalOpen
+                                          && context.UI.Hud != null
+                                          && !context.UI.Hud.gameObject.activeSelf;
+                    uiF4MenuModalOk = menuHiddenOk && menuRestoredOk;
+
                     menu.Hide();
                     menuOk = menuShown
                              && menuArtOk
@@ -2540,12 +3158,13 @@ namespace Farm3D.Editor
             }
 
             bool cropsOk = cropsReady && cropClumpsOk && cropVarietyOk;
-            bool optimizationOk = cropOptimizationOk && natureBatchesOk && meshInstancingOk;
+            bool optimizationOk = cropOptimizationOk && natureBatchesOk && meshInstancingOk
+                                  && natureCullOk && vehicleLodOk;
             bool weatherScheduleOk = WeatherScheduleOk(environment, context != null ? context.Clock : null);
             bool seasonGroundOk = SeasonGroundOk(environment, context != null ? context.Clock : null);
             bool precipitationOk = PrecipitationFallsDown(environment, context != null ? context.Clock : null);
             bool ok = systemsOk && runtimeOk && audioOk && fieldsOk && cycleOk && hudOk && fontOk
-                      && modelsOk && farmsteadOk && propModelsOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
+                      && modelsOk && farmsteadOk && propModelsOk && propMeshOk && landSignModelOk && shopAreaOk && hangarRoofOk && buildingFadeOk && labelsOk && collisionOk && farmerOk
                       && cropsOk && natureOk && vehiclesOk && vehicleCycleOk
                       && optimizationOk
                       && seatedPoseOk && standPoseOk && combineSeatOk
@@ -2561,6 +3180,7 @@ namespace Farm3D.Editor
                       && chassisSweepOk && reverseClearanceOk
                       && impactWearOk
                       && headlightsOk && baleHullsOk && hudDiagOk
+                      && uiF4Ok && uiF4PanelModalOk && uiF4MenuModalOk
                       && serviceStationOk
                       && ratingOk;
 
@@ -2571,13 +3191,13 @@ namespace Farm3D.Editor
                 ? $"money={context.Wallet.Money} earned={earned} liters={harvestedLiters:0}"
                   + $" target={Application.targetFrameRate} vSync={QualitySettings.vSyncCount}"
                   + $" plowed={plowed} sown={sown} fert={fertilized} harvested={harvestedCells}"
-                  + $" models={modelsOk} farmstead={farmsteadOk} propModels={propModelsOk}[{propModelsDetail}] shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
+                  + $" models={modelsOk} farmstead={farmsteadOk} propModels={propModelsOk}[{propModelsDetail}] propMesh={propMeshOk}[{propMeshDetail}] landSignModel={landSignModelOk} shopArea={shopAreaOk} hangarRoof={hangarRoofOk} roofDetail=[{hangarRoofDetail}] buildingFade={buildingFadeOk}[{buildingFadeDetail}] labels={labelsOk} colliders={worldColliders}"
                   + $" farmer={farmerOk} avatar={(farmerAnimator != null && farmerAnimator.avatar != null && farmerAnimator.avatar.isValid)}"
                   + $" crops={(context.Fields != null ? context.Fields.Visualizers.Count : 0)} clumps={cropClumpsOk} types={cropVarietyOk}"
-                  + $" optimization={optimizationOk}[natureBatches={natureBatchCount}/{natureRendererCount} instancing={meshInstancingOk} crop={cropOptimizationDetail}]"
+                  + $" optimization={optimizationOk}[natureBatches={natureBatchCount}/{natureRendererCount} instancing={meshInstancingOk} crop={cropOptimizationDetail} natureCull=[{natureCullDetail}] vehicleLod=[{vehicleLodDetail}]]"
                   + $" nature={natureOk} systems={systemsOk} runtime={runtimeOk} fields={fieldsOk}"
                   + $" env={environmentOk} startLight={startDaylightOk} weather={weatherScheduleOk} ground={seasonGroundOk} precip={precipitationOk} clock={clockOk} boundary={boundaryOk} mass={massOk} props={pushableProps} theme={themeOk} icons={iconsOk}"
-                  + $" cycle={cycleOk} hud={hudOk} font={fontOk} collision={collisionOk}"
+                  + $" cycle={cycleOk} hud={hudOk} uiF4={uiF4Ok}[{uiF4Detail}] uiF4Panel={uiF4PanelModalOk} uiF4Menu={uiF4MenuModalOk} font={fontOk} collision={collisionOk}"
                   + $" vehicles={vehiclesOk} vehicleCycle={vehicleCycleOk} exit={exitOk}"
                   + $" seat={seatedPoseOk} stand={standPoseOk} combineSeat={combineSeatOk}"
                   + $" vPlowed={vehiclePlowed} vSown={vehicleSown} vHarvest={combineHarvested:0}"
@@ -2659,6 +3279,94 @@ namespace Farm3D.Editor
             {
                 throw new Exception("Farm3D editor preview validation failed.");
             }
+        }
+
+        /// <summary>
+        /// Stage 9 prop smoke helper: a converted prop has to be one cached
+        /// mesh renderer with the requested shadow mode, the exact collider
+        /// type/material (or no collider at all) and a collider matching the
+        /// mesh bounds. Passing expectedMesh overrides the default check that
+        /// the cached mesh carries the object name.
+        /// </summary>
+        private static bool IsLowPolyProp(
+            Transform target,
+            System.Type colliderType,
+            bool castShadows,
+            PhysicsMaterial colliderMaterial = null,
+            string expectedMesh = null)
+        {
+            if (target == null)
+            {
+                return false;
+            }
+
+            MeshFilter filter = target.GetComponent<MeshFilter>();
+            MeshRenderer renderer = target.GetComponent<MeshRenderer>();
+            if (filter == null || filter.sharedMesh == null || renderer == null)
+            {
+                return false;
+            }
+
+            if (target.GetComponents<Renderer>().Length != 1
+                || target.GetComponents<MeshRenderer>().Length != 1)
+            {
+                return false;
+            }
+
+            string meshName = expectedMesh ?? target.name;
+            if (filter.sharedMesh.name != meshName)
+            {
+                return false;
+            }
+
+            ShadowCastingMode expectedShadows = castShadows
+                ? ShadowCastingMode.On
+                : ShadowCastingMode.Off;
+            if (renderer.shadowCastingMode != expectedShadows
+                || renderer.sharedMaterials.Length == 0
+                || renderer.sharedMaterials[0] == null)
+            {
+                return false;
+            }
+
+            Collider[] colliders = target.GetComponents<Collider>();
+            if (colliderType == null)
+            {
+                return colliders.Length == 0;
+            }
+
+            if (colliders.Length != 1)
+            {
+                return false;
+            }
+
+            Collider collider = colliders[0];
+            if (collider == null
+                || collider.GetType() != colliderType
+                || !collider.enabled
+                || collider.sharedMaterial != colliderMaterial)
+            {
+                return false;
+            }
+
+            Bounds bounds = filter.sharedMesh.bounds;
+            if (collider is BoxCollider box)
+            {
+                return (box.center - bounds.center).sqrMagnitude <= 1e-6f
+                       && (box.size - bounds.size).sqrMagnitude <= 1e-6f;
+            }
+
+            if (collider is CapsuleCollider capsule)
+            {
+                float radius = Mathf.Max(bounds.extents.x, bounds.extents.z);
+                float height = Mathf.Max(bounds.size.y, radius * 2f);
+                return capsule.direction == 1
+                       && (capsule.center - bounds.center).sqrMagnitude <= 1e-6f
+                       && Mathf.Abs(capsule.radius - radius) <= 0.001f
+                       && Mathf.Abs(capsule.height - height) <= 0.001f;
+            }
+
+            return false;
         }
 
         private static Bounds CollectMachineBounds(GameObject root)

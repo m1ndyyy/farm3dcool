@@ -6,13 +6,24 @@ using UnityEngine.UI;
 namespace Farm3D.UI
 {
     /// <summary>
-    /// Owns the single Canvas and EventSystem of the game.
+    /// Owns the single Canvas and EventSystem of the game and the global F4
+    /// whole-interface hide/show. UIManager stays active while GamePanels and
+    /// MainMenu temporarily deactivate the HUD object, so F4 always works.
     /// </summary>
     public sealed class UIManager : MonoBehaviour
     {
+        private bool _allHidden;
+
         public HUD Hud { get; private set; }
         public GamePanels Panels { get; private set; }
         public MainMenu Menu { get; private set; }
+
+        /// <summary>True while F4 hides every UI layer without closing it.</summary>
+        public bool AllHidden => _allHidden;
+
+        public float HudAlpha => Hud != null ? Hud.CanvasAlpha : 0f;
+        public float PanelsAlpha => Panels != null ? Panels.CanvasAlpha : 0f;
+        public float MenuAlpha => Menu != null ? Menu.CanvasAlpha : 0f;
 
         /// <summary>True while a full-screen panel or the main menu blocks gameplay input.</summary>
         public static bool IsModalOpen
@@ -64,6 +75,44 @@ namespace Farm3D.UI
             Panels = GamePanels.Create(transform);
             Menu = MainMenu.Create(transform);
             SetLayerRecursive(gameObject, 5);
+            SetAllHidden(_allHidden);
+        }
+
+        /// <summary>
+        /// F4: hides or restores the HUD, the game panels and the main menu
+        /// together. Nothing is closed or deactivated; each layer only changes
+        /// its CanvasGroup alpha, so restoring returns the previous state.
+        /// </summary>
+        public void ToggleAll()
+        {
+            SetAllHidden(!_allHidden);
+        }
+
+        public void SetAllHidden(bool hidden)
+        {
+            _allHidden = hidden;
+            if (Hud != null)
+            {
+                Hud.SetAllHidden(hidden);
+            }
+
+            if (Panels != null)
+            {
+                Panels.SetInterfaceHidden(hidden);
+            }
+
+            if (Menu != null)
+            {
+                Menu.SetInterfaceHidden(hidden);
+            }
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.F4))
+            {
+                ToggleAll();
+            }
         }
 
         private static void SetLayerRecursive(GameObject target, int layer)

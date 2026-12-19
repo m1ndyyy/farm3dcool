@@ -377,30 +377,31 @@ namespace Farm3D.Economy
                     ? Palette.Wood
                     : Palette.SellPad;
 
-            var pad = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            pad.name = "Sale Pad";
-            pad.transform.SetParent(transform, false);
-            pad.transform.localPosition = new Vector3(0f, 0.04f, 0f);
             float padDiameter = Mathf.Max(12f, Radius * 2.2f);
-            pad.transform.localScale = new Vector3(padDiameter, 0.015f, padDiameter);
-            var padRenderer = pad.GetComponent<Renderer>();
-            padRenderer.sharedMaterial = padMaterial;
-            padRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(pad.GetComponent<Collider>());
+            GameObject pad = LowPolyProps.SpawnModel(
+                transform,
+                "Sale Pad",
+                LowPolyProps.GetCylinder("Sale Pad", padDiameter, 0.03f, 16),
+                padMaterial,
+                false,
+                false);
+            pad.transform.localPosition = new Vector3(0f, 0.04f, 0f);
 
-            var post = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            post.name = "Sign Post";
-            post.transform.SetParent(transform, false);
+            GameObject post = LowPolyProps.SpawnModel(
+                transform,
+                "Sign Post",
+                LowPolyProps.GetBox("Sale Point Sign Post", new Vector3(0.25f, 2.4f, 0.25f), 0.02f),
+                Palette.Dark,
+                false);
             post.transform.localPosition = new Vector3(-5f, 1.2f, 5f);
-            post.transform.localScale = new Vector3(0.25f, 2.4f, 0.25f);
-            post.GetComponent<Renderer>().sharedMaterial = Palette.Dark;
 
-            var board = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            board.name = "Sign Board";
-            board.transform.SetParent(transform, false);
+            GameObject board = LowPolyProps.SpawnModel(
+                transform,
+                "Sign Board",
+                LowPolyProps.GetBox("Sale Point Sign Board", new Vector3(4.6f, 1.4f, 0.18f), 0.025f),
+                padMaterial,
+                false);
             board.transform.localPosition = new Vector3(-5f, 2.7f, 5f);
-            board.transform.localScale = new Vector3(4.6f, 1.4f, 0.18f);
-            board.GetComponent<Renderer>().sharedMaterial = padMaterial;
 
             WorldLabel.Create(
                 transform,
@@ -443,12 +444,16 @@ namespace Farm3D.Economy
                 return;
             }
 
-            var fallback = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            fallback.name = name;
-            fallback.transform.SetParent(transform, false);
+            GameObject fallback = LowPolyProps.SpawnModel(
+                transform,
+                name,
+                LowPolyProps.GetCylinder(name, 4f, height, 16),
+                Palette.Silo,
+                true,
+                true,
+                null,
+                true);
             fallback.transform.localPosition = localPosition + Vector3.up * (height * 0.5f);
-            fallback.transform.localScale = new Vector3(4f, height * 0.5f, 4f);
-            fallback.GetComponent<Renderer>().sharedMaterial = Palette.Silo;
             BuildingOcclusionFade.AttachTo(fallback);
         }
 
@@ -463,20 +468,24 @@ namespace Farm3D.Economy
             body.transform.localPosition = new Vector3(10f, 0f, 3f);
             body.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
 
-            var tower = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            tower.name = "Mill Tower";
-            tower.transform.SetParent(body.transform, false);
+            GameObject tower = LowPolyProps.SpawnModel(
+                body.transform,
+                "Mill Tower",
+                LowPolyProps.GetCylinder("Mill Tower", 3f, 8f, 16),
+                Palette.Silo,
+                true,
+                true,
+                null,
+                true);
             tower.transform.localPosition = new Vector3(0f, 4f, 0f);
-            tower.transform.localScale = new Vector3(3f, 4f, 3f);
-            tower.GetComponent<Renderer>().sharedMaterial = Palette.Silo;
 
-            var cap = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            cap.name = "Mill Cap";
-            cap.transform.SetParent(body.transform, false);
+            GameObject cap = LowPolyProps.SpawnModel(
+                body.transform,
+                "Mill Cap",
+                LowPolyProps.GetCylinder("Mill Cap", 3.4f, 0.4f, 16),
+                Palette.SiloRoof,
+                false);
             cap.transform.localPosition = new Vector3(0f, 8.15f, 0f);
-            cap.transform.localScale = new Vector3(3.4f, 0.2f, 3.4f);
-            cap.GetComponent<Renderer>().sharedMaterial = Palette.SiloRoof;
-            RuntimeUtility.Destroy(cap.GetComponent<Collider>());
 
             CreateCube(
                 body.transform,
@@ -493,22 +502,23 @@ namespace Farm3D.Economy
 
             for (int i = 0; i < 4; i++)
             {
-                var blade = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                blade.name = "Mill Blade " + i;
-                blade.transform.SetParent(hub.transform, false);
+                GameObject blade = LowPolyProps.SpawnModel(
+                    hub.transform,
+                    "Mill Blade " + i,
+                    LowPolyProps.GetBox("Mill Blade", new Vector3(0.35f, 5.4f, 0.12f), 0.02f),
+                    Palette.Wood,
+                    false);
                 blade.transform.localRotation = Quaternion.Euler(0f, 0f, i * 45f);
                 blade.transform.localPosition = Vector3.zero;
-                blade.transform.localScale = new Vector3(0.35f, 5.4f, 0.12f);
-                blade.GetComponent<Renderer>().sharedMaterial = Palette.Wood;
-                RuntimeUtility.Destroy(blade.GetComponent<Collider>());
             }
 
-            var axle = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            axle.name = "Mill Axle";
-            axle.transform.SetParent(hub.transform, false);
-            axle.transform.localScale = new Vector3(0.55f, 0.55f, 0.55f);
-            axle.GetComponent<Renderer>().sharedMaterial = Palette.Dark;
-            RuntimeUtility.Destroy(axle.GetComponent<Collider>());
+            GameObject axle = LowPolyProps.SpawnModel(
+                hub.transform,
+                "Mill Axle",
+                LowPolyProps.GetSphere("Mill Axle", 0.55f),
+                Palette.Dark,
+                false);
+            axle.transform.localPosition = Vector3.zero;
             BuildingOcclusionFade.AttachTo(body);
         }
 
@@ -530,16 +540,13 @@ namespace Farm3D.Economy
             Material material,
             bool collider)
         {
-            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            cube.name = name;
-            cube.transform.SetParent(parent, false);
+            GameObject cube = LowPolyProps.SpawnModel(
+                parent,
+                name,
+                LowPolyProps.GetBox(name, localScale, 0.025f),
+                material,
+                collider);
             cube.transform.localPosition = localPosition;
-            cube.transform.localScale = localScale;
-            cube.GetComponent<Renderer>().sharedMaterial = material;
-            if (!collider)
-            {
-                RuntimeUtility.Destroy(cube.GetComponent<Collider>());
-            }
         }
 
         private void Update()

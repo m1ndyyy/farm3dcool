@@ -55,6 +55,7 @@ namespace Farm3D.Core
             SpawnGrass(root, random, 90);
 
             CommitBatches(root);
+            root.gameObject.AddComponent<NatureRenderCuller>();
             return root;
         }
 

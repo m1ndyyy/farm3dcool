@@ -62,6 +62,104 @@ namespace Farm3D.Core
             return mesh;
         }
 
+        /// <summary>
+        /// Cached box mesh built at the requested size. Flat pads use a plain
+        /// box; props pass a small bevel so their edges catch the light.
+        /// </summary>
+        public static Mesh GetBox(string name, Vector3 size, float bevel = 0f)
+        {
+            string key = "box|" + name + "|" + Key(size) + "|" + Key(bevel);
+            if (Cache.TryGetValue(key, out Mesh cached) && cached != null)
+            {
+                return cached;
+            }
+
+            var builder = new LowPolyMeshBuilder(1);
+            if (bevel > 0f)
+            {
+                builder.AddChamferedBox(0, Vector3.zero, size, Quaternion.identity, bevel);
+            }
+            else
+            {
+                builder.AddBox(0, Vector3.zero, size, Quaternion.identity);
+            }
+
+            Mesh mesh = builder.Build(name);
+            Cache[key] = mesh;
+            return mesh;
+        }
+
+        /// <summary>
+        /// Cached faceted cylinder centered on the origin, measured in meters.
+        /// </summary>
+        public static Mesh GetCylinder(string name, float diameter, float height, int segments = 12)
+        {
+            string key = "cylinder|" + name + "|" + Key(diameter) + "|" + Key(height) + "|" + segments;
+            if (Cache.TryGetValue(key, out Mesh cached) && cached != null)
+            {
+                return cached;
+            }
+
+            float radius = diameter * 0.5f;
+            float half = height * 0.5f;
+            var builder = new LowPolyMeshBuilder(1);
+            builder.AddLathe(
+                0,
+                Vector3.zero,
+                Quaternion.identity,
+                new[] { -half, half },
+                new[] { radius, radius },
+                segments,
+                true);
+
+            Mesh mesh = builder.Build(name);
+            Cache[key] = mesh;
+            return mesh;
+        }
+
+        /// <summary>
+        /// Barrel with a slight belly, still exactly the requested diameter and
+        /// height. Used for the oil drums at the service station.
+        /// </summary>
+        public static Mesh GetBarrel(string name, float diameter, float height, int segments = 12)
+        {
+            string key = "barrel|" + name + "|" + Key(diameter) + "|" + Key(height) + "|" + segments;
+            if (Cache.TryGetValue(key, out Mesh cached) && cached != null)
+            {
+                return cached;
+            }
+
+            float radius = diameter * 0.5f;
+            float half = height * 0.5f;
+            var builder = new LowPolyMeshBuilder(1);
+            builder.AddLathe(
+                0,
+                Vector3.zero,
+                Quaternion.identity,
+                new[] { -half, -half * 0.72f, 0f, half * 0.72f, half },
+                new[] { radius * 0.88f, radius, radius, radius, radius * 0.88f },
+                segments,
+                true);
+
+            Mesh mesh = builder.Build(name);
+            Cache[key] = mesh;
+            return mesh;
+        }
+
+        public static Mesh GetSphere(string name, float diameter)
+        {
+            string key = "sphere|" + name + "|" + Key(diameter);
+            if (Cache.TryGetValue(key, out Mesh cached) && cached != null)
+            {
+                return cached;
+            }
+
+            Mesh mesh = LowPolyMesh.CreateIcosahedron(diameter * 0.5f);
+            mesh.name = name;
+            Cache[key] = mesh;
+            return mesh;
+        }
+
         public static Mesh GetFarmSign()
         {
             const string key = "farm_sign";
@@ -159,6 +257,78 @@ namespace Farm3D.Core
             renderer.shadowCastingMode = ShadowCastingMode.On;
             renderer.receiveShadows = true;
             return go;
+        }
+
+        /// <summary>
+        /// Spawns one mesh renderer and, when requested, a collider matching
+        /// the mesh bounds. Box props keep a BoxCollider; rounded props that
+        /// replaced primitive cylinders ask for a CapsuleCollider so their
+        /// shape matches the old primitive. The collider keeps the caller's
+        /// physics material.
+        /// </summary>
+        public static GameObject SpawnModel(
+            Transform parent,
+            string name,
+            Mesh mesh,
+            Material material,
+            bool collider,
+            bool castShadows = true,
+            PhysicsMaterial colliderMaterial = null,
+            bool capsuleCollider = false)
+        {
+            GameObject go = SpawnVisual(parent, name, mesh, material);
+            var renderer = go.GetComponent<MeshRenderer>();
+            if (renderer != null)
+            {
+                renderer.shadowCastingMode = castShadows
+                    ? ShadowCastingMode.On
+                    : ShadowCastingMode.Off;
+                renderer.receiveShadows = true;
+            }
+
+            if (collider)
+            {
+                Vector3 center = mesh != null ? mesh.bounds.center : Vector3.zero;
+                Vector3 size = mesh != null ? mesh.bounds.size : Vector3.one;
+                if (capsuleCollider)
+                {
+                    Vector3 extents = size * 0.5f;
+                    float radius = Mathf.Max(extents.x, extents.z);
+                    var capsule = go.AddComponent<CapsuleCollider>();
+                    capsule.direction = 1;
+                    capsule.center = center;
+                    capsule.radius = radius;
+                    capsule.height = Mathf.Max(size.y, radius * 2f);
+                    if (colliderMaterial != null)
+                    {
+                        capsule.sharedMaterial = colliderMaterial;
+                    }
+                }
+                else
+                {
+                    var box = go.AddComponent<BoxCollider>();
+                    box.center = center;
+                    box.size = size;
+                    if (colliderMaterial != null)
+                    {
+                        box.sharedMaterial = colliderMaterial;
+                    }
+                }
+            }
+
+            return go;
+        }
+
+        private static string Key(Vector3 value)
+        {
+            return Mathf.RoundToInt(value.x * 1000f)
+                   + "x" + Mathf.RoundToInt(value.y * 1000f)
+                   + "x" + Mathf.RoundToInt(value.z * 1000f);
+        }
+
+        private static string Key(float value)
+        {
+            return Mathf.RoundToInt(value * 1000f).ToString();
         }
     }
 }

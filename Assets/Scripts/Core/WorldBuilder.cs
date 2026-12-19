@@ -77,40 +77,38 @@ namespace Farm3D.Core
 
         private static void BuildRoads(Transform world)
         {
-            var road = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            road.name = "Road";
-            road.transform.SetParent(world, false);
+            // Flat low-poly slabs instead of scaled primitive cubes. The
+            // bounds and heights stay identical so vehicles and save data do
+            // not notice the change.
+            GameObject road = LowPolyProps.SpawnModel(
+                world,
+                "Road",
+                LowPolyProps.GetBox("Road", new Vector3(300f, 0.02f, 6f)),
+                Palette.Dirt,
+                false,
+                false);
             road.transform.localPosition = new Vector3(0f, 0.01f, 25f);
-            road.transform.localScale = new Vector3(300f, 0.02f, 6f);
-            Renderer roadRenderer = road.GetComponent<Renderer>();
-            roadRenderer.sharedMaterial = Palette.Dirt;
-            // The road is one huge flat cube; letting it cast shadows creates
-            // long acne stripes in the spot-light shadow map at night.
-            roadRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(road.GetComponent<Collider>());
 
-            var driveway = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            driveway.name = "Driveway";
-            driveway.transform.SetParent(world, false);
+            GameObject driveway = LowPolyProps.SpawnModel(
+                world,
+                "Driveway",
+                LowPolyProps.GetBox("Driveway", new Vector3(6f, 0.02f, 110f)),
+                Palette.Dirt,
+                false,
+                false);
             driveway.transform.localPosition = new Vector3(0f, 0.01f, -30f);
-            driveway.transform.localScale = new Vector3(6f, 0.02f, 110f);
-            Renderer drivewayRenderer = driveway.GetComponent<Renderer>();
-            drivewayRenderer.sharedMaterial = Palette.Dirt;
-            drivewayRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(driveway.GetComponent<Collider>());
         }
 
         private static void BuildYard(Transform world)
         {
-            var yard = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            yard.name = "Yard";
-            yard.transform.SetParent(world, false);
+            GameObject yard = LowPolyProps.SpawnModel(
+                world,
+                "Yard",
+                LowPolyProps.GetCylinder("Yard", 16f, 0.02f, 16),
+                Palette.Dirt,
+                false,
+                false);
             yard.transform.localPosition = new Vector3(0f, 0.02f, -85f);
-            yard.transform.localScale = new Vector3(16f, 0.01f, 16f);
-            Renderer yardRenderer = yard.GetComponent<Renderer>();
-            yardRenderer.sharedMaterial = Palette.Dirt;
-            yardRenderer.shadowCastingMode = ShadowCastingMode.Off;
-            RuntimeUtility.Destroy(yard.GetComponent<Collider>());
         }
 
         private static void BuildSun(Transform world)
