@@ -5,20 +5,26 @@ using UnityEngine.Rendering;
 namespace Farm3D.Fields
 {
     /// <summary>
-    /// Renders one FieldGrid as a textured quad, one texel per cell.
+    /// Renders one FieldGrid as a textured quad. Every 2x2 m cell is painted
+    /// as a 6x6 mosaic of soil texels: tilled furrow bands for plowed and
+    /// sown cells and mottled dry stubble, so the ground reads as worked
+    /// earth beneath the instanced plants. Sown cells stay neutral soil on
+    /// purpose: the crop colour and silhouette come only from the 3D plants,
+    /// never from a second crop-coloured texture underneath them.
     /// </summary>
     public sealed class FieldView : MonoBehaviour
     {
         /// <summary>Dedicated layer so field raycasts never hit the player or ground.</summary>
         public const int Layer = 8;
 
+        private const int TexelsPerCell = 6;
+
         private static readonly Color StubbleColor = new Color(0.58f, 0.50f, 0.33f);
         private static readonly Color PlowedColor = new Color(0.29f, 0.21f, 0.14f);
-        private static readonly Color UnknownCropColor = new Color(0.35f, 0.55f, 0.20f);
+        private static readonly Color SownSoilColor = new Color(0.24f, 0.17f, 0.11f);
         private static readonly Color ForSaleColor = new Color(0.42f, 0.44f, 0.25f);
         private static readonly Color ForSaleStripe = new Color(0.49f, 0.49f, 0.28f);
 
-        private CropDatabase _crops;
         private Texture2D _texture;
         private Material _material;
         private Mesh _mesh;
@@ -42,12 +48,13 @@ namespace Farm3D.Fields
         private void Build(FieldGrid grid, CropDatabase crops)
         {
             Grid = grid;
-            _crops = crops;
             name = "Field " + grid.Id;
             transform.localScale = new Vector3(grid.Width, 1f, grid.Depth);
 
-            _pixels = new Color32[grid.CellsX * grid.CellsZ];
-            _texture = new Texture2D(grid.CellsX, grid.CellsZ, TextureFormat.RGBA32, false)
+            int texelsX = grid.CellsX * TexelsPerCell;
+            int texelsZ = grid.CellsZ * TexelsPerCell;
+            _pixels = new Color32[texelsX * texelsZ];
+            _texture = new Texture2D(texelsX, texelsZ, TextureFormat.RGBA32, false)
             {
                 name = "Field " + grid.Id + " Texture",
                 filterMode = FilterMode.Point,
@@ -144,11 +151,20 @@ namespace Farm3D.Fields
                 return;
             }
 
+            int texelsX = Grid.CellsX * TexelsPerCell;
             for (int z = 0; z < Grid.CellsZ; z++)
             {
                 for (int x = 0; x < Grid.CellsX; x++)
                 {
-                    _pixels[z * Grid.CellsX + x] = GetCellColor(Grid.GetCell(x, z), x, z);
+                    FieldCell cell = Grid.GetCell(x, z);
+                    for (int ty = 0; ty < TexelsPerCell; ty++)
+                    {
+                        int rowStart = (z * TexelsPerCell + ty) * texelsX + x * TexelsPerCell;
+                        for (int tx = 0; tx < TexelsPerCell; tx++)
+                        {
+                            _pixels[rowStart + tx] = GetTexelColor(cell, x, z, tx, ty);
+                        }
+                    }
                 }
             }
 
@@ -156,48 +172,62 @@ namespace Farm3D.Fields
             _texture.Apply(false, false);
         }
 
-        private Color32 GetCellColor(FieldCell cell, int x, int z)
+        private Color32 GetTexelColor(FieldCell cell, int cellX, int cellZ, int tx, int ty)
         {
-            float checker = ((x + z) & 1) == 0 ? 1.04f : 0.96f;
+            int worldTx = cellX * TexelsPerCell + tx;
+            int worldTz = cellZ * TexelsPerCell + ty;
+            float noise = CropVisualizer.Hash(worldTx, worldTz, 71);
+            float warmth = CropVisualizer.Hash(worldTx, worldTz, 83) * 2f - 1f;
 
             if (!Grid.IsOwned)
             {
-                Color wild = ((x / 3 + z / 3) & 1) == 0 ? ForSaleColor : ForSaleStripe;
-                return ToColor32(wild, checker);
+                Color wild = ((cellX / 3 + cellZ / 3) & 1) == 0
+                    ? ForSaleColor
+                    : ForSaleStripe;
+                return ToColor32(wild, 0.92f + noise * 0.12f, warmth);
             }
-
-            Color color;
 
             switch (cell.Soil)
             {
                 case SoilState.Plowed:
-                    color = PlowedColor;
-                    break;
+                {
+                    // Alternating tilled furrow bands with soil grain.
+                    float furrow = (ty & 1) == 0 ? 1.07f : 0.90f;
+                    return ToColor32(
+                        PlowedColor,
+                        furrow * (0.86f + noise * 0.24f),
+                        warmth);
+                }
 
                 case SoilState.Sown:
-                    color = GetCropColor(cell);
-                    break;
+                {
+                    // Sown ground is dark tilled soil with subtle furrow
+                    // bands. No crop-coloured undergrowth is painted here:
+                    // layering a crop texture under the 3D crop caused the
+                    // old double-texture look and hid crop silhouettes.
+                    float furrow = (ty & 1) == 0 ? 1.05f : 0.91f;
+                    float shade = (0.84f + noise * 0.16f) * furrow;
+                    return ToColor32(SownSoilColor, shade, warmth);
+                }
 
                 default:
-                    color = StubbleColor;
-                    break;
+                {
+                    // Dry stubble with pale flecks.
+                    float shade = 0.84f
+                                  + noise * 0.20f
+                                  + (warmth > 0.72f ? 0.06f : 0f);
+                    return ToColor32(StubbleColor, shade, warmth);
+                }
             }
-
-            return ToColor32(color, checker);
         }
 
-        private Color GetCropColor(FieldCell cell)
+        private static Color32 ToColor32(Color color, float multiplier, float warmth)
         {
-            CropDefinition crop = _crops != null ? _crops.Get(cell.CropId) : null;
-            return crop != null ? crop.GetStageColor(cell.GrowthStage) : UnknownCropColor;
-        }
-
-        private static Color32 ToColor32(Color color, float multiplier)
-        {
+            float warm = 1f + warmth * 0.06f;
             return new Color32(
-                (byte)Mathf.Clamp(color.r * multiplier * 255f, 0f, 255f),
+                (byte)Mathf.Clamp(color.r * multiplier * warm * 255f, 0f, 255f),
                 (byte)Mathf.Clamp(color.g * multiplier * 255f, 0f, 255f),
-                (byte)Mathf.Clamp(color.b * multiplier * 255f, 0f, 255f),
+                (byte)Mathf.Clamp(color.b * multiplier * (2f - warm) * 255f, 0f, 255f),
                 255);
         }
 

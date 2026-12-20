@@ -766,9 +766,9 @@ namespace Farm3D.Editor
                     CropVisualizer clumps = context.Fields.Visualizers[3];
                     clumps.RefreshNow();
 
-                    // A sown cell must draw a dense clump of plants, not just
-                    // one or two hairs: 2-3 clusters of 3-4 clumps per cell at
-                    // the ripe stage.
+                    // A sown cell must draw a full field stand, not a few
+                    // isolated stalks: 30-36 multi-stalk clumps per cell in
+                    // drill rows at the ripe stage.
                     cropClumpsOk = clumps.InstanceCount > 0
                                    && clumps.InstanceCount
                                       >= clumps.VisibleCells * CropVisualizer.MinClumpsPerCell
@@ -776,8 +776,8 @@ namespace Farm3D.Editor
                                       <= clumps.VisibleCells * CropVisualizer.MaxClumpsPerCell;
 
                     // Chunks must cache their draw arrays, cull against a
-                    // camera, keep both colour tones, and switch to one enlarged
-                    // clump per cluster when zoomed far out.
+                    // camera, keep both colour tones, and switch to the 4x4
+                    // enlarged far stand when zoomed far out.
                     bool cropLastDrawOk = clumps.LastDraw.Chunks == clumps.ChunkCount
                                           && clumps.LastDraw.VisibleChunks == clumps.ChunkCount
                                           && clumps.LastDraw.CulledChunks == 0
@@ -791,9 +791,7 @@ namespace Farm3D.Editor
                                            <= clumps.VisibleCells * CropVisualizer.MaxClumpsPerCell
                                         && clumps.ColorVariantCount >= 2
                                         && clumps.FarInstanceCount
-                                           >= clumps.VisibleCells * CropVisualizer.MinClustersPerCell
-                                        && clumps.FarInstanceCount
-                                           <= clumps.VisibleCells * CropVisualizer.MaxClustersPerCell;
+                                           == clumps.VisibleCells * CropVisualizer.FarClumpsPerCell;
 
                     var probeGo = new GameObject("Crop Optimization Probe");
                     probeGo.hideFlags = HideFlags.HideAndDontSave;
