@@ -82,7 +82,6 @@
     <Compile Include="Assets\Scripts\Vehicles\TrailerGrainVisual.cs" />
     <Compile Include="Assets\Scripts\Core\BuildingOcclusionFade.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyMeshBuilder.cs" />
-    <Compile Include="Assets\Scripts\Vehicles\VehicleRenderLod.cs" />
     <Compile Include="Assets\Scripts\Core\GameClockRunner.cs" />
     <Compile Include="Assets\Scripts\Core\LowPolyProps.cs" />
     <Compile Include="Assets\Scripts\Economy\LandSystem.cs" />

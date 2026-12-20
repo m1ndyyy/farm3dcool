@@ -531,7 +531,6 @@
 "Assets/Scripts/Vehicles/VehicleController.cs"
 "Assets/Scripts/Vehicles/VehicleLights.cs"
 "Assets/Scripts/Vehicles/VehicleManager.cs"
-"Assets/Scripts/Vehicles/VehicleRenderLod.cs"
 "Assets/Scripts/Vehicles/VehicleWheelVisual.cs"
 -langversion:9.0
 /deterministic

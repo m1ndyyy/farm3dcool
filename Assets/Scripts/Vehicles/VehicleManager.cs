@@ -227,7 +227,6 @@ namespace Farm3D.Vehicles
             shove.Configure();
             VehicleWheelVisual.AttachToTrailer(trailer, visual, definition.Id);
             trailer.Grain = TrailerGrainVisual.Attach(trailer, visual);
-            VehicleRenderLod.Attach(root);
             _trailers.Add(trailer);
 
             // Parked yard trailers keep the hitch turned to the left side: the
@@ -280,7 +279,6 @@ namespace Farm3D.Vehicles
             shove.Configure();
             VehicleWheelVisual.AttachToVehicle(vehicle, visual, definition.Id);
             VehicleLights.Attach(vehicle, visual);
-            VehicleRenderLod.Attach(root);
 
             // The chassis box built from the model bounds also drives the road
             // sweep, so each machine stops at obstacles with its own length
@@ -426,7 +424,6 @@ namespace Farm3D.Vehicles
             root.layer = VehicleController.AttachmentLayer;
             var shove = root.AddComponent<MachineShove>();
             shove.Configure();
-            VehicleRenderLod.Attach(root);
             return implement;
         }
 
@@ -501,10 +498,6 @@ namespace Farm3D.Vehicles
             // The auger starts folded along the body and swings out on unload.
             var auger = GrainAuger.Attach(combine, combineVisual);
             harvester.SetAuger(auger);
-
-            // Header and auger were created after CreateVehicle, so refresh
-            // the LOD cache to cover the complete combine.
-            VehicleRenderLod.Attach(combine.gameObject);
 
             combine.Worker = harvester;
             _harvesters[combine] = harvester;

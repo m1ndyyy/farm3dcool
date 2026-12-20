@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &2025726800
+--- !u!1 &1972317356
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,9 +127,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2025726803}
-  - component: {fileID: 2025726802}
-  - component: {fileID: 2025726801}
+  - component: {fileID: 1972317359}
+  - component: {fileID: 1972317358}
+  - component: {fileID: 1972317357}
   m_Layer: 0
   m_Name: Bootstrap
   m_TagString: Untagged
@@ -137,37 +137,37 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2025726801
+--- !u!114 &1972317357
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2025726800}
+  m_GameObject: {fileID: 1972317356}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3331d3f591bcb5446858523b12986484, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Farm3D.Core.PreviewWorld
---- !u!114 &2025726802
+--- !u!114 &1972317358
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2025726800}
+  m_GameObject: {fileID: 1972317356}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46fcbe1eecd648441901ee2264b0aa98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Farm3D.Core.Bootstrap
---- !u!4 &2025726803
+--- !u!4 &1972317359
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2025726800}
+  m_GameObject: {fileID: 1972317356}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -180,4 +180,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 2025726803}
+  - {fileID: 1972317359}

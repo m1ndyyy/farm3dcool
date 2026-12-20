@@ -227,15 +227,18 @@ namespace Farm3D.Core
                 tuft.transform.rotation = Quaternion.Euler(0f, (float)random.NextDouble() * 360f, 0f);
 
                 float scale = 0.5f + (float)random.NextDouble() * 0.5f;
+                // Grass casts shadows like every other nature part: the
+                // Stage 9 batch rewrite had turned them off, which read as
+                // missing ground shadows around the tufts.
                 AddPart(tuft.transform, _coneSource, Palette.LeafB, "Grass",
                     new Vector3(-0.18f, 0f, 0f) * scale, Quaternion.Euler(0f, -8f, 0f),
-                    new Vector3(0.18f, 0.7f, 0.18f) * scale, false);
+                    new Vector3(0.18f, 0.7f, 0.18f) * scale, true);
                 AddPart(tuft.transform, _coneSource, Palette.LeafA, "Grass",
                     new Vector3(0.16f, 0f, 0.08f) * scale, Quaternion.Euler(0f, 14f, 0f),
-                    new Vector3(0.15f, 0.9f, 0.15f) * scale, false);
+                    new Vector3(0.15f, 0.9f, 0.15f) * scale, true);
                 AddPart(tuft.transform, _coneSource, Palette.LeafB, "Grass",
                     new Vector3(0f, 0f, -0.2f) * scale, Quaternion.Euler(0f, 32f, 0f),
-                    new Vector3(0.13f, 0.6f, 0.13f) * scale, false);
+                    new Vector3(0.13f, 0.6f, 0.13f) * scale, true);
             }
         }
 
