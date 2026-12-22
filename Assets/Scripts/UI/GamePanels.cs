@@ -559,7 +559,7 @@ namespace Farm3D.UI
             CreateText(
                 _shopPage,
                 "Note",
-                "Стартовый набор уже в хозяйстве. Новая техника выезжает из свободного ангара на площадке к востоку от фермы. Занятый или заблокированный ангар не принимает покупку.",
+                "Стартовый набор уже в хозяйстве. Улучшенный тир встаёт на место старого: покупка сдаёт предыдущую машину за половину цены. Остальная техника выезжает из свободного ангара на площадке к востоку от фермы.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -595,6 +595,20 @@ namespace Farm3D.UI
                 new Vector2(180f, 20f));
 
             MachineCatalog catalog = MachineCatalog.Load();
+            int machineCount = catalog != null && catalog.Machines != null
+                ? catalog.Machines.Length
+                : 0;
+
+            // Twelve machines no longer fit on one screen, so the rows live in
+            // a clipped scroll list like the market page.
+            CreateScrollList(
+                _shopPage,
+                "Shop Scroll",
+                new Vector2(0f, -60f),
+                new Vector2(ContentWidth, 470f),
+                6f + machineCount * 82f + 10f,
+                out RectTransform shopRows);
+
             if (catalog != null && catalog.Machines != null)
             {
                 for (int i = 0; i < catalog.Machines.Length; i++)
@@ -606,12 +620,12 @@ namespace Farm3D.UI
                     }
 
                     RectTransform row = CreatePanel(
-                        _shopPage,
+                        shopRows,
                         "Shop Row " + definition.Id,
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
-                        new Vector2(0f, -62f - i * 82f),
+                        new Vector2(0f, -6f - i * 82f),
                         new Vector2(1320f, 72f),
                         i % 2 == 0 ? RowColor : RowAltColor);
 
@@ -681,7 +695,7 @@ namespace Farm3D.UI
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -580f),
+                new Vector2(0f, -560f),
                 new Vector2(1320f, 24f));
         }
 

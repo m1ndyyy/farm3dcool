@@ -621,16 +621,30 @@ namespace Farm3D.Editor
             Transform boundary = context != null && context.World != null
                 ? context.World.Find("Boundary Walls")
                 : null;
+            Transform islandGround = context != null && context.World != null
+                ? context.World.Find("Ground")
+                : null;
+            Transform islandWater = context != null && context.World != null
+                ? context.World.Find("Water")
+                : null;
+            // The map is an island now: the coast is a ring of many invisible
+            // walls instead of four square ones, and the ground is a mesh.
+            Vector3 coastNorth = IslandShape.CoastPoint(Mathf.PI * 0.5f);
             bool boundaryOk = boundary != null
-                              && boundary.childCount == 4
+                              && boundary.childCount >= IslandShape.Segments / 2
                               && Physics.CheckSphere(
-                                  new Vector3(0f, 5f, WorldBounds.WallHalfExtent),
-                                  1f)
-                              && Physics.CheckSphere(
-                                  new Vector3(WorldBounds.WallHalfExtent, 5f, 0f),
-                                  1f)
+                                  new Vector3(coastNorth.x, 5f, coastNorth.z),
+                                  1.5f)
+                              && !Physics.CheckSphere(new Vector3(0f, 5f, 0f), 1f)
+                              && islandGround != null
+                              && islandGround.GetComponent<MeshFilter>() != null
+                              && islandGround.GetComponent<MeshCollider>() != null
+                              && islandWater != null
+                              && islandWater.GetComponent<Collider>() == null
                               && WorldBounds.Contains(Vector3.zero)
-                              && !WorldBounds.Contains(new Vector3(200f, 0f, 0f));
+                              && !WorldBounds.Contains(new Vector3(400f, 0f, 0f))
+                              && IslandShape.Contains(0f, 0f)
+                              && !IslandShape.Contains(400f, 0f);
 
             int pushableProps = 0;
             float lightestPropKg = float.MaxValue;
@@ -2326,6 +2340,8 @@ namespace Farm3D.Editor
             bool onlineOk = false;
             bool ratingOk = false;
             bool siloOk = false;
+            bool tierOk = false;
+            string tierDetail = "skipped";
             string saveDetail = "skip";
             float savedStockCorn = 0f;
             float savedMillSold = 0f;
@@ -2749,6 +2765,50 @@ namespace Farm3D.Editor
                                  && context.Land.IsOwned("C")
                                  && context.Land.IsOwned("D");
 
+                // Tier progression: a newer tier replaces the machine it
+                // supersedes instead of taking a second hangar bay, and the
+                // trade-in pays back half of the old machine's list price.
+                // Runs after the save/load block so the snapshot above keeps
+                // the yard and wallet it recorded.
+                MachineDefinition baseTractor = context.Shop.Catalog != null
+                    ? context.Shop.Catalog.Get("tractor")
+                    : null;
+                MachineDefinition blueTractor = context.Shop.Catalog != null
+                    ? context.Shop.Catalog.Get("tractor_blue")
+                    : null;
+                if (blueTractor != null)
+                {
+                    int tractorsBefore = context.Shop.OwnedCount("tractor");
+                    int blueBefore = context.Shop.OwnedCount("tractor_blue");
+                    bool replaced = tractorsBefore > 0;
+                    int refund = replaced && baseTractor != null
+                        ? Mathf.RoundToInt(baseTractor.Price * 0.5f)
+                        : 0;
+                    int tierMoneyBefore = context.Wallet.Money;
+                    context.Wallet.Add(400000);
+                    int tierCash = context.Wallet.Money;
+                    bool tierBought = context.Shop.Buy(blueTractor.Id);
+                    VehicleController blueVehicle = context.Vehicles.Tractors.Count > 0
+                        ? context.Vehicles.Tractors[context.Vehicles.Tractors.Count - 1]
+                        : null;
+                    int expectedMoney = tierCash - blueTractor.Price + refund;
+
+                    tierOk = tierBought
+                             && context.Shop.OwnedCount("tractor_blue") == blueBefore + 1
+                             && context.Shop.OwnedCount("tractor")
+                                == tractorsBefore - (replaced ? 1 : 0)
+                             && context.Wallet.Money == expectedMoney
+                             && blueVehicle != null
+                             && blueVehicle.MachineId == "tractor_blue";
+                    tierDetail = "bought=" + tierBought
+                                 + " blue=" + context.Shop.OwnedCount("tractor_blue")
+                                 + " base=" + context.Shop.OwnedCount("tractor")
+                                 + " refund=" + refund
+                                 + " money=" + context.Wallet.Money
+                                 + " id=" + (blueVehicle != null ? blueVehicle.MachineId : "<null>");
+                    context.Wallet.Restore(tierMoneyBefore);
+                }
+
                 // Calendar and field tests above advance time and clear the
                 // daily sale counters, so seed the mill counter again right
                 // before the snapshot. This proves the v3 sales block survives
@@ -2983,6 +3043,7 @@ namespace Farm3D.Editor
                       && headlightsOk && baleHullsOk && hudDiagOk
                       && uiF4Ok && uiF4PanelModalOk && uiF4MenuModalOk
                       && serviceStationOk
+                      && tierOk
                       && ratingOk;
 
             string hint = context != null && context.UI != null && context.UI.Hud != null
@@ -3008,6 +3069,7 @@ namespace Farm3D.Editor
                   + $" service={serviceOk} serviceStation={serviceStationOk} canopy=[{canopyDetail}] trailerSale={trailerSaleOk} grain={grainFilledOk}/{grainClearedOk} grainFloor={grainFloorOk}[y={grainFloorY:0.00}] auger={augerOk} gain={moneyGainOk} vFuel={combineFuelAfterWork:0.0}"
                   + $" audio={audioOk}[{audioDetail}]"
                   + $" shop={shopOk} owned={shopOwnedBefore}->{shopOwnedAfter} hangarBlock={hangarBlockOk} hangarSpawn={hangarSpawnOk} hangar=[{hangarDetail}]"
+                    + $" tier=[{tierDetail}]"
                   + $" land={landOk} loan={loanOk} debt={savedDebt} finance={financeOk}"
                   + $" panels={panelsOk} cropScroll={cropScrollOk} menu={menuOk} calendar={calendarOk} envPanel={environmentPanelOk} grant={moneyGrantOk} saves={savesOk} autosave={autosaveOk} saveUi={saveScreenOk} migration={migrationOk} market={marketOk} online={onlineOk} silo={siloOk} stock={savedStockCorn:0} millSold={savedMillSold:0}"
                   + $" saveVehicles={savedVehicleCount} savedMoney={savedMoney} savedPlowed={savedPlowed} saveDetail=[{saveDetail}]"

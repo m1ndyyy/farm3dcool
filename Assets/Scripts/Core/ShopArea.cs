@@ -61,15 +61,16 @@ namespace Farm3D.Core
         public const int BayCount = 4;
         public const float BayCenterZ = -108f;
 
-        // Interior clear volume of one bay. The combine is 4.4 m wide and its
-        // header 6.16 m, so 8.6 m of clear width leaves room to drive out.
-        private const float ClearWidth = 8.6f;
+        // Interior clear volume of one bay. The combine body is 4.4 m wide and
+        // the widest header tier is 10.5 m, so 10.2 m of clear width leaves
+        // room to drive a full-width combine out.
+        private const float ClearWidth = 10.2f;
         private const float ClearDepth = 13.4f;
         private const float ClearHeight = 4.4f;
 
-        // 12 m spacing leaves a visible gap between the sheds while the
-        // 8.6 m clear interior still fits a combine with its 6 m header.
-        private static readonly float[] BayX = { 56f, 68f, 80f, 92f };
+        // 13 m spacing leaves a visible gap between the wider sheds while the
+        // 10.2 m clear interior still fits a combine with its widest header.
+        private static readonly float[] BayX = { 56f, 69f, 82f, 95f };
 
         public static readonly HangarBay[] Bays = CreateBays();
 
@@ -130,16 +131,16 @@ namespace Farm3D.Core
             CreatePad(
                 root,
                 "Shop Apron",
-                new Vector3(71f, 0.011f, -92f),
-                new Vector3(66f, 0.02f, 62f),
+                new Vector3(74f, 0.011f, -92f),
+                new Vector3(70f, 0.02f, 62f),
                 Palette.Dirt);
 
             // Concrete strip in front of the hangars.
             CreatePad(
                 root,
                 "Hangar Apron",
-                new Vector3(74f, 0.016f, -96f),
-                new Vector3(48f, 0.02f, 12f),
+                new Vector3(75.5f, 0.016f, -96f),
+                new Vector3(54f, 0.02f, 12f),
                 Palette.Concrete);
         }
 
@@ -275,7 +276,7 @@ namespace Farm3D.Core
                 hangar,
                 "Hangar Pad",
                 new Vector3(0f, 0.03f, 0f),
-                new Vector3(9.8f, 0.06f, 15.2f),
+                new Vector3(11.6f, 0.06f, 15.2f),
                 Palette.Concrete);
 
             // Open front (+Z): the machine drives straight out onto the apron.
@@ -283,20 +284,20 @@ namespace Farm3D.Core
                 hangar,
                 "Back Wall",
                 new Vector3(0f, 2.3f, -6.95f),
-                new Vector3(10f, 4.6f, 0.3f),
+                new Vector3(11.8f, 4.6f, 0.3f),
                 Palette.Concrete,
                 true);
             CreateCube(
                 hangar,
                 "Side Wall L",
-                new Vector3(-4.75f, 2.3f, 0f),
+                new Vector3(-5.55f, 2.3f, 0f),
                 new Vector3(0.3f, 4.6f, 14.2f),
                 Palette.Concrete,
                 true);
             CreateCube(
                 hangar,
                 "Side Wall R",
-                new Vector3(4.75f, 2.3f, 0f),
+                new Vector3(5.55f, 2.3f, 0f),
                 new Vector3(0.3f, 4.6f, 14.2f),
                 Palette.Concrete,
                 true);
@@ -304,7 +305,7 @@ namespace Farm3D.Core
                 hangar,
                 "Roof",
                 new Vector3(0f, 4.92f, 0f),
-                new Vector3(10.4f, 0.3f, 15.4f),
+                new Vector3(12.2f, 0.3f, 15.4f),
                 Palette.SiloRoof,
                 true);
 
@@ -314,25 +315,25 @@ namespace Farm3D.Core
             roofFade.Configure(
                 hangar.Find("Roof").GetComponent<Renderer>(),
                 new Vector3(0f, 2.5f, 0f),
-                new Vector3(10.4f, 5f, 15.4f));
+                new Vector3(12.2f, 5f, 15.4f));
             CreateCube(
                 hangar,
                 "Front Beam",
                 new Vector3(0f, 4.62f, 7.05f),
-                new Vector3(9.7f, 0.24f, 0.3f),
+                new Vector3(11.5f, 0.24f, 0.3f),
                 Palette.Wood,
                 true);
             CreateCube(
                 hangar,
                 "Front Post L",
-                new Vector3(-4.75f, 2.3f, 7.05f),
+                new Vector3(-5.55f, 2.3f, 7.05f),
                 new Vector3(0.3f, 4.6f, 0.3f),
                 Palette.Wood,
                 true);
             CreateCube(
                 hangar,
                 "Front Post R",
-                new Vector3(4.75f, 2.3f, 7.05f),
+                new Vector3(5.55f, 2.3f, 7.05f),
                 new Vector3(0.3f, 4.6f, 0.3f),
                 Palette.Wood,
                 true);
@@ -340,7 +341,7 @@ namespace Farm3D.Core
                 hangar,
                 "Bay Line",
                 new Vector3(0f, 0.045f, 6.45f),
-                new Vector3(8.2f, 0.02f, 0.28f),
+                new Vector3(10.0f, 0.02f, 0.28f),
                 Palette.Straw,
                 false);
 

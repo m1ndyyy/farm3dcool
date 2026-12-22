@@ -58,6 +58,10 @@ namespace Farm3D.Vehicles
         private readonly List<BoxCollider> _detachedIgnores = new List<BoxCollider>(2);
 
         public string DisplayName { get; private set; } = "Техника";
+
+        /// <summary>Id of the machine definition this vehicle was built from.</summary>
+        public string MachineId { get; private set; } = string.Empty;
+
         /// <summary>Chassis box centre in vehicle space, used by the road sweep.</summary>
         public Vector3 BodyCenter => _bodyCenter;
         /// <summary>Chassis box half size in vehicle space, used by the road sweep.</summary>
@@ -208,6 +212,11 @@ namespace Farm3D.Vehicles
             transform.position = WorldBounds.Clamp(transform.position + correction);
             _speed = 0f;
             Physics.SyncTransforms();
+        }
+
+        public void SetMachineId(string machineId)
+        {
+            MachineId = machineId ?? string.Empty;
         }
 
         public void SetDriverActive(bool active)

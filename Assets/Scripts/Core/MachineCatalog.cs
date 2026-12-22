@@ -19,6 +19,16 @@ namespace Farm3D.Core
         public string ModelPath;
         public int Price;
         public bool OwnedAtStart;
+
+        /// <summary>0 = базовая машина, 1..3 = улучшенные тиры (цветовая прогрессия).</summary>
+        public int Tier;
+
+        /// <summary>CSS-цвет перекраски корпуса; пусто = цвет модели по умолчанию.</summary>
+        public string PaintHex;
+
+        /// <summary>Id машины предыдущего тира; покупка нового тира сдаёт её.</summary>
+        public string ReplacesId;
+
         public float MaxForward;
         public float MaxReverse;
         public float Acceleration;

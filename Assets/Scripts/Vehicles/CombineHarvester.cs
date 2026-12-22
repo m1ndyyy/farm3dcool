@@ -36,13 +36,17 @@ namespace Farm3D.Vehicles
             Transform header,
             FieldManager fields,
             HUD hud,
-            float tankCapacityL = 5000f)
+            float tankCapacityL = 5000f,
+            float workingWidth = 6f,
+            float workOffset = 2.9f)
         {
             _vehicle = vehicle;
             _header = header;
             _fields = fields;
             _hud = hud;
             Tank = new CargoHold(tankCapacityL);
+            WorkingWidth = Mathf.Max(0.5f, workingWidth);
+            WorkOffset = Mathf.Max(0f, workOffset);
 
             if (_header != null)
             {

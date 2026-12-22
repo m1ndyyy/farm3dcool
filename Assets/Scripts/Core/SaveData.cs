@@ -151,6 +151,7 @@ namespace Farm3D.Core
     public sealed class VehicleSaveData
     {
         public string Kind;
+        public string Id;
         public string DisplayName;
         public float X;
         public float Z;

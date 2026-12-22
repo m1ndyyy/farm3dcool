@@ -202,7 +202,7 @@ namespace Farm3D.Vehicles
             }
 
             _combines.Add(vehicle);
-            CreateHarvester(vehicle, definition.CapacityL, _lastVisual);
+            CreateHarvester(vehicle, definition, _lastVisual);
             return vehicle;
         }
 
@@ -264,6 +264,11 @@ namespace Farm3D.Vehicles
             // Remembered for the combine only: CreateHarvester needs the model
             // bounds to hinge the unloading auger on the grain tank.
             _lastVisual = visual;
+
+            // Tier colour is applied before the wheel rig is built so the
+            // extracted spokes pick up the painted material too.
+            MachinePaint.Apply(visual, definition.PaintHex);
+
             var vehicle = root.AddComponent<VehicleController>();
             vehicle.Initialize(
                 definition.DisplayName,
@@ -273,6 +278,7 @@ namespace Farm3D.Vehicles
                 definition.TurnRate,
                 definition.FuelCapacityL,
                 definition.FuelL);
+            vehicle.SetMachineId(definition.Id);
 
             MassBody.Attach(root, definition.EffectiveMassKg, false, false);
             var shove = root.AddComponent<MachineShove>();
@@ -444,16 +450,29 @@ namespace Farm3D.Vehicles
             return new Vector3(9f + Mathf.Max(0, index) * 7f, 0f, -64f);
         }
 
-        private void CreateHarvester(VehicleController combine, float tankCapacityL, GameObject combineVisual)
+        private void CreateHarvester(
+            VehicleController combine,
+            MachineDefinition definition,
+            GameObject combineVisual)
         {
-            if (combine == null)
+            if (combine == null || definition == null)
             {
                 return;
             }
 
+            float workingWidth = definition.WorkingWidth > 0.5f
+                ? definition.WorkingWidth
+                : 6f;
+
             var headerRoot = new GameObject("Combine Header");
             headerRoot.transform.SetParent(combine.transform, false);
             headerRoot.transform.localPosition = new Vector3(0f, 0f, 0.1f);
+
+            // The base header model is 6 m wide; wider tiers scale the whole
+            // header along X so the cutter, the reel and the collider grow
+            // together with the working width.
+            float headerScale = workingWidth / 6f;
+            headerRoot.transform.localScale = new Vector3(headerScale, 1f, 1f);
 
             GameObject prefab = ModelLibrary.Load("Models/Vehicles/CombineHeader");
             if (prefab != null)
@@ -493,7 +512,9 @@ namespace Farm3D.Vehicles
                 headerRoot.transform,
                 _fields,
                 _hud,
-                tankCapacityL > 0f ? tankCapacityL : 5000f);
+                definition.CapacityL > 0f ? definition.CapacityL : 5000f,
+                workingWidth,
+                definition.WorkOffset);
 
             // The auger starts folded along the body and swings out on unload.
             var auger = GrainAuger.Attach(combine, combineVisual);
@@ -1677,6 +1698,33 @@ namespace Farm3D.Vehicles
                 return false;
             }
 
+            // Tier upgrade: buying a newer tier trades in the older machine of
+            // the same family. The new machine takes the old one's spot, so a
+            // full yard never blocks an upgrade, and the trade-in pays back
+            // half of the old machine's price.
+            if (!string.IsNullOrEmpty(definition.ReplacesId))
+            {
+                VehicleController traded = FindMachineById(definition.ReplacesId);
+                if (traded != null)
+                {
+                    Vector3 position = traded.transform.position;
+                    float yaw = traded.transform.eulerAngles.y;
+                    int refund = TradeInValue(definition.ReplacesId);
+                    string tradedName = MachineDisplayName(definition.ReplacesId);
+                    RemoveMachineById(definition.ReplacesId);
+
+                    VehicleController created = CreateMachineAt(definition, position, yaw);
+                    if (created != null)
+                    {
+                        RefundTradeIn(refund, tradedName);
+                        return true;
+                    }
+
+                    failureReason = "Не удалось выдать улучшенную технику.";
+                    return false;
+                }
+            }
+
             if (!TryFindClearHangar(out HangarBay bay))
             {
                 failureReason = HangarCount <= 0
@@ -1753,6 +1801,98 @@ namespace Farm3D.Vehicles
 
             failureReason = "Не удалось купить " + definition.DisplayName + ".";
             return false;
+        }
+
+        /// <summary>Half of the traded machine's list price goes back to the wallet.</summary>
+        private const float TradeInRefundRate = 0.5f;
+
+        private VehicleController FindMachineById(string machineId)
+        {
+            if (string.IsNullOrEmpty(machineId))
+            {
+                return null;
+            }
+
+            for (int i = 0; i < _tractors.Count; i++)
+            {
+                VehicleController tractor = _tractors[i];
+                if (tractor != null
+                    && string.Equals(tractor.MachineId, machineId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return tractor;
+                }
+            }
+
+            for (int i = 0; i < _combines.Count; i++)
+            {
+                VehicleController combine = _combines[i];
+                if (combine != null
+                    && string.Equals(combine.MachineId, machineId, StringComparison.OrdinalIgnoreCase))
+                {
+                    return combine;
+                }
+            }
+
+            return null;
+        }
+
+        private int TradeInValue(string machineId)
+        {
+            MachineDefinition definition = _catalog != null ? _catalog.Get(machineId) : null;
+            return definition != null
+                ? Mathf.RoundToInt(definition.Price * TradeInRefundRate)
+                : 0;
+        }
+
+        private string MachineDisplayName(string machineId)
+        {
+            MachineDefinition definition = _catalog != null ? _catalog.Get(machineId) : null;
+            return definition != null ? definition.DisplayName : machineId;
+        }
+
+        private void RemoveMachineById(string machineId)
+        {
+            VehicleController machine = FindMachineById(machineId);
+            if (machine == null)
+            {
+                return;
+            }
+
+            if (_tractors.Contains(machine))
+            {
+                RemoveTractor(machine);
+            }
+            else if (_combines.Contains(machine))
+            {
+                RemoveCombine(machine);
+            }
+        }
+
+        private VehicleController CreateMachineAt(MachineDefinition definition, Vector3 position, float yaw)
+        {
+            if (definition.IsTractor)
+            {
+                return CreateTractor(definition, position, yaw);
+            }
+
+            if (definition.IsCombine)
+            {
+                return CreateCombine(definition, position, yaw);
+            }
+
+            return null;
+        }
+
+        private void RefundTradeIn(int refund, string tradedName)
+        {
+            if (refund <= 0)
+            {
+                return;
+            }
+
+            _wallet?.Add(refund);
+            _context?.Finance?.Income(FinanceCategory.Machinery, refund);
+            _hud?.ShowToast("Сдан " + tradedName + ": +" + Format.Money(refund));
         }
 
         private static bool TryFindClearHangar(out HangarBay bay)
@@ -1918,6 +2058,33 @@ namespace Farm3D.Vehicles
 
         public int OwnedCount(string machineId)
         {
+            if (string.IsNullOrEmpty(machineId))
+            {
+                return 0;
+            }
+
+            MachineDefinition definition = _catalog != null ? _catalog.Get(machineId) : null;
+            if (definition != null && definition.IsTractor)
+            {
+                return CountByMachineId(_tractors, machineId);
+            }
+
+            if (definition != null && definition.IsCombine)
+            {
+                return CountByMachineId(_combines, machineId);
+            }
+
+            if (definition != null && definition.IsTrailer)
+            {
+                return _trailers.Count;
+            }
+
+            if (definition != null && definition.IsImplement)
+            {
+                return CountImplementIds(machineId);
+            }
+
+            // Fallback for callers without a catalog entry: legacy ids.
             if (string.Equals(machineId, "tractor", StringComparison.OrdinalIgnoreCase))
             {
                 return _tractors.Count;
@@ -1933,6 +2100,29 @@ namespace Farm3D.Vehicles
                 return _trailers.Count;
             }
 
+            return CountImplementIds(machineId);
+        }
+
+        private static int CountByMachineId(
+            System.Collections.Generic.IReadOnlyList<VehicleController> vehicles,
+            string machineId)
+        {
+            int count = 0;
+            for (int i = 0; i < vehicles.Count; i++)
+            {
+                VehicleController vehicle = vehicles[i];
+                if (vehicle != null
+                    && string.Equals(vehicle.MachineId, machineId, StringComparison.OrdinalIgnoreCase))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        private int CountImplementIds(string machineId)
+        {
             int count = 0;
             for (int i = 0; i < _implementIds.Count; i++)
             {
@@ -2012,6 +2202,7 @@ namespace Farm3D.Vehicles
             return new VehicleSaveData
             {
                 Kind = kind,
+                Id = vehicle.MachineId,
                 X = vehicle.transform.position.x,
                 Z = vehicle.transform.position.z,
                 Yaw = vehicle.transform.eulerAngles.y,
@@ -2069,13 +2260,13 @@ namespace Farm3D.Vehicles
                     switch (entry.Kind)
                     {
                         case "tractor":
-                            EnsureTractor(tractorCount);
+                            EnsureTractor(tractorCount, entry.Id);
                             ApplyVehicleState(_tractors[tractorCount], entry);
                             tractorCount++;
                             break;
 
                         case "combine":
-                            EnsureCombine(combineCount);
+                            EnsureCombine(combineCount, entry.Id);
                             ApplyVehicleState(_combines[combineCount], entry);
                             CombineHarvester harvester = GetHarvester(_combines[combineCount]);
                             harvester?.Tank.Restore(entry.Cargo);
@@ -2180,22 +2371,34 @@ namespace Farm3D.Vehicles
             vehicle.RestoreState(entry.Fuel, entry.Wear);
         }
 
-        private void EnsureTractor(int index)
+        private void EnsureTractor(int index, string id)
         {
             while (_tractors.Count <= index)
             {
                 Vector3 position = new Vector3(2f + _tractors.Count * 7f, 0f, -70f);
-                CreateTractor(GetDefinition("tractor"), position, 0f);
+                CreateTractor(ResolveDefinition(id, "tractor"), position, 0f);
             }
         }
 
-        private void EnsureCombine(int index)
+        private void EnsureCombine(int index, string id)
         {
             while (_combines.Count <= index)
             {
                 Vector3 position = new Vector3(-8f - _combines.Count * 10f, 0f, -70f);
-                CreateCombine(GetDefinition("combine"), position, 0f);
+                CreateCombine(ResolveDefinition(id, "combine"), position, 0f);
             }
+        }
+
+        /// <summary>
+        /// Resolves a saved machine id back to its catalog definition. Old
+        /// saves have no id and fall back to the base machine of the kind.
+        /// </summary>
+        private MachineDefinition ResolveDefinition(string id, string fallbackId)
+        {
+            MachineDefinition definition = !string.IsNullOrEmpty(id) && _catalog != null
+                ? _catalog.Get(id)
+                : null;
+            return definition ?? GetDefinition(fallbackId);
         }
 
         private void EnsureTrailer(int index)

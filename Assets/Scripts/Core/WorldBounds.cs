@@ -3,27 +3,30 @@
 namespace Farm3D.Core
 {
     /// <summary>
-    /// Shared playable-area limits. Invisible walls are built at the edge and
-    /// movement code clamps to the slightly smaller safe area as a fallback.
+    /// Shared playable-area limits. The farm now sits on an island, so the
+    /// limits follow the wavy coastline from IslandShape instead of a square.
+    /// The invisible coast walls do the real blocking; the clamp here is a
+    /// fallback for fast movers and teleports.
     /// </summary>
     public static class WorldBounds
     {
-        public const float WallHalfExtent = 145f;
-        public const float SafeHalfExtent = 143.5f;
+        /// <summary>
+        /// Old square wall distance. Kept for compatibility with tools that
+        /// still report the historic boundary size; the coast walls replaced it.
+        /// </summary>
+        public const float WallHalfExtent = IslandShape.BaseHalfExtent;
+
+        /// <summary>Inset of the movement clamp from the coastline.</summary>
+        public const float SafeHalfExtent = IslandShape.BaseHalfExtent - IslandShape.SafeInset;
 
         public static Vector3 Clamp(Vector3 position)
         {
-            position.x = Mathf.Clamp(position.x, -SafeHalfExtent, SafeHalfExtent);
-            position.z = Mathf.Clamp(position.z, -SafeHalfExtent, SafeHalfExtent);
-            return position;
+            return IslandShape.Clamp(position);
         }
 
         public static bool Contains(Vector3 position)
         {
-            return position.x >= -SafeHalfExtent
-                   && position.x <= SafeHalfExtent
-                   && position.z >= -SafeHalfExtent
-                   && position.z <= SafeHalfExtent;
+            return IslandShape.Contains(position.x, position.z, IslandShape.SafeInset);
         }
     }
 }
