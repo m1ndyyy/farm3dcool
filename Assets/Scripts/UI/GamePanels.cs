@@ -44,7 +44,7 @@ namespace Farm3D.UI
         private static readonly Color GoodColor = UITheme.Good;
         private static readonly Color BadColor = UITheme.Bad;
 
-        private const float WindowWidth = 1400f;
+        private const float WindowWidth = 1656f;
         private const float WindowHeight = 820f;
         private const float ContentWidth = 1352f;
         private const float ContentHeight = 650f;
@@ -53,7 +53,6 @@ namespace Farm3D.UI
         private sealed class ShopRow
         {
             public MachineDefinition Definition;
-            public TextMeshProUGUI Owned;
             public Button Buy;
             public TextMeshProUGUI BuyLabel;
         }
@@ -128,7 +127,7 @@ namespace Farm3D.UI
         private RectTransform _window;
         private RectTransform _content;
         private TextMeshProUGUI _title;
-        private TextMeshProUGUI _footer;
+        private TextMeshProUGUI _balance;
         private readonly Dictionary<GamePanel, RectTransform> _pages =
             new Dictionary<GamePanel, RectTransform>();
         private readonly Dictionary<GamePanel, Button> _tabs =
@@ -191,10 +190,9 @@ namespace Farm3D.UI
         private bool _interfaceHidden;
         private RectTransform _mapPage;
         private RectTransform _mapArea;
-        private TextMeshProUGUI _mapLegend;
         private readonly List<GameObject> _mapMarkers = new List<GameObject>();
         private RectTransform _savesPage;
-        private TextMeshProUGUI _savesPath;
+        private TextMeshProUGUI _savesHint;
         private TextMeshProUGUI _savesHeader;
         private Button _autosaveToggle;
         private TextMeshProUGUI _autosaveLabel;
@@ -246,7 +244,7 @@ namespace Farm3D.UI
         public bool WarehouseScrollReady => ScrollReady(_warehouseScroll);
         public bool SaveScreenReady =>
             _savesPage != null
-            && _savesPath != null
+            && _savesHint != null
             && _savesHeader != null
             && _autosaveToggle != null
             && _autosaveNow != null
@@ -367,42 +365,22 @@ namespace Farm3D.UI
                 new Vector2(WindowWidth, WindowHeight),
                 WindowColor);
 
-            CreatePanel(
-                _window,
-                "Accent",
-                new Vector2(0f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(0.5f, 1f),
-                Vector2.zero,
-                new Vector2(0f, 4f),
-                AccentColor);
-
-            CreateIcon(
-                _window,
-                "Title Icon",
-                FarmIcon.Tractor,
-                new Vector2(24f, -12f),
-                28f,
-                new Vector2(0f, 1f));
-
-            _title = CreateText(
-                _window,
-                "Title",
-                "FARM3D · ЭКОНОМИКА И УПРАВЛЕНИЕ",
-                24f,
-                AccentColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(60f, -14f),
-                new Vector2(960f, 30f));
-
-            CreateButton(
-                _window,
-                "Close",
-                "Esc",
-                new Vector2(1296f, -12f),
-                new Vector2(80f, 34f),
-                Close);
-
+            var top = new Vector2(0, 1);
+            var rail = CreatePanel(_window, "Navigation", top, top, top, new Vector2(10,-10),
+                new Vector2(244,800), UITheme.GreenDark);
+            CreateIcon(rail, "Emblem", FarmIcon.Wheat, new Vector2(21,-24),38,top);
+            CreateText(rail,"Brand","FARM<color=#FFCD66>3D</color>",28,UITheme.Cream,
+                TextAlignmentOptions.Left,new Vector2(70,-21),new Vector2(166,44)).fontStyle = FontStyles.Bold;
+            _title = CreateText(_window,"Title","",32,TextColor,TextAlignmentOptions.Left,
+                new Vector2(282,-18),new Vector2(835,56));
+            _title.fontStyle = FontStyles.Bold;
+            CreateIcon(_window,"Balance icon",FarmIcon.Coin,new Vector2(1214,-31),30,top);
+            _balance = CreateText(_window,"Wallet","",22,UITheme.OrangeLight,TextAlignmentOptions.Left,
+                new Vector2(1254,-20),new Vector2(255,52));
+            CreateButton(_window,"Close","Закрыть   Esc",new Vector2(1482,-24),new Vector2(145,44),Close)
+                .GetComponent<Image>().color = UITheme.PaperDeep;
+            CreatePanel(_window,"Divider",top,top,top,new Vector2(282,-87),new Vector2(1345,2),UITheme.PaperDeep);
+            var keys = new[] { "B", "J", "I", "O", "K", "M", "F3", "F1", "L", "X" };
             var tabs = new[]
             {
                 GamePanel.Shop,
@@ -417,19 +395,17 @@ namespace Farm3D.UI
                 GamePanel.Service
             };
 
-            // Ten tabs share the 1400 px window with the close button, so the
-            // strip is a little denser than the nine-tab Stage 6 layout.
             for (int i = 0; i < tabs.Length; i++)
             {
                 GamePanel panel = tabs[i];
-                Button button = CreateButton(
-                    _window,
-                    "Tab " + panel,
-                    TabLabel(panel),
-                    new Vector2(24f + i * 130f, -56f),
-                    new Vector2(126f, 38f),
-                    () => Show(panel),
-                    TabIcon(panel));
+                Button button = CreateButton(rail,"Tab " + panel,TabLabel(panel),
+                    new Vector2(10,-94 - i * 61),new Vector2(224,54),() => Show(panel),TabIcon(panel));
+                var label = button.GetComponentInChildren<TextMeshProUGUI>();
+                label.fontSize = 18;
+                label.alignment = TextAlignmentOptions.Left;
+                label.rectTransform.offsetMin = new Vector2(46,4);
+                CreateText(button.transform,"Shortcut",keys[i],15,UITheme.InkSoft,TextAlignmentOptions.Right,
+                    new Vector2(175,-3),new Vector2(34,48));
                 _tabs[panel] = button;
             }
 
@@ -439,19 +415,12 @@ namespace Farm3D.UI
                 new Vector2(0f, 1f),
                 new Vector2(0f, 1f),
                 new Vector2(0f, 1f),
-                new Vector2(24f, -108f),
+                new Vector2(282f, -108f),
                 new Vector2(ContentWidth, ContentHeight),
                 new Color(0f, 0f, 0f, 0f));
 
-            _footer = CreateText(
-                _window,
-                "Footer",
-                "B — магазин   J — рынок   I — склад   O — финансы   K — время/погода   M — карта   L — рейтинг   X — СТО   F1 — помощь   F3 — сохранения   F5/F9 — быстрое сохранение/загрузка",
-                13f,
-                MutedColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(24f, -786f),
-                new Vector2(1320f, 22f));
+            CreateText(rail,"Pause","Время на паузе",16,UITheme.GreenLight,TextAlignmentOptions.Left,
+                new Vector2(24,-739),new Vector2(202,40));
         }
 
         private static string TabLabel(GamePanel panel)
@@ -532,25 +501,25 @@ namespace Farm3D.UI
             switch (panel)
             {
                 case GamePanel.Shop:
-                    return "МАГАЗИН ТЕХНИКИ";
+                    return "Магазин техники";
                 case GamePanel.Market:
-                    return "РЫНОК ЗЕРНА";
+                    return "Рынок урожая";
                 case GamePanel.Warehouse:
-                    return "СКЛАД · СИЛОС";
+                    return "Зернохранилище";
                 case GamePanel.Finance:
-                    return "ЗЕМЛЯ, КРЕДИТ И ФИНАНСЫ";
+                    return "Финансы и земля";
                 case GamePanel.Calendar:
-                    return "ВРЕМЯ, ПОГОДА И СЕЗОН";
+                    return "Время, погода и сезон";
                 case GamePanel.Map:
-                    return "КАРТА ФЕРМЫ";
+                    return "Карта фермы";
                 case GamePanel.Saves:
-                    return "СОХРАНЕНИЯ";
+                    return "Сохранения";
                 case GamePanel.Help:
-                    return "ПОМОЩЬ";
+                    return "Помощь";
                 case GamePanel.Rating:
-                    return "РЕЙТИНГ ФЕРМ";
+                    return "Рейтинг ферм";
                 case GamePanel.Service:
-                    return "СТАНЦИЯ ОБСЛУЖИВАНИЯ ТЕХНИКИ";
+                    return "Обслуживание техники";
                 default:
                     return "FARM3D";
             }
@@ -580,40 +549,12 @@ namespace Farm3D.UI
             CreateText(
                 _shopPage,
                 "Note",
-                "Каждую модель можно иметь в одном экземпляре. Доставка в свободный ангар. При улучшении возвращается половина цены предыдущей модели.",
+                "Доставка в свободный ангар. По одной машине каждой модели. При обмене вернём 50% цены старой техники.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(0f, 0f),
                 new Vector2(1320f, 24f));
-
-            CreateText(
-                _shopPage,
-                "Header Name",
-                "ТЕХНИКА",
-                14f,
-                MutedColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -202f),
-                new Vector2(500f, 20f));
-            CreateText(
-                _shopPage,
-                "Header Price",
-                "ЦЕНА",
-                14f,
-                MutedColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(560f, -202f),
-                new Vector2(160f, 20f));
-            CreateText(
-                _shopPage,
-                "Header Owned",
-                "В ХОЗЯЙСТВЕ",
-                14f,
-                MutedColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(730f, -202f),
-                new Vector2(180f, 20f));
 
             MachineCatalog catalog = MachineCatalog.Load();
             int machineCount = catalog != null && catalog.Machines != null
@@ -622,13 +563,13 @@ namespace Farm3D.UI
 
             var top = new Vector2(0,1);
             RectTransform draw = CreatePanel(_shopPage, "Garage draw", top, top, top,
-                new Vector2(0,-29), new Vector2(1320,165), new Color(.055f,.085f,.13f));
+                new Vector2(0,-29), new Vector2(1320,165), new Color(.055f,.115f,.135f));
             CreateText(draw, "Title", "ГАРАЖ  /  V12", 21, PrizeColors[5],
                 TextAlignmentOptions.TopLeft, new Vector2(19,-10), new Vector2(200,30));
             _drawOdds = CreateText(draw, "Odds", "", 16, Color.white,
                 TextAlignmentOptions.TopLeft, new Vector2(208,-13), new Vector2(1090,26));
             var strip = CreatePanel(draw, "Reel", top, top, top, new Vector2(16,-43),
-                new Vector2(1016,103), new Color(.03f,.05f,.09f));
+                new Vector2(1016,103), new Color(.032f,.08f,.095f));
             strip.gameObject.AddComponent<RectMask2D>();
             for (int i=0; i<_cards.Length; i++)
             {
@@ -650,19 +591,17 @@ namespace Farm3D.UI
             }
             _drawResult = CreateText(draw, "Prize", "", 17, Color.white,
                 TextAlignmentOptions.Center, new Vector2(1040,-41), new Vector2(270,48));
-            _drawButton = CreateButton(draw, "Spin", "Крутить · 1 000 руб.",
+            _drawButton = CreateButton(draw, "Spin", "Крутить · " + Format.Money(ShopSystem.DrawPrice),
                 new Vector2(1054,-95), new Vector2(242,48), Spin);
             _drawLabel = _drawButton.GetComponentInChildren<TextMeshProUGUI>();
             FillReel();
 
-            // Twelve machines no longer fit on one screen, so the rows live in
-            // a clipped scroll list like the market page.
             CreateScrollList(
                 _shopPage,
                 "Shop Scroll",
-                new Vector2(0f, -226f),
-                new Vector2(ContentWidth, 304f),
-                6f + machineCount * 82f + 10f,
+                new Vector2(0f, -207f),
+                new Vector2(ContentWidth, 381f),
+                6f + ((machineCount + 1) / 2) * 125f,
                 out RectTransform shopRows);
 
             if (catalog != null && catalog.Machines != null)
@@ -681,63 +620,43 @@ namespace Farm3D.UI
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
                         new Vector2(0f, 1f),
-                        new Vector2(0f, -6f - i * 82f),
-                        new Vector2(1320f, 72f),
-                        i % 2 == 0 ? RowColor : RowAltColor);
+                        new Vector2((i % 2) * 666f, -6f - (i / 2) * 125f),
+                        new Vector2(656f, 115f),
+                        RowColor);
 
-                    CreateText(
-                        row,
-                        "Name",
-                        definition.DisplayName,
-                        19f,
-                        TextColor,
-                        TextAlignmentOptions.TopLeft,
-                        new Vector2(16f, -8f),
-                        new Vector2(520f, 24f));
-                    CreateText(
-                        row,
-                        "Description",
-                        definition.Description,
-                        14f,
-                        MutedColor,
-                        TextAlignmentOptions.TopLeft,
-                        new Vector2(16f, -34f),
-                        new Vector2(520f, 32f),
-                        true);
+                    Texture2D thumbnail = Resources.Load<Texture2D>("UI/Machines/" + definition.Id);
+                    if (thumbnail != null)
+                    {
+                        var preview = new GameObject("Preview", typeof(RectTransform), typeof(RawImage))
+                            .GetComponent<RawImage>();
+                        preview.transform.SetParent(row, false);
+                        preview.texture = thumbnail;
+                        preview.raycastTarget = false;
+                        var rect = preview.rectTransform;
+                        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 0.5f);
+                        rect.anchoredPosition = new Vector2(6, 0);
+                        rect.sizeDelta = new Vector2(136, 85);
+                    }
 
-                    CreateText(
-                        row,
-                        "Price",
-                        Format.Money(definition.Price),
-                        18f,
-                        AccentColor,
-                        TextAlignmentOptions.TopLeft,
-                        new Vector2(560f, -22f),
-                        new Vector2(160f, 26f));
-
-                    TextMeshProUGUI owned = CreateText(
-                        row,
-                        "Owned",
-                        "× 0",
-                        18f,
-                        TextColor,
-                        TextAlignmentOptions.TopLeft,
-                        new Vector2(730f, -22f),
-                        new Vector2(180f, 26f));
+                    CreateText(row, "Name", definition.DisplayName, 20f, TextColor,
+                        TextAlignmentOptions.TopLeft, new Vector2(152, -16), new Vector2(310, 28));
+                    CreateText(row, "Description", definition.Description, 16f, MutedColor,
+                        TextAlignmentOptions.TopLeft, new Vector2(152, -48), new Vector2(308, 62), true);
+                    CreateText(row, "Price", Format.Money(definition.Price), 20f, AccentColor,
+                        TextAlignmentOptions.TopRight, new Vector2(470, -16), new Vector2(164, 28));
 
                     MachineDefinition captured = definition;
                     Button buy = CreateButton(
                         row,
                         "Buy",
                         "Купить",
-                        new Vector2(1080f, -14f),
-                        new Vector2(220f, 44f),
+                        new Vector2(474f, -53f),
+                        new Vector2(164f, 44f),
                         () => BuyMachine(captured));
 
                     _shopRows.Add(new ShopRow
                     {
                         Definition = definition,
-                        Owned = owned,
                         Buy = buy,
                         BuyLabel = buy.GetComponentInChildren<TextMeshProUGUI>()
                     });
@@ -751,7 +670,7 @@ namespace Farm3D.UI
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(0f, -560f),
+                new Vector2(0f, -606f),
                 new Vector2(1320f, 24f));
         }
 
@@ -791,7 +710,7 @@ namespace Farm3D.UI
             if (!shop.Draw()) return;
             FillReel();
             _lastTick = -1;
-            _flip = shop.Pending && shop.OwnedCount(MachineCatalog.Rusty) == 0;
+            _flip = shop.Pending && !shop.HasCar && !shop.HasTractorPrize;
             _drawEnd = Time.unscaledTime + SpinSeconds + (_flip ? FlipSeconds : 0f);
             RefreshShop();
         }
@@ -808,11 +727,12 @@ namespace Farm3D.UI
                 if (shop.Pending || shop.LastPrize >= 3000) context.Audio?.PlaySale();
                 else context.Audio?.PlayConfirm();
             }
+            bool collected = shop.HasCar && shop.HasTractorPrize;
             _drawOdds.text = "60% — 300 руб.     30% — 1 000 руб.     9% — 3 000 руб.     1% — "
-                + (shop.HasCar ? "15 000 руб." : spinning ? "техника" : shop.Guaranteed
+                + (collected ? "15 000 руб." : shop.HasCar ? "Дедов трактор" : spinning ? "техника" : shop.Guaranteed
                     ? "Ламба V12 гарантирована" : "техника   /   50% Ламба V12 · 50% Дедов трактор");
             _drawLabel.text = spinning ? "Открываем…" : shop.Pending
-                ? (shop.ClearHangars > 0 ? "Забрать в ангар" : "Освободите ангар") : "Крутить · 1 000 руб.";
+                ? (shop.ClearHangars > 0 ? "Забрать в ангар" : "Освободите ангар") : "Крутить · " + Format.Money(ShopSystem.DrawPrice);
             _drawButton.interactable = !spinning && (shop.Pending ? shop.ClearHangars > 0
                 : context.Wallet.CanAfford(ShopSystem.DrawPrice));
             int win = shop.LastVehicle == MachineCatalog.Lamba ? 5 : shop.LastVehicle == MachineCatalog.Rusty ? 4
@@ -848,8 +768,8 @@ namespace Farm3D.UI
             {
                 int index = focus + i - 4;
                 int kind = _reel[index];
-                if (kind == 3 && !shop.HasCar && index != StopIndex)
-                    kind = shop.Guaranteed || index % 2 == 0 ? 5 : 4;
+                if (kind == 3 && !collected && index != StopIndex)
+                    kind = shop.HasCar ? 4 : shop.Guaranteed || index % 2 == 0 ? 5 : 4;
                 float offset = index - position;
                 float glow = Mathf.Clamp01(1f - Mathf.Abs(offset));
                 var card = _cards[i];
@@ -890,6 +810,7 @@ namespace Farm3D.UI
                 return;
             }
 
+            _balance.text = Format.Money(context.Wallet.Money);
             RefreshDraw(context);
             int clearHangars = context.Shop.ClearHangars;
             for (int i = 0; i < _shopRows.Count; i++)
@@ -900,11 +821,11 @@ namespace Farm3D.UI
                     continue;
                 }
 
-                row.Owned.text = "× " + context.Shop.OwnedCount(row.Definition.Id);
                 bool affordable = context.Shop.CanAfford(row.Definition);
                 bool hasRoom = clearHangars > 0;
                 bool owned = context.Shop.OwnedCount(row.Definition.Id) > 0;
                 row.Buy.interactable = !owned && affordable && hasRoom;
+                row.Buy.GetComponent<Image>().color = row.Buy.interactable ? UITheme.Green : UITheme.GreenDark;
                 if (row.BuyLabel != null)
                 {
                     row.BuyLabel.text = owned ? "Уже есть" : !affordable
@@ -1186,7 +1107,7 @@ namespace Farm3D.UI
             CreateText(
                 _marketPage,
                 "Note",
-                "Цены за 1 000 л до объёмной скидки. Дрейф — раз в игровой день; крупные партии снижают цену точки до конца дня.",
+                "Цены за 1 000 л меняются каждый день. После крупной продажи покупатель снизит цену до завтра.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -3009,241 +2930,182 @@ namespace Farm3D.UI
             return builder.ToString();
         }
 
+        private const float IslandScale = 1.4f;
+        private const float YardScale = 3.6f;
+        private static readonly Vector2 YardCenter = new Vector2(24, -91);
+        private RectTransform _yard;
+        private Texture2D _islandTexture;
+
         private void BuildMapPage()
         {
             _mapPage = CreatePage("Map Page", GamePanel.Map);
+            var top = new Vector2(0, 1);
+            _mapArea = CreatePanel(_mapPage, "Island", top, top, top,
+                Vector2.zero, new Vector2(640, 640), UITheme.GreenDark);
+            CreateText(_mapPage, "Detail", "Двор и ангары", 24, TextColor,
+                TextAlignmentOptions.Left, new Vector2(668,0), new Vector2(480,36));
+            _yard = CreatePanel(_mapPage, "Yard", top, top, top, new Vector2(668,-48),
+                new Vector2(650,320), new Color32(59,94,77,255));
+            _yard.gameObject.AddComponent<RectMask2D>();
 
-            _mapArea = CreatePanel(
-                _mapPage,
-                "Map Area",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, -24f),
-                new Vector2(900f, 560f),
-                UITheme.GreenDark);
+            string[] labels = { "Вы", "Трактор", "Комбайн", "Прицеп", "Ламба V12" };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                var pos = new Vector2(669 + i * 130, -386);
+                CreatePanel(_mapPage, labels[i], top, top, top, pos + new Vector2(0,-6),
+                    new Vector2(16,16), MapColors[i]);
+                CreateText(_mapPage, "Key", labels[i], 17, TextColor,
+                    TextAlignmentOptions.Left, pos + new Vector2(23,0), new Vector2(107,28));
+            }
+            CreateText(_mapPage, "Fields", "Состояние полей", 23, TextColor,
+                TextAlignmentOptions.Left, new Vector2(668,-428), new Vector2(480,36));
+        }
 
-            _mapLegend = CreateText(
-                _mapPage,
-                "Legend",
-                "СХЕМА\n\n"
-                + "<color=#E0A050>■</color> поля A–D\n"
-                + "<color=#705E3E>■</color> двор и постройки\n"
-                + "<color=#F5F5F0>●</color> игрок\n"
-                + "<color=#B2493A>●</color> трактор\n"
-                + "<color=#3D6E9E>●</color> комбайн\n"
-                + "<color=#478443>●</color> прицеп\n"
-                + "<color=#3D8FA6>■</color> магазин\n"
-                + "<color=#F59E2E>■</color> СТО (заправка и ремонт)\n"
-                + "<color=#E0C24A>■</color> ферма · продажа\n"
-                + "<color=#6BB8DB>■</color> элеватор · продажа\n"
-                + "<color=#B88CDB>■</color> мельница · продажа\n"
-                + "<color=#E6E0BD>■</color> склад · силос\n\n"
-                + "Цвет поля показывает преобладающее состояние: стерня, вспашка или посевы.",
-                16f,
-                TextColor,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(930f, -24f),
-                new Vector2(390f, 540f),
-                true);
+        private static readonly Color[] MapColors = {
+            Color.white, new Color32(255,111,85,255), new Color32(86,189,255,255),
+            UITheme.GreenLight, new Color32(212,242,65,255)
+        };
+
+        // One projection for the coastline, fields, roads and moving markers.
+        private void DrawIsland()
+        {
+            if (_islandTexture != null) return;
+            const int size = 640;
+            var pixels = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                Vector2 p = new Vector2(x - 319.5f, y - 319.5f) / IslandScale;
+                float d = p.magnitude - IslandShape.RadiusAtPoint(p.x, p.y);
+                float noise = Mathf.PerlinNoise(x * .027f, y * .027f);
+                Color c = d > 0
+                    ? Color.Lerp(new Color32(50,149,154,255), new Color32(18,53,75,255), Mathf.Clamp01(d / 32))
+                    : Color.Lerp(new Color32(52,101,77,255), new Color32(111,157,91,255), noise);
+                if (Mathf.Abs(d) < 1.3f) c = new Color32(222,221,166,255);
+                if (x % 70 == 40 || y % 70 == 40) c = Color.Lerp(c,Color.white,.07f);
+                pixels[y * size + x] = c;
+            }
+            _islandTexture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            _islandTexture.SetPixels32(pixels);
+            _islandTexture.Apply(false,true);
+            var image = _mapArea.gameObject.GetComponent<Image>();
+            image.enabled = false;
+            var layer = new GameObject("Coast",typeof(RectTransform),typeof(RawImage)).GetComponent<RawImage>();
+            layer.transform.SetParent(_mapArea,false);
+            layer.rectTransform.sizeDelta = new Vector2(size,size);
+            layer.texture = _islandTexture;
+            layer.raycastTarget = false;
+            CreateText(_mapArea,"North","С",22,Color.white,TextAlignmentOptions.Center,
+                new Vector2(568,-17),new Vector2(50,30));
+            CreateIcon(_mapArea,"North arrow",FarmIcon.ArrowUp,new Vector2(580,-47),26,new Vector2(0,1));
+            CreateText(_mapArea,"Scale","50 м",17,Color.white,TextAlignmentOptions.Center,
+                new Vector2(20,-583),new Vector2(70,28));
+            CreatePanel(_mapArea,"Scale",Vector2.up,Vector2.up,Vector2.up,new Vector2(20,-614),
+                new Vector2(70,3),Color.white);
+        }
+
+        private void OnDestroy()
+        {
+            if (_islandTexture != null) RuntimeUtility.Destroy(_islandTexture);
+        }
+
+        private RectTransform MapBlock(RectTransform parent, Vector2 position, Vector2 size, Color tint, string label = "")
+        {
+            var mid = Vector2.one * .5f;
+            var rect = CreatePanel(parent, "Map " + label, mid, mid, mid, position, size, tint);
+            _mapMarkers.Add(rect.gameObject);
+            if (label.Length > 0)
+                CreateStretchText(rect, "Label", label, 17, Color.white, TextAlignmentOptions.Center);
+            return rect;
         }
 
         private void RefreshMap()
         {
-            GameContext context = Game.Context;
-            if (context == null || _mapArea == null)
+            var context = Game.Context;
+            if (context == null || _mapArea == null) return;
+            DrawIsland();
+            foreach (var marker in _mapMarkers)
             {
-                return;
+                marker.SetActive(false);
+                RuntimeUtility.Destroy(marker);
             }
-
-            for (int i = 0; i < _mapMarkers.Count; i++)
-            {
-                RuntimeUtility.Destroy(_mapMarkers[i]);
-            }
-
             _mapMarkers.Clear();
+            Vector2 XZ(Vector3 p) => new Vector2(p.x,p.z);
+            Vector2 Yard(Vector3 p) => (XZ(p) - YardCenter) * YardScale;
+            Color road = new Color32(193,162,112,255);
+            MapBlock(_mapArea,new Vector2(0,25)*IslandScale,new Vector2(300,6)*IslandScale,road);
+            MapBlock(_mapArea,new Vector2(0,-30)*IslandScale,new Vector2(6,110)*IslandScale,road);
+            MapBlock(_mapArea,YardCenter*IslandScale,new Vector2(180,89)*IslandScale,
+                new Color32(115,106,82,255));
+            MapBlock(_yard,Yard(new Vector3(74,0,-92)),new Vector2(70,62)*YardScale,
+                new Color32(114,105,82,255));
+            MapBlock(_yard,Yard(new Vector3(0,0,-85)),Vector2.one*32*YardScale,
+                new Color32(140,113,80,255));
+            MapBlock(_yard,new Vector2(-24,36)*YardScale,new Vector2(6,60)*YardScale,road);
+            MapBlock(_yard,new Vector2(28,6)*YardScale,new Vector2(112,8)*YardScale,road);
+            foreach (var bay in ShopArea.Bays)
+                MapBlock(_yard,Yard(bay.Center),new Vector2(41,54),UITheme.GreenDark,(bay.Index+1).ToString());
 
-            if (context.Fields != null)
+            for (int i = 0; i < context.Fields.Fields.Count; i++)
             {
-                for (int i = 0; i < context.Fields.Fields.Count; i++)
+                var grid = context.Fields.Fields[i];
+                int sown = grid.CountSoil(SoilState.Sown);
+                int tilled = grid.CountSoil(SoilState.Plowed);
+                int cut = grid.CellsX * grid.CellsZ - sown - tilled;
+                bool planted = sown >= Mathf.Max(tilled,cut);
+                Color color = planted ? new Color32(47,136,68,255) : tilled > cut
+                    ? new Color32(126,79,53,255) : new Color32(185,133,54,255);
+                string status = planted ? "Посевы" : tilled > cut ? "Вспахано" : "Стерня";
+                var size = new Vector2(grid.Width,grid.Depth)*IslandScale;
+                var field = MapBlock(_mapArea,XZ(grid.Center)*IslandScale,size,color);
+                for (float x = 6; x < size.x-4; x+=8)
+                    CreatePanel(field,"Row",Vector2.up,Vector2.up,Vector2.up,new Vector2(x,-5),
+                        new Vector2(2,size.y-10),new Color(0,0,0,.12f));
+                MapBlock(_mapArea,XZ(grid.Center)*IslandScale,new Vector2(30,28),UITheme.GreenDark,grid.Id);
+                var card = MapBlock(_mapPage,new Vector2(152 + i%2*330, -189 - i/2*80),
+                    new Vector2(318,68),RowColor);
+                CreatePanel(card,"Swatch",Vector2.up,Vector2.up,Vector2.up,new Vector2(13,-12),
+                    new Vector2(44,44),color);
+                CreateText(card,"ID",grid.Id,21,Color.white,TextAlignmentOptions.Center,
+                    new Vector2(13,-12),new Vector2(44,44));
+                CreateText(card,"State",status,19,TextColor,TextAlignmentOptions.Left,
+                    new Vector2(71,-10),new Vector2(146,48));
+                CreateText(card,"Area",Format.Hectares(grid.Width*grid.Depth),16,MutedColor,TextAlignmentOptions.Right,
+                    new Vector2(201,-10),new Vector2(102,48));
+            }
+
+            void Place(Transform t, string label)
+            {
+                Vector2 pos = Yard(t.position);
+                MapBlock(_mapArea,XZ(t.position)*IslandScale,Vector2.one*9,UITheme.Orange);
+                if (label == "Ферма") pos.x -= 24;
+                if (label == "Магазин") pos.y += 15;
+                MapBlock(_yard,pos,new Vector2(24+label.Length*9,31),UITheme.GreenDark,label);
+            }
+            foreach (var point in context.SellPoints) Place(point.transform,point.DisplayName);
+            Place(context.StoragePoint.transform,"Силос");
+            Place(context.ShopPoint.transform,"Магазин");
+            Place(context.ServiceStation.transform,"СТО");
+
+            void Mark(Transform t, int kind)
+            {
+                float size = kind == 0 ? 16 : 12;
+                foreach (var panel in new[] { _mapArea, _yard })
                 {
-                    FieldGrid grid = context.Fields.Fields[i];
-                    if (grid == null)
-                    {
+                    Vector2 pos = panel == _mapArea ? XZ(t.position)*IslandScale : Yard(t.position);
+                    if (!panel.rect.Contains(pos + panel.rect.center)) continue;
+                    if (panel == _mapArea && _yard.rect.Contains(Yard(t.position) + _yard.rect.center) && kind != 0)
                         continue;
-                    }
-
-                    Color color = new Color(0.55f, 0.48f, 0.32f);
-                    if (grid.CountSoil(SoilState.Sown) > 0)
-                    {
-                        color = new Color(0.28f, 0.52f, 0.24f);
-                    }
-                    else if (grid.CountSoil(SoilState.Plowed) > 0)
-                    {
-                        color = new Color(0.38f, 0.27f, 0.17f);
-                    }
-
-                    CreateMapRect(
-                        "Field " + grid.Id,
-                        grid.Center,
-                        new Vector2(grid.Width, grid.Depth),
-                        color,
-                        grid.Id);
+                    MapBlock(panel,pos,Vector2.one*(size+6),UITheme.GreenDark);
+                    MapBlock(panel,pos,Vector2.one*size,MapColors[kind]);
                 }
             }
-
-            CreateMapRect(
-                "Farmstead",
-                new Vector3(0f, 0f, -83f),
-                new Vector2(64f, 50f),
-                new Color(0.36f, 0.27f, 0.17f, 0.9f),
-                string.Empty);
-
-            if (context.SellPoints != null)
-            {
-                for (int i = 0; i < context.SellPoints.Count; i++)
-                {
-                    SellPoint point = context.SellPoints[i];
-                    if (point == null)
-                    {
-                        continue;
-                    }
-
-                    Color color = point.Id == "mill"
-                        ? new Color(0.72f, 0.55f, 0.86f)
-                        : point.Id == "elevator"
-                            ? new Color(0.42f, 0.72f, 0.86f)
-                            : new Color(0.88f, 0.76f, 0.29f);
-                    CreateMapMarker(point.transform.position, color, 14f);
-                }
-            }
-
-            if (context.StoragePoint != null)
-            {
-                CreateMapMarker(
-                    context.StoragePoint.transform.position,
-                    new Color(0.90f, 0.88f, 0.74f),
-                    12f);
-            }
-
-            if (context.ShopPoint != null)
-            {
-                CreateMapMarker(
-                    context.ShopPoint.transform.position,
-                    new Color(0.35f, 0.75f, 0.88f),
-                    14f);
-            }
-
-            if (context.ServiceStation != null)
-            {
-                CreateMapMarker(
-                    context.ServiceStation.transform.position,
-                    new Color(0.96f, 0.62f, 0.18f),
-                    16f);
-            }
-
-            if (context.Vehicles != null)
-            {
-                if (context.Vehicles.Car != null) CreateMapMarker(context.Vehicles.Car.transform.position, PrizeColors[5], 13f);
-                for (int i = 0; i < context.Vehicles.Tractors.Count; i++)
-                {
-                    VehicleController tractor = context.Vehicles.Tractors[i];
-                    if (tractor != null)
-                    {
-                        CreateMapMarker(tractor.transform.position, new Color(0.88f, 0.35f, 0.29f), 12f);
-                    }
-                }
-
-                for (int i = 0; i < context.Vehicles.Combines.Count; i++)
-                {
-                    VehicleController combine = context.Vehicles.Combines[i];
-                    if (combine != null)
-                    {
-                        CreateMapMarker(combine.transform.position, new Color(0.29f, 0.56f, 0.88f), 12f);
-                    }
-                }
-
-                for (int i = 0; i < context.Vehicles.Trailers.Count; i++)
-                {
-                    TrailerController trailer = context.Vehicles.Trailers[i];
-                    if (trailer != null)
-                    {
-                        CreateMapMarker(trailer.transform.position, new Color(0.35f, 0.75f, 0.42f), 10f);
-                    }
-                }
-            }
-
-            Vector3 playerPosition = context.Player != null
-                ? context.Player.transform.position
-                : Vector3.zero;
-
-            if (context.Vehicles != null && context.Vehicles.ActiveVehicle != null)
-            {
-                playerPosition = context.Vehicles.ActiveVehicle.transform.position;
-            }
-
-            CreateMapMarker(playerPosition, new Color(0.96f, 0.96f, 0.94f), 16f);
-        }
-
-        private void CreateMapRect(
-            string name,
-            Vector3 worldCenter,
-            Vector2 worldSize,
-            Color color,
-            string label)
-        {
-            const float minX = -130f;
-            const float maxX = 110f;
-            const float minZ = -115f;
-            const float maxZ = 125f;
-            const float mapWidth = 900f;
-            const float mapHeight = 560f;
-
-            Vector2 point = new Vector2(
-                Mathf.InverseLerp(minX, maxX, worldCenter.x) * mapWidth,
-                (1f - Mathf.InverseLerp(minZ, maxZ, worldCenter.z)) * mapHeight);
-            Vector2 size = new Vector2(
-                Mathf.Max(4f, worldSize.x / (maxX - minX) * mapWidth),
-                Mathf.Max(4f, worldSize.y / (maxZ - minZ) * mapHeight));
-
-            RectTransform rect = CreatePanel(
-                _mapArea,
-                name,
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(point.x, -point.y),
-                size,
-                color);
-            _mapMarkers.Add(rect.gameObject);
-
-            if (!string.IsNullOrEmpty(label))
-            {
-                CreateStretchText(rect, "Label", label, 14f, UITheme.Cream, TextAlignmentOptions.Center);
-            }
-        }
-
-        private void CreateMapMarker(Vector3 worldPosition, Color color, float size)
-        {
-            const float minX = -130f;
-            const float maxX = 110f;
-            const float minZ = -115f;
-            const float maxZ = 125f;
-
-            Vector2 point = new Vector2(
-                Mathf.InverseLerp(minX, maxX, worldPosition.x) * 900f,
-                (1f - Mathf.InverseLerp(minZ, maxZ, worldPosition.z)) * 560f);
-
-            RectTransform marker = CreatePanel(
-                _mapArea,
-                "Marker",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0.5f, 0.5f),
-                new Vector2(point.x, -point.y),
-                new Vector2(size, size),
-                color);
-            _mapMarkers.Add(marker.gameObject);
+            var fleet = context.Vehicles;
+            if (fleet.Car != null) Mark(fleet.Car.transform,4);
+            foreach (var tractor in fleet.Tractors) if (tractor != null) Mark(tractor.transform,1);
+            foreach (var combine in fleet.Combines) if (combine != null) Mark(combine.transform,2);
+            foreach (var trailer in fleet.Trailers) if (trailer != null) Mark(trailer.transform,3);
+            Mark(fleet.ActiveVehicle != null ? fleet.ActiveVehicle.transform : context.Player.transform,0);
         }
 
         private void BuildSavesPage()
@@ -3279,7 +3141,7 @@ namespace Farm3D.UI
                 SaveAutoNow);
             _autosaveNow.GetComponentInChildren<TextMeshProUGUI>().fontSize = 14f;
 
-            _savesPath = CreateText(
+            _savesHint = CreateText(
                 _savesPage,
                 "Path",
                 string.Empty,
@@ -3673,15 +3535,14 @@ namespace Farm3D.UI
             GameContext context = Game.Context;
             SaveManager manager = context != null ? context.SaveManager : null;
 
-            if (_savesPath != null)
+            if (_savesHint != null)
             {
-                _savesPath.text = "Папка сохранений: " + SaveSystem.RootDirectory;
+                _savesHint.text = "Выберите слот для быстрого сохранения по F5.";
             }
 
             if (_savesHeader != null)
             {
-                _savesHeader.text = "Формат v" + SaveSystem.CurrentVersion
-                                   + " · автосейв: "
+                _savesHeader.text = "Автосохранение   "
                                    + (manager != null ? manager.AutoSaveStatusText : "недоступен")
                                    + " · быстрый слот: "
                                    + (manager != null ? manager.SelectedSlot : SaveSystem.FirstManualSlot);
@@ -3733,23 +3594,22 @@ namespace Farm3D.UI
                         : (row.Slot % 2 == 0 ? RowColor : RowAltColor);
                 }
 
-                row.Version.text = info.Exists ? "формат " + info.VersionLabel : "формат —";
+                row.Version.text = info.IsLegacy ? "Старая версия" : string.Empty;
                 row.Version.color = info.IsLegacy ? UITheme.OrangeLight : MutedColor;
 
-                row.Summary.text = info.Exists ? info.Summary : "пусто";
+                row.Summary.text = info.Exists ? info.Summary : "Свободный слот";
                 row.Details.text = info.Exists
                     ? "Склад: " + Format.Liters(info.StorageLiters)
                       + " · продажи сегодня: " + Format.Liters(info.SalesLiters)
                       + " · долг: " + Format.Money(info.Debt)
                       + " · земель: " + info.OwnedFields
-                    : "Склад: — · продажи сегодня: — · долг: —";
+                    : string.Empty;
                 row.Date.text = info.Exists && !string.IsNullOrEmpty(info.SavedAt)
-                    ? "Записано: " + info.SavedAt
-                      + (info.IsLegacy ? " · файл старого формата" : string.Empty)
-                    : "Нет файла";
+                    ? info.SavedAt
+                    : string.Empty;
 
-                row.Load.interactable = info.Exists;
-                row.Delete.interactable = info.Exists && row.Slot != SaveSystem.AutoSlot;
+                row.Load.gameObject.SetActive(info.Exists);
+                row.Delete.gameObject.SetActive(info.Exists && row.Slot != SaveSystem.AutoSlot);
 
                 bool savePending = _pendingSaveSlot == row.Slot
                                    && Time.unscaledTime < _pendingSaveUntil;
@@ -3814,7 +3674,7 @@ namespace Farm3D.UI
                 if (_refreshTimer <= 0f)
                 {
                     _refreshTimer = 0.5f;
-                    RefreshCurrent();
+                    if (_current != GamePanel.Map) RefreshCurrent();
                 }
 
                 return;
@@ -4064,6 +3924,7 @@ namespace Farm3D.UI
 
         private void RefreshCurrent()
         {
+            if (Game.Context?.Wallet != null) _balance.text = Format.Money(Game.Context.Wallet.Money);
             switch (_current)
             {
                 case GamePanel.Shop:
@@ -4112,13 +3973,14 @@ namespace Farm3D.UI
                 Image image = pair.Value.targetGraphic as Image;
                 if (image != null)
                 {
-                    image.color = active ? AccentColor : UITheme.PaperDeep;
+                    image.color = active ? UITheme.Green : UITheme.PaperAlt;
                 }
 
                 TextMeshProUGUI label = pair.Value.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
                 {
-                    label.color = active ? UITheme.Cream : TextColor;
+                    label.color = active ? UITheme.Cream : UITheme.CreamSoft;
+                    label.fontStyle = active ? FontStyles.Bold : FontStyles.Normal;
                 }
             }
         }

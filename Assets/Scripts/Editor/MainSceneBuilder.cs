@@ -3108,7 +3108,28 @@ namespace Farm3D.Editor
                     if (UnityEngine.Random.Range(0,100) == 99 && UnityEngine.Random.Range(0,2) == 1) break;
                 }
                 context.Shop.RestoreDraws(0,0);
-                context.Wallet.Add(3000);
+                context.Wallet.Add(5 * ShopSystem.DrawPrice);
+                var carRoll = UnityEngine.Random.state;
+                for (int attempt = 0; attempt < 10000; attempt++)
+                {
+                    carRoll = UnityEngine.Random.state;
+                    if (UnityEngine.Random.Range(0,100) == 99 && UnityEngine.Random.Range(0,2) == 0) break;
+                }
+                UnityEngine.Random.state = carRoll;
+                bool carFirst = context.Shop.Draw() && context.Shop.LastVehicle == MachineCatalog.Lamba
+                                && context.Shop.Claim();
+                UnityEngine.Random.state = carRoll;
+                carFirst &= context.Shop.Draw() && context.Shop.LastVehicle == MachineCatalog.Rusty
+                            && context.Shop.Claim() && context.Shop.HasCar && context.Shop.HasTractorPrize;
+                UnityEngine.Random.state = carRoll;
+                carFirst &= context.Shop.Draw() && !context.Shop.Pending && context.Shop.LastPrize == 15000;
+                tierDetail += $" carFirst={carFirst}";
+                shopOk &= carFirst;
+                shopOk &= context.Vehicles.Restore(upgradedFleet);
+                context.Shop.RestoreDraws(0,0);
+                shopOk &= ShopSystem.VehiclePrize(true, false, true) == MachineCatalog.Rusty
+                          && ShopSystem.VehiclePrize(true, false, false) == MachineCatalog.Rusty
+                          && ShopSystem.VehiclePrize(true, true, true) == null;
                 UnityEngine.Random.state = jackpot;
                 context.Camera.Restore(0f, 17f);
                 bool diagonal = context.Camera.Yaw == 45f && context.Camera.Zoom == 17f;

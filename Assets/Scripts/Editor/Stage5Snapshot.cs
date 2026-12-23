@@ -343,6 +343,130 @@ namespace Farm3D.Editor
         /// five growth stages. This makes the plant meshes and the stage
         /// scaling visible in a single frame.
         /// </summary>
+        // Batch-mode export. Bake the catalogue once so opening the shop needs no extra cameras.
+        public static void CaptureMachineArt()
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            const string folder = "Assets/Resources/UI/Machines";
+            Directory.CreateDirectory(folder);
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = Color.gray;
+            var sun = new GameObject("Sun").AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.transform.rotation = Quaternion.Euler(45, -140, 0);
+            sun.intensity = 1.15f;
+            var camera = new GameObject("Preview").AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.clear;
+            camera.allowHDR = false;
+            var rt = new RenderTexture(256, 160, 24, RenderTextureFormat.ARGB32) { antiAliasing = 4 };
+            camera.targetTexture = rt;
+            var image = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+            var previous = RenderTexture.active;
+            foreach (var machine in MachineCatalog.Load().Machines)
+            {
+                var root = new GameObject(machine.Id);
+                var model = ModelLibrary.Attach(machine.ModelPath, root.transform);
+                MachinePaint.Apply(model, machine.PaintHex);
+                if (machine.IsCombine)
+                {
+                    var header = new GameObject("Combine Header").transform;
+                    header.SetParent(root.transform, false);
+                    header.localPosition = Vector3.forward * 0.1f;
+                    header.localScale = new Vector3(machine.WorkingWidth / 6f, 1, 1);
+                    MachinePaint.Apply(ModelLibrary.Attach("Models/Vehicles/CombineHeader", header), machine.PaintHex);
+                    GrainAuger.Attach(root.AddComponent<VehicleController>(), model);
+                }
+
+                Bounds bounds = ModelLibrary.CalculateBounds(root);
+                camera.transform.position = bounds.center + new Vector3(12, 6, 9);
+                camera.transform.LookAt(bounds.center);
+                float size = 0;
+                foreach (Renderer part in root.GetComponentsInChildren<Renderer>())
+                {
+                    Bounds b = part.bounds;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        Vector3 corner = new Vector3((i & 1) == 0 ? b.min.x : b.max.x,
+                            (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+                        Vector3 p = camera.transform.InverseTransformPoint(corner);
+                        size = Mathf.Max(size, Mathf.Abs(p.x) / camera.aspect, Mathf.Abs(p.y));
+                    }
+                }
+                camera.orthographicSize = size * 1.04f;
+                camera.Render();
+                RenderTexture.active = rt;
+                image.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                image.Apply();
+                File.WriteAllBytes(Path.Combine(folder, machine.Id + ".png"), image.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+            RenderTexture.active = previous;
+            camera.targetTexture = null;
+            UnityEngine.Object.DestroyImmediate(image);
+            UnityEngine.Object.DestroyImmediate(rt);
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+            UnityEngine.Object.DestroyImmediate(sun.gameObject);
+            AssetDatabase.Refresh();
+        }
+
+        public static void CaptureInterface()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Main.unity", OpenSceneMode.Single);
+            SaveSystem.RootOverride = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Game.Create();
+            var context = Game.Context;
+            var canvas = context.UI.GetComponent<Canvas>();
+            var camera = context.Camera.Camera;
+            var rt = new RenderTexture(Width, Height, 24) { antiAliasing = 4 };
+            camera.targetTexture = rt;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = camera;
+            canvas.planeDistance = 1;
+            var scaler = canvas.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            scaler.scaleFactor = Width / 1920f;
+            canvas.scaleFactor = Width / 1920f;
+            context.Wallet.Add(100000000);
+            context.UI.Menu.Show();
+            Canvas.ForceUpdateCanvases();
+            Capture(camera, rt, "Screenshots/ui-menu.png");
+            context.UI.Menu.Hide();
+            CaptureHud(context, camera, rt, "Screenshots/ui-farm.png");
+            context.Vehicles.Enter(context.Vehicles.Combine);
+            CaptureHud(context, camera, rt, "Screenshots/ui-drive.png");
+            context.Vehicles.ExitVehicle();
+            Physics.SyncTransforms();
+            CapturePanel(context.UI.Panels, GamePanel.Shop, camera, rt, "Screenshots/ui-shop.png");
+            CapturePanel(context.UI.Panels, GamePanel.Market, camera, rt, "Screenshots/ui-market.png");
+            CapturePanel(context.UI.Panels, GamePanel.Saves, camera, rt, "Screenshots/ui-saves.png");
+            CapturePanel(context.UI.Panels, GamePanel.Map, camera, rt, "Screenshots/ui-map.png");
+            canvas.enabled = false;
+            foreach (string id in new[] { "combine_blue", "combine_red", "combine_yellow" })
+            {
+                if (!context.Vehicles.Purchase(context.Shop.Catalog.Get(id), out string reason))
+                    throw new Exception(reason);
+            }
+            var machine = context.Vehicles.Combines[0];
+            machine.Teleport(new Vector3(0,0,25),0);
+            context.Vehicles.Enter(machine);
+            camera.transform.position = machine.transform.position + new Vector3(-11,7,9);
+            camera.transform.LookAt(machine.transform.position + Vector3.up);
+            camera.orthographicSize = 5.4f;
+            Capture(camera, rt, "Screenshots/ui-combine.png");
+            context.Vehicles.ExitVehicle();
+            var target = IslandShape.CoastPoint(0.65f, 6);
+            camera.transform.position = target + new Vector3(24, 21, 33);
+            camera.transform.LookAt(target);
+            camera.orthographicSize = 17;
+            Capture(camera, rt, "Screenshots/ui-water.png");
+            camera.targetTexture = null;
+            UnityEngine.Object.DestroyImmediate(rt);
+            Game.Shutdown();
+            SaveSystem.ResetRootOverride();
+        }
+
         public static void CaptureCrops()
         {
             EditorSceneManager.OpenScene("Assets/Scenes/Main.unity", OpenSceneMode.Single);

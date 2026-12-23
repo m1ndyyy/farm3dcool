@@ -12,21 +12,21 @@ namespace Farm3D.UI
     /// </summary>
     public static class UITheme
     {
-        public static readonly Color Paper = new Color32(25, 31, 27, 248);
-        public static readonly Color PaperAlt = new Color32(31, 39, 34, 248);
-        public static readonly Color PaperDeep = new Color32(42, 52, 45, 255);
-        public static readonly Color Ink = new Color32(232, 237, 230, 255);
-        public static readonly Color InkSoft = new Color32(158, 176, 161, 255);
-        public static readonly Color GreenDark = new Color32(15, 21, 18, 248);
-        public static readonly Color Green = new Color32(64, 118, 76, 255);
-        public static readonly Color GreenLight = new Color32(111, 175, 118, 255);
-        public static readonly Color Orange = new Color32(208, 138, 62, 255);
-        public static readonly Color OrangeLight = new Color32(240, 176, 90, 255);
+        public static readonly Color Paper = new Color32(21, 39, 43, 255);
+        public static readonly Color PaperAlt = new Color32(29, 51, 55, 255);
+        public static readonly Color PaperDeep = new Color32(39, 64, 67, 255);
+        public static readonly Color Ink = new Color32(251, 249, 235, 255);
+        public static readonly Color InkSoft = new Color32(179, 205, 198, 255);
+        public static readonly Color GreenDark = new Color32(12, 28, 31, 255);
+        public static readonly Color Green = new Color32(32, 123, 98, 255);
+        public static readonly Color GreenLight = new Color32(112, 220, 166, 255);
+        public static readonly Color Orange = new Color32(249, 181, 74, 255);
+        public static readonly Color OrangeLight = new Color32(255, 207, 102, 255);
         public static readonly Color Cream = new Color32(242, 244, 239, 255);
-        public static readonly Color CreamSoft = new Color32(185, 198, 186, 255);
-        public static readonly Color Good = new Color32(88, 164, 92, 255);
-        public static readonly Color Bad = new Color32(201, 88, 75, 255);
-        public static readonly Color Overlay = new Color32(4, 7, 5, 218);
+        public static readonly Color CreamSoft = new Color32(193, 214, 205, 255);
+        public static readonly Color Good = new Color32(119, 222, 154, 255);
+        public static readonly Color Bad = new Color32(255, 128, 103, 255);
+        public static readonly Color Overlay = new Color32(4, 17, 22, 169);
         public static readonly Color Transparent = new Color(0f, 0f, 0f, 0f);
 
         private static Sprite _rounded;
@@ -54,7 +54,7 @@ namespace Farm3D.UI
 
             if (border > 0f)
             {
-                image.pixelsPerUnitMultiplier = Mathf.Max(0.2f, 64f / Mathf.Max(8f, border));
+                image.pixelsPerUnitMultiplier = Mathf.Max(0.2f, 16f / Mathf.Max(8f, border));
             }
 
             if (!shadow)
@@ -68,7 +68,7 @@ namespace Farm3D.UI
                 shadowEffect = image.gameObject.AddComponent<Shadow>();
             }
 
-            shadowEffect.effectColor = new Color(0f, 0f, 0f, 0.55f);
+            shadowEffect.effectColor = new Color(0f, 0f, 0f, 0.29f);
             shadowEffect.effectDistance = new Vector2(0f, -3f);
             shadowEffect.useGraphicAlpha = true;
         }
@@ -82,6 +82,7 @@ namespace Farm3D.UI
 
             image.sprite = Rounded;
             image.type = Image.Type.Sliced;
+            image.pixelsPerUnitMultiplier = 1.5f;
             image.color = primary ? Green : PaperDeep;
             image.raycastTarget = true;
         }

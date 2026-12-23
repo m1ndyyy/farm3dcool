@@ -27,9 +27,6 @@ namespace Farm3D.Core
         /// <summary>Water level relative to the ground surface.</summary>
         public const float WaterY = -0.9f;
 
-        /// <summary>Size of the water plane, well past the farthest headland.</summary>
-        public const float WaterSize = 900f;
-
         // Same checker parameters as the old square ground, so the seasonal
         // repaint in EnvironmentSystem and the texture scale stay identical.
         private const int GroundTextureSize = 64;
@@ -175,20 +172,10 @@ namespace Farm3D.Core
 
         private static void BuildWater(Transform world)
         {
-            var water = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            water.name = "Water";
+            var water = new GameObject("Water");
             water.transform.SetParent(world, false);
-            water.transform.localPosition = new Vector3(0f, WaterY, 0f);
-            water.transform.localScale = new Vector3(WaterSize / 10f, 1f, WaterSize / 10f);
-
-            RuntimeUtility.Destroy(water.GetComponent<Collider>());
-
-            var renderer = water.GetComponent<Renderer>();
-            renderer.sharedMaterial = CreateWaterMaterial();
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
-
-            water.AddComponent<WaterSurface>();
+            water.transform.localPosition = Vector3.up * WaterY;
+            water.AddComponent<WaterSurface>().Build();
         }
 
         private static void BuildCoastWalls(Transform world)
@@ -273,60 +260,6 @@ namespace Farm3D.Core
             if (material.HasProperty("_Metallic"))
             {
                 material.SetFloat("_Metallic", 0f);
-            }
-
-            return material;
-        }
-
-        private static Material CreateWaterMaterial()
-        {
-            const int size = 128;
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                name = "Water Ripples",
-                filterMode = FilterMode.Bilinear,
-                wrapMode = TextureWrapMode.Repeat
-            };
-
-            // Soft two-tone ripples: dark teal base with lighter bands. Cheap
-            // to generate and it tiles cleanly, so the huge plane has no seams.
-            Color deep = new Color(0.13f, 0.32f, 0.45f);
-            Color shallow = new Color(0.20f, 0.44f, 0.56f);
-            var pixels = new Color[size * size];
-
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float u = (float)x / size * Mathf.PI * 2f;
-                    float v = (float)y / size * Mathf.PI * 2f;
-                    float wave =
-                        Mathf.Sin(u * 2f + v) * 0.5f
-                        + Mathf.Sin(v * 3f - u * 2f) * 0.3f
-                        + Mathf.Sin((u + v) * 5f) * 0.2f;
-                    float t = Mathf.InverseLerp(-1f, 1f, wave);
-                    pixels[y * size + x] = Color.Lerp(deep, shallow, t * 0.75f);
-                }
-            }
-
-            texture.SetPixels(pixels);
-            texture.Apply();
-
-            var material = new Material(Shader.Find("Standard"))
-            {
-                name = "Water",
-                mainTexture = texture
-            };
-            material.mainTextureScale = new Vector2(WaterSize / 24f, WaterSize / 24f);
-
-            if (material.HasProperty("_Glossiness"))
-            {
-                material.SetFloat("_Glossiness", 0.55f);
-            }
-
-            if (material.HasProperty("_Metallic"))
-            {
-                material.SetFloat("_Metallic", 0.1f);
             }
 
             return material;

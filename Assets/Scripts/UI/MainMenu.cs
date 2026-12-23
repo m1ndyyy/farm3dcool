@@ -16,7 +16,7 @@ namespace Farm3D.UI
         private const float CardWidth = 430f;
         private const float ButtonWidth = 374f;
         private const float ButtonHeight = 58f;
-        private const float ButtonStep = 64f;
+        private const float ButtonStep = 69f;
 
         private GameObject _overlay;
         private CanvasGroup _group;
@@ -28,7 +28,7 @@ namespace Farm3D.UI
         private Button _newGame;
         private TextMeshProUGUI _status;
         private TextMeshProUGUI _statusCaption;
-        private TextMeshProUGUI _version;
+
 
         private readonly List<Button> _buttons = new List<Button>(5);
         private float _savedTimeScale = 1f;
@@ -116,6 +116,8 @@ namespace Farm3D.UI
                 fitter.aspectRatio = photo.rect.width / photo.rect.height;
             }
 
+            UITheme.CreateImage(overlay.transform, "Dusk",Vector2.zero,Vector2.one,Vector2.one * .5f,
+                Vector2.zero,Vector2.zero,new Color(.015f,.075f,.085f,.26f),false,false);
             _overlay = overlay.gameObject;
 
             BuildBrand();
@@ -172,7 +174,7 @@ namespace Farm3D.UI
                 TextAlignmentOptions.TopLeft,
                 new Vector2(6f, -10f),
                 new Vector2(760f, 118f));
-            shadow.characterSpacing = 10f;
+            shadow.fontStyle = FontStyles.Bold;
 
             TextMeshProUGUI title = CreateText(
                 brand.transform,
@@ -183,7 +185,8 @@ namespace Farm3D.UI
                 TextAlignmentOptions.TopLeft,
                 new Vector2(0f, 0f),
                 new Vector2(760f, 118f));
-            title.characterSpacing = 10f;
+            title.fontStyle = FontStyles.Bold;
+            title.text = "FARM<color=#FFCE64>3D</color>";
 
             UITheme.CreateImage(
                 brand.transform,
@@ -200,7 +203,7 @@ namespace Farm3D.UI
             TextMeshProUGUI subtitle = CreateText(
                 brand.transform,
                 "Subtitle",
-                "НИЗКОПОЛИГОНАЛЬНАЯ ФЕРМА",
+                "СВОЯ ФЕРМА",
                 19f,
                 UITheme.OrangeLight,
                 TextAlignmentOptions.TopLeft,
@@ -211,8 +214,8 @@ namespace Farm3D.UI
             CreateText(
                 brand.transform,
                 "Tagline",
-                "Поля, техника, погода и сезоны.\nОдин фермер, один грузовик и много гектаров.",
-                15f,
+                "От первой борозды до большого урожая.",
+                22f,
                 new Color(0.88f, 0.92f, 0.88f, 0.92f),
                 TextAlignmentOptions.TopLeft,
                 new Vector2(2f, -186f),
@@ -230,28 +233,18 @@ namespace Farm3D.UI
                 new Vector2(1f, 0.5f),
                 new Vector2(1f, 0.5f),
                 new Vector2(-72f, 0f),
-                new Vector2(CardWidth, 500f),
-                new Color32(20, 27, 22, 236),
+                new Vector2(CardWidth, 548f),
+                new Color32(13, 31, 35, 245),
                 true,
                 true);
 
-            UITheme.CreateImage(
-                card.transform,
-                "Accent",
-                new Vector2(0f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(0.5f, 1f),
-                Vector2.zero,
-                new Vector2(0f, 3f),
-                UITheme.Orange,
-                true,
-                false);
+
 
             TextMeshProUGUI caption = CreateText(
                 card.transform,
                 "Caption",
                 "ГЛАВНОЕ МЕНЮ",
-                12.5f,
+                16f,
                 UITheme.InkSoft,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(28f, -22f),
@@ -329,7 +322,7 @@ namespace Farm3D.UI
                 card.transform,
                 "Status Caption",
                 "АВТОСОХРАНЕНИЕ",
-                10.5f,
+                14f,
                 UITheme.OrangeLight,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(28f, y + 2f),
@@ -340,26 +333,13 @@ namespace Farm3D.UI
                 card.transform,
                 "Status",
                 string.Empty,
-                12f,
+                15f,
                 UITheme.InkSoft,
                 TextAlignmentOptions.TopLeft,
                 new Vector2(28f, y - 18f),
                 new Vector2(ButtonWidth, 44f),
                 true);
 
-            _version = CreateText(
-                card.transform,
-                "Version",
-                "v1.0 · Unity 6000.6",
-                10.5f,
-                new Color(1f, 1f, 1f, 0.34f),
-                TextAlignmentOptions.BottomRight,
-                new Vector2(28f, 12f),
-                new Vector2(ButtonWidth, 16f));
-            _version.rectTransform.anchorMin = new Vector2(0f, 0f);
-            _version.rectTransform.anchorMax = new Vector2(0f, 0f);
-            _version.rectTransform.pivot = new Vector2(0f, 0f);
-            _version.rectTransform.anchoredPosition = new Vector2(28f, 14f);
         }
 
         public void Show()
@@ -481,7 +461,12 @@ namespace Farm3D.UI
                 _continueLabel.text = "Продолжить";
             }
 
+            SetPrimary(_continue,true);
             SetPrimary(_newGame, !hasSave);
+            int visible = 0;
+            foreach (Button item in _buttons)
+                if (item.gameObject.activeSelf)
+                    item.GetComponent<RectTransform>().anchoredPosition = new Vector2(28,-58 - visible++ * ButtonStep);
 
             if (_statusCaption != null)
             {
@@ -511,7 +496,10 @@ namespace Farm3D.UI
             Image image = button.targetGraphic as Image;
             if (image != null)
             {
-                image.color = primary ? UITheme.Green : UITheme.PaperDeep;
+                image.color = primary ? UITheme.OrangeLight : UITheme.PaperDeep;
+                var text = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                text.color = primary ? UITheme.GreenDark : UITheme.Cream;
+                text.fontStyle = primary ? FontStyles.Bold : FontStyles.Normal;
             }
         }
 
@@ -613,7 +601,7 @@ namespace Farm3D.UI
                 rect,
                 "Label",
                 label,
-                17f,
+                20f,
                 UITheme.Cream,
                 TextAlignmentOptions.Left,
                 new Vector2(56f, 0f),

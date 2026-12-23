@@ -33,14 +33,21 @@ namespace Farm3D.Economy
             return new ShopSystem(context, MachineCatalog.Load());
         }
 
-        public const int DrawPrice = 1000;
+        public const int DrawPrice = 10000;
         public int DrawCount { get; private set; }
         public int LastPrize { get; private set; }
 
         public string LastVehicle { get; private set; }
         public bool Pending => !string.IsNullOrEmpty(LastVehicle) && OwnedCount(LastVehicle) == 0;
         public bool HasCar => _vehicles.Car != null;
-        public bool Guaranteed => !HasCar && (OwnedCount(MachineCatalog.Rusty) > 0 || LastVehicle == MachineCatalog.Rusty);
+        public bool HasTractorPrize => OwnedCount(MachineCatalog.Rusty) > 0;
+        public bool Guaranteed => !HasCar && HasTractorPrize;
+
+        public static string VehiclePrize(bool hasCar, bool hasTractor, bool carRoll)
+        {
+            if (hasCar) return hasTractor ? null : MachineCatalog.Rusty;
+            return hasTractor || carRoll ? MachineCatalog.Lamba : MachineCatalog.Rusty;
+        }
 
         public bool Claim()
         {
@@ -74,11 +81,10 @@ namespace Farm3D.Economy
         {
             if (Pending || !_wallet.Spend(DrawPrice)) return false;
             int roll = UnityEngine.Random.Range(0, 100);
-            bool vehicle = roll == 99 && !HasCar;
-            LastVehicle = vehicle
-                ? (Guaranteed || UnityEngine.Random.Range(0, 2) == 0 ? MachineCatalog.Lamba : MachineCatalog.Rusty)
+            LastVehicle = roll == 99
+                ? VehiclePrize(HasCar, HasTractorPrize, UnityEngine.Random.Range(0, 2) == 0)
                 : null;
-            LastPrize = vehicle ? 0 : PrizeForRoll(roll);
+            LastPrize = LastVehicle != null ? 0 : PrizeForRoll(roll);
             DrawCount++;
             _wallet.Add(LastPrize);
             _context.Finance?.Expense(FinanceCategory.Other, DrawPrice);

@@ -21,8 +21,8 @@ namespace Farm3D.UI
     {
         // Softer translucent panel colors: lighter and less bulky than the
         // solid theme cards used on the full-screen panels.
-        private static readonly Color SoftCard = new Color32(17, 22, 19, 206);
-        private static readonly Color SoftPanel = new Color32(12, 16, 14, 182);
+        private static readonly Color SoftCard = new Color32(14, 33, 37, 238);
+        private static readonly Color SoftPanel = new Color32(21, 44, 47, 237);
 
         private TextMeshProUGUI _money;
         private TextMeshProUGUI _gain;
@@ -113,7 +113,7 @@ namespace Farm3D.UI
 
             // Always visible: the top bar and the vehicle speedometer card.
             BuildStatusCard();
-            BuildHelpBadge();
+
             BuildClock();
             BuildDriveCard();
             BuildDiagnostics();
@@ -129,417 +129,145 @@ namespace Farm3D.UI
 
             BuildContextCard();
             BuildWalkCard();
+            BuildShortcuts();
             BuildToast();
             BuildGhostHint();
         }
 
-        /// <summary>
-        /// Live game clock: a small pill at the left edge, right next to the
-        /// status card, so the top middle of the screen stays free.
-        /// </summary>
+        private static readonly Vector2 TopLeft = new Vector2(0, 1);
+
         private void BuildClock()
         {
-            RectTransform panel = CreatePanel(
-                transform,
-                "Clock Panel",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(360f, -18f),
-                new Vector2(168f, 30f),
-                SoftPanel,
-                true,
-                false);
-
-            CreateIcon(
-                panel,
-                "Clock Icon",
-                FarmIcon.Clock,
-                new Vector2(10f, 0f),
-                15f,
-                new Vector2(0f, 0.5f));
-
-            _clock = CreateStretchText(
-                panel,
-                "Clock Text",
-                "06:00 · День",
-                14f,
-                UITheme.Cream,
-                TextAlignmentOptions.Center,
-                26f);
+            var panel = CreatePanel(transform, "Clock Panel", Vector2.one, Vector2.one, Vector2.one,
+                new Vector2(-26, -24), new Vector2(383, 94), SoftCard);
+            _weatherIcon = CreateIcon(panel,"Weather Icon",FarmIcon.Sun,new Vector2(18,-21),52,TopLeft);
+            _weatherIconKind = FarmIcon.Sun;
+            _clock = CreateText(panel,"Clock Text","",29,UITheme.Cream,TextAlignmentOptions.Left,
+                new Vector2(86,-9),new Vector2(98,39));
+            _clock.fontStyle = FontStyles.Bold;
+            _date = CreateText(panel,"Date","",17,UITheme.Ink,TextAlignmentOptions.Right,
+                new Vector2(182,-10),new Vector2(181,39));
+            _weather = CreateText(panel,"Weather","",17,UITheme.CreamSoft,TextAlignmentOptions.Left,
+                new Vector2(87,-49),new Vector2(282,30));
         }
 
         private void BuildStatusCard()
         {
-            RectTransform card = CreatePanel(
-                transform,
-                "Status Card",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(18f, -18f),
-                new Vector2(330f, 128f),
-                SoftCard);
-
-            CreatePanel(
-                card,
-                "Accent",
-                new Vector2(0f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(0.5f, 1f),
-                Vector2.zero,
-                new Vector2(0f, 3f),
-                UITheme.Orange,
-                true,
-                false);
-
-            CreateIcon(
-                card,
-                "Money Icon",
-                FarmIcon.Coin,
-                new Vector2(16f, -13f),
-                28f,
-                new Vector2(0f, 1f));
-
-            _money = CreateText(
-                card,
-                "Money",
-                "25 000 руб.",
-                26f,
-                UITheme.Ink,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(50f, -12f),
-                new Vector2(264f, 32f));
-
-            // Sale income flash: sits on the same line as the wallet amount,
-            // right-aligned, so "+12 400 руб." appears right next to the sum.
-            _gain = CreateText(
-                card,
-                "Money Gain",
-                "+0 руб.",
-                21f,
-                UITheme.Good,
-                TextAlignmentOptions.TopRight,
-                new Vector2(50f, -15f),
-                new Vector2(264f, 28f));
-            _gainBase = new Vector2(50f, -15f);
+            var card = CreatePanel(transform,"Status Card",TopLeft,TopLeft,TopLeft,
+                new Vector2(26,-24),new Vector2(333,94),SoftCard);
+            CreateIcon(card,"Money Icon",FarmIcon.Coin,new Vector2(16,-12),34,TopLeft);
+            _money = CreateText(card,"Money","",28,UITheme.OrangeLight,TextAlignmentOptions.Left,
+                new Vector2(62,-7),new Vector2(257,43));
+            _money.fontStyle = FontStyles.Bold;
+            CreateIcon(card,"Cargo Icon",FarmIcon.Trailer,new Vector2(21,-56),24,TopLeft);
+            _cargo = CreateText(card,"Cargo","",16,UITheme.CreamSoft,TextAlignmentOptions.Left,
+                new Vector2(62,-50),new Vector2(258,36));
+            _cargo.overflowMode = TextOverflowModes.Ellipsis;
+            _gainBase = new Vector2(30,-134);
+            _gain = CreateText(transform,"Money Gain","",24,UITheme.Good,TextAlignmentOptions.TopLeft,
+                _gainBase,new Vector2(320,35));
+            _gain.fontStyle = FontStyles.Bold;
+            _gain.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1,-2);
             _gain.gameObject.SetActive(false);
-
-            CreateIcon(
-                card,
-                "Date Icon",
-                FarmIcon.Calendar,
-                new Vector2(18f, -49f),
-                15f,
-                new Vector2(0f, 1f));
-
-            _date = CreateText(
-                card,
-                "Date",
-                "01 марта · 06:00",
-                12.5f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(38f, -48f),
-                new Vector2(276f, 18f));
-
-            _weatherIcon = CreateIcon(
-                card,
-                "Weather Icon",
-                FarmIcon.Sun,
-                new Vector2(18f, -67f),
-                15f,
-                new Vector2(0f, 1f));
-            _weatherIconKind = FarmIcon.Sun;
-
-            _weather = CreateText(
-                card,
-                "Weather",
-                "Весна · Ясно · +14 °C",
-                11f,
-                UITheme.InkSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(38f, -66f),
-                new Vector2(276f, 16f));
-
-            CreateIcon(
-                card,
-                "Cargo Icon",
-                FarmIcon.Trailer,
-                new Vector2(18f, -89f),
-                15f,
-                new Vector2(0f, 1f));
-
-            _cargo = CreateText(
-                card,
-                "Cargo",
-                "Груз: 0 л / 50 000 л\nпусто",
-                11f,
-                UITheme.Ink,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(38f, -88f),
-                new Vector2(276f, 34f),
-                true);
-        }
-
-        private void BuildHelpBadge()
-        {
-            RectTransform help = CreatePanel(
-                transform,
-                "Help Badge",
-                new Vector2(1f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(-18f, -18f),
-                new Vector2(248f, 24f),
-                SoftPanel,
-                true,
-                false);
-
-            CreateIcon(
-                help,
-                "Help Icon",
-                FarmIcon.Help,
-                new Vector2(10f, 0f),
-                14f,
-                new Vector2(0f, 0.5f));
-
-            CreateStretchText(
-                help,
-                "Help Text",
-                "F1 — помощь · F3 — сохранения",
-                10.5f,
-                UITheme.InkSoft,
-                TextAlignmentOptions.Center,
-                22f);
         }
 
         private void BuildContextCard()
         {
-            RectTransform card = CreatePanel(
-                _overlayRoot,
-                "Context Card",
-                new Vector2(0f, 0f),
-                new Vector2(0f, 0f),
-                new Vector2(0f, 0f),
-                new Vector2(18f, 18f),
-                new Vector2(470f, 132f),
-                SoftCard);
+            var card = CreatePanel(_overlayRoot,"Context Card",Vector2.zero,Vector2.zero,Vector2.zero,
+                new Vector2(26,24),new Vector2(490,122),SoftCard);
+            CreateIcon(card,"Location",FarmIcon.MapPin,new Vector2(15,-18),25,TopLeft);
+            _context = CreateText(card,"Context Text","",17,UITheme.Ink,TextAlignmentOptions.Left,
+                new Vector2(49,-8),new Vector2(425,65),true);
+            _context.enableAutoSizing = true;
+            _context.fontSizeMin = 13;
+            _context.fontSizeMax = 18;
+            CreatePanel(card,"Rule",TopLeft,TopLeft,TopLeft,new Vector2(18,-76),
+                new Vector2(454,1),UITheme.PaperDeep,false,false);
+            _hint = CreateBottomText(card,"Hint Text","",14,UITheme.InkSoft,
+                new Vector2(18,12),new Vector2(462,24));
+        }
 
-            CreatePanel(
-                card,
-                "Accent",
-                new Vector2(0f, 0f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 0.5f),
-                Vector2.zero,
-                new Vector2(3f, 0f),
-                UITheme.Orange,
-                true,
-                false);
-
-            CreateIcon(
-                card,
-                "Context Icon",
-                FarmIcon.MapPin,
-                new Vector2(16f, -13f),
-                18f,
-                new Vector2(0f, 1f));
-
-            _context = CreateText(
-                card,
-                "Context Text",
-                "Наведите курсор на поле",
-                13.5f,
-                UITheme.Ink,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(40f, -12f),
-                new Vector2(414f, 56f),
-                true);
-
-            // Key hints live here instead of a wide strip across the bottom.
-            // The block is anchored to the bottom edge so a wrapped context
-            // text grows towards the top and the two never overlap.
-            _hint = CreateBottomText(
-                card,
-                "Hint Text",
-                "WASD — идти · Shift — бег · F — техника · B — магазин · K — время\n1–4 — инструмент · X — сервис · F1 — помощь · H — часть UI · F4 — весь UI",
-                11f,
-                UITheme.InkSoft,
-                new Vector2(16f, 12f),
-                new Vector2(438f, 34f));
+        private void BuildShortcuts()
+        {
+            var bottom = new Vector2(.5f,0);
+            var dock = CreatePanel(_overlayRoot,"Quick actions",bottom,bottom,bottom,
+                new Vector2(0,24),new Vector2(602,82),SoftCard);
+            void Shortcut(int index, string title, string key, FarmIcon icon, GamePanel page)
+            {
+                var item = CreatePanel(dock,title,TopLeft,TopLeft,TopLeft,
+                    new Vector2(8 + 98 * index,-7),new Vector2(94,68),UITheme.PaperAlt,true,false);
+                var button = item.gameObject.AddComponent<Button>();
+                button.targetGraphic = item.GetComponent<Image>();
+                var colors = button.colors;
+                colors.highlightedColor = new Color(.52f,1f,.77f);
+                colors.colorMultiplier = 1.5f;
+                colors.normalColor = colors.selectedColor = Color.white * .8f;
+                button.colors = colors;
+                button.navigation = new Navigation { mode = Navigation.Mode.None };
+                button.onClick.AddListener(() => Game.Context?.UI?.Panels?.Show(page));
+                CreateIcon(item,"Symbol",icon,new Vector2(18,-7),30,TopLeft);
+                CreateText(item,"Key",key,15,UITheme.OrangeLight,TextAlignmentOptions.Center,
+                    new Vector2(51,-7),new Vector2(27,30)).fontStyle = FontStyles.Bold;
+                CreateText(item,"Action",title,15,UITheme.Cream,TextAlignmentOptions.Center,
+                    new Vector2(0,-38),new Vector2(94,25));
+            }
+            Shortcut(0,"Магазин","B",FarmIcon.Tractor,GamePanel.Shop);
+            Shortcut(1,"Рынок","J",FarmIcon.Wheat,GamePanel.Market);
+            Shortcut(2,"Склад","I",FarmIcon.Silo,GamePanel.Warehouse);
+            Shortcut(3,"Карта","M",FarmIcon.MapPin,GamePanel.Map);
+            Shortcut(4,"Помощь","F1",FarmIcon.Help,GamePanel.Help);
+            Shortcut(5,"Сейвы","F3",FarmIcon.Save,GamePanel.Saves);
         }
 
         private void BuildWalkCard()
         {
-            _walkCard = CreatePanel(
-                _overlayRoot,
-                "Walk Card",
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(-18f, 18f),
-                new Vector2(250f, 62f),
-                SoftCard);
-
-            CreateText(
-                _walkCard,
-                "Tool Label",
-                "ИНСТРУМЕНТ",
-                9f,
-                UITheme.InkSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -10f),
-                new Vector2(222f, 12f));
-
-            _tool = CreateText(
-                _walkCard,
-                "Tool Text",
-                "Плуг",
-                16f,
-                UITheme.Ink,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -24f),
-                new Vector2(222f, 26f));
+            var corner = new Vector2(1,0);
+            _walkCard = CreatePanel(_overlayRoot,"Walk Card",corner,corner,corner,
+                new Vector2(-26,24),new Vector2(320,82),SoftCard);
+            CreateIcon(_walkCard,"Tool",FarmIcon.Gear,new Vector2(18,-24),34,TopLeft);
+            CreateText(_walkCard,"Tool Label","ИНСТРУМЕНТ    1–4",14,UITheme.OrangeLight,
+                TextAlignmentOptions.Left,new Vector2(67,-11),new Vector2(230,23));
+            _tool = CreateText(_walkCard,"Tool Text","",21,UITheme.Ink,TextAlignmentOptions.Left,
+                new Vector2(66,-33),new Vector2(242,38));
+            _tool.enableAutoSizing = true;
+            _tool.fontSizeMin = 14;
+            _tool.fontSizeMax = 21;
         }
 
         private void BuildDriveCard()
         {
-            _driveCard = CreatePanel(
-                transform,
-                "Drive Card",
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(-18f, 18f),
-                new Vector2(330f, 210f),
-                SoftCard);
-
-            CreateText(
-                _driveCard,
-                "Header",
-                "ТЕХНИКА",
-                9.5f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -10f),
-                new Vector2(200f, 12f));
-
-            _gear = CreateText(
-                _driveCard,
-                "Gear",
-                "N",
-                14f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopRight,
-                new Vector2(274f, -10f),
-                new Vector2(42f, 16f));
-
-            _vehicleName = CreateText(
-                _driveCard,
-                "Name",
-                "Трактор",
-                16f,
-                UITheme.Cream,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -26f),
-                new Vector2(250f, 22f));
-
-            _speedValue = CreateText(
-                _driveCard,
-                "Speed",
-                "0",
-                44f,
-                UITheme.OrangeLight,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -46f),
-                new Vector2(120f, 52f));
-
-            CreateText(
-                _driveCard,
-                "Unit",
-                "км/ч",
-                13f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(116f, -68f),
-                new Vector2(54f, 18f));
-
-            _speedBar = CreateBar(
-                _driveCard,
-                "Speed Bar",
-                new Vector2(14f, -108f),
-                new Vector2(302f, 6f),
-                new Color(0.98f, 0.94f, 0.85f, 0.12f),
-                UITheme.Orange);
-
-            CreateText(
-                _driveCard,
-                "Fuel Label",
-                "ТОПЛИВО",
-                9f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -122f),
-                new Vector2(62f, 12f));
-
-            _fuelBar = CreateBar(
-                _driveCard,
-                "Fuel Bar",
-                new Vector2(80f, -124f),
-                new Vector2(166f, 5f),
-                new Color(0.98f, 0.94f, 0.85f, 0.09f),
-                UITheme.GreenLight);
-
-            _fuelText = CreateText(
-                _driveCard,
-                "Fuel Text",
-                "180 / 200 л",
-                9.5f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopRight,
-                new Vector2(250f, -121f),
-                new Vector2(66f, 12f));
-
-            CreateText(
-                _driveCard,
-                "Wear Label",
-                "ИЗНОС",
-                9f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -142f),
-                new Vector2(62f, 12f));
-
-            _wearBar = CreateBar(
-                _driveCard,
-                "Wear Bar",
-                new Vector2(80f, -144f),
-                new Vector2(166f, 5f),
-                new Color(0.98f, 0.94f, 0.85f, 0.09f),
-                UITheme.GreenLight);
-
-            _wearText = CreateText(
-                _driveCard,
-                "Wear Text",
-                "0.0%",
-                9.5f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopRight,
-                new Vector2(250f, -141f),
-                new Vector2(66f, 12f));
-
-            _vehicleDetails = CreateText(
-                _driveCard,
-                "Details",
-                "G — сцепить/отцепить   V — культура",
-                10f,
-                UITheme.CreamSoft,
-                TextAlignmentOptions.TopLeft,
-                new Vector2(14f, -162f),
-                new Vector2(302f, 38f),
-                true);
-
+            var corner = new Vector2(1,0);
+            _driveCard = CreatePanel(transform,"Drive Card",corner,corner,corner,
+                new Vector2(-26,24),new Vector2(360,250),SoftCard);
+            _vehicleName = CreateText(_driveCard,"Name","",20,UITheme.Cream,TextAlignmentOptions.Left,
+                new Vector2(20,-12),new Vector2(272,32));
+            var gear = CreatePanel(_driveCard,"Transmission",TopLeft,TopLeft,TopLeft,
+                new Vector2(301,-12),new Vector2(39,34),UITheme.PaperDeep,true,false);
+            _gear = CreateStretchText(gear,"Gear","N",19,UITheme.Cream,TextAlignmentOptions.Center,2);
+            _speedValue = CreateText(_driveCard,"Speed","0",52,UITheme.OrangeLight,TextAlignmentOptions.Left,
+                new Vector2(18,-42),new Vector2(115,63));
+            _speedValue.fontStyle = FontStyles.Bold;
+            CreateText(_driveCard,"Unit","км/ч",18,UITheme.CreamSoft,TextAlignmentOptions.Left,
+                new Vector2(123,-66),new Vector2(75,30));
+            _speedBar = CreateBar(_driveCard,"Speed Bar",new Vector2(20,-108),new Vector2(320,7),
+                UITheme.PaperDeep,UITheme.Orange);
+            TextMeshProUGUI Gauge(string label, FarmIcon icon, int y, out Image bar)
+            {
+                CreateIcon(_driveCard,label,icon,new Vector2(19,y),22,TopLeft);
+                CreateText(_driveCard,label + " label",label,15,UITheme.Ink,
+                    TextAlignmentOptions.Left,new Vector2(48,y),new Vector2(88,22));
+                bar = CreateBar(_driveCard,label + " bar",new Vector2(123,y - 8),new Vector2(104,7),
+                    UITheme.PaperDeep,UITheme.GreenLight);
+                return CreateText(_driveCard,label + " value","",15,UITheme.Ink,TextAlignmentOptions.Right,
+                    new Vector2(231,y),new Vector2(109,22));
+            }
+            _fuelText = Gauge("Топливо",FarmIcon.Fuel,-127,out _fuelBar);
+            _wearText = Gauge("Износ",FarmIcon.Wrench,-157,out _wearBar);
+            _vehicleDetails = CreateText(_driveCard,"Details","",15,UITheme.CreamSoft,TextAlignmentOptions.Left,
+                new Vector2(20,-186),new Vector2(320,55),true);
+            _vehicleDetails.enableAutoSizing = true;
+            _vehicleDetails.fontSizeMin = 12;
+            _vehicleDetails.fontSizeMax = 15;
             _driveCard.gameObject.SetActive(false);
         }
 
@@ -553,8 +281,8 @@ namespace Farm3D.UI
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
-                new Vector2(-18f, -86f),
-                new Vector2(400f, 38f),
+                new Vector2(-26f, -130f),
+                new Vector2(460f, 74f),
                 SoftPanel,
                 true,
                 false);
@@ -571,8 +299,8 @@ namespace Farm3D.UI
                 true,
                 false);
 
-            _toast = CreateStretchText(panel, "Toast Text", string.Empty, 12.5f, UITheme.Cream,
-                TextAlignmentOptions.Center, 18f);
+            _toast = CreateStretchText(panel, "Toast Text", string.Empty, 16f, UITheme.Cream,
+                TextAlignmentOptions.Center, 18f, true);
 
             _toastPanel = panel.gameObject;
             _toastPanel.SetActive(false);
@@ -637,7 +365,7 @@ namespace Farm3D.UI
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
-                new Vector2(-18f, -86f),
+                new Vector2(-26f, -220f),
                 new Vector2(252f, 178f),
                 SoftCard,
                 true,
@@ -790,7 +518,7 @@ namespace Farm3D.UI
                 return;
             }
 
-            _clock.text = context.Clock.ClockText + " · " + context.Clock.TimeOfDayName;
+            _clock.text = context.Clock.ClockText;
         }
 
         public void ShowToast(string message, float duration = 4f)
@@ -853,6 +581,7 @@ namespace Farm3D.UI
 
         private void RefreshAll()
         {
+            RefreshClock();
             RefreshStatus();
             RefreshTool();
             RefreshContext();
@@ -867,7 +596,7 @@ namespace Farm3D.UI
             }
 
             _money.text = Format.Money(context.Wallet.Money);
-            _date.text = context.Clock.DateText;
+            _date.text = $"{context.Clock.Day:00} {context.Clock.MonthName} · Год {context.Clock.Year}";
             _weather.text = context.Clock.SeasonName
                             + " · "
                             + (context.Environment != null
@@ -898,12 +627,9 @@ namespace Farm3D.UI
                               + trailerCargo.Describe(context.Crops);
                 }
 
-                _cargo.text = "Груз: "
-                              + Format.Liters(context.Cargo.TotalLiters)
-                              + " / "
-                              + Format.Liters(context.Cargo.CapacityL)
-                              + "\n"
-                              + details;
+                _cargo.text = trailerCargo != null && trailerCargo.TotalLiters > 0f
+                    ? details : context.Cargo.TotalLiters > 0f ? details
+                    : "Груз   " + Format.Liters(0) + " / " + Format.Liters(context.Cargo.CapacityL);
             }
         }
 
@@ -921,8 +647,7 @@ namespace Farm3D.UI
             {
                 VehicleController vehicle = context.Vehicles.ActiveVehicle;
                 _tool.text = vehicle != null ? vehicle.DisplayName : "Техника";
-                _hint.text = "W/S — газ и тормоз · A/D — руль · G — сцепить · F — выйти\n"
-                             + "Space — работа · V — культура · P — продать · O — финансы · H — часть UI · F4 — весь UI";
+                _hint.text = "W/S — ход     F — выйти     H — подсказки     F4 — интерфейс";
                 RefreshDashboard(context, vehicle);
                 return;
             }
@@ -930,8 +655,7 @@ namespace Farm3D.UI
             _tool.text = context != null && context.Interaction != null
                 ? context.Interaction.ToolShortText
                 : "—";
-            _hint.text = "WASD — идти · Shift — бег · F — техника · B — магазин · I — склад\n"
-                         + "1–4 — инструмент · K — время · X — СТО · F1 — помощь · H — часть UI · F4 — весь UI";
+            _hint.text = "WASD — идти    Shift — бег    H — подсказки    F4 — интерфейс";
         }
 
         private void RefreshDashboard(GameContext context, VehicleController vehicle)
@@ -950,9 +674,9 @@ namespace Farm3D.UI
                     : "D";
             _gear.color = vehicle.SpeedMps < -0.1f ? UITheme.OrangeLight : UITheme.CreamSoft;
 
-            SetBar(_speedBar, Mathf.Clamp01(vehicle.SpeedKmh / 40f));
+            SetBar(_speedBar, Mathf.Clamp01(vehicle.SpeedKmh / (vehicle.MaxSpeedMps * 3.6f)));
             SetBar(_fuelBar, vehicle.FuelCapacityL > 0f ? vehicle.FuelL / vehicle.FuelCapacityL : 0f);
-            SetBar(_wearBar, 1f - vehicle.WearPercent / 100f);
+            SetBar(_wearBar, vehicle.WearPercent / 100f);
             _fuelBar.color = vehicle.FuelL / Mathf.Max(1f, vehicle.FuelCapacityL) < 0.2f
                 ? UITheme.Bad
                 : UITheme.GreenLight;
@@ -963,7 +687,12 @@ namespace Farm3D.UI
                              + " л";
             _wearText.text = vehicle.WearText;
 
-            if (vehicle == context.Vehicles.Tractor)
+            var harvester = vehicle.GetComponent<CombineHarvester>();
+            if (vehicle == context.Vehicles.Car)
+            {
+                _vehicleDetails.text = "Ламба V12    ·    F — выйти";
+            }
+            else if (harvester == null)
             {
                 ImplementController implement = context.Vehicles.ActiveImplement;
                 CropDefinition crop = context.Vehicles.SelectedCrop;
@@ -981,21 +710,12 @@ namespace Farm3D.UI
                     _vehicleDetails.text = "Орудие не сцеплено\nСдайте назад вплотную к прицепу или орудию, затем G";
                 }
             }
-            else if (vehicle == context.Vehicles.Combine)
-            {
-                CombineHarvester harvester = vehicle.GetComponent<CombineHarvester>();
-                if (harvester != null)
-                {
-                    _vehicleDetails.text = "Бункер: "
-                                           + Format.Liters(harvester.Tank.TotalLiters)
-                                           + " / "
-                                           + Format.Liters(harvester.Tank.CapacityL)
-                                           + "\nU — выгрузить в прицеп   Space — жатка";
-                }
-            }
             else
             {
-                _vehicleDetails.text = "G — сцепить/отцепить прицеп\nP — продать урожай у точки продажи";
+                float fill = harvester.Tank.TotalLiters / Mathf.Max(1f, harvester.Tank.CapacityL);
+                _vehicleDetails.text = "Бункер   " + Mathf.FloorToInt(fill * 100) + "%    "
+                    + Format.Liters(harvester.Tank.TotalLiters) + " / " + Format.Liters(harvester.Tank.CapacityL)
+                    + "\nU — выгрузить     Space — жатка";
             }
         }
 
