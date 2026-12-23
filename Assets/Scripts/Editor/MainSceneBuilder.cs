@@ -2186,7 +2186,7 @@ namespace Farm3D.Editor
                         && context.UI.Hud.DateText.Contains("марта")
                         && context.UI.Hud.HintText.Contains("WASD")
                         && context.UI.Hud.ContextText.Length > 0
-                        && context.UI.Hud.StageText.Contains("STAGE 9")
+                        && context.UI.Hud.transform.Find("Stage Badge") == null
                         && context.UI.Hud.ToastText.Contains("Продано")
                         && moneyGainOk
                         && context.UI.Hud.ClockText.Length > 0;
@@ -2752,24 +2752,11 @@ namespace Farm3D.Editor
 
                 autosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists;
 
-                savedMoney = context.Wallet.Money;
-                savedHour = context.Clock.Hour;
-                savedPlowed = vehicleField != null
-                    ? vehicleField.CountSoil(SoilState.Plowed)
-                    : 0;
-                savedDebt = context.Loan != null ? context.Loan.Debt : 0;
-                savedFinanceIncome = context.Finance != null
-                    ? context.Finance.TotalIncome
-                    : 0;
-                savedLandOwned = context.Land != null
-                                 && context.Land.IsOwned("C")
-                                 && context.Land.IsOwned("D");
-
                 // Tier progression: a newer tier replaces the machine it
                 // supersedes instead of taking a second hangar bay, and the
                 // trade-in pays back half of the old machine's list price.
-                // Runs after the save/load block so the snapshot above keeps
-                // the yard and wallet it recorded.
+                // Runs before the save block so the snapshot and the recorded
+                // wallet/finance values already include the trade-in refund.
                 MachineDefinition baseTractor = context.Shop.Catalog != null
                     ? context.Shop.Catalog.Get("tractor")
                     : null;
@@ -2808,6 +2795,28 @@ namespace Farm3D.Editor
                                  + " id=" + (blueVehicle != null ? blueVehicle.MachineId : "<null>");
                     context.Wallet.Restore(tierMoneyBefore);
                 }
+
+                // The top-tier combine ships without an FBX: its model is
+                // built from code, so the smoke test proves the procedural
+                // model resolves and has a real mesh.
+                GameObject yellowCombineModel = ModelLibrary.Load(ProceduralModels.CombineYellowPath);
+                bool yellowModelOk = yellowCombineModel != null
+                                     && yellowCombineModel.GetComponentInChildren<MeshRenderer>() != null;
+                tierOk = tierOk && yellowModelOk;
+                tierDetail += " yellowModel=" + yellowModelOk;
+
+                savedMoney = context.Wallet.Money;
+                savedHour = context.Clock.Hour;
+                savedPlowed = vehicleField != null
+                    ? vehicleField.CountSoil(SoilState.Plowed)
+                    : 0;
+                savedDebt = context.Loan != null ? context.Loan.Debt : 0;
+                savedFinanceIncome = context.Finance != null
+                    ? context.Finance.TotalIncome
+                    : 0;
+                savedLandOwned = context.Land != null
+                                 && context.Land.IsOwned("C")
+                                 && context.Land.IsOwned("D");
 
                 // Calendar and field tests above advance time and clear the
                 // daily sale counters, so seed the mill counter again right

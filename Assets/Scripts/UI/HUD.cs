@@ -30,7 +30,6 @@ namespace Farm3D.UI
         private TextMeshProUGUI _clock;
         private TextMeshProUGUI _weather;
         private TextMeshProUGUI _cargo;
-        private TextMeshProUGUI _stage;
 
         // Weather glyph of the status card: swapped with the current weather.
         private Image _weatherIcon;
@@ -73,7 +72,6 @@ namespace Farm3D.UI
         private float _fpsSmoothed;
 
         public string HintText => _hint != null ? _hint.text : string.Empty;
-        public string StageText => _stage != null ? _stage.text : string.Empty;
         public string MoneyText => _money != null ? _money.text : string.Empty;
         public bool OverlayHidden => _uiHidden;
         public bool AllHidden => _allHidden;
@@ -115,7 +113,7 @@ namespace Farm3D.UI
 
             // Always visible: the top bar and the vehicle speedometer card.
             BuildStatusCard();
-            BuildStageBadge();
+            BuildHelpBadge();
             BuildClock();
             BuildDriveCard();
             BuildDiagnostics();
@@ -284,44 +282,15 @@ namespace Farm3D.UI
                 true);
         }
 
-        private void BuildStageBadge()
+        private void BuildHelpBadge()
         {
-            RectTransform badge = CreatePanel(
-                transform,
-                "Stage Badge",
-                new Vector2(1f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(1f, 1f),
-                new Vector2(-18f, -18f),
-                new Vector2(248f, 30f),
-                SoftPanel,
-                true,
-                false);
-
-            CreateIcon(
-                badge,
-                "Stage Icon",
-                FarmIcon.Save,
-                new Vector2(12f, 0f),
-                18f,
-                new Vector2(0f, 0.5f));
-
-            _stage = CreateStretchText(
-                badge,
-                "Stage Text",
-                "STAGE 9 · ПОЛИРОВКА",
-                12f,
-                UITheme.Cream,
-                TextAlignmentOptions.Center,
-                26f);
-
             RectTransform help = CreatePanel(
                 transform,
                 "Help Badge",
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
-                new Vector2(-18f, -54f),
+                new Vector2(-18f, -18f),
                 new Vector2(248f, 24f),
                 SoftPanel,
                 true,
@@ -576,7 +545,7 @@ namespace Farm3D.UI
 
         private void BuildToast()
         {
-            // Toasts slide in at the right edge, under the stage badges, so
+            // Toasts slide in at the right edge, under the help badge, so
             // nothing pops over the middle of the screen.
             RectTransform panel = CreatePanel(
                 _overlayRoot,

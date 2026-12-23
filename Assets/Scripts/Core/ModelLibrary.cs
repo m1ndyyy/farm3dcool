@@ -21,6 +21,12 @@ namespace Farm3D.Core
             GameObject prefab = Resources.Load<GameObject>(resourcePath);
             if (prefab == null)
             {
+                // Models without an FBX asset are built from code instead.
+                prefab = ProceduralModels.TryCreate(resourcePath);
+            }
+
+            if (prefab == null)
+            {
                 Debug.LogWarning("Farm3D: model not found at Resources/" + resourcePath);
             }
 

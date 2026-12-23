@@ -219,46 +219,6 @@ namespace Farm3D.UI
                 new Vector2(560f, 60f),
                 true);
 
-            CreateBadge(
-                brand.transform,
-                "STAGE 9 · ПОЛИРОВКА",
-                new Vector2(2f, -258f));
-        }
-
-        private void CreateBadge(Transform parent, string label, Vector2 position)
-        {
-            Image badge = UITheme.CreateImage(
-                parent,
-                "Badge",
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                position,
-                new Vector2(286f, 30f),
-                new Color32(16, 24, 19, 190),
-                true,
-                false);
-
-            UITheme.CreateImage(
-                badge.transform,
-                "Dot",
-                new Vector2(0f, 0.5f),
-                new Vector2(0f, 0.5f),
-                new Vector2(0f, 0.5f),
-                new Vector2(12f, 0f),
-                new Vector2(7f, 7f),
-                UITheme.OrangeLight,
-                false,
-                false);
-
-            CreateStretchText(
-                badge.transform,
-                "Label",
-                label,
-                11.5f,
-                UITheme.Cream,
-                TextAlignmentOptions.Center,
-                24f);
         }
 
         private void BuildCard()

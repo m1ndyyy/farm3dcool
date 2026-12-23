@@ -165,7 +165,7 @@
       "Id": "combine_yellow",
       "DisplayName": "Жёлтый комбайн",
       "Category": "Combine",
-      "ModelPath": "Models/Vehicles/Combine",
+      "ModelPath": "Models/Vehicles/CombineYellow",
       "Price": 700000,
       "OwnedAtStart": false,
       "Tier": 3,
