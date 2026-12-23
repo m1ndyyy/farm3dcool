@@ -140,6 +140,27 @@ namespace Farm3D.UI
 
         private RectTransform _shopPage;
         private TextMeshProUGUI _shopFleet;
+        private TextMeshProUGUI _drawResult;
+        private Button _drawButton;
+        private float _drawEnd;
+        private const float SpinSeconds = 3.8f;
+        private const float FlipSeconds = 1.15f;
+        private float _revealEnd;
+        private bool _flip;
+        private readonly Image[] _sparks = new Image[24];
+        private const int StopIndex = 33;
+        private int _lastTick;
+        private TextMeshProUGUI _drawOdds, _drawLabel;
+        private readonly Image[] _cards = new Image[9];
+        private readonly TextMeshProUGUI[] _values = new TextMeshProUGUI[9];
+        private readonly int[] _reel = new int[StopIndex + 5];
+        private static readonly Color[] PrizeColors = {
+            new Color(.22f,.52f,.67f), new Color(.21f,.76f,.55f), new Color(.73f,.45f,1f),
+            new Color(1f,.73f,.23f), new Color(1f,.53f,.2f), new Color(.78f,1f,.19f)
+        };
+        private static readonly string[] PrizeNames = {
+            "300 руб.", "1 000 руб.", "3 000 руб.", "15 000 руб.", "Дедов трактор", "Ламба V12"
+        };
         private readonly List<ShopRow> _shopRows = new List<ShopRow>();
         private RectTransform _marketPage;
         private ScrollRect _marketScroll;
@@ -500,7 +521,7 @@ namespace Farm3D.UI
                 case "canola":
                     return FarmIcon.Canola;
                 case "grass":
-                    return FarmIcon.Grass;
+                    return FarmIcon.Potato;
                 default:
                     return FarmIcon.Wheat;
             }
@@ -559,7 +580,7 @@ namespace Farm3D.UI
             CreateText(
                 _shopPage,
                 "Note",
-                "Стартовый набор уже в хозяйстве. Улучшенный тир встаёт на место старого: покупка сдаёт предыдущую машину за половину цены. Остальная техника выезжает из свободного ангара на площадке к востоку от фермы.",
+                "Каждую модель можно иметь в одном экземпляре. Доставка в свободный ангар. При улучшении возвращается половина цены предыдущей модели.",
                 15f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
@@ -573,7 +594,7 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(16f, -34f),
+                new Vector2(16f, -202f),
                 new Vector2(500f, 20f));
             CreateText(
                 _shopPage,
@@ -582,7 +603,7 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(560f, -34f),
+                new Vector2(560f, -202f),
                 new Vector2(160f, 20f));
             CreateText(
                 _shopPage,
@@ -591,7 +612,7 @@ namespace Farm3D.UI
                 14f,
                 MutedColor,
                 TextAlignmentOptions.TopLeft,
-                new Vector2(730f, -34f),
+                new Vector2(730f, -202f),
                 new Vector2(180f, 20f));
 
             MachineCatalog catalog = MachineCatalog.Load();
@@ -599,13 +620,48 @@ namespace Farm3D.UI
                 ? catalog.Machines.Length
                 : 0;
 
+            var top = new Vector2(0,1);
+            RectTransform draw = CreatePanel(_shopPage, "Garage draw", top, top, top,
+                new Vector2(0,-29), new Vector2(1320,165), new Color(.055f,.085f,.13f));
+            CreateText(draw, "Title", "ГАРАЖ  /  V12", 21, PrizeColors[5],
+                TextAlignmentOptions.TopLeft, new Vector2(19,-10), new Vector2(200,30));
+            _drawOdds = CreateText(draw, "Odds", "", 16, Color.white,
+                TextAlignmentOptions.TopLeft, new Vector2(208,-13), new Vector2(1090,26));
+            var strip = CreatePanel(draw, "Reel", top, top, top, new Vector2(16,-43),
+                new Vector2(1016,103), new Color(.03f,.05f,.09f));
+            strip.gameObject.AddComponent<RectMask2D>();
+            for (int i=0; i<_cards.Length; i++)
+            {
+                var card = CreatePanel(strip, "Card", top, top, new Vector2(.5f,.5f),
+                    Vector2.zero, new Vector2(152,78), Color.white);
+                _cards[i] = card.GetComponent<Image>();
+                _values[i] = CreateText(card,"Reward","",18,Color.white,TextAlignmentOptions.Center,
+                    Vector2.zero,card.sizeDelta);
+            }
+            foreach (int y in new[] {-40,-137})
+                CreatePanel(draw,"Pointer",top,top,top,new Vector2(520,y),new Vector2(8,12),PrizeColors[3]);
+            for (int i = 0; i < _sparks.Length; i++)
+            {
+                var spark = CreatePanel(draw, "Spark", top, top, new Vector2(.5f,.5f),
+                    new Vector2(524,-94), new Vector2(9,4), Color.white);
+                _sparks[i] = spark.GetComponent<Image>();
+                _sparks[i].raycastTarget = false;
+                _sparks[i].enabled = false;
+            }
+            _drawResult = CreateText(draw, "Prize", "", 17, Color.white,
+                TextAlignmentOptions.Center, new Vector2(1040,-41), new Vector2(270,48));
+            _drawButton = CreateButton(draw, "Spin", "Крутить · 1 000 руб.",
+                new Vector2(1054,-95), new Vector2(242,48), Spin);
+            _drawLabel = _drawButton.GetComponentInChildren<TextMeshProUGUI>();
+            FillReel();
+
             // Twelve machines no longer fit on one screen, so the rows live in
             // a clipped scroll list like the market page.
             CreateScrollList(
                 _shopPage,
                 "Shop Scroll",
-                new Vector2(0f, -60f),
-                new Vector2(ContentWidth, 470f),
+                new Vector2(0f, -226f),
+                new Vector2(ContentWidth, 304f),
                 6f + machineCount * 82f + 10f,
                 out RectTransform shopRows);
 
@@ -711,6 +767,121 @@ namespace Farm3D.UI
             RefreshShop();
         }
 
+        private void FillReel()
+        {
+            // Decorative cards are independent of the actual prize roll.
+            var rng = new System.Random();
+            for (int i=0; i<_reel.Length; i++)
+            {
+                int n = rng.Next(100);
+                _reel[i] = n < 60 ? 0 : n < 90 ? 1 : n < 99 ? 2 : 3;
+            }
+        }
+
+        private void Spin()
+        {
+            if (_drawEnd > 0f) return;
+            ShopSystem shop = Game.Context.Shop;
+            if (shop.Pending)
+            {
+                shop.Claim();
+                RefreshShop();
+                return;
+            }
+            if (!shop.Draw()) return;
+            FillReel();
+            _lastTick = -1;
+            _flip = shop.Pending && shop.OwnedCount(MachineCatalog.Rusty) == 0;
+            _drawEnd = Time.unscaledTime + SpinSeconds + (_flip ? FlipSeconds : 0f);
+            RefreshShop();
+        }
+
+        private void RefreshDraw(GameContext context)
+        {
+            var shop = context.Shop;
+            float remaining = Mathf.Max(0, _drawEnd - Time.unscaledTime);
+            bool spinning = remaining > 0;
+            if (!spinning && _drawEnd > 0)
+            {
+                _drawEnd = 0;
+                _revealEnd = Time.unscaledTime + .85f;
+                if (shop.Pending || shop.LastPrize >= 3000) context.Audio?.PlaySale();
+                else context.Audio?.PlayConfirm();
+            }
+            _drawOdds.text = "60% — 300 руб.     30% — 1 000 руб.     9% — 3 000 руб.     1% — "
+                + (shop.HasCar ? "15 000 руб." : spinning ? "техника" : shop.Guaranteed
+                    ? "Ламба V12 гарантирована" : "техника   /   50% Ламба V12 · 50% Дедов трактор");
+            _drawLabel.text = spinning ? "Открываем…" : shop.Pending
+                ? (shop.ClearHangars > 0 ? "Забрать в ангар" : "Освободите ангар") : "Крутить · 1 000 руб.";
+            _drawButton.interactable = !spinning && (shop.Pending ? shop.ClearHangars > 0
+                : context.Wallet.CanAfford(ShopSystem.DrawPrice));
+            int win = shop.LastVehicle == MachineCatalog.Lamba ? 5 : shop.LastVehicle == MachineCatalog.Rusty ? 4
+                : shop.LastPrize >= 15000 ? 3 : shop.LastPrize >= 3000 ? 2 : shop.LastPrize >= 1000 ? 1 : 0;
+            _reel[StopIndex] = shop.DrawCount == 0 ? 5 : win;
+            float rollTime = Mathf.Clamp(remaining - (_flip ? FlipSeconds : 0f), 0, SpinSeconds);
+            float position = StopIndex - (StopIndex - 4) * Mathf.Pow(rollTime / SpinSeconds, 2.45f);
+            float flip = _flip ? Mathf.Clamp01(1f - remaining / FlipSeconds) : 1f;
+            float burst = Mathf.Clamp01((_revealEnd - Time.unscaledTime) / .85f);
+            if (burst <= 0) _revealEnd = 0;
+            for (int i = 0; i < _sparks.Length; i++)
+            {
+                var spark = _sparks[i];
+                spark.enabled = burst > 0 && (win >= 2 || i % 3 == 0);
+                if (!spark.enabled) continue;
+                float angle = i * Mathf.PI * 2f / _sparks.Length;
+                float radius = 1f - burst * burst;
+                spark.rectTransform.anchoredPosition = new Vector2(
+                    524 + Mathf.Cos(angle) * radius * (130 + i % 5 * 40),
+                    -94 + Mathf.Sin(angle) * radius * (42 + i % 4 * 13));
+                spark.rectTransform.localRotation = Quaternion.Euler(0,0,i * 15 + burst * 200);
+                Color tint = i % 2 == 0 ? PrizeColors[win] : Color.white;
+                tint.a = burst;
+                spark.color = tint;
+            }
+            int focus = Mathf.RoundToInt(position);
+            if (spinning && focus != _lastTick)
+            {
+                context.Audio?.PlayClick();
+                _lastTick = focus;
+            }
+            for (int i=0; i<_cards.Length; i++)
+            {
+                int index = focus + i - 4;
+                int kind = _reel[index];
+                if (kind == 3 && !shop.HasCar && index != StopIndex)
+                    kind = shop.Guaranteed || index % 2 == 0 ? 5 : 4;
+                float offset = index - position;
+                float glow = Mathf.Clamp01(1f - Mathf.Abs(offset));
+                var card = _cards[i];
+                card.rectTransform.anchoredPosition = new Vector2(508 + 170 * offset,-51);
+                card.rectTransform.localScale = Vector3.one * (.92f + .17f * glow);
+                card.color = Color.Lerp(new Color(.07f,.09f,.14f),PrizeColors[kind],.19f + .68f * glow);
+                if (index == StopIndex && flip < 1f)
+                {
+                    float scale = Mathf.Abs(Mathf.Cos(flip * Mathf.PI));
+                    card.rectTransform.localScale = Vector3.Scale(card.rectTransform.localScale,
+                        new Vector3(scale, 1f + .14f * (1f - scale), 1f));
+                    if (flip < .5f)
+                    {
+                        card.color = Color.Lerp(PrizeColors[3], Color.white, flip);
+                        _values[i].color = Color.black;
+                        _values[i].text = "<size=13>ТЕХНИКА</size>\n<b>50 / 50</b>";
+                        continue;
+                    }
+                }
+                if (index == StopIndex && burst > 0)
+                    card.color = Color.Lerp(card.color,Color.white,burst * burst * .75f);
+                _values[i].color = glow > .65f ? Color.black : Color.white;
+                _values[i].text = "<size=13>" + (kind >= 4 ? "ТЕХНИКА" : "РУБЛИ")
+                    + "</size>\n<b>" + PrizeNames[kind] + "</b>";
+            }
+            _drawResult.color = spinning || shop.DrawCount == 0 ? Color.white : PrizeColors[win];
+            _drawResult.text = spinning && rollTime <= 0f ? "Ламба или трактор?"
+                : spinning ? "Крутка №" + shop.DrawCount
+                : shop.DrawCount == 0 ? "Главный приз · Ламба V12"
+                : (shop.Pending ? "Вы выиграли" : "Крутка №" + shop.DrawCount) + "\n" + PrizeNames[win];
+        }
+
         private void RefreshShop()
         {
             GameContext context = Game.Context;
@@ -719,6 +890,7 @@ namespace Farm3D.UI
                 return;
             }
 
+            RefreshDraw(context);
             int clearHangars = context.Shop.ClearHangars;
             for (int i = 0; i < _shopRows.Count; i++)
             {
@@ -731,10 +903,11 @@ namespace Farm3D.UI
                 row.Owned.text = "× " + context.Shop.OwnedCount(row.Definition.Id);
                 bool affordable = context.Shop.CanAfford(row.Definition);
                 bool hasRoom = clearHangars > 0;
-                row.Buy.interactable = affordable && hasRoom;
+                bool owned = context.Shop.OwnedCount(row.Definition.Id) > 0;
+                row.Buy.interactable = !owned && affordable && hasRoom;
                 if (row.BuyLabel != null)
                 {
-                    row.BuyLabel.text = !affordable
+                    row.BuyLabel.text = owned ? "Уже есть" : !affordable
                         ? "Нет денег"
                         : hasRoom
                             ? "Купить"
@@ -2971,6 +3144,7 @@ namespace Farm3D.UI
 
             if (context.Vehicles != null)
             {
+                if (context.Vehicles.Car != null) CreateMapMarker(context.Vehicles.Car.transform.position, PrizeColors[5], 13f);
                 for (int i = 0; i < context.Vehicles.Tractors.Count; i++)
                 {
                     VehicleController tractor = context.Vehicles.Tractors[i];
@@ -3604,6 +3778,7 @@ namespace Farm3D.UI
         private void Update()
         {
             GameContext context = Game.Context;
+            if ((_drawEnd > 0f || _revealEnd > 0f) && context?.Shop != null) RefreshDraw(context);
             if (context == null)
             {
                 return;

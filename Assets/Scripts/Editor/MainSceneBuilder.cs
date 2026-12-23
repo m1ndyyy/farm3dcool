@@ -2624,8 +2624,8 @@ namespace Farm3D.Editor
                                  && testCell.GrowthStage >= FieldGrid.GrowthStages - 1;
                 }
 
-                MachineDefinition spreader = context.Shop.Catalog != null
-                    ? context.Shop.Catalog.Get("spreader")
+                MachineDefinition blockedTractor = context.Shop.Catalog != null
+                    ? context.Shop.Catalog.Get("tractor_blue")
                     : null;
                 VehicleController testTractor = context.Vehicles.Tractor;
                 Vector3 tractorHome = testTractor != null
@@ -2673,7 +2673,7 @@ namespace Farm3D.Editor
 
                 // A blocked bay must reject delivery without creating or
                 // charging anything. Every bay is blocked for this probe.
-                int spreaderBefore = context.Shop.OwnedCount("spreader");
+                int blockedTractorBefore = context.Shop.OwnedCount("tractor_blue");
                 int implementsBeforeBlock = context.Vehicles.Implements.Count;
                 int moneyBeforeBlock = context.Wallet.Money;
                 var bayBlockers = new List<GameObject>();
@@ -2688,12 +2688,12 @@ namespace Farm3D.Editor
                 }
 
                 Physics.SyncTransforms();
-                bool blockedPurchaseRejected = spreader != null
+                bool blockedPurchaseRejected = blockedTractor != null
                                                && !context.Vehicles.Purchase(
-                                                   spreader,
+                                                   blockedTractor,
                                                    out string blockedReason)
                                                && !string.IsNullOrEmpty(blockedReason)
-                                               && context.Shop.OwnedCount("spreader") == spreaderBefore
+                                               && context.Shop.OwnedCount("tractor_blue") == blockedTractorBefore
                                                && context.Vehicles.Implements.Count == implementsBeforeBlock
                                                && context.Wallet.Money == moneyBeforeBlock;
 
@@ -2723,32 +2723,17 @@ namespace Farm3D.Editor
                                + " rejected=" + blockedPurchaseRejected
                                + " clear=" + baysFreeAgain;
 
-                MachineDefinition plow = context.Shop.Catalog != null
-                    ? context.Shop.Catalog.Get("plow")
-                    : null;
                 int moneyBeforeBuy = context.Wallet.Money;
                 shopOwnedBefore = context.Shop.OwnedCount("plow");
-                bool bought = plow != null && context.Shop.Buy(plow.Id);
+                bool duplicateRejected = !context.Shop.Buy("plow");
                 shopOwnedAfter = context.Shop.OwnedCount("plow");
-
-                ImplementController delivered = context.Vehicles.Implements.Count > 0
-                    ? context.Vehicles.Implements[context.Vehicles.Implements.Count - 1]
-                    : null;
-                Bounds deliveredBounds = CollectMachineBounds(
-                    delivered != null ? delivered.gameObject : null);
-                hangarSpawnOk = delivered != null
-                                && Vector3.Distance(
-                                    delivered.transform.position,
-                                    ShopArea.Bays[0].SpawnPosition) < 0.25f
-                                && ShopArea.FitsInsideBay(ShopArea.Bays[0], deliveredBounds)
-                                && !ShopArea.IsBayClear(ShopArea.Bays[0])
-                                && ShopArea.IsBayClear(ShopArea.Bays[0], delivered.transform);
-
-                shopOk = bought
-                         && shopOwnedAfter == shopOwnedBefore + 1
-                         && context.Wallet.Money == moneyBeforeBuy - plow.Price
-                         && hangarBlockOk
-                         && hangarSpawnOk;
+                shopOk = duplicateRejected && shopOwnedBefore == 1
+                         && shopOwnedAfter == shopOwnedBefore
+                         && context.Wallet.Money == moneyBeforeBuy && hangarBlockOk;
+                context.Wallet.Add(ShopSystem.DrawPrice);
+                shopOk &= context.Shop.Draw() && context.Shop.DrawCount == 1
+                          && context.Wallet.Money == moneyBeforeBuy + context.Shop.LastPrize;
+                context.Wallet.Restore(moneyBeforeBuy);
 
                 autosaveOk = SaveSystem.GetInfo(SaveSystem.AutoSlot).Exists;
 
@@ -2780,6 +2765,10 @@ namespace Farm3D.Editor
                         : null;
                     int expectedMoney = tierCash - blueTractor.Price + refund;
 
+                    hangarSpawnOk = blueVehicle != null && Vector3.Distance(
+                        blueVehicle.transform.position, ShopArea.Bays[0].SpawnPosition) < 0.25f
+                        && ShopArea.FitsInsideBay(ShopArea.Bays[0], CollectMachineBounds(blueVehicle.gameObject));
+                    shopOk &= hangarSpawnOk;
                     tierOk = tierBought
                              && context.Shop.OwnedCount("tractor_blue") == blueBefore + 1
                              && context.Shop.OwnedCount("tractor")
@@ -2800,8 +2789,28 @@ namespace Farm3D.Editor
                 // built from code, so the smoke test proves the procedural
                 // model resolves and has a real mesh.
                 GameObject yellowCombineModel = ModelLibrary.Load(ProceduralModels.CombineYellowPath);
-                bool yellowModelOk = yellowCombineModel != null
-                                     && yellowCombineModel.GetComponentInChildren<MeshRenderer>() != null;
+                bool yellowModelOk = yellowCombineModel != null && !yellowCombineModel.activeInHierarchy
+                                     && yellowCombineModel.GetComponentInChildren<MeshRenderer>(true) != null;
+                var probe = new GameObject("Machine model smoke probe");
+                int checkedModels = 0;
+                void CheckModel(string path)
+                {
+                    var template = ModelLibrary.Load(path);
+                    var copy = ModelLibrary.Attach(path, probe.transform);
+                    bool valid = template != null && !template.activeInHierarchy
+                                 && copy != null && copy.activeInHierarchy
+                                 && copy.GetComponentInChildren<Renderer>() != null;
+                    if (!valid) Debug.LogError("Invalid vehicle template or instance: " + path);
+                    yellowModelOk &= valid;
+                    checkedModels++;
+                    RuntimeUtility.Destroy(copy);
+                }
+                foreach (var spec in context.Shop.Catalog.Machines) CheckModel(spec.ModelPath);
+                CheckModel(context.Shop.Catalog.Get(MachineCatalog.Lamba).ModelPath);
+                CheckModel(context.Shop.Catalog.Get(MachineCatalog.Rusty).ModelPath);
+                CheckModel("Models/Vehicles/CombineHeader");
+                RuntimeUtility.Destroy(probe);
+                tierDetail += $" checkedModels={checkedModels}";
                 tierOk = tierOk && yellowModelOk;
                 tierDetail += " yellowModel=" + yellowModelOk;
 
@@ -2931,7 +2940,8 @@ namespace Farm3D.Editor
                                  && snapshot.Sales != null
                                  && snapshot.Sales.Points.Count == 3
                                  && savedVehicleCount >= 3
-                                 && snapshot.Vehicles.ImplementIds.Count >= 4;
+                                 && snapshot.Vehicles.ImplementIds.Count == 3
+                                 && snapshot.DrawCount == 1 && (snapshot.LastPrize > 0 || !string.IsNullOrEmpty(snapshot.LastVehicle));
 
                 bool writeOk = SaveSystem.Write(1, snapshot, out string writeError)
                                && SaveSystem.Write(2, snapshot, out _)
@@ -2989,8 +2999,11 @@ namespace Farm3D.Editor
 
                 context.Wallet.Add(12345);
                 context.Clock.AdvanceHours(7);
+                context.Shop.RestoreDraws(0, 0);
                 bool loaded = context.SaveManager.Load(1);
-                bool loadOk = loaded
+                bool loadOk = loaded && context.Shop.DrawCount == 1
+                              && context.Shop.LastPrize == snapshot.LastPrize
+                              && (context.Shop.LastVehicle ?? "") == (snapshot.LastVehicle ?? "")
                               && context.Wallet.Money == savedMoney
                               && Mathf.Abs(context.Clock.Hour - savedHour) < 0.01f
                               && context.Vehicles.Tractors.Count >= 1
@@ -3008,12 +3021,81 @@ namespace Farm3D.Editor
                                   || (fieldMutated
                                       && vehicleField.CountSoil(SoilState.Plowed) == savedPlowed));
 
+                foreach (string model in new[] { "combine_blue", "combine_red", "combine_yellow" })
+                {
+                    MachineDefinition spec = context.Shop.Catalog.Get(model);
+                    if (!context.Vehicles.Purchase(spec, out string reason))
+                    {
+                        tierDetail += " failed=" + model + " " + reason;
+                        shopOk = false;
+                        break;
+                    }
+                    var machine = context.Vehicles.Combines[context.Vehicles.Combines.Count - 1];
+                    var cutter = machine.transform.Find("Combine Header").GetComponent<BoxCollider>();
+                    float width = cutter.bounds.size.x;
+                    context.Vehicles.Enter(machine);
+                    context.Vehicles.ExitVehicle();
+                    float exitHeight = context.Player.transform.position.y;
+                    tierDetail += $" {model}={width:F2} exitY={exitHeight:F2}";
+                    shopOk &= width > 0f && width <= spec.WorkingWidth + 0.01f
+                              && exitHeight < 1f && !context.Vehicles.LastExitWasFallback;
+                }
+
+                VehiclesSaveData upgradedFleet = context.Vehicles.Capture();
+                savesOk = context.Vehicles.Restore(snapshot.Vehicles)
+                          && context.Vehicles.Combines[0].MachineId == "combine"
+                          && context.Vehicles.Restore(upgradedFleet)
+                          && context.Vehicles.Combines[0].MachineId == "combine_yellow";
+                tierDetail += " restoredTier=" + savesOk;
+
+                // Replay the same losing jackpot roll twice. The second must award the car.
+                var previousRandom = UnityEngine.Random.state;
+                UnityEngine.Random.InitState(2077);
+                var jackpot = UnityEngine.Random.state;
+                for (int attempt = 0; attempt < 10000; attempt++)
+                {
+                    jackpot = UnityEngine.Random.state;
+                    if (UnityEngine.Random.Range(0,100) == 99 && UnityEngine.Random.Range(0,2) == 1) break;
+                }
+                context.Shop.RestoreDraws(0,0);
+                context.Wallet.Add(3000);
+                UnityEngine.Random.state = jackpot;
+                context.Camera.Restore(0f, 17f);
+                bool diagonal = context.Camera.Yaw == 45f && context.Camera.Zoom == 17f;
+                context.Camera.Restore(315f, 14f);
+                diagonal &= context.Camera.Yaw == 315f;
+                tierDetail += $" diagonal={diagonal}";
+                bool rusty = context.Shop.Draw() && context.Shop.LastVehicle == MachineCatalog.Rusty
+                             && !context.Shop.Draw() && context.Shop.Claim() && context.Shop.Guaranteed;
+                UnityEngine.Random.state = jackpot;
+                bool carWon = context.Shop.Draw() && context.Shop.LastVehicle == MachineCatalog.Lamba
+                              && context.Shop.Claim() && context.Shop.HasCar && !context.Shop.Claim();
+                UnityEngine.Random.state = previousRandom;
+                bool carSaved = false;
+                if (carWon)
+                {
+                    context.Vehicles.Enter(context.Vehicles.Car);
+                    context.Audio.Tick(.2f);
+                    audioOk &= context.Audio.UsingV12;
+                    tierDetail += $" V12={context.Audio.UsingV12}";
+                    var fleet = context.Vehicles.Capture();
+                    context.Vehicles.Restore(snapshot.Vehicles);
+                    carSaved = context.Vehicles.Car == null && context.Vehicles.Restore(fleet)
+                               && context.Vehicles.Car != null
+                               && context.Vehicles.ActiveVehicle == context.Vehicles.Car
+                               && context.Vehicles.Car.MaxSpeedMps > 30f;
+                    context.Vehicles.ExitVehicle();
+                    carSaved &= context.Player.gameObject.activeSelf;
+                }
+                tierDetail += $" rusty={rusty} car={carWon} carSaved={carSaved}";
+                shopOk &= rusty && carWon && carSaved && diagonal;
+
                 bool deleteOk = SaveSystem.Delete(1)
                                 && SaveSystem.Delete(2)
                                 && SaveSystem.Delete(3)
                                 && !SaveSystem.GetInfo(1).Exists;
 
-                savesOk = captureOk && writeOk && slotsOk && readOk && loadOk && deleteOk
+                savesOk = savesOk && captureOk && writeOk && slotsOk && readOk && loadOk && deleteOk
                           && saveScreenOk && migrationOk && timedAutosaveOk && saveInfoOk && newestSaveOk;
                 saveDetail = $"capture={captureOk} write={writeOk} slots={slotsOk} read={readOk} load={loadOk} delete={deleteOk}"
                              + $" ui={saveScreenOk} migrate={migrationOk} timedAuto={timedAutosaveOk}"

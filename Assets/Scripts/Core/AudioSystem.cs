@@ -41,6 +41,10 @@ namespace Farm3D.Core
 
         private AudioClip _engineLight;
         private AudioClip _engineHeavy;
+        private AudioClip _v12;
+        private int _gear;
+        private static readonly float[] ShiftSpeeds = { 0f, 9f, 17f, 26f, 33f, 38f };
+        public bool UsingV12 => _v12 != null && _engine.clip == _v12;
         private AudioClip _harvest;
         private AudioClip _fieldWorkClip;
         private AudioClip _pourClip;
@@ -123,6 +127,8 @@ namespace Farm3D.Core
 
             BuildClip(AudioLibrary.Sound.EngineLight, out _engineLight);
             BuildClip(AudioLibrary.Sound.EngineHeavy, out _engineHeavy);
+            _v12 = Resources.Load<AudioClip>("LambaV12");
+            if (_v12 != null) ClipCount++;
             BuildClip(AudioLibrary.Sound.Harvest, out _harvest);
             BuildClip(AudioLibrary.Sound.FieldWork, out _fieldWorkClip);
             BuildClip(AudioLibrary.Sound.Pour, out _pourClip);
@@ -313,7 +319,22 @@ namespace Farm3D.Core
                 targetPitch = Mathf.Lerp(EngineIdlePitch, EngineMaxPitch, speedRatio);
             }
 
-            AudioClip wanted = heavy ? _engineHeavy : _engineLight;
+            bool supercar = active != null && active.MachineId == MachineCatalog.Lamba && _v12 != null;
+            if (supercar)
+            {
+                float speed = Mathf.Abs(active.SpeedMps);
+                // Hysteresis prevents repeated shifts when cruising at a threshold.
+                while (_gear < ShiftSpeeds.Length - 2 && speed >= ShiftSpeeds[_gear + 1]) _gear++;
+                while (_gear > 0 && speed < ShiftSpeeds[_gear] - 1.4f) _gear--;
+                float rpm = Mathf.InverseLerp(ShiftSpeeds[_gear], ShiftSpeeds[_gear + 1], speed);
+                float pitch = Mathf.Lerp(_gear == 0 ? .54f : 1.24f, 1.93f + .08f * _gear, rpm);
+                targetPitch = Mathf.MoveTowards(_enginePitch, pitch, step * 4.5f);
+                targetVolume = .15f + .16f * Mathf.InverseLerp(.54f, 2.25f, targetPitch);
+            }
+            else _gear = 0;
+
+            AudioClip wanted = supercar ? _v12 : heavy ? _engineHeavy : _engineLight;
+            if (active == null && _engineClip != null) wanted = _engineClip;
             if (wanted == null)
             {
                 wanted = _engineLight;

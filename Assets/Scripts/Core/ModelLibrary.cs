@@ -13,7 +13,7 @@ namespace Farm3D.Core
 
         public static GameObject Load(string resourcePath)
         {
-            if (Cache.TryGetValue(resourcePath, out GameObject cached))
+            if (Cache.TryGetValue(resourcePath, out GameObject cached) && cached != null)
             {
                 return cached;
             }
@@ -23,6 +23,13 @@ namespace Farm3D.Core
             {
                 // Models without an FBX asset are built from code instead.
                 prefab = ProceduralModels.TryCreate(resourcePath);
+                // Unlike imported prefabs, generated templates are scene objects.
+                // Keep the source out of the world, including the origin of the map.
+                if (prefab != null)
+                {
+                    prefab.SetActive(false);
+                    prefab.hideFlags = HideFlags.HideAndDontSave;
+                }
             }
 
             if (prefab == null)
@@ -52,8 +59,7 @@ namespace Farm3D.Core
                 return null;
             }
 
-            GameObject instance = Object.Instantiate(prefab, parent, false);
-            instance.name = prefab.name;
+            GameObject instance = CreateInstance(prefab, parent);
             instance.transform.position = position;
 
             // The FBX importer stores an axis-correction rotation on the prefab
@@ -95,9 +101,17 @@ namespace Farm3D.Core
                 return null;
             }
 
+            GameObject instance = CreateInstance(prefab, parent);
+            instance.transform.localPosition = Vector3.zero;
+            return instance;
+        }
+
+        private static GameObject CreateInstance(GameObject prefab, Transform parent)
+        {
             GameObject instance = Object.Instantiate(prefab, parent, false);
             instance.name = prefab.name;
-            instance.transform.localPosition = Vector3.zero;
+            instance.hideFlags = HideFlags.None;
+            instance.SetActive(true);
             return instance;
         }
 

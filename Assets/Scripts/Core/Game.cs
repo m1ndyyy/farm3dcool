@@ -93,7 +93,7 @@ namespace Farm3D.Core
                 context.Config.MarketDailyDrift);
             context.Cargo = new CargoHold(context.Config.StorageCapacityL);
 
-            context.Player = PlayerFactory.Create(context.Root, new Vector3(0f, 0.2f, -75f));
+            context.Player = PlayerFactory.Create(context.Root, new Vector3(52f, 0.2f, -87f));
             context.Camera = CameraRig.Create(context.Root, context.Player.transform);
             context.Player.Initialize(context.Camera);
             context.UI = UIManager.Create(context.Root);
@@ -194,6 +194,7 @@ namespace Farm3D.Core
 
             context.Clock?.Restore(data.Clock);
             context.Wallet?.Restore(data.Money);
+            context.Shop?.RestoreDraws(data.DrawCount, data.LastPrize, data.LastVehicle);
             context.Market?.Restore(data.Market);
             context.Fields?.Restore(data.Fields);
             context.Land?.Restore(data.OwnedFieldIds, data.Version < 2);

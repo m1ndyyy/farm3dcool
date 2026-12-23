@@ -18,6 +18,7 @@ namespace Farm3D.Vehicles
         private FieldManager _fields;
         private HUD _hud;
         private Transform _header;
+        private float _depth;
         private GrainAuger _auger;
         private Vector3 _headerBasePosition;
         private readonly List<int> _changed = new List<int>(32);
@@ -42,6 +43,7 @@ namespace Farm3D.Vehicles
         {
             _vehicle = vehicle;
             _header = header;
+            _depth = header != null ? header.GetComponent<BoxCollider>()?.size.z ?? 2f : 2f;
             _fields = fields;
             _hud = hud;
             Tank = new CargoHold(tankCapacityL);
@@ -93,7 +95,9 @@ namespace Farm3D.Vehicles
             }
 
             Vector3 forward = _vehicle.transform.forward;
-            Vector3 center = transform.position + forward * WorkOffset;
+            // Sweep from the previous position up to the cutter, never ahead of it.
+            float travel = speedMps * deltaTime;
+            Vector3 center = transform.position + forward * (WorkOffset - travel * 0.5f);
             FieldGrid grid = _fields.GetAt(center);
             if (grid == null)
             {
@@ -106,7 +110,7 @@ namespace Farm3D.Vehicles
                 return;
             }
 
-            float workLength = Mathf.Clamp(Mathf.Abs(speedMps) * Mathf.Max(0.01f, deltaTime) + 2f, 2f, 4.5f);
+            float workLength = _depth + Mathf.Abs(travel);
             _changed.Clear();
 
             int applied = grid.ApplyFootprint(

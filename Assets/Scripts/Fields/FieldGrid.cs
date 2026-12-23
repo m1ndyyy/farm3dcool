@@ -377,11 +377,14 @@ namespace Farm3D.Fields
                     float lateral = Vector3.Dot(delta, right);
                     float longitudinal = Vector3.Dot(delta, forward);
 
-                    // Conservative cell-vs-rectangle test. Touching edges are
-                    // ignored so a 4 m implement aligned with a 4 m row does
-                    // not spill into the neighbouring row.
-                    if (Mathf.Abs(lateral) >= halfWidth + cellHalf - 0.01f
-                        || Mathf.Abs(longitudinal) >= halfLength + cellHalf - 0.01f)
+                    // Harvest a row only when its centre lies under the cutter.
+                    // Use a half-open interval to avoid double rows on exact boundaries.
+                    bool outside = operation == FieldOperation.Harvest
+                        ? lateral < -halfWidth || lateral >= halfWidth
+                          || longitudinal < -halfLength || longitudinal >= halfLength
+                        : Mathf.Abs(lateral) >= halfWidth + cellHalf - 0.01f
+                          || Mathf.Abs(longitudinal) >= halfLength + cellHalf - 0.01f;
+                    if (outside)
                     {
                         continue;
                     }

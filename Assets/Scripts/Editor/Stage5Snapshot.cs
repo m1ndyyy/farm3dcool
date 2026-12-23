@@ -343,7 +343,35 @@ namespace Farm3D.Editor
         /// five growth stages. This makes the plant meshes and the stage
         /// scaling visible in a single frame.
         /// </summary>
-        private static void PrepareCropShowcase(FieldManager fields)
+        public static void CaptureCrops()
+        {
+            EditorSceneManager.OpenScene("Assets/Scenes/Main.unity", OpenSceneMode.Single);
+            SaveSystem.RootOverride = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Game.Create();
+            var fields = Game.Context.Fields;
+            PrepareCropShowcase(fields, "grass");
+            var field = fields.GetById("C");
+            string[] cereals = { "wheat", "barley", "oats" };
+            for (int i = 0; i < cereals.Length; i++)
+            {
+                var head = new Vector3(field.Origin.x + 5.5f + 8.5f * i, .74f, field.Center.z);
+                Capture3DView("Screenshots/" + cereals[i] + ".png", head + new Vector3(3,4,-12), head, 1.17f);
+            }
+            var overview = new Vector3(field.Origin.x + 14f, .65f, field.Center.z);
+            Capture3DView("Screenshots/cereals.png", overview + new Vector3(0,20,-21), overview, 6.7f);
+            var focus = new Vector3(field.Origin.x + 39.5f, 1.15f, field.Center.z);
+            Capture3DView("Screenshots/corn.png", focus + new Vector3(5,5,-12), focus, 2.45f);
+            focus.x += 16f;
+            Capture3DView("Screenshots/flowers.png", focus + new Vector3(5,8,-12), focus, 4f);
+            Capture3DView("Screenshots/cultures.png", field.Center + new Vector3(0,30,-32), field.Center, 23f);
+            var potatoes = fields.GetById("D");
+
+            focus = new Vector3(potatoes.Origin.x + 5.5f, .28f, potatoes.Center.z);
+            Capture3DView("Screenshots/potatoes.png", focus + new Vector3(5,7,-10), focus, 1.45f);
+            Game.Shutdown();
+        }
+
+        private static void PrepareCropShowcase(FieldManager fields, string stageCrop = "wheat")
         {
             if (fields == null)
             {
@@ -409,7 +437,7 @@ namespace Farm3D.Editor
                         Vector3.forward,
                         11f,
                         stages.Depth,
-                        "wheat",
+                        stageCrop,
                         out _);
 
                     // Sow the next column after each 18 h tick: the first

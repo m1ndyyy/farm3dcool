@@ -97,7 +97,11 @@ namespace Farm3D.Vehicles
         private void Build(GameObject visual, string modelId)
         {
             string id = modelId ?? string.Empty;
-            if (id.IndexOf("tractor", StringComparison.OrdinalIgnoreCase) >= 0
+            if (id == Farm3D.Core.MachineCatalog.Lamba)
+            {
+                BuildExtractedWheels(visual, .37f, true, false, true, true);
+            }
+            else if (id.IndexOf("tractor", StringComparison.OrdinalIgnoreCase) >= 0
                 || HasNamedTires(visual.transform))
             {
                 BuildNamedTractorWheels(visual);

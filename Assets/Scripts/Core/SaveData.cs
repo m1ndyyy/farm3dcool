@@ -24,6 +24,9 @@ namespace Farm3D.Core
 
         public ClockSaveData Clock;
         public int Money;
+        public int DrawCount;
+        public int LastPrize;
+        public string LastVehicle;
         public MarketSaveData Market;
         public List<FieldSaveData> Fields = new List<FieldSaveData>();
         public List<string> OwnedFieldIds = new List<string>();

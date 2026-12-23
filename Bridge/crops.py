@@ -22,7 +22,7 @@ FALLBACK_CROPS: dict[str, dict[str, Any]] = {
     "barley": {"name": "Ячмень", "price_per_1000l": 938.0},
     "canola": {"name": "Рапс", "price_per_1000l": 1808.0},
     "corn": {"name": "Кукуруза", "price_per_1000l": 1139.0},
-    "grass": {"name": "Трава", "price_per_1000l": 135.0},
+    "grass": {"name": "Картофель", "price_per_1000l": 135.0},
 }
 
 NAME_TO_CROP = {
@@ -32,6 +32,8 @@ NAME_TO_CROP = {
     "рапс": "canola",
     "кукуруза": "corn",
     "кукурузу": "corn",
+    "картофель": "grass",
+    "картошка": "grass",
     "трава": "grass",
 }
 

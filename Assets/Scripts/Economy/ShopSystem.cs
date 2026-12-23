@@ -5,8 +5,7 @@ using Farm3D.Vehicles;
 namespace Farm3D.Economy
 {
     /// <summary>
-    /// Stage 5 machinery shop. The starter fleet is free and already owned;
-    /// every purchase adds another working unit to the farm.
+    /// Machinery purchases and farm prize draws.
     /// </summary>
     public sealed class ShopSystem
     {
@@ -34,10 +33,64 @@ namespace Farm3D.Economy
             return new ShopSystem(context, MachineCatalog.Load());
         }
 
+        public const int DrawPrice = 1000;
+        public int DrawCount { get; private set; }
+        public int LastPrize { get; private set; }
+
+        public string LastVehicle { get; private set; }
+        public bool Pending => !string.IsNullOrEmpty(LastVehicle) && OwnedCount(LastVehicle) == 0;
+        public bool HasCar => _vehicles.Car != null;
+        public bool Guaranteed => !HasCar && (OwnedCount(MachineCatalog.Rusty) > 0 || LastVehicle == MachineCatalog.Rusty);
+
+        public bool Claim()
+        {
+            if (!Pending) return false;
+            if (!_vehicles.Purchase(_catalog.Get(LastVehicle), out string reason))
+            {
+                _hud?.ShowToast(reason);
+                return false;
+            }
+            _context.Audio?.PlaySale();
+            _context.SaveManager?.RequestAutoSave();
+            return true;
+        }
+
+        public void RestoreDraws(int count, int prize, string vehicle = null)
+        {
+            LastVehicle = vehicle == MachineCatalog.Lamba || vehicle == MachineCatalog.Rusty ? vehicle : null;
+            DrawCount = System.Math.Max(0, count);
+            LastPrize = System.Math.Max(0, prize);
+        }
+
+        public static int PrizeForRoll(int roll)
+        {
+            if (roll < 60) return 300;
+            if (roll < 90) return 1000;
+            if (roll < 99) return 3000;
+            return 15000;
+        }
+
+        public bool Draw()
+        {
+            if (Pending || !_wallet.Spend(DrawPrice)) return false;
+            int roll = UnityEngine.Random.Range(0, 100);
+            bool vehicle = roll == 99 && !HasCar;
+            LastVehicle = vehicle
+                ? (Guaranteed || UnityEngine.Random.Range(0, 2) == 0 ? MachineCatalog.Lamba : MachineCatalog.Rusty)
+                : null;
+            LastPrize = vehicle ? 0 : PrizeForRoll(roll);
+            DrawCount++;
+            _wallet.Add(LastPrize);
+            _context.Finance?.Expense(FinanceCategory.Other, DrawPrice);
+            if (LastPrize > 0) _context.Finance?.Income(FinanceCategory.Other, LastPrize);
+            _context.SaveManager?.RequestAutoSave();
+            return true;
+        }
+
         public bool Buy(string machineId)
         {
             MachineDefinition definition = _catalog != null ? _catalog.Get(machineId) : null;
-            if (definition == null)
+            if (definition == null || machineId == MachineCatalog.Lamba || machineId == MachineCatalog.Rusty)
             {
                 _hud?.ShowToast("Такая техника не продаётся.");
                 _context?.Audio?.PlayError();

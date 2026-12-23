@@ -10,7 +10,7 @@ namespace Farm3D.UI
         Wheat,
         Corn,
         Canola,
-        Grass,
+        Potato,
         Fuel,
         Wrench,
         Gear,
@@ -85,8 +85,8 @@ namespace Farm3D.UI
                 case FarmIcon.Canola:
                     DrawCanola(canvas);
                     break;
-                case FarmIcon.Grass:
-                    DrawGrass(canvas);
+                case FarmIcon.Potato:
+                    DrawPotato(canvas);
                     break;
                 case FarmIcon.Fuel:
                     DrawFuel(canvas);
@@ -243,15 +243,15 @@ namespace Farm3D.UI
             canvas.Fill((x, y) => Circle(x, y, 0.5f, 0.67f, 0.055f), GoldDeep, Outline, 0f);
         }
 
-        private static void DrawGrass(Canvas canvas)
+        private static void DrawPotato(Canvas canvas)
         {
-            canvas.Fill(
-                (x, y) => Mathf.Min(
-                    Segment(x, y, 0.5f, 0.06f, 0.5f, 0.86f, 0.035f),
-                    Mathf.Min(
-                        Segment(x, y, 0.5f, 0.10f, 0.27f, 0.70f, 0.030f),
-                        Segment(x, y, 0.5f, 0.10f, 0.73f, 0.66f, 0.030f))),
-                Leaf);
+            Color skin = new Color32(222, 164, 83, 255);
+            Color eye = new Color32(124, 73, 35, 255);
+            canvas.Fill((x,y) => RotatedEllipse(x,y,.5f,.5f,.40f,.29f,32f), skin, Outline, .04f);
+            canvas.Fill((x,y) => RotatedEllipse(x,y,.43f,.65f,.14f,.042f,32f), Bone);
+            canvas.Fill((x,y) => Circle(x,y,.32f,.42f,.035f), eye);
+            canvas.Fill((x,y) => Circle(x,y,.55f,.38f,.031f), eye);
+            canvas.Fill((x,y) => Circle(x,y,.68f,.60f,.04f), eye);
         }
 
         private static void DrawFuel(Canvas canvas)

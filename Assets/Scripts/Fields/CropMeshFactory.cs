@@ -22,7 +22,7 @@ namespace Farm3D.Fields
         Soy,
         Beet,
         Sunflower,
-        Tuft
+        Potato
     }
 
     /// <summary>
@@ -55,6 +55,7 @@ namespace Farm3D.Fields
                 return;
             }
 
+            Matrix4x4 normalMatrix = matrix.inverse.transpose;
             int offset = _vertices.Count;
             var uv = new Vector2(
                 (Mathf.Clamp(paletteSlot, 0, CropMeshFactory.PaletteSlots - 1) + 0.5f)
@@ -66,7 +67,7 @@ namespace Farm3D.Fields
                 _vertices.Add(matrix.MultiplyPoint3x4(points[i]));
                 _normals.Add(
                     i < normals.Length
-                        ? matrix.MultiplyVector(normals[i]).normalized
+                        ? normalMatrix.MultiplyVector(normals[i]).normalized
                         : Vector3.up);
                 _uvs.Add(uv);
             }
@@ -76,6 +77,53 @@ namespace Farm3D.Fields
                 _triangles.Add(offset + triangles[i]);
                 _triangles.Add(offset + triangles[i + 1]);
                 _triangles.Add(offset + triangles[i + 2]);
+            }
+        }
+
+        // A folded blade with a rising base, curved midrib and drooping tip.
+        // Each face has a reverse winding for viewing the underside from a cab.
+        public void Leaf(Vector3 root, float yaw, float length, float rise, float drop, float width, int slot)
+        {
+            Quaternion turn = Quaternion.Euler(0, yaw, 0);
+            Vector3 forward = turn * Vector3.forward;
+            Vector3 side = turn * Vector3.right;
+            Vector3 left = root, mid = root, right = root;
+            for (int i = 1; i <= 4; i++)
+            {
+                float t = i * .25f;
+                float spread = i == 4 ? 0f : width * (i == 1 ? .75f : i == 2 ? 1f : .65f);
+                Vector3 ridge = root + forward * (length * t)
+                    + Vector3.up * (rise * t * (2f - t) - drop * t * t * t);
+                Vector3 edge = ridge - Vector3.up * (spread * .28f);
+                Vector3 a = edge - side * spread, b = edge + side * spread;
+                if (i > 1)
+                {
+                    Face(left, a, mid, slot);
+                    Face(mid, b, right, slot);
+                }
+                if (i < 4)
+                {
+                    Face(mid, a, ridge, slot);
+                    Face(mid, ridge, b, slot);
+                }
+                left = a;
+                right = b;
+                mid = ridge;
+            }
+        }
+
+        private void Face(Vector3 a, Vector3 b, Vector3 c, int slot)
+        {
+            int start = _vertices.Count;
+            Vector3 normal = Vector3.Cross(b - a, c - a).normalized;
+            Vector2 uv = new Vector2((slot + .5f) / CropMeshFactory.PaletteSlots, .5f);
+            _vertices.Add(a); _vertices.Add(b); _vertices.Add(c);
+            _vertices.Add(c); _vertices.Add(b); _vertices.Add(a);
+            for (int i = 0; i < 6; i++)
+            {
+                _normals.Add(i < 3 ? normal : -normal);
+                _uvs.Add(uv);
+                _triangles.Add(start + i);
             }
         }
 
@@ -141,8 +189,8 @@ namespace Farm3D.Fields
                 case "sunflower":
                     return CropShape.Sunflower;
 
-                case "grass":
-                    return CropShape.Tuft;
+                case "grass": // Persistent crop key used by existing saves and the market.
+                    return CropShape.Potato;
 
                 default:
                     return CropShape.Wheat;
@@ -184,8 +232,8 @@ namespace Farm3D.Fields
                 case CropShape.Beet:
                     return 0.6f;
 
-                case CropShape.Tuft:
-                    return 0.35f;
+                case CropShape.Potato:
+                    return 0.64f;
 
                 default:
                     return 1f;
@@ -197,10 +245,8 @@ namespace Farm3D.Fields
             switch (shape)
             {
                 case CropShape.Barley:
-                    return BuildBarley();
-
                 case CropShape.Oats:
-                    return BuildOats();
+                    return BuildCereal(shape);
 
                 case CropShape.Corn:
                     return BuildCorn();
@@ -220,247 +266,142 @@ namespace Farm3D.Fields
                 case CropShape.Sunflower:
                     return BuildSunflower();
 
-                case CropShape.Tuft:
-                    return BuildTuft();
+                case CropShape.Potato:
+                    return BuildPotato();
 
                 default:
-                    return BuildWheat();
+                    return BuildCereal(CropShape.Wheat);
             }
         }
 
-        private static Mesh BuildWheat()
+        public static Mesh BuildCereal(CropShape shape, bool shoots = false)
         {
             var builder = new MeshBuilder();
-            Mesh stem = LowPolyMesh.CreateCylinder(0.018f, 0.85f, 3);
-            Mesh head = LowPolyMesh.CreateCone(0.055f, 0.24f, 4);
-            Mesh awn = LowPolyMesh.CreateCone(0.012f, 0.18f, 3);
+            bool barley = shape == CropShape.Barley;
+            bool oats = shape == CropShape.Oats;
+            Mesh straw = LowPolyMesh.CreateCylinder(.011f, 1f, 3);
+            Mesh grain = shoots ? null : LowPolyMesh.CreateIcosahedron(1f);
+            Mesh awn = barley && !shoots ? LowPolyMesh.CreateCone(.006f, 1f, 3) : null;
 
-            // A dense seven-stalk clump instead of three isolated stalks, so
-            // a field built from these clumps covers the ground like a crop.
-            const int stalks = 7;
-            for (int i = 0; i < stalks; i++)
+            // Limit each drill station to a few stems so adjacent heads stay distinct.
+            int count = oats || barley ? 2 : 3;
+            float headHeight = barley ? .43f : oats ? .28f : .23f;
+            for (int i = 0; i < count; i++)
             {
-                float angle = i * 2.399963f + 0.35f;
-                float radius = 0.03f + (i / (float)(stalks - 1)) * 0.15f;
-                Vector3 root = new Vector3(
-                    Mathf.Cos(angle) * radius,
-                    0f,
-                    Mathf.Sin(angle) * radius);
-                float height = 0.82f + ((i * 37) % 24) * 0.01f;
-                float yaw = angle * Mathf.Rad2Deg + 90f;
-                float lean = ((i % 3) - 1) * 4f;
-
-                Quaternion stemRotation = Quaternion.Euler(lean, yaw, lean * 0.5f);
-                builder.Add(stem, Matrix4x4.TRS(
-                    root + Vector3.up * (height * 0.5f),
-                    stemRotation,
-                    new Vector3(1f, height / 0.85f, 1f)), SlotStem);
-
-                Vector3 top = root
-                              + Vector3.up * (height * 0.5f)
-                              + stemRotation * new Vector3(0f, height * 0.5f, 0f);
-                builder.Add(head, Matrix4x4.TRS(
-                    top,
-                    Quaternion.Euler(0f, yaw, 0f),
-                    Vector3.one), SlotAccent);
-
-                // Paired awns give wheat its compact, bearded ear.
-                builder.Add(awn, Matrix4x4.TRS(
-                    top + Vector3.up * 0.19f,
-                    Quaternion.Euler(0f, yaw, -16f),
-                    Vector3.one), SlotAccent);
-                builder.Add(awn, Matrix4x4.TRS(
-                    top + Vector3.up * 0.19f,
-                    Quaternion.Euler(0f, yaw, 16f),
-                    Vector3.one), SlotAccent);
-            }
-
-            RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(head);
-            RuntimeUtility.Destroy(awn);
-            return builder.Build("Crop Wheat");
-        }
-
-        private static Mesh BuildBarley()
-        {
-            var builder = new MeshBuilder();
-            Mesh stem = LowPolyMesh.CreateCylinder(0.018f, 0.95f, 3);
-            Mesh head = LowPolyMesh.CreateCone(0.045f, 0.3f, 4);
-            Mesh awn = LowPolyMesh.CreateCone(0.009f, 0.36f, 3);
-
-            const int stalks = 7;
-            for (int i = 0; i < stalks; i++)
-            {
-                float angle = i * 2.399963f + 0.9f;
-                float radius = 0.03f + (i / (float)(stalks - 1)) * 0.14f;
-                Vector3 root = new Vector3(
-                    Mathf.Cos(angle) * radius,
-                    0f,
-                    Mathf.Sin(angle) * radius);
-                float height = 0.9f + ((i * 41) % 28) * 0.01f;
-                float yaw = angle * Mathf.Rad2Deg;
-                float lean = ((i % 3) - 1) * 3.5f;
-
-                Quaternion stemRotation = Quaternion.Euler(lean, yaw, lean * 0.5f);
-                builder.Add(stem, Matrix4x4.TRS(
-                    root + Vector3.up * (height * 0.5f),
-                    stemRotation,
-                    new Vector3(1f, height / 0.95f, 1f)), SlotStem);
-
-                Vector3 top = root
-                              + Vector3.up * (height * 0.5f)
-                              + stemRotation * new Vector3(0f, height * 0.5f, 0f);
-                builder.Add(head, Matrix4x4.TRS(
-                    top,
-                    Quaternion.Euler(0f, yaw, 0f),
-                    Vector3.one), SlotAccent);
-
-                // Barley is recognised by its long, bristly awns fanning out
-                // above the ear.
-                builder.Add(awn, Matrix4x4.TRS(
-                    top + Vector3.up * 0.24f,
-                    Quaternion.Euler(0f, yaw, -26f),
-                    Vector3.one), SlotAccent);
-                builder.Add(awn, Matrix4x4.TRS(
-                    top + Vector3.up * 0.24f,
-                    Quaternion.Euler(0f, yaw, 26f),
-                    Vector3.one), SlotAccent);
-            }
-
-            RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(head);
-            RuntimeUtility.Destroy(awn);
-            return builder.Build("Crop Barley");
-        }
-
-        private static Mesh BuildOats()
-        {
-            var builder = new MeshBuilder();
-            Mesh stem = LowPolyMesh.CreateCylinder(0.017f, 0.8f, 3);
-            Mesh grain = LowPolyMesh.CreateCone(0.035f, 0.14f, 3);
-
-            const int stalks = 7;
-            for (int i = 0; i < stalks; i++)
-            {
-                float angle = i * 2.399963f + 1.5f;
-                float radius = 0.03f + (i / (float)(stalks - 1)) * 0.14f;
-                Vector3 root = new Vector3(
-                    Mathf.Cos(angle) * radius,
-                    0f,
-                    Mathf.Sin(angle) * radius);
-                float height = 0.78f + ((i * 43) % 20) * 0.01f;
-
-                builder.Add(stem, Matrix4x4.TRS(
-                    root + Vector3.up * (height * 0.5f),
-                    Quaternion.Euler(0f, angle * Mathf.Rad2Deg, 0f),
-                    new Vector3(1f, height / 0.8f, 1f)), SlotStem);
-
-                // Oats carry a loose, drooping panicle instead of a compact
-                // ear: a small cluster of grain cones at the tip.
+                float yaw = 23f + i * (360f / count);
+                Quaternion turn = Quaternion.Euler(0, yaw, 0);
+                Vector3 root = turn * Vector3.forward * .076f;
+                float height = (FullHeight(shape) - headHeight) * (1f - .063f * i);
                 Vector3 top = root + Vector3.up * height;
-                for (int j = 0; j < 3; j++)
+                builder.Add(straw, Matrix4x4.TRS(root + Vector3.up * (height * .5f),
+                    turn, new Vector3(1, height, 1)), SlotStem);
+                builder.Leaf(root + Vector3.up * (height * .35f), yaw, .135f, .22f, .065f, .024f, SlotFoliage);
+                builder.Leaf(root + Vector3.up * (height * .66f), yaw + 162, .108f, .17f, .035f, .018f, SlotFoliage);
+                if (shoots)
                 {
-                    float around = angle + j * 2.094f;
-                    float tilt = 52f + (j % 2) * 10f;
-                    Vector3 offset = new Vector3(
-                        Mathf.Cos(around) * 0.07f,
-                        j == 0 ? 0.03f : -0.015f,
-                        Mathf.Sin(around) * 0.07f);
-                    builder.Add(grain, Matrix4x4.TRS(
-                        top + offset,
-                        Quaternion.Euler(
-                            Mathf.Sin(around) * tilt,
-                            0f,
-                            -Mathf.Cos(around) * tilt),
-                        new Vector3(1f, 1.15f, 0.8f)), SlotAccent);
+                    builder.Leaf(top, yaw, .09f, .29f, .02f, .024f, SlotFoliage);
+                    continue;
+                }
+
+                if (oats)
+                {
+                    // A central rachis with separate drooping grains on slender branches.
+                    builder.Add(straw, Matrix4x4.TRS(top + Vector3.up * .136f,
+                        turn, new Vector3(.65f, .272f, .65f)), SlotStem);
+                    for (int j = 0; j < 5; j++)
+                    {
+                        Vector3 joint = top + Vector3.up * (.048f * j);
+                        Quaternion branch = Quaternion.Euler(0, yaw + 137.5f * j, 0);
+                        Vector3 reach = branch * new Vector3(0, .079f, .113f - j * .018f);
+                        builder.Add(straw, Matrix4x4.TRS(joint + reach * .5f,
+                            Quaternion.FromToRotation(Vector3.up, reach),
+                            new Vector3(.5f, reach.magnitude, .5f)), SlotStem);
+                        Quaternion hang = branch * Quaternion.Euler(152, 0, 0);
+                        builder.Add(grain, Matrix4x4.TRS(joint + reach + hang * Vector3.up * .045f,
+                            hang, new Vector3(.029f, .061f, .024f)), SlotAccent);
+                    }
+                    continue;
+                }
+
+                // Wheat has paired plump kernels. Barley leans and fans long awns
+                // out from each pair of narrow spikelets.
+                Quaternion axis = barley ? Quaternion.Euler(27, 0, 0) : turn * Quaternion.Euler(6, 0, 0);
+                builder.Add(straw, Matrix4x4.TRS(top + axis * Vector3.up * .097f,
+                    axis, new Vector3(1, .194f, 1)), SlotDark);
+                for (int row = 0; row < 4; row++)
+                {
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        float spread = (barley ? .014f : .024f) * (1f - row * .10f);
+                        Vector3 center = top + axis * new Vector3(side * spread, .032f + row * .049f, 0);
+                        Quaternion tilt = axis * Quaternion.Euler(0, 0, -side * (barley ? 12 : 27));
+                        builder.Add(grain, Matrix4x4.TRS(center, tilt, barley
+                            ? new Vector3(.019f,.049f,.024f) : new Vector3(.028f,.048f,.036f)),
+                            row % 2 == 0 ? SlotDark : SlotAccent);
+                        if (barley)
+                        {
+                            builder.Add(awn, Matrix4x4.TRS(center + tilt * Vector3.up * .03f,
+                                axis * Quaternion.Euler(row * 5 - 8, 0, -side * (18 - row * 4)),
+                                new Vector3(1, .25f, 1)), SlotAccent);
+                        }
+                    }
                 }
             }
 
-            RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(grain);
-            return builder.Build("Crop Oats");
+            RuntimeUtility.Destroy(straw);
+            if (grain != null) RuntimeUtility.Destroy(grain);
+            if (awn != null) RuntimeUtility.Destroy(awn);
+            return builder.Build(shoots ? "Cereal shoots" : "Crop " + shape);
         }
 
-        private static Mesh BuildCorn()
+        public static Mesh BuildCorn(bool young = false)
         {
             var builder = new MeshBuilder();
-            Mesh stalk = LowPolyMesh.CreateCylinder(0.055f, 1.96f, 6);
-            Mesh leaf = LowPolyMesh.CreateCone(0.15f, 0.82f, 3);
-            Mesh cob = LowPolyMesh.CreateCylinder(0.085f, 0.30f, 6);
-            Mesh cobTip = LowPolyMesh.CreateCone(0.078f, 0.10f, 6);
-            Mesh husk = LowPolyMesh.CreateCone(0.10f, 0.20f, 3);
-            Mesh tasselSpike = LowPolyMesh.CreateCone(0.04f, 0.31f, 4);
-            Mesh tasselBranch = LowPolyMesh.CreateCone(0.03f, 0.26f, 3);
-
-            builder.Add(stalk, Matrix4x4.TRS(
-                Vector3.up * 0.98f,
-                Quaternion.identity,
-                Vector3.one), SlotStem);
-
-            // Broad arching blades spiral around the stalk: the wide tangent
-            // scale keeps them readable as maize leaves from the farm camera
-            // instead of thin vertical fins.
-            const int leaves = 7;
-            for (int i = 0; i < leaves; i++)
+            Mesh stalk = LowPolyMesh.CreateCylinder(.035f, 1.94f, 6);
+            builder.Add(stalk, Matrix4x4.Translate(Vector3.up * .97f), SlotStem);
+            RuntimeUtility.Destroy(stalk);
+            for (int i = 0; i < 8; i++)
             {
-                float angle = i * 57.5f + 18f;
-                float attachY = 0.28f + i * 0.235f;
-                float lengthScale = 1.05f - i * 0.055f;
-                float tilt = 72f - i * 2.2f;
-                builder.Add(leaf, Matrix4x4.TRS(
-                    Vector3.up * attachY,
-                    Quaternion.Euler(0f, angle, tilt),
-                    new Vector3(0.22f, lengthScale, 1.18f)), SlotFoliage);
+                float t = i / 7f;
+                float yaw = (i % 2) * 180f + i * 7f;
+                builder.Leaf(Vector3.up * (.24f + i * .224f), yaw,
+                    .49f - .19f * t, .29f + .16f * t, .37f - .29f * t,
+                    .095f - .023f * t, i % 3 == 0 ? SlotDark : SlotFoliage);
             }
+            if (young) return builder.Build("Corn shoots");
 
-            // Two golden ears on opposite sides, wrapped in a short green
-            // husk at the base so the cobs read against the stalk.
+            // A continuous ridged ear avoids stacking separate kernel meshes.
+            var cob = new LowPolyMeshBuilder(1);
+            cob.AddLathe(0, Vector3.zero, Quaternion.identity,
+                new[] { .09f, .14f, .19f, .205f, .26f, .275f, .33f, .345f, .39f, .43f },
+                new[] { .061f, .088f, .091f, .083f, .09f, .081f, .085f, .078f, .073f, .044f },
+                7, true);
+            Mesh ear = cob.Build("Maize ear");
+            Mesh husk = LowPolyMesh.CreateCylinder(.074f, .123f, 7);
+            Mesh silk = LowPolyMesh.CreateCone(.029f, .067f, 5);
             for (int i = 0; i < 2; i++)
             {
-                float angle = 28f + i * 174f;
-                float attachY = 0.94f + i * 0.26f;
-                float cobScale = i == 0 ? 1f : 0.86f;
-                Quaternion rotation = Quaternion.Euler(0f, angle, 24f);
-                Vector3 rootPos = new Vector3(0f, attachY, 0f);
+                float yaw = 105f + i * 180f;
+                Quaternion turn = Quaternion.Euler(0, yaw, 0);
+                Quaternion rotation = turn * Quaternion.Euler(29, 0, 0);
                 Vector3 along = rotation * Vector3.up;
-
-                builder.Add(husk, Matrix4x4.TRS(
-                    rootPos,
-                    rotation,
-                    new Vector3(0.85f, cobScale, 1f)), SlotFoliage);
-                builder.Add(cob, Matrix4x4.TRS(
-                    rootPos + along * (0.15f * cobScale),
-                    rotation,
-                    new Vector3(1f, cobScale, 1f)), SlotAccent);
-                builder.Add(cobTip, Matrix4x4.TRS(
-                    rootPos + along * (0.30f * cobScale),
-                    rotation,
-                    new Vector3(1f, cobScale, 1f)), SlotAccent);
+                Vector3 root = Vector3.up * (.79f + i * .37f) + turn * Vector3.forward * .026f;
+                builder.Add(husk, Matrix4x4.TRS(root + along * .0615f, rotation, Vector3.one), SlotDark);
+                builder.Add(ear, Matrix4x4.TRS(root, rotation, Vector3.one), SlotAccent);
+                builder.Add(silk, Matrix4x4.TRS(root + along * .427f, rotation, Vector3.one), SlotStem);
+                builder.Leaf(root, yaw, .27f, .25f, .11f, .055f, SlotStem);
             }
-
-            // Branching golden tassel at the crown, a silhouette no other
-            // crop in the catalog has.
-            Vector3 tasselRoot = Vector3.up * 1.94f;
-            builder.Add(tasselSpike, Matrix4x4.TRS(
-                tasselRoot,
-                Quaternion.identity,
-                Vector3.one), SlotAccent);
+            RuntimeUtility.Destroy(husk);
+            RuntimeUtility.Destroy(ear);
+            RuntimeUtility.Destroy(silk);
+            Mesh spike = LowPolyMesh.CreateCone(.022f, .34f, 4);
             for (int i = 0; i < 6; i++)
             {
-                float angle = i * 60f + 25f;
-                builder.Add(tasselBranch, Matrix4x4.TRS(
-                    tasselRoot + Vector3.up * 0.02f,
-                    Quaternion.Euler(0f, angle, 34f),
-                    Vector3.one), SlotAccent);
+                builder.Add(spike, Matrix4x4.TRS(Vector3.up * 1.925f,
+                    Quaternion.Euler(0, i * 72f, i == 0 ? 0 : 30),
+                    i == 0 ? Vector3.one : Vector3.one * .72f), SlotStem);
             }
-
-            RuntimeUtility.Destroy(stalk);
-            RuntimeUtility.Destroy(leaf);
-            RuntimeUtility.Destroy(cob);
-            RuntimeUtility.Destroy(cobTip);
-            RuntimeUtility.Destroy(husk);
-            RuntimeUtility.Destroy(tasselSpike);
-            RuntimeUtility.Destroy(tasselBranch);
+            RuntimeUtility.Destroy(spike);
             return builder.Build("Crop Corn");
         }
 
@@ -468,9 +409,8 @@ namespace Farm3D.Fields
         {
             var builder = new MeshBuilder();
             Mesh stem = LowPolyMesh.CreateCylinder(0.038f, 1.9f, 4);
-            Mesh leaf = LowPolyMesh.CreateCone(0.13f, 0.55f, 3);
-            Mesh panicle = LowPolyMesh.CreateCone(0.14f, 0.32f, 5);
-            Mesh bud = LowPolyMesh.CreateCone(0.045f, 0.16f, 3);
+            Mesh panicle = LowPolyMesh.CreateIcosahedron(.104f);
+            Mesh bud = LowPolyMesh.CreateIcosahedron(.057f);
 
             // Two stalks per clump give sorghum a fuller, tillering stand.
             for (int stalk = 0; stalk < 2; stalk++)
@@ -489,18 +429,16 @@ namespace Farm3D.Fields
                 for (int i = 0; i < 4; i++)
                 {
                     float angle = yawOffset + i * 90f + 40f;
-                    builder.Add(leaf, Matrix4x4.TRS(
-                        root + Vector3.up * ((0.5f + i * 0.34f) * heightScale),
-                        Quaternion.Euler(0f, angle, 68f),
-                        new Vector3(0.24f, heightScale, 1.14f)), SlotFoliage);
+                    builder.Leaf(root + Vector3.up * ((.5f + i * .34f) * heightScale),
+                        angle, .29f, .27f, .19f, .055f, SlotFoliage);
                 }
 
                 // A dense warm panicle on top, unlike the side cob of maize.
                 Vector3 top = root + Vector3.up * (1.86f * heightScale);
                 builder.Add(panicle, Matrix4x4.TRS(
-                    top,
+                    top + Vector3.up * .136f,
                     Quaternion.identity,
-                    new Vector3(1f, heightScale, 0.8f)), SlotAccent);
+                    new Vector3(1f, 1.94f * heightScale, .95f)), SlotAccent);
 
                 for (int i = 0; i < 4; i++)
                 {
@@ -519,7 +457,6 @@ namespace Farm3D.Fields
             }
 
             RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(leaf);
             RuntimeUtility.Destroy(panicle);
             RuntimeUtility.Destroy(bud);
             return builder.Build("Crop Sorghum");
@@ -578,7 +515,6 @@ namespace Farm3D.Fields
         {
             var builder = new MeshBuilder();
             Mesh stem = LowPolyMesh.CreateCylinder(0.02f, 0.5f, 3);
-            Mesh leaf = LowPolyMesh.CreateCone(0.1f, 0.28f, 3);
             Mesh pod = LowPolyMesh.CreateCone(0.03f, 0.15f, 3);
 
             const int stems = 5;
@@ -606,14 +542,8 @@ namespace Farm3D.Fields
                 for (int j = 0; j < 2; j++)
                 {
                     float leafAngle = angle + j * Mathf.PI + 0.6f;
-                    float leafTilt = 58f + j * 8f;
-                    builder.Add(leaf, Matrix4x4.TRS(
-                        root + Vector3.up * (height * (0.55f + j * 0.28f)),
-                        Quaternion.Euler(
-                            Mathf.Sin(leafAngle) * leafTilt,
-                            0f,
-                            -Mathf.Cos(leafAngle) * leafTilt),
-                        new Vector3(0.26f, 1f, 1.15f)), SlotFoliage);
+                    builder.Leaf(root + Vector3.up * (height * (.55f + j * .28f)),
+                        leafAngle * Mathf.Rad2Deg, .185f, .12f, .075f, .078f, SlotFoliage);
                 }
 
                 for (int j = 0; j < 2; j++)
@@ -634,7 +564,6 @@ namespace Farm3D.Fields
             }
 
             RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(leaf);
             RuntimeUtility.Destroy(pod);
             return builder.Build("Crop Soy");
         }
@@ -643,7 +572,6 @@ namespace Farm3D.Fields
         {
             var builder = new MeshBuilder();
             Mesh root = LowPolyMesh.CreateIcosahedron(0.20f);
-            Mesh leaf = LowPolyMesh.CreateCone(0.14f, 0.40f, 4);
 
             // Sugar beet is read by its swollen crimson root shoulder sitting
             // half above the soil; the palette's accent column colours only
@@ -653,48 +581,13 @@ namespace Farm3D.Fields
                 Quaternion.identity,
                 new Vector3(1.05f, 0.92f, 1.05f)), SlotAccent);
 
-            // Outer ring of six broad, spreading leaves.
-            const int outerLeaves = 6;
-            for (int i = 0; i < outerLeaves; i++)
+            for (int i = 0; i < 9; i++)
             {
-                float yaw = i * 60f + 12f;
-                float tilt = 60f + (i % 2) * 7f;
-                float lengthScale = 0.94f + (i % 3) * 0.05f;
-                Quaternion rotation = Quaternion.Euler(0f, yaw, tilt);
-                Vector3 direction = rotation * Vector3.up;
-                direction.y = 0f;
-                direction = direction.sqrMagnitude > 0.0001f
-                    ? direction.normalized
-                    : Vector3.forward;
-
-                builder.Add(leaf, Matrix4x4.TRS(
-                    new Vector3(direction.x * 0.055f, 0.17f, direction.z * 0.055f),
-                    rotation,
-                    new Vector3(0.22f, lengthScale, 1.18f)), SlotFoliage);
+                bool center = i >= 6;
+                builder.Leaf(Vector3.up * .19f, i * 137.5f, center ? .16f : .34f,
+                    center ? .38f : .24f, center ? .03f : .19f, .102f, center ? SlotStem : SlotFoliage);
             }
-
-            // Upright inner rosette fills the crown and lifts the silhouette.
-            const int innerLeaves = 4;
-            for (int i = 0; i < innerLeaves; i++)
-            {
-                float yaw = i * 90f + 38f;
-                float tilt = 32f + (i % 2) * 6f;
-                float lengthScale = 1.0f + (i % 2) * 0.04f;
-                Quaternion rotation = Quaternion.Euler(0f, yaw, tilt);
-                Vector3 direction = rotation * Vector3.up;
-                direction.y = 0f;
-                direction = direction.sqrMagnitude > 0.0001f
-                    ? direction.normalized
-                    : Vector3.forward;
-
-                builder.Add(leaf, Matrix4x4.TRS(
-                    new Vector3(direction.x * 0.025f, 0.225f, direction.z * 0.025f),
-                    rotation,
-                    new Vector3(0.22f, lengthScale, 1.10f)), SlotFoliage);
-            }
-
             RuntimeUtility.Destroy(root);
-            RuntimeUtility.Destroy(leaf);
             return builder.Build("Crop Beet");
         }
 
@@ -702,7 +595,6 @@ namespace Farm3D.Fields
         {
             var builder = new MeshBuilder();
             Mesh stem = LowPolyMesh.CreateCylinder(0.05f, 1.64f, 6);
-            Mesh leaf = LowPolyMesh.CreateCone(0.15f, 0.48f, 4);
             Mesh disc = LowPolyMesh.CreateCylinder(0.165f, 0.10f, 10);
             Mesh dome = LowPolyMesh.CreateIcosahedron(0.14f);
             Mesh petal = LowPolyMesh.CreateCone(0.075f, 0.21f, 3);
@@ -712,24 +604,14 @@ namespace Farm3D.Fields
                 Quaternion.identity,
                 Vector3.one), SlotStem);
 
-            // Broad spiral leaves along the stalk.
-            const int leaves = 6;
-            for (int i = 0; i < leaves; i++)
-            {
-                float yaw = i * 137.5f + 20f;
-                float attachY = 0.30f + i * 0.205f;
-                float lengthScale = 1.08f - i * 0.04f;
-                float tilt = 64f + (i % 2) * 5f;
-                builder.Add(leaf, Matrix4x4.TRS(
-                    Vector3.up * attachY,
-                    Quaternion.Euler(0f, yaw, tilt),
-                    new Vector3(0.22f, lengthScale, 1.16f)), SlotFoliage);
-            }
+            for (int i = 0; i < 6; i++)
+                builder.Leaf(Vector3.up * (.28f + i * .205f), i * 137.5f,
+                    .34f - i * .016f, .16f, .23f, .117f, SlotFoliage);
 
             // The flower head is a large dark seed disc surrounded by a full
             // ring of bright ray petals, tilted up and forward so the face
             // reads from the farm camera instead of a thin edge-on coin.
-            Quaternion headRotation = Quaternion.Euler(58f, 0f, 0f);
+            Quaternion headRotation = Quaternion.Euler(35f, 0f, 0f);
             Vector3 headCenter = new Vector3(0f, 1.63f, 0.04f);
             builder.Add(disc, Matrix4x4.TRS(
                 headCenter,
@@ -757,39 +639,50 @@ namespace Farm3D.Fields
             }
 
             RuntimeUtility.Destroy(stem);
-            RuntimeUtility.Destroy(leaf);
             RuntimeUtility.Destroy(disc);
             RuntimeUtility.Destroy(dome);
             RuntimeUtility.Destroy(petal);
             return builder.Build("Crop Sunflower");
         }
 
-        private static Mesh BuildTuft()
+        private static Mesh BuildPotato()
         {
             var builder = new MeshBuilder();
-            Mesh blade = LowPolyMesh.CreateCone(0.05f, 0.36f, 3);
-
-            const int blades = 8;
-            for (int i = 0; i < blades; i++)
+            Mesh stem = LowPolyMesh.CreateCylinder(.015f, 1f, 4);
+            Mesh oval = LowPolyMesh.CreateIcosahedron(1f);
+            for (int i = 0; i < 4; i++)
             {
-                float angle = i * 2.399963f;
-                float radius = 0.02f + (i / (float)(blades - 1)) * 0.14f;
-                float heightScale = 0.85f + ((i * 23) % 20) * 0.01f;
-                float tilt = 14f + (i % 3) * 6f;
-                builder.Add(blade, Matrix4x4.TRS(
-                    new Vector3(
-                        Mathf.Cos(angle) * radius,
-                        0.01f,
-                        Mathf.Sin(angle) * radius),
-                    Quaternion.Euler(
-                        Mathf.Sin(angle) * tilt,
-                        0f,
-                        -Mathf.Cos(angle) * tilt),
-                    new Vector3(1f, heightScale, 0.4f)), SlotFoliage);
+                float yaw = i * 137.5f;
+                Quaternion turn = Quaternion.Euler(0, yaw, 0);
+                Quaternion lean = turn * Quaternion.Euler(i == 0 ? 6 : 24, 0, 0);
+                Vector3 tip = lean * Vector3.up * (.58f - i * .052f);
+                builder.Add(stem, Matrix4x4.TRS(tip * .5f, lean,
+                    new Vector3(1, tip.magnitude, 1)), SlotStem);
+                for (int j = 0; j < 3; j++)
+                {
+                    float angle = yaw + j * 122f;
+                    Vector3 joint = tip * (.43f + j * .23f);
+                    builder.Leaf(joint, angle, .205f, .103f, .111f, .091f,
+                        j == 0 ? SlotStem : SlotFoliage);
+                }
+                if (i < 2)
+                {
+                    for (int petal = 0; petal < 5; petal++)
+                    {
+                        Quaternion rotation = Quaternion.Euler(0, yaw + petal * 72, 0);
+                        builder.Add(oval, Matrix4x4.TRS(tip + rotation * Vector3.forward * .046f,
+                            rotation, new Vector3(.035f, .021f, .048f)), SlotAccent);
+                    }
+                    builder.Add(oval, Matrix4x4.TRS(tip + Vector3.up * .016f,
+                        Quaternion.identity, Vector3.one * .029f), SlotDark);
+                }
+                Vector3 tuber = turn * new Vector3(0, .013f, .14f);
+                builder.Add(oval, Matrix4x4.TRS(tuber, turn,
+                    new Vector3(.099f, .073f, .069f)), SlotDark);
             }
-
-            RuntimeUtility.Destroy(blade);
-            return builder.Build("Crop Tuft");
+            RuntimeUtility.Destroy(stem);
+            RuntimeUtility.Destroy(oval);
+            return builder.Build("Crop Potato");
         }
     }
 }

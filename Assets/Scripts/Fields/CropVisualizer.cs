@@ -8,14 +8,12 @@ namespace Farm3D.Fields
 {
     /// <summary>
     /// Draws the plants growing over sown field cells with GPU instancing.
-    /// Every sown 2x2 m cell carries a full 6x6 stand of dense multi-stalk
-    /// clumps (30-36 per cell) arranged in drill rows with deterministic
-    /// jitter, so the crop reads as a continuous field instead of a few
-    /// isolated hairs. Plants vary in height, width, lean and yaw and use two
+    /// Each 2x2 m cell holds 3x3 broad plants, 4x4 bushy clumps or up to
+    /// 6x6 cereal clumps. Plants vary in height, width, lean and yaw and use two
     /// colour tones spread in soft patches. Instances are grouped by crop,
     /// stage/colour variant and 16x16-cell chunks. Each chunk caches its
     /// matrices and bounds, so drawing allocates nothing per frame and skips
-    /// chunks outside the camera frustum. When zoomed far out the field
+    /// chunks outside the camera frustum. When zoomed far out a cereal field
     /// switches to a 4x4 stand of slightly enlarged clumps per cell, keeping
     /// full coverage while cutting vertex work roughly in half.
     /// </summary>
@@ -36,11 +34,11 @@ namespace Farm3D.Fields
         // Feature colours blended with the crop's stage colour into each
         // material's 4x1 palette texture: golden corn ears/tassel, dark
         // sunflower centres, crimson beet shoulders, yellow canola etc.
-        private static readonly Color WheatAccent = new Color(0.94f, 0.83f, 0.48f);
-        private static readonly Color BarleyAccent = new Color(0.95f, 0.86f, 0.55f);
-        private static readonly Color OatsAccent = new Color(0.92f, 0.82f, 0.54f);
-        private static readonly Color CornAccent = new Color(0.95f, 0.77f, 0.22f);
-        private static readonly Color SorghumAccent = new Color(0.80f, 0.46f, 0.21f);
+        private static readonly Color WheatAccent = new Color(.99f, .69f, .23f);
+        private static readonly Color BarleyAccent = new Color(.87f, .81f, .39f);
+        private static readonly Color OatsAccent = new Color(.99f, .92f, .77f);
+        private static readonly Color CornAccent = new Color(1f, .76f, .04f);
+        private static readonly Color SorghumAccent = new Color(.54f, .17f, .095f);
         private static readonly Color CanolaAccent = new Color(0.98f, 0.86f, 0.22f);
         private static readonly Color SoyAccent = new Color(0.82f, 0.76f, 0.36f);
         private static readonly Color BeetAccent = new Color(0.66f, 0.11f, 0.25f);
@@ -48,7 +46,7 @@ namespace Farm3D.Fields
         private static readonly Color SunflowerCenter = new Color(0.28f, 0.15f, 0.07f);
 
         // Dense stand per 2x2 m cell: 6x6 stations in drill rows, with one
-        // column dropped on thinner cells, so every cell draws 30-36 clumps.
+        // fewer columns on thinner cells, so every cell draws 30-36 clumps.
         public const int GridColumns = 6;
         public const int GridRows = 6;
         private const int ThinColumns = GridColumns - 1;
@@ -241,8 +239,17 @@ namespace Farm3D.Fields
             MarkDirty();
         }
 
-        private Mesh GetMesh(CropShape shape)
+        private Mesh _cornShoots;
+        private Mesh _cerealShoots;
+
+        private Mesh GetMesh(CropShape shape, int stage)
         {
+            if (stage < 3 && (shape == CropShape.Wheat || shape == CropShape.Barley || shape == CropShape.Oats))
+                return _cerealShoots ??= CropMeshFactory.BuildCereal(CropShape.Wheat, true);
+
+            if (shape == CropShape.Corn && stage < 3)
+                return _cornShoots ??= CropMeshFactory.BuildCorn(true);
+
             if (_meshes.TryGetValue(shape, out Mesh cached))
             {
                 return cached;
@@ -329,11 +336,18 @@ namespace Farm3D.Fields
 
             switch (CropMeshFactory.ShapeFor(crop.Id))
             {
+                case CropShape.Potato:
+                    accent = ApplyTone(Color.Lerp(baseColor, new Color(.90f,.77f,1f),
+                        Mathf.Clamp01((stageT - .42f) * 4f)), variant);
+                    dark = ApplyTone(new Color(.83f,.55f,.23f), variant);
+                    break;
+
                 case CropShape.Corn:
-                    accent = ApplyTone(
-                        Color.Lerp(baseColor, CornAccent, Mathf.Lerp(0.24f, 0.96f, stageT)),
-                        variant);
-                    dark = accent;
+                    foliage = ApplyTone(Color.Lerp(new Color(.16f,.45f,.13f), new Color(.33f,.54f,.10f), stageT), variant);
+                    stem = ApplyTone(new Color(.65f,.72f,.24f), variant);
+                    dark = foliage * .69f;
+                    accent = ApplyTone(Color.Lerp(new Color(.61f,.72f,.22f), CornAccent,
+                        Mathf.SmoothStep(0f,1f, stageT)), variant);
                     break;
 
                 case CropShape.Sunflower:
@@ -386,6 +400,28 @@ namespace Farm3D.Fields
                     accent = ApplyTone(
                         Color.Lerp(baseColor, WheatAccent, Mathf.Lerp(0.25f, 0.92f, stageT)),
                         variant);
+                    break;
+            }
+
+            // Keep leaves green as the heads ripen. Gold belongs to petals and grain.
+            switch (CropMeshFactory.ShapeFor(crop.Id))
+            {
+                case CropShape.Sunflower:
+                case CropShape.Canola:
+                case CropShape.Soy:
+                case CropShape.Sorghum:
+                    foliage = ApplyTone(Color.Lerp(new Color(.13f,.39f,.17f),
+                        new Color(.36f,.51f,.12f), stageT), variant);
+                    stem = foliage * .76f;
+                    break;
+                case CropShape.Wheat:
+                case CropShape.Barley:
+                case CropShape.Oats:
+                    Color straw = crop.Id == "wheat" ? new Color(.67f,.42f,.12f)
+                        : crop.Id == "barley" ? new Color(.54f,.53f,.16f) : new Color(.54f,.60f,.33f);
+                    stem = ApplyTone(Color.Lerp(baseColor * .78f, straw, stageT), variant);
+                    foliage = Color.Lerp(stem, accent, .24f);
+                    dark = Color.Lerp(stem, accent, .65f);
                     break;
             }
 
@@ -507,8 +543,7 @@ namespace Farm3D.Fields
             float cellSize = _grid.CellSize;
             float halfCell = cellSize * 0.5f;
             float plantLimit = Mathf.Max(0f, halfCell - 0.06f);
-            float columnPitch = cellSize / GridColumns;
-            float rowPitch = cellSize / GridRows;
+
             float farColumnPitch = cellSize / FarColumns;
             float farRowPitch = cellSize / FarRows;
 
@@ -529,7 +564,7 @@ namespace Farm3D.Fields
                     }
 
                     CropShape shape = CropMeshFactory.ShapeFor(crop.Id);
-                    Mesh mesh = GetMesh(shape);
+                    Mesh mesh = GetMesh(shape, cell.GrowthStage);
                     if (mesh == null)
                     {
                         continue;
@@ -568,32 +603,28 @@ namespace Farm3D.Fields
                     // Soft density patches: neighbouring cells tend to be
                     // together lush or a little thinner, with per-cell noise
                     // so the pattern never reads as a grid. Thinner cells drop
-                    // one plant column (30 clumps) and lush cells keep all 36.
+                    // one column worth of clumps, spaced evenly across the cell.
                     float densityPatch = Hash(x / 2, z / 2, 37) * 0.55f
                                          + Hash(x, z, 31) * 0.45f;
                     bool lush = densityPatch > ThinPatchThreshold;
-                    int dropColumn = lush
-                        ? -1
-                        : Mathf.Min(
-                            GridColumns - 1,
-                            (int)(Hash(x, z, 53) * GridColumns));
                     float patchBoost = lush
                         ? 1f + Hash(x, z, 59) * 0.08f
                         : 0.94f;
 
-                    // Dense near stand: a 6x6 grid of clumps arranged in drill
-                    // rows along the field. Every station gets a multi-stalk
-                    // clump with jittered position, height, width, yaw and
-                    // tilt, so the cell reads as a full continuous crop.
-                    for (int row = 0; row < GridRows; row++)
+                    // Wide leaves need actual row spacing. Keep the sparse rows fixed
+                    // across zoom levels so they never switch to a denser far stand.
+                    bool wide = shape == CropShape.Corn || shape == CropShape.Sunflower
+                                || shape == CropShape.Beet || shape == CropShape.Potato;
+                    bool bush = shape == CropShape.Canola || shape == CropShape.Soy
+                                || shape == CropShape.Sorghum;
+                    int columns = wide ? 3 : bush ? 4 : lush ? GridColumns : ThinColumns;
+                    int rows = wide ? 3 : bush ? 4 : GridRows;
+                    float columnPitch = cellSize / columns;
+                    float rowPitch = cellSize / rows;
+                    for (int row = 0; row < rows; row++)
                     {
-                        for (int column = 0; column < GridColumns; column++)
+                        for (int column = 0; column < columns; column++)
                         {
-                            if (column == dropColumn)
-                            {
-                                continue;
-                            }
-
                             int station = row * GridColumns + column;
                             int salt = 100 + station * 17;
                             float localX = (column + 0.5f) * columnPitch - halfCell
@@ -612,6 +643,22 @@ namespace Farm3D.Fields
                             float widthScale = Mathf.Lerp(0.68f, 1.12f, growth)
                                                * (0.88f + Hash(x, z, salt + 6) * 0.24f);
 
+                            if (wide || bush)
+                            {
+                                widthScale *= .81f;
+                                tiltX *= .32f;
+                                tiltZ *= .32f;
+                                if (shape == CropShape.Sunflower) yaw = 162f + yaw * .14f;
+                                if (shape == CropShape.Corn) yaw = 23f + yaw * .12f + (station % 2) * 180f;
+                            }
+                            else
+                            {
+                                // Keep ripe heads over their own drill row.
+                                tiltX *= .52f;
+                                tiltZ *= .52f;
+                                if (shape == CropShape.Barley) yaw = 45f + yaw * .22f;
+                            }
+
                             var position = new Vector3(
                                 center.x + localX,
                                 0.02f,
@@ -625,6 +672,7 @@ namespace Farm3D.Fields
                             Matrix4x4 matrix = Matrix4x4.TRS(position, rotation, scale);
 
                             builder.Near.Add(matrix);
+                            if (wide || bush) builder.Far.Add(matrix);
                             Encapsulate(
                                 ref builder.Bounds,
                                 ref builder.HasBounds,
@@ -636,7 +684,7 @@ namespace Farm3D.Fields
                     // Far LOD: a 4x4 stand of slightly enlarged clumps spreads
                     // across the whole cell, so zooming out keeps full field
                     // cover instead of opening holes between the rows.
-                    for (int row = 0; row < FarRows; row++)
+                    for (int row = 0; !wide && !bush && row < FarRows; row++)
                     {
                         for (int column = 0; column < FarColumns; column++)
                         {
@@ -870,6 +918,8 @@ namespace Farm3D.Fields
                 RuntimeUtility.Destroy(_paletteTextures[i]);
             }
 
+            RuntimeUtility.Destroy(_cornShoots);
+            RuntimeUtility.Destroy(_cerealShoots);
             _meshes.Clear();
             _materials.Clear();
             _paletteTextures.Clear();

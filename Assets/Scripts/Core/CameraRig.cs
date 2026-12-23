@@ -46,7 +46,9 @@ namespace Farm3D.Core
 
         public void Restore(float yaw, float zoom)
         {
-            _yaw = Mathf.Repeat(yaw, 360f);
+            // Legacy showcase saves used a straight-on view. Resume at the
+            // closest diagonal, including when a save caught a Q/E turn.
+            _yaw = 45f + RotateStep * Mathf.Floor(Mathf.Repeat(yaw, 360f) / RotateStep);
             _targetYaw = _yaw;
             _yawVelocity = 0f;
             _zoom = Mathf.Clamp(zoom, MinZoom, MaxZoom);

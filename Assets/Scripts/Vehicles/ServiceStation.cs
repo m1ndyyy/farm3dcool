@@ -116,6 +116,7 @@ namespace Farm3D.Vehicles
                 return;
             }
 
+            Consider(_context.Vehicles.Car);
             IReadOnlyList<VehicleController> tractors = _context.Vehicles.Tractors;
             for (int i = 0; i < tractors.Count; i++)
             {
@@ -143,7 +144,7 @@ namespace Farm3D.Vehicles
 
             if (_nearby.Count == 0)
             {
-                return "X — СТО: станция обслуживания\nЗагоните трактор или комбайн на площадку";
+                return "X — СТО: станция обслуживания\nЗагоните технику на площадку";
             }
 
             if (_nearby.Count == 1)

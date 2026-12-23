@@ -49,12 +49,49 @@ namespace Farm3D.Core
         /// </summary>
         public static GameObject TryCreate(string resourcePath)
         {
+            if (resourcePath == "Models/Vehicles/Lamba") return CreateLamba();
             if (string.Equals(resourcePath, CombineYellowPath, System.StringComparison.OrdinalIgnoreCase))
             {
                 return CreateCombineYellow();
             }
 
             return null;
+        }
+
+        private static GameObject CreateLamba()
+        {
+            var b = new LowPolyMeshBuilder(7);
+            var q = Quaternion.identity;
+            // Low wedge nose, swept glass canopy, rear engine cover and wing.
+            b.AddChamferedBox(Dark, new Vector3(0,.23f,0), new Vector3(2.04f,.16f,4.62f), q,.07f);
+            b.AddChamferedBox(Paint, new Vector3(0,.48f,-.37f), new Vector3(2.01f,.51f,3.8f), q,.13f);
+            b.AddChamferedBox(Paint, new Vector3(0,.51f,1.52f), new Vector3(1.96f,.39f,1.55f),
+                Quaternion.Euler(10,0,0),.09f);
+            b.AddTaperedBlock(Glass, new Vector3(0,.69f,-.09f),.51f,
+                new Vector2(1.87f,2.77f),new Vector2(1.41f,1.02f),q);
+            b.AddChamferedBox(Paint,new Vector3(0,1.2f,-.09f),new Vector3(1.46f,.07f,1.1f),q,.03f);
+            for (int i=0; i<5; i++)
+                b.AddBox(Dark,new Vector3(0,.76f,-1.37f-i*.14f),new Vector3(1.23f,.06f,.09f),q);
+            foreach (int side in new[] {-1,1})
+            {
+                foreach (float z in new[] {-1.47f,1.45f})
+                    AddWheel(b,new Vector3(side*.96f,.37f,z),.37f,.29f,.26f);
+                b.AddBox(Dark,new Vector3(side*.53f,.84f,-2),new Vector3(.06f,.33f,.13f),q);
+                b.AddBox(Dark,new Vector3(side*1.01f,.47f,-.68f),new Vector3(.05f,.31f,.68f),Quaternion.Euler(19,0,0));
+                b.AddBox(Paint,new Vector3(side*.83f,.94f,-.78f),new Vector3(.11f,.66f,.19f),Quaternion.Euler(36,0,side*19));
+                b.AddBox(Paint,new Vector3(side*1.03f,.87f,.52f),new Vector3(.27f,.10f,.16f),q);
+                b.AddBox(5,new Vector3(side*.68f,.605f,2.04f),new Vector3(.48f,.05f,.12f),Quaternion.Euler(10,side*24,0));
+                b.AddBox(6,new Vector3(side*.62f,.57f,-2.275f),new Vector3(.6f,.08f,.04f),q);
+                b.AddBox(Metal,new Vector3(side*.38f,.31f,-2.31f),new Vector3(.26f,.13f,.12f),q);
+            }
+            b.AddBox(Dark,new Vector3(0,1f,-2),new Vector3(2.12f,.07f,.32f),Quaternion.Euler(-8,0,0));
+            var car = new GameObject("Lamba V12");
+            car.AddComponent<MeshFilter>().sharedMesh = b.Build("Lamba V12");
+            car.AddComponent<MeshRenderer>().sharedMaterials = new[] {
+                Create("Paint Citrus",new Color(.72f,.98f,.04f),.8f,.3f), DarkMaterial, MetalMaterial,
+                GlassMaterial, TireMaterial, Create("LED",Color.white,.7f,0),Create("Tail",Color.red,.7f,0)
+            };
+            return car;
         }
 
         private static GameObject CreateCombineYellow()

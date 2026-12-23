@@ -24,15 +24,15 @@ namespace Farm3D.Editor
 
         public static void Capture()
         {
-            GameObject model = ModelLibrary.Load(ProceduralModels.CombineYellowPath);
-            if (model == null)
+            var scene = new GameObject("Yellow Combine Scene");
+            GameObject visual = ModelLibrary.Attach(ProceduralModels.CombineYellowPath, scene.transform);
+            if (visual == null)
             {
+                Object.DestroyImmediate(scene);
                 Debug.LogError("YellowCombineSnapshot: model missing.");
                 return;
             }
 
-            var scene = new GameObject("Yellow Combine Scene");
-            GameObject visual = Object.Instantiate(model, scene.transform, false);
             visual.name = "Combine Yellow Visual";
 
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);

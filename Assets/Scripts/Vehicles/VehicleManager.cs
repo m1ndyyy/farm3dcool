@@ -62,6 +62,7 @@ namespace Farm3D.Vehicles
         private int _cropIndex;
         private float _lastPushToastAt = -10f;
 
+        public VehicleController Car { get; private set; }
         public VehicleController Tractor => _tractor;
         public VehicleController Combine => _combine;
         public TrailerController Trailer => _trailer;
@@ -140,14 +141,14 @@ namespace Farm3D.Vehicles
 
             _tractor = CreateTractor(
                 GetDefinition("tractor"),
-                new Vector3(2f, 0f, -70f),
+                new Vector3(56f, 0f, -89f),
                 0f);
 
             CreateStarterImplements();
 
             _combine = CreateCombine(
                 GetDefinition("combine"),
-                new Vector3(-8f, 0f, -70f),
+                new Vector3(69f, 0f, -89f),
                 0f);
 
             _trailer = CreateTrailer(
@@ -339,13 +340,11 @@ namespace Farm3D.Vehicles
             root.transform.rotation = Quaternion.identity;
             root.layer = VehicleController.VehicleLayer;
 
-            GameObject prefab = ModelLibrary.Load(modelPath);
-            visual = prefab != null ? Instantiate(prefab, root.transform, false) : null;
+            visual = ModelLibrary.Attach(modelPath, root.transform);
 
             if (visual != null)
             {
                 visual.name = name + " Visual";
-                visual.transform.localPosition = Vector3.zero;
 
                 Bounds bounds = ModelLibrary.CalculateBounds(visual);
                 var box = root.AddComponent<BoxCollider>();
@@ -439,15 +438,12 @@ namespace Farm3D.Vehicles
             int row = Mathf.Max(0, index) / 3;
             // Parked implements are kept well away from the fence so they do
             // not stand jammed against it and stay reachable for the hitch.
-            return new Vector3(-13f - column * 5f, 0f, -90f - row * 5f);
+            return new Vector3(81f + column * 7f, 0f, -89f - row * 5f);
         }
 
         private static Vector3 TrailerParkingPosition(int index)
         {
-            // Parked trailers stay on the original yard spot: the old z=-85
-            // put them straight inside the shop building at (10, -88), while
-            // z=-60 left them brushing the north fence line at z=-58.
-            return new Vector3(9f + Mathf.Max(0, index) * 7f, 0f, -64f);
+            return new Vector3(56f + Mathf.Max(0, index) * 7f, 0f, -78f);
         }
 
         private void CreateHarvester(
@@ -474,12 +470,10 @@ namespace Farm3D.Vehicles
             float headerScale = workingWidth / 6f;
             headerRoot.transform.localScale = new Vector3(headerScale, 1f, 1f);
 
-            GameObject prefab = ModelLibrary.Load("Models/Vehicles/CombineHeader");
-            if (prefab != null)
+            GameObject headerVisual = ModelLibrary.Attach("Models/Vehicles/CombineHeader", headerRoot.transform);
+            if (headerVisual != null)
             {
-                GameObject visual = Instantiate(prefab, headerRoot.transform, false);
-                visual.name = "Combine Header Visual";
-                visual.transform.localPosition = Vector3.zero;
+                headerVisual.name = "Combine Header Visual";
             }
 
             // The header is 6 m wide and hangs in front of the chassis, so it
@@ -487,14 +481,32 @@ namespace Farm3D.Vehicles
             // before each drive step, which stops the combine before the
             // header clips through fences, trees or a crate.
             var headerCollider = headerRoot.AddComponent<BoxCollider>();
-            Bounds headerBounds = ModelLibrary.CalculateBounds(headerRoot);
-            if (headerBounds.size.sqrMagnitude > 0.01f)
+            // Measure mesh corners in header space. World bounds already include yaw and tier scale.
+            Bounds headerBounds = default;
+            bool measured = false;
+            foreach (Renderer part in headerRoot.GetComponentsInChildren<Renderer>(true))
             {
-                headerCollider.center = headerRoot.transform.InverseTransformPoint(headerBounds.center);
+                Matrix4x4 toHeader = headerRoot.transform.worldToLocalMatrix * part.localToWorldMatrix;
+                Bounds mesh = part.localBounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 corner = toHeader.MultiplyPoint3x4(new Vector3(
+                        (i & 1) == 0 ? mesh.min.x : mesh.max.x,
+                        (i & 2) == 0 ? mesh.min.y : mesh.max.y,
+                        (i & 4) == 0 ? mesh.min.z : mesh.max.z));
+                    if (!measured) headerBounds = new Bounds(corner, Vector3.zero);
+                    else headerBounds.Encapsulate(corner);
+                    measured = true;
+                }
+            }
+
+            if (measured && headerBounds.size.sqrMagnitude > 0.01f)
+            {
+                headerCollider.center = headerBounds.center;
                 headerCollider.size = new Vector3(
-                    Mathf.Max(0.6f, headerBounds.size.x - 0.04f),
-                    Mathf.Max(0.6f, headerBounds.size.y * 0.9f),
-                    Mathf.Max(0.6f, headerBounds.size.z - 0.04f));
+                    Mathf.Clamp(headerBounds.size.x, 0.1f, 6f),
+                    headerBounds.size.y * 0.9f,
+                    headerBounds.size.z);
             }
             else
             {
@@ -513,8 +525,8 @@ namespace Farm3D.Vehicles
                 _fields,
                 _hud,
                 definition.CapacityL > 0f ? definition.CapacityL : 5000f,
-                workingWidth,
-                definition.WorkOffset);
+                headerCollider.size.x * headerScale,
+                measured ? headerRoot.transform.localPosition.z + headerCollider.center.z : definition.WorkOffset);
 
             // The auger starts folded along the body and swings out on unload.
             var auger = GrainAuger.Attach(combine, combineVisual);
@@ -739,6 +751,7 @@ namespace Farm3D.Vehicles
                 }
             }
 
+            if (fallback) chosen.y = 0.2f;
             chosen = WorldBounds.Clamp(chosen);
             LastExitVehiclePosition = vehiclePosition;
             LastExitPlayerPosition = chosen;
@@ -810,6 +823,7 @@ namespace Farm3D.Vehicles
                     - hipOffset;
             }
 
+            if (vehicle == Car) _player.gameObject.SetActive(false);
             PlayerSeated = true;
         }
 
@@ -981,10 +995,10 @@ namespace Farm3D.Vehicles
         private static void SampleGround(ref Vector3 position)
         {
             if (Physics.Raycast(
-                    position + Vector3.up * 5f,
+                    position + Vector3.up * 0.5f,
                     Vector3.down,
                     out RaycastHit hit,
-                    10f,
+                    1f,
                     ~(1 << VehicleController.VehicleLayer),
                     QueryTriggerInteraction.Ignore))
             {
@@ -1066,6 +1080,7 @@ namespace Farm3D.Vehicles
                 Consider(_combines[i]);
             }
 
+            Consider(Car);
             return best;
 
             void Consider(VehicleController vehicle)
@@ -1698,31 +1713,10 @@ namespace Farm3D.Vehicles
                 return false;
             }
 
-            // Tier upgrade: buying a newer tier trades in the older machine of
-            // the same family. The new machine takes the old one's spot, so a
-            // full yard never blocks an upgrade, and the trade-in pays back
-            // half of the old machine's price.
-            if (!string.IsNullOrEmpty(definition.ReplacesId))
+            if (OwnedCount(definition.Id) > 0)
             {
-                VehicleController traded = FindMachineById(definition.ReplacesId);
-                if (traded != null)
-                {
-                    Vector3 position = traded.transform.position;
-                    float yaw = traded.transform.eulerAngles.y;
-                    int refund = TradeInValue(definition.ReplacesId);
-                    string tradedName = MachineDisplayName(definition.ReplacesId);
-                    RemoveMachineById(definition.ReplacesId);
-
-                    VehicleController created = CreateMachineAt(definition, position, yaw);
-                    if (created != null)
-                    {
-                        RefundTradeIn(refund, tradedName);
-                        return true;
-                    }
-
-                    failureReason = "Не удалось выдать улучшенную технику.";
-                    return false;
-                }
+                failureReason = "Эта модель уже есть на ферме.";
+                return false;
             }
 
             if (!TryFindClearHangar(out HangarBay bay))
@@ -1735,11 +1729,25 @@ namespace Farm3D.Vehicles
                 return false;
             }
 
+            if (definition.Id == MachineCatalog.Lamba)
+            {
+                var car = CreateVehicle(definition, "Lamba", bay.SpawnPosition, bay.Yaw);
+                if (!ValidateBaySpawn(bay, car.gameObject))
+                {
+                    RuntimeUtility.Destroy(car.gameObject);
+                    failureReason = "Освободите ангар для суперкара.";
+                    return false;
+                }
+                Car = car;
+                return true;
+            }
+
             if (definition.IsTractor)
             {
                 VehicleController vehicle = CreateTractor(definition, bay.SpawnPosition, bay.Yaw);
                 if (ValidateBaySpawn(bay, vehicle != null ? vehicle.gameObject : null))
                 {
+                    CompleteTradeIn(definition);
                     return true;
                 }
 
@@ -1754,6 +1762,7 @@ namespace Farm3D.Vehicles
                 VehicleController vehicle = CreateCombine(definition, bay.SpawnPosition, bay.Yaw);
                 if (ValidateBaySpawn(bay, vehicle != null ? vehicle.gameObject : null))
                 {
+                    CompleteTradeIn(definition);
                     return true;
                 }
 
@@ -1868,19 +1877,13 @@ namespace Farm3D.Vehicles
             }
         }
 
-        private VehicleController CreateMachineAt(MachineDefinition definition, Vector3 position, float yaw)
+        // Keep the old machine until delivery has passed all clearance checks.
+        private void CompleteTradeIn(MachineDefinition definition)
         {
-            if (definition.IsTractor)
-            {
-                return CreateTractor(definition, position, yaw);
-            }
-
-            if (definition.IsCombine)
-            {
-                return CreateCombine(definition, position, yaw);
-            }
-
-            return null;
+            string id = definition.ReplacesId;
+            if (FindMachineById(id) == null) return;
+            RemoveMachineById(id);
+            RefundTradeIn(TradeInValue(id), MachineDisplayName(id));
         }
 
         private void RefundTradeIn(int refund, string tradedName)
@@ -2058,6 +2061,7 @@ namespace Farm3D.Vehicles
 
         public int OwnedCount(string machineId)
         {
+            if (machineId == MachineCatalog.Lamba) return Car != null ? 1 : 0;
             if (string.IsNullOrEmpty(machineId))
             {
                 return 0;
@@ -2180,12 +2184,13 @@ namespace Farm3D.Vehicles
                 });
             }
 
+            if (Car != null) data.Vehicles.Add(CaptureVehicle(Car, "car", null));
             data.SelectedImplementIndex = _implementIndex;
             data.SelectedCropIndex = _cropIndex;
 
             if (_active != null)
             {
-                data.ActiveKind = _tractors.Contains(_active) ? "tractor" : "combine";
+                data.ActiveKind = _active == Car ? "car" : _tractors.Contains(_active) ? "tractor" : "combine";
                 data.ActiveIndex = _tractors.Contains(_active)
                     ? _tractors.IndexOf(_active)
                     : _combines.IndexOf(_active);
@@ -2243,6 +2248,7 @@ namespace Farm3D.Vehicles
             }
 
             _catalog ??= MachineCatalog.Load();
+            bool hasCar = false;
             int tractorCount = 0;
             int combineCount = 0;
             int trailerCount = 0;
@@ -2259,6 +2265,13 @@ namespace Farm3D.Vehicles
 
                     switch (entry.Kind)
                     {
+                        case "car":
+                            if (Car == null)
+                                Car = CreateVehicle(GetDefinition(MachineCatalog.Lamba), "Lamba",
+                                    new Vector3(entry.X, 0f, entry.Z), 0f);
+                            ApplyVehicleState(Car, entry);
+                            hasCar = true;
+                            break;
                         case "tractor":
                             EnsureTractor(tractorCount, entry.Id);
                             ApplyVehicleState(_tractors[tractorCount], entry);
@@ -2301,6 +2314,11 @@ namespace Farm3D.Vehicles
                 }
             }
 
+            if (!hasCar && Car != null)
+            {
+                RuntimeUtility.Destroy(Car.gameObject);
+                Car = null;
+            }
             TrimTractors(Mathf.Max(1, tractorCount));
             TrimCombines(combineCount);
             TrimTrailers(trailerCount);
@@ -2335,7 +2353,11 @@ namespace Farm3D.Vehicles
                 _cropIndex = Mathf.Clamp(data.SelectedCropIndex, 0, _crops.Count - 1);
             }
 
-            if (data.ActiveKind == "tractor"
+            if (data.ActiveKind == "car" && Car != null)
+            {
+                EnterInternal(Car, false);
+            }
+            else if (data.ActiveKind == "tractor"
                 && data.ActiveIndex >= 0
                 && data.ActiveIndex < _tractors.Count)
             {
@@ -2373,19 +2395,31 @@ namespace Farm3D.Vehicles
 
         private void EnsureTractor(int index, string id)
         {
-            while (_tractors.Count <= index)
+            MachineDefinition spec = ResolveDefinition(id, "tractor");
+            // A different save slot can have another tier at the same fleet index.
+            if (index < _tractors.Count && _tractors[index].MachineId != spec.Id)
             {
-                Vector3 position = new Vector3(2f + _tractors.Count * 7f, 0f, -70f);
-                CreateTractor(ResolveDefinition(id, "tractor"), position, 0f);
+                TrimTractors(index);
+            }
+
+            if (_tractors.Count == index)
+            {
+                CreateTractor(spec, ShopArea.Bays[0].SpawnPosition, 0f);
             }
         }
 
         private void EnsureCombine(int index, string id)
         {
-            while (_combines.Count <= index)
+            MachineDefinition spec = ResolveDefinition(id, "combine");
+            // A different save slot can have another tier at the same fleet index.
+            if (index < _combines.Count && _combines[index].MachineId != spec.Id)
             {
-                Vector3 position = new Vector3(-8f - _combines.Count * 10f, 0f, -70f);
-                CreateCombine(ResolveDefinition(id, "combine"), position, 0f);
+                TrimCombines(index);
+            }
+
+            if (_combines.Count == index)
+            {
+                CreateCombine(spec, ShopArea.Bays[0].SpawnPosition, 0f);
             }
         }
 

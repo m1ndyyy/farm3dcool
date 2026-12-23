@@ -62,14 +62,14 @@ namespace Farm3D.Core
         public const float BayCenterZ = -108f;
 
         // Interior clear volume of one bay. The combine body is 4.4 m wide and
-        // the widest header tier is 10.5 m, so 10.2 m of clear width leaves
+        // the widest header tier is 10.5 m, so 10.7 m of clear width leaves
         // room to drive a full-width combine out.
-        private const float ClearWidth = 10.2f;
+        private const float ClearWidth = 10.7f;
         private const float ClearDepth = 13.4f;
         private const float ClearHeight = 4.4f;
 
         // 13 m spacing leaves a visible gap between the wider sheds while the
-        // 10.2 m clear interior still fits a combine with its widest header.
+        // 10.7 m clear interior still fits a combine with its widest header.
         private static readonly float[] BayX = { 56f, 69f, 82f, 95f };
 
         public static readonly HangarBay[] Bays = CreateBays();

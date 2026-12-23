@@ -95,6 +95,23 @@ namespace Farm3D.Core
             return catalog;
         }
 
+        // Prize vehicles resolve by id for saves but never appear in the retail list.
+        public const string Lamba = "lamba";
+        public const string Rusty = "tractor_rusty";
+        private static readonly MachineDefinition Supercar = new MachineDefinition
+        {
+            Id = Lamba, DisplayName = "Ламба V12", Category = "Car",
+            ModelPath = "Models/Vehicles/Lamba", MaxForward = 38f, MaxReverse = 9f,
+            Acceleration = 19f, TurnRate = 88f, FuelCapacityL = 85f, FuelL = 85f, MassKg = 1550f
+        };
+        private static readonly MachineDefinition OldTractor = new MachineDefinition
+        {
+            Id = Rusty, DisplayName = "Дедов трактор", Category = "Tractor",
+            ModelPath = "Models/Vehicles/Tractor", PaintHex = "#A04B28",
+            MaxForward = 7f, MaxReverse = 3f, Acceleration = 4f, TurnRate = 48f,
+            FuelCapacityL = 100f, FuelL = 80f, MassKg = 3500f
+        };
+
         public MachineDefinition Get(string id)
         {
             if (string.IsNullOrEmpty(id))
@@ -102,6 +119,8 @@ namespace Farm3D.Core
                 return null;
             }
 
+            if (id == Lamba) return Supercar;
+            if (id == Rusty) return OldTractor;
             EnsureIndex();
             return _byId.TryGetValue(id, out MachineDefinition definition) ? definition : null;
         }
