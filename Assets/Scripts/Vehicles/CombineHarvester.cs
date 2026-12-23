@@ -47,6 +47,13 @@ namespace Farm3D.Vehicles
             _fields = fields;
             _hud = hud;
             Tank = new CargoHold(tankCapacityL);
+            Tank.OnAdded += previous =>
+            {
+                float threshold = Tank.CapacityL * .9f;
+                if (previous >= threshold || Tank.TotalLiters < threshold) return;
+                Game.Context?.Audio?.PlayTankWarning();
+                _hud?.ShowToast("Бункер заполнен на 90% или больше. Подъедьте к прицепу и нажмите U.");
+            };
             WorkingWidth = Mathf.Max(0.5f, workingWidth);
             WorkOffset = Mathf.Max(0f, workOffset);
 

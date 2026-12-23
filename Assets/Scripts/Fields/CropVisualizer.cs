@@ -239,6 +239,9 @@ namespace Farm3D.Fields
             MarkDirty();
         }
 
+        private Mesh _stubble;
+        private Material _straw;
+        public int StubbleCells { get; private set; }
         private Mesh _cornShoots;
         private Mesh _cerealShoots;
 
@@ -531,6 +534,7 @@ namespace Farm3D.Fields
             InstanceCount = 0;
             FarInstanceCount = 0;
             VisibleCells = 0;
+            StubbleCells = 0;
             ColorVariantCount = 0;
 
             if (_grid == null || _crops == null)
@@ -552,19 +556,20 @@ namespace Farm3D.Fields
                 for (int x = 0; x < _grid.CellsX; x++)
                 {
                     FieldCell cell = _grid.GetCell(x, z);
-                    if (cell.Soil != SoilState.Sown)
+                    bool cut = cell.Soil == SoilState.Stubble && !string.IsNullOrEmpty(cell.LastCropId);
+                    if (!cut && cell.Soil != SoilState.Sown)
                     {
                         continue;
                     }
 
-                    CropDefinition crop = _crops.Get(cell.CropId);
+                    CropDefinition crop = _crops.Get(cut ? cell.LastCropId : cell.CropId);
                     if (crop == null)
                     {
                         continue;
                     }
 
                     CropShape shape = CropMeshFactory.ShapeFor(crop.Id);
-                    Mesh mesh = GetMesh(shape, cell.GrowthStage);
+                    Mesh mesh = cut ? (_stubble ??= CropMeshFactory.BuildStubble()) : GetMesh(shape, cell.GrowthStage);
                     if (mesh == null)
                     {
                         continue;
@@ -581,7 +586,15 @@ namespace Farm3D.Fields
                         hasVariant0 = true;
                     }
 
-                    Material material = GetMaterial(crop, stage, variant);
+                    if (cut && _straw == null)
+                    {
+                        _straw = new Material(Shader.Find("Standard"))
+                        {
+                            name = "Cut straw", color = new Color(.86f, .65f, .29f), enableInstancing = true
+                        };
+                        _straw.SetFloat("_Glossiness", 0f);
+                    }
+                    Material material = cut ? _straw : GetMaterial(crop, stage, variant);
 
                     int chunkX = x / ChunkCells;
                     int chunkZ = z / ChunkCells;
@@ -599,6 +612,19 @@ namespace Farm3D.Fields
 
                     Bounds localBounds = mesh.bounds;
                     Vector3 center = _grid.CellCenter(x, z);
+
+                    if (cut)
+                    {
+                        center.y = .02f;
+                        float h = shape == CropShape.Corn ? 1.45f : shape == CropShape.Potato || shape == CropShape.Beet ? .45f : 1f;
+                        Matrix4x4 tile = Matrix4x4.TRS(center, Quaternion.identity,
+                            new Vector3(halfCell, h * (.85f + .3f * Hash(x, z, 41)), halfCell));
+                        builder.Near.Add(tile);
+                        builder.Far.Add(tile);
+                        Encapsulate(ref builder.Bounds, ref builder.HasBounds, localBounds, tile);
+                        StubbleCells++;
+                        continue;
+                    }
 
                     // Soft density patches: neighbouring cells tend to be
                     // together lush or a little thinner, with per-cell noise
@@ -918,6 +944,8 @@ namespace Farm3D.Fields
                 RuntimeUtility.Destroy(_paletteTextures[i]);
             }
 
+            RuntimeUtility.Destroy(_straw);
+            RuntimeUtility.Destroy(_stubble);
             RuntimeUtility.Destroy(_cornShoots);
             RuntimeUtility.Destroy(_cerealShoots);
             _meshes.Clear();

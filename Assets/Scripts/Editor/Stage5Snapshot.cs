@@ -349,8 +349,13 @@ namespace Farm3D.Editor
             SaveSystem.RootOverride = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             Game.Create();
             var fields = Game.Context.Fields;
-            PrepareCropShowcase(fields, "grass");
             var field = fields.GetById("C");
+            Vector3 swath = new Vector3(field.Origin.x + 5.5f, 0, field.Center.z + 15f);
+            PrepareCropShowcase(fields, "grass", () =>
+            {
+                int cells = field.ApplyFootprint(FieldOperation.Harvest, swath, Vector3.forward, 5f, 12f, null, out _);
+                Debug.Log("FARM3D_STUBBLE_CAPTURE cells=" + cells);
+            });
             string[] cereals = { "wheat", "barley", "oats" };
             for (int i = 0; i < cereals.Length; i++)
             {
@@ -368,10 +373,12 @@ namespace Farm3D.Editor
 
             focus = new Vector3(potatoes.Origin.x + 5.5f, .28f, potatoes.Center.z);
             Capture3DView("Screenshots/potatoes.png", focus + new Vector3(5,7,-10), focus, 1.45f);
+            focus = swath + new Vector3(1.7f, .22f, 0);
+            Capture3DView("Screenshots/stubble.png", focus + new Vector3(4,8,-12), focus, 2.4f);
             Game.Shutdown();
         }
 
-        private static void PrepareCropShowcase(FieldManager fields, string stageCrop = "wheat")
+        private static void PrepareCropShowcase(FieldManager fields, string stageCrop = "wheat", Action beforeDraw = null)
         {
             if (fields == null)
             {
@@ -449,6 +456,7 @@ namespace Farm3D.Editor
                 }
             }
 
+            beforeDraw?.Invoke();
             fields.RefreshVisuals();
 
             if (fields.Visualizers.Count > 3)

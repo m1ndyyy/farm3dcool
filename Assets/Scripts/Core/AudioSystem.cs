@@ -52,6 +52,7 @@ namespace Farm3D.Core
         private AudioClip _impact;
         private AudioClip _click;
         private AudioClip _confirm;
+        private AudioClip _tankWarning;
         private AudioClip _error;
         private AudioClip _sale;
         private AudioClip _rain;
@@ -136,6 +137,7 @@ namespace Farm3D.Core
             BuildClip(AudioLibrary.Sound.Impact, out _impact);
             BuildClip(AudioLibrary.Sound.Click, out _click);
             BuildClip(AudioLibrary.Sound.Confirm, out _confirm);
+            BuildClip(AudioLibrary.Sound.TankWarning, out _tankWarning);
             BuildClip(AudioLibrary.Sound.Error, out _error);
             BuildClip(AudioLibrary.Sound.Sale, out _sale);
             BuildClip(AudioLibrary.Sound.Rain, out _rain);
@@ -518,6 +520,8 @@ namespace Farm3D.Core
             PlayOneShot(_confirm, "Confirm", 0.5f);
         }
 
+        public void PlayTankWarning() => PlayOneShot(_tankWarning, "TankWarning", .75f);
+
         public void PlayError()
         {
             PlayOneShot(_error, "Error", 0.5f);
@@ -679,6 +683,7 @@ namespace Farm3D.Core
             RuntimeUtility.Destroy(_impact);
             RuntimeUtility.Destroy(_click);
             RuntimeUtility.Destroy(_confirm);
+            RuntimeUtility.Destroy(_tankWarning);
             RuntimeUtility.Destroy(_error);
             RuntimeUtility.Destroy(_sale);
             RuntimeUtility.Destroy(_rain);

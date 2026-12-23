@@ -274,6 +274,27 @@ namespace Farm3D.Fields
             }
         }
 
+        // One instanced tile per harvested cell. Short, uneven stalks retain
+        // their drill rows and can be drawn without individual GameObjects.
+        public static Mesh BuildStubble()
+        {
+            var builder = new MeshBuilder();
+            Mesh straw = LowPolyMesh.CreateCylinder(.017f, 1f, 3);
+            for (int x = 0; x < 6; x++)
+            for (int z = 0; z < 12; z++)
+            {
+                int seed = x * 37 + z * 17 + x * z;
+                float height = .09f + seed % 9 * .013f;
+                Vector3 root = new Vector3((x + .5f) / 3f - 1f + (seed % 5 - 2) * .019f,
+                    0, (z + .5f) / 6f - 1f);
+                Quaternion lean = Quaternion.Euler(seed % 27 - 13, seed * 31, seed % 39 - 19);
+                builder.Add(straw, Matrix4x4.TRS(root + lean * Vector3.up * (height * .5f),
+                    lean, new Vector3(1, height, 1)), SlotStem);
+            }
+            RuntimeUtility.Destroy(straw);
+            return builder.Build("Cut stems");
+        }
+
         public static Mesh BuildCereal(CropShape shape, bool shoots = false)
         {
             var builder = new MeshBuilder();

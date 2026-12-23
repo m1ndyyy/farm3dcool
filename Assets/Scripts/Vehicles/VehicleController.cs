@@ -39,6 +39,7 @@ namespace Farm3D.Vehicles
         private float _acceleration = 6.5f;
         private float _braking = 16f;
         private float _turnRate = 58f;
+        private BoxCollider _chassis;
         private float _speed;
         private float _yaw;
         private float _lastBlockedToast;
@@ -104,6 +105,7 @@ namespace Farm3D.Vehicles
             float fuelL,
             int layer = VehicleLayer)
         {
+            _chassis = GetComponent<BoxCollider>();
             DisplayName = displayName;
             _maxForward = Mathf.Max(1f, maxForward);
             _maxReverse = Mathf.Max(1f, maxReverse);
@@ -244,6 +246,18 @@ namespace Farm3D.Vehicles
             _impactCooldown = Mathf.Max(0f, _impactCooldown - dt);
             PruneDetachedIgnores();
 
+            // Release shallow overlaps from saves, shoves or hitch corrections.
+            // Bound the total correction so narrow gaps cannot cause teleportation.
+            float budget = 6f * dt;
+            for (int pass = 0; pass < 3 && budget > .001f; pass++)
+            {
+                Vector3 offset = SeparationAt(transform.rotation);
+                if (offset == Vector3.zero) break;
+                Vector3 correction = Vector3.ClampMagnitude(offset, budget);
+                transform.position = WorldBounds.Clamp(transform.position + correction);
+                budget -= correction.magnitude;
+            }
+
             bool hasFuel = FuelL > 0f;
             // Worn machinery loses half its power by 100% wear: top forward
             // and reverse speed drop to half, so it drives about twice as slow.
@@ -281,8 +295,16 @@ namespace Farm3D.Vehicles
             {
                 float speedFactor = Mathf.Clamp01(Mathf.Abs(_speed) / 4f);
                 float reverseSign = _speed >= 0f ? 1f : -1f;
-                _yaw += steer * _turnRate * (0.35f + 0.65f * speedFactor) * reverseSign * dt;
-                _yaw = Mathf.Repeat(_yaw, 360f);
+                float turn = steer * _turnRate * (.35f + .65f * speedFactor) * reverseSign * dt;
+                // Sample the arc before committing a turn. A blocked turn must
+                // still allow straight travel, especially when reversing out.
+                int samples = Mathf.CeilToInt(Mathf.Abs(turn) / 1.25f);
+                for (int i = 0; i < samples; i++)
+                {
+                    float next = _yaw + turn / samples;
+                    if (SeparationAt(Quaternion.Euler(0, next, 0)) != Vector3.zero) break;
+                    _yaw = Mathf.Repeat(next, 360f);
+                }
             }
 
             Quaternion rotation = Quaternion.Euler(0f, _yaw, 0f);
@@ -396,8 +418,11 @@ namespace Farm3D.Vehicles
                 ApplyImpactWear(hit, direction, 0.5f);
                 _speed *= Mathf.Clamp01(1f - shoveLoss - 0.18f);
                 OnShoved?.Invoke(LastShovedMassKg);
-                transform.position += direction * (step * 0.22f);
-                return true;
+                // The parked machine moves on its own tick. Never advance
+                // through its current hull while waiting for that movement.
+                float gap = Mathf.Max(0f, hit.distance - .02f);
+                transform.position += direction * Mathf.Min(step * .22f, gap);
+                return gap > .001f;
             }
 
             // Static obstacles: project the movement along the contact plane
@@ -409,12 +434,11 @@ namespace Farm3D.Vehicles
             slide.y = 0f;
             if (slide.sqrMagnitude > 0.0004f)
             {
+                float slideStep = step * slide.magnitude;
                 slide.Normalize();
-                float slideStep = step * 0.55f;
                 if (!TryFindBlockingHit(slide, slideStep, out _))
                 {
                     transform.position += slide * slideStep;
-                    _speed *= 0.9f;
                     LastMoveSlid = true;
                     return true;
                 }
@@ -585,6 +609,35 @@ namespace Farm3D.Vehicles
             return transform.InverseTransformPoint(probe.bounds.center).z < 0.25f;
         }
 
+        internal bool IgnoreContact(Collider other) => IsOwnAttachment(other) || IsDetachedIgnore(other);
+
+        private Vector3 SeparationAt(Quaternion rotation)
+        {
+            Vector3 best = MachineCollision.Separation(_chassis, transform.position, rotation, this);
+            Quaternion delta = rotation * Quaternion.Inverse(transform.rotation);
+            foreach (BoxCollider probe in _sweepProbes)
+            {
+                // Articulated trailers and tools already sweep their own poses.
+                if (probe == null || !probe.transform.IsChildOf(transform)) continue;
+                Vector3 pivot = transform.position + delta * (probe.transform.position - transform.position);
+                Vector3 offset = MachineCollision.Separation(probe, pivot, delta * probe.transform.rotation, this);
+                if (offset.sqrMagnitude > best.sqrMagnitude) best = offset;
+            }
+            return best;
+        }
+
+        // Unity reports an initial overlap as a zero-distance hit with a
+        // synthetic normal opposite the cast, even when moving out of it.
+        private static bool Escaping(BoxCollider hull, RaycastHit hit, Vector3 travel)
+        {
+            if (hit.distance > .0001f || hull == null) return false;
+            Collider other = hit.collider;
+            if (!Physics.ComputePenetration(hull, hull.transform.position, hull.transform.rotation,
+                other, other.transform.position, other.transform.rotation, out Vector3 normal, out _))
+                return false;
+            return Vector3.Dot(normal, travel) > .001f;
+        }
+
         private bool TryFindBlockingHit(
             Vector3 direction,
             float distance,
@@ -601,7 +654,7 @@ namespace Farm3D.Vehicles
                 direction,
                 HitBuffer,
                 orientation,
-                distance + 0.2f,
+                distance + .035f,
                 ~0,
                 QueryTriggerInteraction.Ignore);
 
@@ -625,7 +678,7 @@ namespace Farm3D.Vehicles
                     continue;
                 }
 
-                if (HitBuffer[i].distance < closest)
+                if (HitBuffer[i].distance < closest && !Escaping(_chassis, HitBuffer[i], direction))
                 {
                     closest = HitBuffer[i].distance;
                     blockingHit = HitBuffer[i];
@@ -655,7 +708,7 @@ namespace Farm3D.Vehicles
                     direction,
                     HitBuffer,
                     probe.transform.rotation,
-                    distance + 0.2f,
+                    distance + .035f,
                     ~0,
                     QueryTriggerInteraction.Ignore);
 
@@ -676,7 +729,7 @@ namespace Farm3D.Vehicles
                         continue;
                     }
 
-                    if (HitBuffer[i].distance < closest)
+                    if (HitBuffer[i].distance < closest && !Escaping(probe, HitBuffer[i], direction))
                     {
                         closest = HitBuffer[i].distance;
                         blockingHit = HitBuffer[i];

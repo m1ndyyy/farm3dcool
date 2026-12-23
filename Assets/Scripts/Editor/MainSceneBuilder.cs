@@ -878,7 +878,11 @@ namespace Farm3D.Editor
                 earned = context.SellPoint.SellAll();
                 int after = context.Wallet.Money;
 
-                cycleOk = plowed == cellCount
+                var residue = context.Fields.Visualizers[3];
+                residue.RefreshNow();
+                bool stubbleOk = residue.StubbleCells == harvestedCells && residue.InstanceCount == harvestedCells;
+                Debug.Log($"FARM3D_STUBBLE tiles={residue.StubbleCells} harvested={harvestedCells}");
+                cycleOk = stubbleOk && plowed == cellCount
                           && sown == cellCount
                           && fertilized == cellCount * 2
                           && grown
@@ -1735,6 +1739,22 @@ namespace Farm3D.Editor
                     headerBlockOk = Mathf.Abs(combine.SpeedMps) < 0.2f
                                     && headerWallCollider != null
                                     && !headerCollider.bounds.Intersects(headerWallCollider.bounds);
+                    // Turn against a wall, then start with the header embedded
+                    // by 15 cm and demand a normal-speed reverse escape.
+                    for (int i = 0; i < 12; i++) combine.Tick(.05f, 1f, 1f);
+                    Physics.SyncTransforms();
+                    bool turnClear = !Physics.ComputePenetration(headerCollider, headerTransform.position,
+                        headerTransform.rotation, headerWallCollider, headerWall.transform.position,
+                        headerWall.transform.rotation, out _, out _);
+                    Vector3 trapped = combine.transform.position;
+                    trapped.z += headerWallCollider.bounds.min.z - headerCollider.bounds.max.z + .15f;
+                    combine.Teleport(trapped, combine.transform.eulerAngles.y);
+                    Physics.SyncTransforms();
+                    for (int i = 0; i < 12; i++) combine.Tick(.05f, -1f, 0f);
+                    Physics.SyncTransforms();
+                    bool escaped = headerCollider.bounds.max.z < headerWallCollider.bounds.min.z - .35f;
+                    headerBlockOk &= turnClear && escaped;
+                    Debug.Log($"FARM3D_ESCAPE turn={turnClear} reverse={escaped} speed={combine.SpeedMps}");
                     UnityEngine.Object.DestroyImmediate(headerWall);
 
                     contactHarvester?.SetLowered(false);
@@ -1848,10 +1868,15 @@ namespace Farm3D.Editor
                 Physics.SyncTransforms();
                 vehicles.DetachTrailer();
                 Physics.SyncTransforms();
+                // Batch mode has no Update loop. Advance the trailer's shove
+                // alongside the tractor so it can actually yield on contact.
+                MachineShove trailerShove = trailer.GetComponent<MachineShove>();
                 Vector3 reverseStart = tractor.transform.position;
                 for (int i = 0; i < 8; i++)
                 {
                     tractor.Tick(0.1f, -1f, 0f);
+                    trailerShove?.Tick(.1f);
+                    Physics.SyncTransforms();
                 }
 
                 Vector3 reverseEnd = tractor.transform.position;
@@ -1874,7 +1899,6 @@ namespace Farm3D.Editor
 
                 // Parked machines are kinematic, so a normal solver contact
                 // can never move them. This checks the dedicated ram shove.
-                MachineShove trailerShove = trailer.GetComponent<MachineShove>();
                 if (trailerShove != null)
                 {
                     float maxShovedMass = 0f;
@@ -1891,6 +1915,8 @@ namespace Farm3D.Editor
                     for (int i = 0; i < 40; i++)
                     {
                         tractor.Tick(0.1f, 1f, 0f);
+                        trailerShove.Tick(.1f);
+                        Physics.SyncTransforms();
                     }
 
                     tractor.OnShoved -= TrackShove;
@@ -3033,6 +3059,19 @@ namespace Farm3D.Editor
                     var machine = context.Vehicles.Combines[context.Vehicles.Combines.Count - 1];
                     var cutter = machine.transform.Find("Combine Header").GetComponent<BoxCollider>();
                     float width = cutter.bounds.size.x;
+                    var tank = machine.GetComponent<CombineHarvester>().Tank;
+                    int alerts = context.Audio.OneShotCount;
+                    tank.Add("wheat", tank.CapacityL * .89f);
+                    bool threshold = context.Audio.OneShotCount == alerts;
+                    tank.Add("wheat", tank.CapacityL * .02f);
+                    tank.Add("wheat", tank.CapacityL * .04f);
+                    threshold &= context.Audio.OneShotCount == alerts + 1 && context.Audio.LastOneShot == "TankWarning";
+                    tank.Clear();
+                    tank.Add("wheat", tank.CapacityL);
+                    threshold &= context.Audio.OneShotCount == alerts + 2;
+                    tank.Clear();
+                    audioOk &= threshold;
+                    tierDetail += $" tankAlert={threshold}";
                     context.Vehicles.Enter(machine);
                     context.Vehicles.ExitVehicle();
                     float exitHeight = context.Player.transform.position.y;
@@ -3518,7 +3557,8 @@ namespace Farm3D.Editor
             {
                 // An empty patch of the map, well away from the farmstead and
                 // the field blocks used by the other checks.
-                vehicles.TeleportVehicle(machine, new Vector3(120f, 0f, 112f), 0f);
+                // The previous seeder test leaves a tool on the x=120 lane.
+                vehicles.TeleportVehicle(machine, new Vector3(134f, 0f, 112f), 0f);
                 Physics.SyncTransforms();
 
                 Bounds hullBounds = hull.bounds;
@@ -3542,7 +3582,7 @@ namespace Farm3D.Editor
                     machine.Tick(0.1f, -1f, 0f);
                     Physics.SyncTransforms();
                     if (Mathf.Abs(machine.SpeedMps) < 0.2f
-                        && Mathf.Abs(hull.bounds.min.z - wallCollider.bounds.max.z) > 0.05f)
+                        && Mathf.Abs(hull.bounds.min.z - wallCollider.bounds.max.z) < 0.3f)
                     {
                         break;
                     }
@@ -3554,11 +3594,36 @@ namespace Farm3D.Editor
                 // It has to actually travel towards the wall, otherwise a
                 // machine that never moved would pass the test by standing still.
                 bool moved = machine.transform.position.z < 112f - 4f;
-                ok = stopped && clear && moved;
+                float wallGap = hull.bounds.min.z - wallCollider.bounds.max.z;
+                float stopZ = machine.transform.position.z;
+                float stopSpeed = machine.SpeedMps;
+                // Start parallel to the wall with a shallow inward angle. Keep
+                // the entire header beside the wall throughout the 60 Hz pass.
+                wall.transform.localScale = new Vector3(40f, 2.4f, .6f);
+                machine.Teleport(new Vector3(124f, 0f, 112f), 97f);
+                Physics.SyncTransforms();
+                var sideHeader = machine.transform.Find("Combine Header").GetComponent<BoxCollider>();
+                float frontEdge = Mathf.Min(sideHeader.bounds.min.z, hull.bounds.min.z);
+                Vector3 sideStart = machine.transform.position;
+                sideStart.z += wallCollider.bounds.max.z - frontEdge + .022f;
+                machine.Teleport(sideStart, 97f);
+                Physics.SyncTransforms();
+                int slides = 0;
+                for (int i = 0; i < 105; i++)
+                {
+                    machine.Tick(1f / 60f, 1f, 0f);
+                    if (machine.LastMoveSlid) slides++;
+                    Physics.SyncTransforms();
+                }
+                bool freeSlide = slides > 20 && machine.SpeedMps > 3f
+                                 && machine.transform.position.x - sideStart.x > 4f
+                                 && sideHeader.bounds.min.z >= wallCollider.bounds.max.z - .001f;
+                Debug.Log($"FARM3D_SLIDE frames={slides} speed={machine.SpeedMps} clear={freeSlide}");
+                ok = stopped && clear && moved && freeSlide && wallGap < .3f;
                 info = $"stop={stopped} clear={clear} moved={moved}"
-                       + $" z={machine.transform.position.z:0.0}"
-                       + $" spd={machine.SpeedMps:0.00}"
-                       + $" gap={(hull.bounds.min.z - wallCollider.bounds.max.z):0.0}"
+                       + $" z={stopZ:0.0}"
+                       + $" spd={stopSpeed:0.00}"
+                       + $" gap={wallGap:0.00}"
                        + $" fuel={machine.FuelL:0}"
                        + $" near={DescribeHits(hull.bounds.center, 1.2f)}";
             }

@@ -35,6 +35,7 @@ namespace Farm3D.Core
 
             /// <summary>Positive action accepted.</summary>
             Confirm,
+            TankWarning,
 
             /// <summary>Action refused.</summary>
             Error,
@@ -101,6 +102,18 @@ namespace Farm3D.Core
 
                 case Sound.Click:
                     Click(data);
+                    break;
+
+                case Sound.TankWarning:
+                    // Two short dashboard pulses with soft edges.
+                    for (int i = 0; i < data.Length; i++)
+                    {
+                        float t = i / (float)SampleRate;
+                        float pulse = t < .2f ? t : t - .2f;
+                        float envelope = Mathf.Clamp01(Mathf.Min(pulse / .006f, (.14f - pulse) / .025f));
+                        float hz = t < .2f ? 880f : 1100f;
+                        data[i] = .42f * envelope * Mathf.Sin(2f * Mathf.PI * hz * pulse);
+                    }
                     break;
 
                 case Sound.Confirm:

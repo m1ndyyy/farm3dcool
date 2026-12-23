@@ -22,6 +22,7 @@ namespace Farm3D.Economy
         public IReadOnlyDictionary<string, float> Contents => _contents;
 
         public event Action OnChanged;
+        public event Action<float> OnAdded;
 
         public CargoHold(float capacityLiters)
         {
@@ -46,7 +47,9 @@ namespace Farm3D.Economy
 
             _contents.TryGetValue(cropId, out float previous);
             _contents[cropId] = previous + accepted;
+            float previousTotal = TotalLiters;
             TotalLiters += accepted;
+            OnAdded?.Invoke(previousTotal);
             OnChanged?.Invoke();
             return accepted;
         }

@@ -302,6 +302,30 @@ namespace Farm3D.Vehicles
             return true;
         }
 
+        // Test a proposed chassis or rigid header pose without moving its transform.
+        internal static Vector3 Separation(BoxCollider hull, Vector3 position, Quaternion rotation,
+            VehicleController vehicle)
+        {
+            if (hull == null || !hull.enabled || !hull.gameObject.activeInHierarchy) return Vector3.zero;
+            int count = OverlapAt(hull, position, rotation);
+            Vector3 best = Vector3.zero;
+            for (int i = 0; i < count; i++)
+            {
+                Collider other = OverlapBuffer[i];
+                if (!IsObstacle(hull, position, rotation, other, vehicle.transform, null)
+                    || vehicle.IgnoreContact(other)) continue;
+                if (!Physics.ComputePenetration(hull, position, rotation, other,
+                    other.transform.position, other.transform.rotation, out Vector3 axis, out float depth)
+                    || depth < .0005f) continue;
+                axis.y = 0;
+                float length = axis.magnitude;
+                if (length < .01f) continue;
+                Vector3 offset = axis * ((depth / length + Skin) / length);
+                if (offset.sqrMagnitude > best.sqrMagnitude) best = offset;
+            }
+            return best;
+        }
+
         private static Collider FindBlocking(
             BoxCollider hull,
             Vector3 position,
