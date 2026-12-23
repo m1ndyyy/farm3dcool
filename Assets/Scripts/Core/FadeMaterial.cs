@@ -12,6 +12,25 @@ namespace Farm3D.Core
     {
         private const float FadeMode = 3f;
 
+        // Use explicit alpha blending for structures in standalone players too.
+        // Unity may strip transparent Standard variants from opaque FBX materials.
+        public static Material CreateStructure(Material source)
+        {
+            if (source == null) return null;
+            var material = new Material(Resources.Load<Shader>("RoofFade"))
+            {
+                name = source.name + " (Faded)"
+            };
+            if (source.HasProperty("_Color")) material.color = source.color;
+            if (source.HasProperty("_MainTex"))
+            {
+                material.mainTexture = source.mainTexture;
+                material.mainTextureScale = source.mainTextureScale;
+                material.mainTextureOffset = source.mainTextureOffset;
+            }
+            return material;
+        }
+
         public static Material Create(Material source)
         {
             if (source == null)

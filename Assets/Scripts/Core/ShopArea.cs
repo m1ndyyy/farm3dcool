@@ -309,7 +309,7 @@ namespace Farm3D.Core
                 Palette.SiloRoof,
                 true);
 
-            // The roof turns see-through while the camera is inside the bay,
+            // The roof turns translucent while the player is inside the bay,
             // so a delivered machine stays visible from the top-down camera.
             var roofFade = hangar.gameObject.AddComponent<HangarRoofFade>();
             roofFade.Configure(

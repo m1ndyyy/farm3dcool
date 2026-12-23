@@ -171,7 +171,7 @@ namespace Farm3D.Editor
             float orthoSize = 13f;
 
             Vector3 outside = bayCenter + new Vector3(0f, 0f, 26f);
-            fade.Tick(30f, outside);
+            fade.UpdateVisibility(outside);
             Capture3DView(
                 "Screenshots/stage7_hangar_roof_solid.png",
                 bayCenter + eye,
@@ -179,16 +179,15 @@ namespace Farm3D.Editor
                 orthoSize);
 
             Vector3 inside = bayCenter + new Vector3(-2.6f, 0f, 1.5f);
-            fade.Tick(30f, inside);
+            fade.UpdateVisibility(inside);
             Capture3DView(
                 "Screenshots/stage7_hangar_roof_faded.png",
                 inside + eye,
                 inside,
                 orthoSize);
 
-            fade.Tick(30f, outside);
-            Debug.Log("FARM3D_SHOP_ROOF_FADE alpha=" + fade.Alpha.ToString("0.00")
-                      + " hidden=" + fade.IsHidden);
+            fade.UpdateVisibility(outside);
+            Debug.Log("FARM3D_SHOP_ROOF_FADE hidden=" + fade.IsHidden);
         }
 
         private static void CaptureShopPanel(GameContext context)

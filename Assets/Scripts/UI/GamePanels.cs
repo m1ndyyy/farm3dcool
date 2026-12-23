@@ -155,10 +155,10 @@ namespace Farm3D.UI
         private readonly int[] _reel = new int[StopIndex + 5];
         private static readonly Color[] PrizeColors = {
             new Color(.22f,.52f,.67f), new Color(.21f,.76f,.55f), new Color(.73f,.45f,1f),
-            new Color(1f,.73f,.23f), new Color(1f,.53f,.2f), new Color(.78f,1f,.19f)
+            new Color(1f,.73f,.23f), new Color(.78f,1f,.19f)
         };
         private static readonly string[] PrizeNames = {
-            "300 руб.", "1 000 руб.", "3 000 руб.", "15 000 руб.", "Дедов трактор", "Ламба V12"
+            "300 руб.", "1 000 руб.", "3 000 руб.", "15 000 руб.", "Техника"
         };
         private readonly List<ShopRow> _shopRows = new List<ShopRow>();
         private RectTransform _marketPage;
@@ -485,6 +485,12 @@ namespace Farm3D.UI
         {
             switch (id)
             {
+                case "barley": return FarmIcon.Barley;
+                case "oats": return FarmIcon.Oats;
+                case "sorghum": return FarmIcon.Sorghum;
+                case "sunflower": return FarmIcon.Sunflower;
+                case "soy": return FarmIcon.Soy;
+                case "beet": return FarmIcon.Beet;
                 case "corn":
                     return FarmIcon.Corn;
                 case "canola":
@@ -564,7 +570,7 @@ namespace Farm3D.UI
             var top = new Vector2(0,1);
             RectTransform draw = CreatePanel(_shopPage, "Garage draw", top, top, top,
                 new Vector2(0,-29), new Vector2(1320,165), new Color(.055f,.115f,.135f));
-            CreateText(draw, "Title", "ГАРАЖ  /  V12", 21, PrizeColors[5],
+            CreateText(draw, "Title", "ГАРАЖ", 21, PrizeColors[4],
                 TextAlignmentOptions.TopLeft, new Vector2(19,-10), new Vector2(200,30));
             _drawOdds = CreateText(draw, "Odds", "", 16, Color.white,
                 TextAlignmentOptions.TopLeft, new Vector2(208,-13), new Vector2(1090,26));
@@ -710,7 +716,7 @@ namespace Farm3D.UI
             if (!shop.Draw()) return;
             FillReel();
             _lastTick = -1;
-            _flip = shop.Pending && !shop.HasCar && !shop.HasTractorPrize;
+            _flip = shop.Pending;
             _drawEnd = Time.unscaledTime + SpinSeconds + (_flip ? FlipSeconds : 0f);
             RefreshShop();
         }
@@ -728,16 +734,16 @@ namespace Farm3D.UI
                 else context.Audio?.PlayConfirm();
             }
             bool collected = shop.HasCar && shop.HasTractorPrize;
+            const string mystery = "Техника";
             _drawOdds.text = "60% — 300 руб.     30% — 1 000 руб.     9% — 3 000 руб.     1% — "
-                + (collected ? "15 000 руб." : shop.HasCar ? "Дедов трактор" : spinning ? "техника" : shop.Guaranteed
-                    ? "Ламба V12 гарантирована" : "техника   /   50% Ламба V12 · 50% Дедов трактор");
+                + (collected ? "15 000 руб." : mystery);
             _drawLabel.text = spinning ? "Открываем…" : shop.Pending
                 ? (shop.ClearHangars > 0 ? "Забрать в ангар" : "Освободите ангар") : "Крутить · " + Format.Money(ShopSystem.DrawPrice);
             _drawButton.interactable = !spinning && (shop.Pending ? shop.ClearHangars > 0
                 : context.Wallet.CanAfford(ShopSystem.DrawPrice));
-            int win = shop.LastVehicle == MachineCatalog.Lamba ? 5 : shop.LastVehicle == MachineCatalog.Rusty ? 4
+            int win = !string.IsNullOrEmpty(shop.LastVehicle) ? 4
                 : shop.LastPrize >= 15000 ? 3 : shop.LastPrize >= 3000 ? 2 : shop.LastPrize >= 1000 ? 1 : 0;
-            _reel[StopIndex] = shop.DrawCount == 0 ? 5 : win;
+            _reel[StopIndex] = shop.DrawCount == 0 ? 3 : win;
             float rollTime = Mathf.Clamp(remaining - (_flip ? FlipSeconds : 0f), 0, SpinSeconds);
             float position = StopIndex - (StopIndex - 4) * Mathf.Pow(rollTime / SpinSeconds, 2.45f);
             float flip = _flip ? Mathf.Clamp01(1f - remaining / FlipSeconds) : 1f;
@@ -768,8 +774,7 @@ namespace Farm3D.UI
             {
                 int index = focus + i - 4;
                 int kind = _reel[index];
-                if (kind == 3 && !collected && index != StopIndex)
-                    kind = shop.HasCar ? 4 : shop.Guaranteed || index % 2 == 0 ? 5 : 4;
+                bool mysteryCard = kind == 3 && !collected && (index != StopIndex || shop.DrawCount == 0);
                 float offset = index - position;
                 float glow = Mathf.Clamp01(1f - Mathf.Abs(offset));
                 var card = _cards[i];
@@ -785,21 +790,21 @@ namespace Farm3D.UI
                     {
                         card.color = Color.Lerp(PrizeColors[3], Color.white, flip);
                         _values[i].color = Color.black;
-                        _values[i].text = "<size=13>ТЕХНИКА</size>\n<b>50 / 50</b>";
+                        _values[i].text = "<b>Техника</b>";
                         continue;
                     }
                 }
                 if (index == StopIndex && burst > 0)
                     card.color = Color.Lerp(card.color,Color.white,burst * burst * .75f);
                 _values[i].color = glow > .65f ? Color.black : Color.white;
-                _values[i].text = "<size=13>" + (kind >= 4 ? "ТЕХНИКА" : "РУБЛИ")
-                    + "</size>\n<b>" + PrizeNames[kind] + "</b>";
+                _values[i].text = kind == 4 || mysteryCard ? "<b>Техника</b>"
+                    : "<size=13>РУБЛИ</size>\n<b>" + PrizeNames[kind] + "</b>";
             }
             _drawResult.color = spinning || shop.DrawCount == 0 ? Color.white : PrizeColors[win];
-            _drawResult.text = spinning && rollTime <= 0f ? "Ламба или трактор?"
+            _drawResult.text = spinning && rollTime <= 0f ? mystery
                 : spinning ? "Крутка №" + shop.DrawCount
-                : shop.DrawCount == 0 ? "Главный приз · Ламба V12"
-                : (shop.Pending ? "Вы выиграли" : "Крутка №" + shop.DrawCount) + "\n" + PrizeNames[win];
+                : shop.DrawCount == 0 ? (collected ? "15 000 руб." : mystery)
+                : win == 4 ? mystery : "Крутка №" + shop.DrawCount + "\n" + PrizeNames[win];
         }
 
         private void RefreshShop()
@@ -1241,8 +1246,8 @@ namespace Farm3D.UI
                         row,
                         "Crop Icon",
                         CropIcon(crop.Id),
-                        new Vector2(16f, -12f),
-                        22f,
+                        new Vector2(5f, -22f),
+                        38f,
                         new Vector2(0f, 1f));
 
                     TextMeshProUGUI basePrice = CreateText(
@@ -2942,7 +2947,7 @@ namespace Farm3D.UI
             var top = new Vector2(0, 1);
             _mapArea = CreatePanel(_mapPage, "Island", top, top, top,
                 Vector2.zero, new Vector2(640, 640), UITheme.GreenDark);
-            CreateText(_mapPage, "Detail", "Двор и ангары", 24, TextColor,
+            CreateText(_mapPage, "Detail", "Ферма и ангары", 24, TextColor,
                 TextAlignmentOptions.Left, new Vector2(668,0), new Vector2(480,36));
             _yard = CreatePanel(_mapPage, "Yard", top, top, top, new Vector2(668,-48),
                 new Vector2(650,320), new Color32(59,94,77,255));
@@ -3035,16 +3040,49 @@ namespace Farm3D.UI
             Color road = new Color32(193,162,112,255);
             MapBlock(_mapArea,new Vector2(0,25)*IslandScale,new Vector2(300,6)*IslandScale,road);
             MapBlock(_mapArea,new Vector2(0,-30)*IslandScale,new Vector2(6,110)*IslandScale,road);
-            MapBlock(_mapArea,YardCenter*IslandScale,new Vector2(180,89)*IslandScale,
-                new Color32(115,106,82,255));
-            MapBlock(_yard,Yard(new Vector3(74,0,-92)),new Vector2(70,62)*YardScale,
-                new Color32(114,105,82,255));
-            MapBlock(_yard,Yard(new Vector3(0,0,-85)),Vector2.one*32*YardScale,
-                new Color32(140,113,80,255));
-            MapBlock(_yard,new Vector2(-24,36)*YardScale,new Vector2(6,60)*YardScale,road);
-            MapBlock(_yard,new Vector2(28,6)*YardScale,new Vector2(112,8)*YardScale,road);
+            // The overview and close-up use the same positions and footprints.
+            void Footprint(float x, float z, float w, float h, Color tint)
+            {
+                Vector2 p = new Vector2(x,z);
+                Vector2 size = new Vector2(w,h);
+                MapBlock(_mapArea,p*IslandScale,size*IslandScale,tint);
+                MapBlock(_yard,(p-YardCenter)*YardScale,size*YardScale,tint);
+            }
+            Color paving = new Color32(123,135,125,255);
+            Footprint(74,-92,70,62,paving);
+            Footprint(0,-85,32,32,road);
+            Footprint(0,-64,6,42,road);
+            Footprint(29,-84,45,7,road);
+            Footprint(76,-96,55,8,new Color32(182,177,143,255));
+            Footprint(0,-108,6,26,road);
+            Footprint(0,-120,84,5,road);
+            // Split the fence at the road and at the shop gate.
+            Color fence = new Color32(226,202,153,255);
+            foreach (int side in new[] {-1,1})
+            {
+                Footprint(19*side,-58,26,1,fence);
+                Footprint(18*side,-108,28,1,fence);
+            }
+            Footprint(-32,-83,1,50,fence);
+            Footprint(32,-68,1,20,fence);
+            Footprint(32,-99,1,18,fence);
+
+            Color tile = new Color32(208,99,66,255);
+            Color slate = new Color32(51,72,83,255);
+            Footprint(-24,-78,12,16,tile);
+            Footprint(-24,-78,2,16,new Color32(255,177,112,255));
+            Footprint(24,-80,12,15,slate);
+            Footprint(18,-90,9,9,UITheme.CreamSoft);
+            Footprint(46,-68,12,10,tile);
             foreach (var bay in ShopArea.Bays)
-                MapBlock(_yard,Yard(bay.Center),new Vector2(41,54),UITheme.GreenDark,(bay.Index+1).ToString());
+            {
+                Footprint(bay.Center.x,bay.Center.z,11,15,slate);
+                Footprint(bay.Center.x,bay.Center.z+7,9,1.5f,UITheme.OrangeLight);
+                MapBlock(_yard,Yard(bay.Center),new Vector2(30,30),UITheme.GreenDark,(bay.Index+1).ToString());
+            }
+            MapBlock(_mapArea,new Vector2(-15,-68)*IslandScale,new Vector2(81,27),UITheme.GreenDark,"Ферма");
+            MapBlock(_mapArea,new Vector2(77,-64)*IslandScale,new Vector2(87,27),UITheme.GreenDark,"Ангары");
+            MapBlock(_yard,Yard(new Vector3(76,0,-120)),new Vector2(94,24),slate,"Ангары");
 
             for (int i = 0; i < context.Fields.Fields.Count; i++)
             {
@@ -3074,18 +3112,29 @@ namespace Farm3D.UI
                     new Vector2(201,-10),new Vector2(102,48));
             }
 
-            void Place(Transform t, string label)
+            void Place(Transform t, string label, FarmIcon icon, Vector2 labelOffset)
             {
                 Vector2 pos = Yard(t.position);
-                MapBlock(_mapArea,XZ(t.position)*IslandScale,Vector2.one*9,UITheme.Orange);
-                if (label == "Ферма") pos.x -= 24;
-                if (label == "Магазин") pos.y += 15;
-                MapBlock(_yard,pos,new Vector2(24+label.Length*9,31),UITheme.GreenDark,label);
+                // The overview only needs the outlying sale points. Closely
+                // grouped services have their own labels in the yard close-up.
+                if (t.position.z < -110)
+                {
+                    var pin = MapBlock(_mapArea,XZ(t.position)*IslandScale,Vector2.one*22,UITheme.GreenDark);
+                    CreateIcon(pin,"Symbol",icon,Vector2.zero,19,Vector2.one*.5f);
+                }
+                var tag = MapBlock(_yard,pos+labelOffset,new Vector2(44+label.Length*9,31),UITheme.GreenDark);
+                CreateIcon(tag,"Symbol",icon,new Vector2(5,-5),21,Vector2.up);
+                CreateText(tag,"Label",label,16,TextColor,TextAlignmentOptions.Left,new Vector2(30,0),
+                    new Vector2(tag.sizeDelta.x-30,31));
             }
-            foreach (var point in context.SellPoints) Place(point.transform,point.DisplayName);
-            Place(context.StoragePoint.transform,"Силос");
-            Place(context.ShopPoint.transform,"Магазин");
-            Place(context.ServiceStation.transform,"СТО");
+            foreach (var point in context.SellPoints)
+            {
+                var shift = point.Id=="farm" ? new Vector2(-29,0) : point.Id=="mill" ? new Vector2(-22,0) : Vector2.zero;
+                Place(point.transform,point.DisplayName,FarmIcon.Coin,shift);
+            }
+            Place(context.StoragePoint.transform,"Силос",FarmIcon.Silo,new Vector2(0,-20));
+            Place(context.ShopPoint.transform,"Магазин",FarmIcon.Tractor,new Vector2(22,25));
+            Place(context.ServiceStation.transform,"СТО",FarmIcon.Wrench,Vector2.zero);
 
             void Mark(Transform t, int kind)
             {

@@ -440,6 +440,13 @@ namespace Farm3D.Editor
             Physics.SyncTransforms();
             CapturePanel(context.UI.Panels, GamePanel.Shop, camera, rt, "Screenshots/ui-shop.png");
             CapturePanel(context.UI.Panels, GamePanel.Market, camera, rt, "Screenshots/ui-market.png");
+            var marketScroll = context.UI.Panels.GetComponentInChildren<ScrollRect>();
+            if (marketScroll != null)
+            {
+                marketScroll.verticalNormalizedPosition = 0;
+                Canvas.ForceUpdateCanvases();
+                Capture(camera, rt, "Screenshots/ui-market-bottom.png");
+            }
             CapturePanel(context.UI.Panels, GamePanel.Saves, camera, rt, "Screenshots/ui-saves.png");
             CapturePanel(context.UI.Panels, GamePanel.Map, camera, rt, "Screenshots/ui-map.png");
             canvas.enabled = false;

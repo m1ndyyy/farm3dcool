@@ -11,6 +11,12 @@ namespace Farm3D.UI
         Corn,
         Canola,
         Potato,
+        Barley,
+        Oats,
+        Sorghum,
+        Sunflower,
+        Soy,
+        Beet,
         Fuel,
         Wrench,
         Gear,
@@ -88,6 +94,12 @@ namespace Farm3D.UI
                 case FarmIcon.Potato:
                     DrawPotato(canvas);
                     break;
+                case FarmIcon.Barley: DrawBarley(canvas); break;
+                case FarmIcon.Oats: DrawOats(canvas); break;
+                case FarmIcon.Sorghum: DrawSorghum(canvas); break;
+                case FarmIcon.Sunflower: DrawSunflower(canvas); break;
+                case FarmIcon.Soy: DrawSoy(canvas); break;
+                case FarmIcon.Beet: DrawBeet(canvas); break;
                 case FarmIcon.Fuel:
                     DrawFuel(canvas);
                     break;
@@ -252,6 +264,79 @@ namespace Farm3D.UI
             canvas.Fill((x,y) => Circle(x,y,.32f,.42f,.035f), eye);
             canvas.Fill((x,y) => Circle(x,y,.55f,.38f,.031f), eye);
             canvas.Fill((x,y) => Circle(x,y,.68f,.60f,.04f), eye);
+        }
+
+        private static void DrawBarley(Canvas c)
+        {
+            Color amber = new Color32(239,150,56,255);
+            c.Fill((x,y) => Segment(x,y,.23f,.08f,.63f,.73f,.033f), Gold,Outline,.02f);
+            for (int i=0; i<3; i++)
+            {
+                float a=.34f+i*.095f, b=.32f+i*.145f;
+                c.Fill((x,y) => Segment(x,y,a-.07f,b+.04f,a+.03f,b+.34f,.018f),Gold,Outline,.009f);
+                c.Fill((x,y) => Segment(x,y,a+.10f,b-.03f,a+.37f,b+.18f,.018f),Gold,Outline,.009f);
+                c.Fill((x,y) => RotatedEllipse(x,y,a-.045f,b+.05f,.064f,.113f,8),Gold,Outline,.014f);
+                c.Fill((x,y) => RotatedEllipse(x,y,a+.10f,b-.035f,.12f,.064f,18),amber,Outline,.014f);
+            }
+        }
+
+        private static void DrawOats(Canvas c)
+        {
+            c.Fill((x,y) => Segment(x,y,.5f,.07f,.5f,.85f,.027f),Gold,Outline,.016f);
+            foreach (int side in new[] {-1,1})
+            for (int i=0; i<2; i++)
+            {
+                float a=.5f+side*(.29f-i*.11f), b=.32f+i*.3f;
+                c.Fill((x,y) => Segment(x,y,.5f,b+.23f,a,b+.09f,.022f),Gold,Outline,.013f);
+                c.Fill((x,y) => RotatedEllipse(x,y,a,b,.084f,.15f,side*16),new Color32(247,228,175,255),Outline,.024f);
+            }
+        }
+
+        private static void DrawSorghum(Canvas c)
+        {
+            c.Fill((x,y) => Segment(x,y,.5f,.08f,.5f,.6f,.035f),LeafLight);
+            c.Fill((x,y) => RotatedEllipse(x,y,.32f,.25f,.235f,.074f,-37),LeafLight,Outline,.02f);
+            for (int row=0; row<4; row++)
+            for (int i=0;i<4-row;i++)
+            {
+                float a=.5f+(i-(3-row)*.5f)*.143f, b=.47f+row*.126f;
+                c.Fill((x,y) => Circle(x,y,a,b,.098f), (i+row)%2==0
+                    ? new Color32(211,82,45,255) : new Color32(252,145,73,255),Outline,.017f);
+            }
+        }
+
+        private static void DrawSunflower(Canvas c)
+        {
+            for (int i=0; i<12; i++)
+            {
+                float angle=i*30f, rad=angle*Mathf.Deg2Rad;
+                c.Fill((x,y) => RotatedEllipse(x,y,.5f+.31f*Mathf.Cos(rad),.5f+.31f*Mathf.Sin(rad),
+                    .155f,.089f,angle), i%2==0 ? Gold : GoldDeep,Outline,.012f);
+            }
+            c.Fill((x,y) => Circle(x,y,.5f,.5f,.225f),new Color32(99,55,34,255),Outline,.024f);
+            c.Fill((x,y) => Circle(x,y,.45f,.56f,.071f),new Color32(153,89,43,255),Outline,0);
+        }
+
+        private static void DrawSoy(Canvas c)
+        {
+            c.Fill((x,y) => RotatedEllipse(x,y,.5f,.5f,.49f,.193f,42),Leaf,Outline,.03f);
+            for(int i=-1;i<=1;i++)
+            {
+                float a=.5f+i*.199f,b=.5f+i*.174f;
+                c.Fill((x,y) => Circle(x,y,a,b,.119f),new Color32(192,233,104,255),Outline,.016f);
+                c.Fill((x,y) => Circle(x,y,a-.028f,b+.036f,.039f),Bone,Outline,0);
+            }
+        }
+
+        private static void DrawBeet(Canvas c)
+        {
+            for(int i=-1;i<=1;i++)
+                c.Fill((x,y) => RotatedEllipse(x,y,.5f+i*.158f,.735f-.046f*Mathf.Abs(i),.091f,.213f,-i*43),
+                    i==0 ? LeafLight : Leaf,Outline,.022f);
+            Color root = new Color32(229,78,125,255);
+            c.Fill((x,y) => Segment(x,y,.51f,.28f,.42f,.075f,.037f),root,Outline,.02f);
+            c.Fill((x,y) => Ellipse(x,y,.5f,.384f,.28f,.216f),root,Outline,.023f);
+            c.Fill((x,y) => RotatedEllipse(x,y,.4f,.464f,.079f,.034f,23),Bone,Outline,0);
         }
 
         private static void DrawFuel(Canvas canvas)

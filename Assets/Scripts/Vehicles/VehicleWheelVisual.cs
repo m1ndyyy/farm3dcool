@@ -99,7 +99,16 @@ namespace Farm3D.Vehicles
             string id = modelId ?? string.Empty;
             if (id == Farm3D.Core.MachineCatalog.Lamba)
             {
-                BuildExtractedWheels(visual, .37f, true, false, true, true);
+                foreach (Transform pivot in visual.transform)
+                {
+                    if (pivot.name != "Car wheel") continue;
+                    bool front = pivot.localPosition.z > 0;
+                    _wheels.Add(new Wheel
+                    {
+                        Pivot = pivot, Front = front, Steerable = front,
+                        Radius = Farm3D.Core.ProceduralModels.CarWheelRadius
+                    });
+                }
             }
             else if (id.IndexOf("tractor", StringComparison.OrdinalIgnoreCase) >= 0
                 || HasNamedTires(visual.transform))

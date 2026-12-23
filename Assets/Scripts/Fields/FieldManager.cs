@@ -54,11 +54,13 @@ namespace Farm3D.Fields
             var fieldsRoot = new GameObject("Fields").transform;
             fieldsRoot.SetParent(parent, false);
 
+            var effects = Application.isPlaying ? fieldsRoot.gameObject.AddComponent<HarvestEffects>() : null;
             foreach (FieldDefinition definition in definitions)
             {
                 var grid = new FieldGrid(definition, _crops, _config.CellSizeMeters);
                 var view = FieldView.Create(fieldsRoot, grid, _crops);
                 var visualizer = CropVisualizer.Create(fieldsRoot, grid, _crops);
+                if (effects != null) grid.Harvested += effects.Emit;
                 _fields.Add(grid);
                 _views.Add(view);
                 _visualizers.Add(visualizer);

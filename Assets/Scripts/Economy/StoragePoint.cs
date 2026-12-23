@@ -88,6 +88,12 @@ namespace Farm3D.Economy
                 false);
             board.transform.localPosition = new Vector3(-4.2f, 2.7f, 3.6f);
 
+            // The sign sits between the camera and the silo from the west.
+            // Keep the marker text and the ground pad visible.
+            gameObject.AddComponent<BuildingOcclusionFade>().Configure(
+                new[] { board.GetComponent<Renderer>(), post.GetComponent<Renderer>() },
+                BuildingOcclusionFade.DefaultHiddenAlpha);
+
             WorldLabel.Create(
                 transform,
                 "СКЛАД",

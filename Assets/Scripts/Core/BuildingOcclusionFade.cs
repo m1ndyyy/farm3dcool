@@ -14,7 +14,7 @@ namespace Farm3D.Core
     [DisallowMultipleComponent]
     public sealed class BuildingOcclusionFade : MonoBehaviour
     {
-        public const float DefaultHiddenAlpha = 0.18f;
+        public const float DefaultHiddenAlpha = HangarRoofFade.HiddenAlpha;
 
         private const float FadeSpeed = 2.6f;
         private const float HitMargin = 0.05f;
@@ -150,7 +150,7 @@ namespace Farm3D.Core
                 var faded = new Material[sources.Length];
                 for (int j = 0; j < sources.Length; j++)
                 {
-                    Material copy = FadeMaterial.Create(sources[j]);
+                    Material copy = FadeMaterial.CreateStructure(sources[j]);
                     if (copy != null)
                     {
                         _owned.Add(copy);
@@ -190,7 +190,7 @@ namespace Farm3D.Core
             _worldBounds = any ? bounds : new Bounds(transform.position, Vector3.zero);
         }
 
-        private void Update()
+        private void LateUpdate()
         {
             if (_hiddenAlpha >= 0.999f)
             {
@@ -207,28 +207,46 @@ namespace Farm3D.Core
                 return;
             }
 
-            Tick(Time.unscaledDeltaTime, _camera.transform.position, ResolveFocus());
-        }
-
-        private Vector3 ResolveFocus()
-        {
-            GameContext context = Game.Context;
-            if (context != null)
+            var context = Game.Context;
+            var vehicle = context?.Vehicles?.ActiveVehicle;
+            bool blocked;
+            if (vehicle != null)
             {
-                if (context.Camera != null)
+                var body = vehicle.transform;
+                var center = vehicle.BodyCenter;
+                var size = vehicle.BodyHalfExtents * .85f;
+                blocked = Covers(body.TransformPoint(center));
+                // Catch the edges as well: a silo can cover half a tractor
+                // without ever crossing the ray through its pivot.
+                for (int i = 0; i < 4 && !blocked; i++)
                 {
-                    return context.Camera.FocusPoint;
-                }
-
-                if (context.Player != null)
-                {
-                    return context.Player.transform.position;
+                    var offset = new Vector3((i & 1) == 0 ? -size.x : size.x,
+                        0, (i & 2) == 0 ? -size.z : size.z);
+                    blocked = Covers(body.TransformPoint(center + offset));
                 }
             }
+            else if (context?.Player != null)
+            {
+                var feet = context.Player.transform.position;
+                blocked = Covers(feet + Vector3.up * .2f) || Covers(feet + Vector3.up * 1.55f);
+            }
+            else
+            {
+                blocked = context?.Camera != null && Covers(context.Camera.FocusPoint);
+            }
+            FadeTowards(blocked, Time.unscaledDeltaTime);
+        }
 
-            return _camera != null
-                ? _camera.transform.position + _camera.transform.forward * 40f
-                : transform.position;
+        private bool Covers(Vector3 point)
+        {
+            // Orthographic sightlines remain parallel even while panning.
+            var origin = _camera.transform.position;
+            if (_camera.orthographic)
+            {
+                var forward = _camera.transform.forward;
+                origin = point - forward * Vector3.Dot(point - origin, forward);
+            }
+            return BlocksView(origin, point);
         }
 
         /// <summary>
@@ -238,7 +256,13 @@ namespace Farm3D.Core
         /// </summary>
         public void Tick(float deltaTime, Vector3 cameraPosition, Vector3 focus)
         {
-            float target = BlocksView(cameraPosition, focus) ? _hiddenAlpha : 1f;
+            FadeTowards(BlocksView(cameraPosition, focus), deltaTime);
+        }
+
+        private void FadeTowards(bool blocked, float deltaTime)
+        {
+            float target = blocked ? _hiddenAlpha : 1f;
+            if (_alpha == target) return;
             _alpha = Mathf.MoveTowards(_alpha, target, FadeSpeed * Mathf.Max(0f, deltaTime));
             Apply();
         }

@@ -518,18 +518,21 @@ namespace Farm3D.Editor
                     Vector3 inside = ShopArea.Bays[0].ClearCenter;
                     Vector3 outside = inside + new Vector3(0f, 0f, 40f);
 
-                    roofFade.Tick(30f, outside);
-                    bool solidOutside = !roofFade.IsHidden && roofFade.Alpha > 0.99f;
+                    var roof = hangarOne.Find("Roof").GetComponent<Renderer>();
+                    var originalMaterial = roof.sharedMaterial;
+                    roofFade.UpdateVisibility(outside);
+                    bool solidOutside = !roofFade.IsHidden && originalMaterial != null;
 
-                    roofFade.Tick(30f, inside);
+                    roofFade.UpdateVisibility(inside);
                     bool hiddenInside = roofFade.IsHidden
-                                        && roofFade.Alpha <= HangarRoofFade.HiddenAlpha + 0.01f;
+                                        && roof.sharedMaterial.shader.name == "Farm3D/RoofFade"
+                                        && Mathf.Abs(roof.sharedMaterial.color.a - HangarRoofFade.HiddenAlpha) < .01f;
 
-                    roofFade.Tick(30f, outside);
-                    bool restored = !roofFade.IsHidden && roofFade.Alpha > 0.99f;
+                    roofFade.UpdateVisibility(outside);
+                    bool restored = !roofFade.IsHidden && roof.sharedMaterial == originalMaterial;
 
                     hangarRoofOk = solidOutside && hiddenInside && restored;
-                    hangarRoofDetail = $"solid={solidOutside} hidden={hiddenInside} restored={restored} alpha={roofFade.Alpha:0.00}";
+                    hangarRoofDetail = $"solid={solidOutside} hidden={hiddenInside} restored={restored}";
                 }
             }
 
@@ -549,7 +552,8 @@ namespace Farm3D.Editor
                                        - new Vector3(0f, 0f, officeBounds.extents.z + 15f);
                 officeFade.Tick(30f, officeCamera, officeFocus);
                 bool officeHidden = officeFade.IsHidden
-                                    && officeFade.Alpha <= officeFade.HiddenAlpha + 0.01f;
+                                    && officeFade.Alpha <= officeFade.HiddenAlpha + 0.01f
+                                    && officeFade.Targets[0].sharedMaterial.shader.name == "Farm3D/RoofFade";
 
                 Vector3 clearFocus = officeBounds.center
                                      - new Vector3(0f, 0f, officeBounds.extents.z + 5f);
@@ -2108,13 +2112,12 @@ namespace Farm3D.Editor
                     if (canopy != null)
                     {
                         Vector3 canopyFocus = context.ServiceStation.transform.position;
-                        canopy.Tick(30f, canopyFocus);
-                        bool canopyHidden = canopy.IsHidden
-                                            && canopy.Alpha <= HangarRoofFade.HiddenAlpha + 0.01f;
-                        canopy.Tick(30f, canopyFocus + new Vector3(0f, 0f, 40f));
-                        bool canopyRestored = !canopy.IsHidden && canopy.Alpha > 0.99f;
+                        canopy.UpdateVisibility(canopyFocus);
+                        bool canopyHidden = canopy.IsHidden;
+                        canopy.UpdateVisibility(canopyFocus + new Vector3(0f, 0f, 40f));
+                        bool canopyRestored = !canopy.IsHidden;
                         canopyFadeOk = canopyHidden && canopyRestored;
-                        canopyDetail = $"hidden={canopyHidden} restored={canopyRestored} alpha={canopy.Alpha:0.00}";
+                        canopyDetail = $"hidden={canopyHidden} restored={canopyRestored}";
                     }
 
                     Vector3 probePosition = combine.transform.position;
@@ -3145,6 +3148,17 @@ namespace Farm3D.Editor
                 bool carSaved = false;
                 if (carWon)
                 {
+                    var carWheels = context.Vehicles.Car.GetComponent<VehicleWheelVisual>();
+                    bool carRigOk = carWheels != null && carWheels.WheelCount == 4
+                        && carWheels.FrontWheelCount == 2 && carWheels.RearWheelCount == 2;
+                    for (int w = 0; carRigOk && w < carWheels.WheelCount; w++)
+                    {
+                        var pivot = carWheels.GetWheelPivot(w);
+                        carRigOk = pivot != null && carWheels.IsFrontWheel(w) == carWheels.IsSteerableWheel(w)
+                            && pivot.GetComponent<MeshFilter>().sharedMesh.subMeshCount == 3;
+                    }
+                    shopOk &= carRigOk;
+                    tierDetail += $" carRig={carRigOk}";
                     context.Vehicles.Enter(context.Vehicles.Car);
                     context.Audio.Tick(.2f);
                     audioOk &= context.Audio.UsingV12;

@@ -4,19 +4,12 @@ using UnityEngine;
 namespace Farm3D.Core
 {
     /// <summary>
-    /// Hides a hangar roof while the camera is centred inside the bay, so a
-    /// machine parked indoors stays visible from the top-down farm camera.
-    /// The roof keeps its collider and its shadows: only the renderer fades,
-    /// and only the bay that is currently in view is affected.
+    /// Fades the roof above the player or active machine without changing
+    /// its collider or relying on transparent shader variants in the player.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class HangarRoofFade : MonoBehaviour
     {
-        /// <summary>Alpha of a roof the player is standing under.</summary>
-        public const float HiddenAlpha = 0.14f;
-
-        private const float FadeSpeed = 2.6f;
-
         // Names that mark a roof part inside a hangar hierarchy.
         private static readonly string[] RoofNames =
         {
@@ -31,16 +24,11 @@ namespace Farm3D.Core
         [SerializeField] private Vector3 _zoneSize;
         [SerializeField] private float _padding = 1.2f;
 
-        private Material[] _solid;
-        private Material[] _faded;
-        private float _alpha = 1f;
-        private bool _hidden;
-
-        /// <summary>Current opacity of the roof: 1 is solid, 0 is invisible.</summary>
-        public float Alpha => _alpha;
-
-        /// <summary>True while the roof is rendered through the faded material.</summary>
-        public bool IsHidden => _hidden;
+        public const float HiddenAlpha = .14f;
+        public float Alpha { get; private set; } = 1f;
+        public bool IsHidden => Alpha < 1f;
+        private Material[][] _solid;
+        private Material[][] _transparent;
 
         /// <summary>
         /// Explicit setup used by the shop builder: one roof renderer and the
@@ -57,10 +45,10 @@ namespace Farm3D.Core
         /// </summary>
         public void Configure(Renderer[] roofs, Vector3 zoneCenter, Vector3 zoneSize)
         {
+            ReleaseMaterials();
             _roofs = roofs;
             _zoneCenter = zoneCenter;
             _zoneSize = zoneSize;
-            CacheMaterials();
         }
 
         private void Awake()
@@ -74,8 +62,6 @@ namespace Farm3D.Core
             {
                 MeasureZone();
             }
-
-            CacheMaterials();
         }
 
         /// <summary>
@@ -145,18 +131,24 @@ namespace Farm3D.Core
                 return;
             }
 
-            Tick(Time.unscaledDeltaTime, ResolveFocus());
+            UpdateVisibility(ResolveFocus(), Time.unscaledDeltaTime);
         }
 
-        /// <summary>
-        /// One simulation step towards the target state for the given camera
-        /// focus. Exposed so the smoke test checks the fade without frames.
-        /// </summary>
-        public void Tick(float deltaTime, Vector3 focus)
+        public void UpdateVisibility(Vector3 focus, float seconds = 1f)
         {
             float target = ContainsFocus(focus) ? HiddenAlpha : 1f;
-            _alpha = Mathf.MoveTowards(_alpha, target, FadeSpeed * Mathf.Max(0f, deltaTime));
-            Apply();
+            if (Alpha == target || _roofs == null) return;
+            if (_solid == null) CacheMaterials();
+            bool wasHidden = IsHidden;
+            Alpha = Mathf.MoveTowards(Alpha, target, 2.6f * Mathf.Max(0, seconds));
+            for (int i = 0; i < _roofs.Length; i++)
+            {
+                if (_roofs[i] == null || _transparent[i] == null) continue;
+                if (wasHidden != IsHidden)
+                    _roofs[i].sharedMaterials = IsHidden ? _transparent[i] : _solid[i];
+                if (IsHidden)
+                    foreach (var material in _transparent[i]) FadeMaterial.SetAlpha(material, Alpha);
+            }
         }
 
         /// <summary>True when the focus point stands under this hangar roof.</summary>
@@ -181,9 +173,9 @@ namespace Farm3D.Core
             GameContext context = Game.Context;
             if (context != null)
             {
-                if (context.Camera != null)
+                if (context.Vehicles != null && context.Vehicles.ActiveVehicle != null)
                 {
-                    return context.Camera.FocusPoint;
+                    return context.Vehicles.ActiveVehicle.transform.position;
                 }
 
                 if (context.Player != null)
@@ -246,97 +238,34 @@ namespace Farm3D.Core
 
         private void CacheMaterials()
         {
-            if (_roofs == null || _roofs.Length == 0)
-            {
-                return;
-            }
-
-            _solid = new Material[_roofs.Length];
-            _faded = new Material[_roofs.Length];
-
+            _solid = new Material[_roofs.Length][];
+            _transparent = new Material[_roofs.Length][];
             for (int i = 0; i < _roofs.Length; i++)
             {
-                Renderer roof = _roofs[i];
-                if (roof == null || roof.sharedMaterial == null)
+                if (_roofs[i] == null) continue;
+                _solid[i] = _roofs[i].sharedMaterials;
+                _transparent[i] = new Material[_solid[i].Length];
+                for (int j = 0; j < _solid[i].Length; j++)
                 {
-                    continue;
+                    _transparent[i][j] = FadeMaterial.CreateStructure(_solid[i][j]);
                 }
-
-                _solid[i] = roof.sharedMaterial;
-                _faded[i] = CreateFadedMaterial(roof.sharedMaterial);
             }
         }
 
-        /// <summary>
-        /// Copy of the solid roof material switched to the Standard shader's
-        /// transparent mode. The original shared palette material stays intact.
-        /// </summary>
-        private static Material CreateFadedMaterial(Material source)
+        private void ReleaseMaterials()
         {
-            return FadeMaterial.Create(source);
+            if (_transparent == null) return;
+            for (int i = 0; i < _transparent.Length; i++)
+            {
+                if (_transparent[i] == null) continue;
+                if (_roofs[i] != null && IsHidden) _roofs[i].sharedMaterials = _solid[i];
+                foreach (var material in _transparent[i]) RuntimeUtility.Destroy(material);
+            }
+            _solid = _transparent = null;
+            Alpha = 1f;
         }
 
-        private void Apply()
-        {
-            if (_roofs == null || _solid == null || _faded == null)
-            {
-                return;
-            }
-
-            bool wantFaded = _alpha < 0.999f;
-
-            for (int i = 0; i < _roofs.Length; i++)
-            {
-                Renderer roof = _roofs[i];
-                if (roof == null)
-                {
-                    continue;
-                }
-
-                if (wantFaded)
-                {
-                    if (_faded[i] == null)
-                    {
-                        continue;
-                    }
-
-                    if (roof.sharedMaterial != _faded[i])
-                    {
-                        roof.sharedMaterial = _faded[i];
-                    }
-
-                    Color color = _faded[i].color;
-                    if (!Mathf.Approximately(color.a, _alpha))
-                    {
-                        color.a = _alpha;
-                        _faded[i].color = color;
-                    }
-                }
-                else if (_solid[i] != null && roof.sharedMaterial != _solid[i])
-                {
-                    roof.sharedMaterial = _solid[i];
-                }
-            }
-
-            _hidden = wantFaded;
-        }
-
-        private void OnDestroy()
-        {
-            if (_faded == null)
-            {
-                return;
-            }
-
-            for (int i = 0; i < _faded.Length; i++)
-            {
-                if (_faded[i] != null)
-                {
-                    Destroy(_faded[i]);
-                }
-            }
-
-            _faded = null;
-        }
+        private void OnDisable() => ReleaseMaterials();
+        private void OnDestroy() => ReleaseMaterials();
     }
 }

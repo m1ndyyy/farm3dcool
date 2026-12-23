@@ -1738,7 +1738,7 @@ namespace Farm3D.Vehicles
                 if (!ValidateBaySpawn(bay, car.gameObject))
                 {
                     RuntimeUtility.Destroy(car.gameObject);
-                    failureReason = "Освободите ангар для суперкара.";
+                    failureReason = "Освободите ангар для техники.";
                     return false;
                 }
                 Car = car;

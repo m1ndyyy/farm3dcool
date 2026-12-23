@@ -56,6 +56,7 @@ namespace Farm3D.Fields
         public bool IsOwned { get; private set; } = true;
 
         public event Action Changed;
+        public event Action<Vector3, string> Harvested;
 
         public FieldGrid(FieldDefinition definition, CropDatabase crops, float cellSize)
         {
@@ -284,6 +285,7 @@ namespace Farm3D.Fields
                                 harvested[cell.CropId] = previous + liters;
                             }
 
+                            Harvested?.Invoke(CellCenter(x, z), cell.CropId);
                             cell.LastCropId = cell.CropId;
                             cell.Soil = SoilState.Stubble;
                             cell.CropId = null;
@@ -432,6 +434,7 @@ namespace Farm3D.Fields
                                 harvested[cell.CropId] = previous + liters;
                             }
 
+                            Harvested?.Invoke(CellCenter(x, z), cell.CropId);
                             cell.LastCropId = cell.CropId;
                             cell.Soil = SoilState.Stubble;
                             cell.CropId = null;
