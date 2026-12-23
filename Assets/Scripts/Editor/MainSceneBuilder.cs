@@ -3058,6 +3058,17 @@ namespace Farm3D.Editor
                     }
                     var machine = context.Vehicles.Combines[context.Vehicles.Combines.Count - 1];
                     var cutter = machine.transform.Find("Combine Header").GetComponent<BoxCollider>();
+                    bool noStaticAuger = false;
+                    foreach (var filter in machine.GetComponentsInChildren<MeshFilter>())
+                        if (filter.sharedMesh != null && filter.sharedMesh.name.EndsWith(" Without Auger"))
+                            noStaticAuger = true;
+                    shopOk &= noStaticAuger;
+                    bool painted = false;
+                    foreach (var renderer in cutter.GetComponentsInChildren<Renderer>())
+                    foreach (var mat in renderer.sharedMaterials)
+                        if (mat != null && mat.name.Contains(spec.PaintHex)) painted = true;
+                    shopOk &= painted;
+                    tierDetail += $" headerPaint={painted}";
                     float width = cutter.bounds.size.x;
                     var tank = machine.GetComponent<CombineHarvester>().Tank;
                     int alerts = context.Audio.OneShotCount;

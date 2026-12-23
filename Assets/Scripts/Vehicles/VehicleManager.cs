@@ -824,7 +824,9 @@ namespace Farm3D.Vehicles
                     - hipOffset;
             }
 
-            if (vehicle == Car) _player.gameObject.SetActive(false);
+            // Closed cabs use opaque glass. The seated rig can otherwise poke through it.
+            if (vehicle == Car || vehicle.GetComponent<CombineHarvester>() != null)
+                _player.gameObject.SetActive(false);
             PlayerSeated = true;
         }
 

@@ -167,8 +167,9 @@ namespace Farm3D.Vehicles
                     continue;
                 }
 
-                if (material.name.IndexOf("Yellow", StringComparison.OrdinalIgnoreCase) >= 0
-                    || IsYellow(material))
+                // The FBX slot retains its original name after tinting. Both
+                // Paint Green and Paint Yellow can have the same display colour.
+                if (material.name.StartsWith("Paint Yellow", StringComparison.OrdinalIgnoreCase))
                 {
                     yellow = i;
                     break;
@@ -341,6 +342,14 @@ namespace Farm3D.Vehicles
             _pipeMesh = LowPolyMesh.CreateCylinder(PipeRadius, PipeLength, PipeSegments);
             _capMesh = LowPolyMesh.CreateCylinder(PipeRadius * 1.04f, 0.12f, PipeSegments);
             _hingeMesh = LowPolyMesh.CreateCylinder(PipeRadius * 1.3f, 0.26f, PipeSegments);
+
+            // The swivel needs a fixed support even when the pipe swings out.
+            var mount = new GameObject("Auger Mount");
+            mount.transform.SetParent(transform, false);
+            mount.transform.localPosition = _pivotRestPosition - Vector3.up * .39f;
+            mount.transform.localScale = new Vector3(.86f, 3f, .86f);
+            mount.AddComponent<MeshFilter>().sharedMesh = _hingeMesh;
+            mount.AddComponent<MeshRenderer>().sharedMaterial = _capMaterial;
 
             var pivotGo = new GameObject("Unloading Pipe Pivot");
             _pivot = pivotGo.transform;
@@ -649,20 +658,6 @@ namespace Farm3D.Vehicles
 
             worldPosition = _spout.position;
             return true;
-        }
-
-        private static bool IsYellow(Material material)
-        {
-            if (material == null || !material.HasProperty("_Color"))
-            {
-                return false;
-            }
-
-            Color color = material.color;
-            return color.r > 0.55f
-                   && color.g > 0.45f
-                   && color.b < 0.50f
-                   && color.r + color.g > 1.20f;
         }
 
         private static long PositionKey(Vector3 position)
