@@ -10,6 +10,7 @@ namespace Farm3D.Core
     [ExecuteAlways]
     public sealed class PreviewWorld : MonoBehaviour
     {
+#if UNITY_EDITOR
         private void OnEnable()
         {
             if (Application.isPlaying)
@@ -18,7 +19,8 @@ namespace Farm3D.Core
                 return;
             }
 
-            if (!Application.isBatchMode)
+            if (!Application.isBatchMode && !UnityEditor.BuildPipeline.isBuildingPlayer
+                && !UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 Game.BuildEditorPreview();
             }
@@ -31,5 +33,6 @@ namespace Farm3D.Core
                 Game.DestroyEditorPreview();
             }
         }
+#endif
     }
 }

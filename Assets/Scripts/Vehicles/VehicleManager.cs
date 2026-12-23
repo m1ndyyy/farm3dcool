@@ -474,6 +474,7 @@ namespace Farm3D.Vehicles
             if (headerVisual != null)
             {
                 headerVisual.name = "Combine Header Visual";
+                MachinePaint.Apply(headerVisual, definition.PaintHex);
             }
 
             // The header is 6 m wide and hangs in front of the chassis, so it

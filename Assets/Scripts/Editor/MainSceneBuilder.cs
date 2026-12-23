@@ -2811,11 +2811,11 @@ namespace Farm3D.Editor
                     context.Wallet.Restore(tierMoneyBefore);
                 }
 
-                // The top-tier combine ships without an FBX: its model is
-                // built from code, so the smoke test proves the procedural
-                // model resolves and has a real mesh.
-                GameObject yellowCombineModel = ModelLibrary.Load(ProceduralModels.CombineYellowPath);
-                bool yellowModelOk = yellowCombineModel != null && !yellowCombineModel.activeInHierarchy
+                // All tiers must use the same body and a separately painted header.
+                var yellow = context.Shop.Catalog.Get("combine_yellow");
+                GameObject yellowCombineModel = ModelLibrary.Load(yellow.ModelPath);
+                bool yellowModelOk = yellow.ModelPath == context.Shop.Catalog.Get("combine_red").ModelPath
+                                     && yellowCombineModel != null && !yellowCombineModel.activeInHierarchy
                                      && yellowCombineModel.GetComponentInChildren<MeshRenderer>(true) != null;
                 var probe = new GameObject("Machine model smoke probe");
                 int checkedModels = 0;

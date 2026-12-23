@@ -284,7 +284,11 @@ namespace Farm3D.Core
         /// </summary>
         public static void BuildEditorPreview(bool force = false)
         {
-            if (Application.isPlaying || (Application.isBatchMode && !force))
+            if (Application.isPlaying || (Application.isBatchMode && !force)
+#if UNITY_EDITOR
+                || UnityEditor.BuildPipeline.isBuildingPlayer
+#endif
+               )
             {
                 return;
             }
@@ -314,6 +318,7 @@ namespace Farm3D.Core
                 // child (World, Farmstead, Loose Props...) saveable, so saving
                 // the scene baked a stale copy of the world into Main.unity
                 // and the live session then built a second world on top of it.
+                Context.Root.gameObject.tag = "EditorOnly";
                 SetPreviewHideFlags(Context.Root);
             }
         }

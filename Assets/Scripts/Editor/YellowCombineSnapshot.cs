@@ -6,11 +6,6 @@ using Farm3D.Core;
 
 namespace Farm3D.Editor
 {
-    /// <summary>
-    /// Temporary visual check for the code-built yellow combine: it builds
-    /// the procedural model on a clean ground plane and renders the same
-    /// orthographic angles as the combine snapshot.
-    /// </summary>
     public static class YellowCombineSnapshot
     {
         private const int Width = 1280;
@@ -25,7 +20,9 @@ namespace Farm3D.Editor
         public static void Capture()
         {
             var scene = new GameObject("Yellow Combine Scene");
-            GameObject visual = ModelLibrary.Attach(ProceduralModels.CombineYellowPath, scene.transform);
+            var definition = MachineCatalog.Load().Get("combine_yellow");
+            GameObject visual = ModelLibrary.Attach(definition.ModelPath, scene.transform);
+            Farm3D.Vehicles.MachinePaint.Apply(visual, definition.PaintHex);
             if (visual == null)
             {
                 Object.DestroyImmediate(scene);
